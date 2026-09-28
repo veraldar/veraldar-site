@@ -117,15 +117,19 @@ function buildGeometry(rng) {
   grow(cx, 50, Math.PI/2 + 0.22, 14, 0);
   grow(cx, 52, Math.PI/2, 12, 0);
   const canopyCx = 48, canopyCy = 34;
-  for (const [tx, ty] of tips) {
+  const order = tips.map((p, i) => i).sort((a, b) =>
+    Math.atan2(tips[a][0]-canopyCx, canopyCy-tips[a][1]) - Math.atan2(tips[b][0]-canopyCx, canopyCy-tips[b][1]));
+  const per = Math.ceil(order.length / 5);
+  const tipRealm = {};
+  order.forEach((ti, k) => { tipRealm[ti] = Math.min(4, Math.floor(k / per)); });
+  for (const [ti, [tx, ty]] of tips.entries()) {
+    const sector = tipRealm[ti];
     const r = 5 + Math.floor(rng()*4);
     for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       const d = Math.hypot(dx, dy);
       if (d > r || rng() > 0.62 - d/r*0.25) continue;
       const lx = tx+dx, ly = ty+dy;
       if (lx < 2 || lx > W-2 || ly < 2 || ly > groundY-4) continue;
-      const ang = Math.atan2(lx-canopyCx, cy2(canopyCy, ly));
-      const sector = Math.floor(((ang + Math.PI) / (2*Math.PI)) * 5) % 5;
       leaves.push([lx, ly, sector]);
     }
   }
@@ -148,7 +152,6 @@ function buildGeometry(rng) {
   for (let x = 6; x < W-6; x++) if (rng() > 0.25) ground.push([x, groundY]);
   return { trunk, branches, roots, leaves, ground };
 }
-const cy2 = (cy, ly) => cy - ly;
 
 function draw(ctx, geo, theme, weights, colors, t) {
   const pal = theme.palette;
