@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080810">
+<meta name="description" content="Veraldar — the world-tree. Where is humanity going with AI?">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Veraldar</title>
 <link rel="stylesheet" href="tokens.css">
 <style>
@@ -11,11 +15,11 @@
     background: var(--oz-bg);
     color: var(--oz-text);
     font-family: CommitMono, ui-monospace, 'Cascadia Mono', monospace;
-    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 3rem 1rem 2rem;
+    padding: clamp(1.5rem, 4vh, 3rem) 1rem calc(1.25rem + env(safe-area-inset-bottom));
     position: relative;
   }
   body::before {
@@ -36,19 +40,25 @@
   }
   .tag { margin-top: 0.6rem; font-size: 0.72rem; letter-spacing: 0.18em; color: var(--oz-dim); }
   canvas {
-    margin-top: 1.5rem;
-    width: min(92vw, 460px);
+    margin-top: 1rem;
+    width: min(94vw, 440px);
+    height: auto;
+    aspect-ratio: 96 / 104;
     image-rendering: pixelated;
   }
-  .verdict { margin-top: 1.2rem; font-size: clamp(0.8rem, 3vw, 1rem); letter-spacing: 0.12em; min-height: 1.4em; }
+  .verdict { margin-top: 1rem; font-size: clamp(0.78rem, 3vw, 1rem); letter-spacing: 0.12em; min-height: 1.4em; text-align: center; }
   .verdict b { font-weight: normal; }
-  .bars { margin-top: 1.4rem; width: min(92vw, 460px); display: flex; flex-direction: column; gap: 0.45rem; }
-  .bar { display: grid; grid-template-columns: 7.5rem 1fr 3rem; align-items: center; gap: 0.6rem; font-size: 0.7rem; letter-spacing: 0.1em; }
+  .bars { margin-top: 1.2rem; width: min(94vw, 460px); display: flex; flex-direction: column; gap: 0.4rem; }
+  .bar { display: grid; grid-template-columns: 7rem 1fr 2.8rem; align-items: center; gap: 0.55rem; font-size: 0.68rem; letter-spacing: 0.1em; }
   .bar .name { color: var(--oz-dim); }
   .bar .track { height: 10px; background: var(--oz-surface); border: 1px solid var(--oz-border); position: relative; }
   .bar .fill { position: absolute; inset: 1px auto 1px 1px; width: 20%; }
   .bar .pct { text-align: right; color: var(--oz-dim); }
-  footer { margin-top: auto; padding-top: 2.5rem; font-size: 0.62rem; letter-spacing: 0.22em; color: var(--oz-dim); }
+  footer { margin-top: 2.25rem; font-size: 0.62rem; letter-spacing: 0.22em; color: var(--oz-dim); text-align: center; line-height: 1.7; }
+  @media (max-width: 420px) {
+    .bar { grid-template-columns: 5.4rem 1fr 2.4rem; font-size: 0.62rem; }
+    footer { letter-spacing: 0.14em; }
+  }
   @media (prefers-reduced-motion: reduce) { .bar .fill { transition: none; } }
   .bar .fill { transition: width 1.2s steps(24); }
 </style>
@@ -264,9 +274,13 @@ function renderUI(realms) {
         frame.sporesUntil = t + 12000;
       }
       drawSpores(ctx, geo, colors, frame.spores, t);
-      requestAnimationFrame(frame);
+      if (!frame.paused) requestAnimationFrame(frame);
     }
   };
+  document.addEventListener("visibilitychange", () => {
+    frame.paused = document.hidden;
+    if (!frame.paused && !reduceMotion) requestAnimationFrame(frame);
+  });
   requestAnimationFrame(frame);
 })();
 </script>
