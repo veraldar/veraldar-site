@@ -1,0 +1,57 @@
+{
+  "name": "aether",
+  "description": "Deep-space terminal. The default Veraldar skin.",
+  "font": "CommitMono",
+  "grid": 4,
+  "shader": {
+    "colorA": "#38bdf8",
+    "colorB": "#a78bfa",
+    "background": "#080810"
+  },
+  "assets": {
+    "backdrop": "assets/backdrop.svg"
+  },
+  "palette": {
+    "bg": {
+      "$value": "#080810",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#000000",
+      "$type": "color"
+    },
+    "surface-hover": {
+      "$value": "#111111",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "rgba(255,255,255,0.14)",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "dim": {
+      "$value": "#888888",
+      "$type": "color"
+    },
+    "success": {
+      "$value": "#4ade80",
+      "$type": "color"
+    },
+    "active": {
+      "$value": "#fbbf24",
+      "$type": "color"
+    },
+    "danger": {
+      "$value": "#f87171",
+      "$type": "color"
+    },
+    "info": {
+      "$value": "#38bdf8",
+      "$type": "color"
+    }
+  },
+  "default": true
+}
