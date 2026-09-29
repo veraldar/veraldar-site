@@ -43,21 +43,21 @@ def month_bounds(y, m):
     return start, end
 
 
-def cached(key, fetch):
+def cached(key, fetch, tries=3, pause=PAUSE):
     CACHE.mkdir(parents=True, exist_ok=True)
     p = CACHE / (re.sub(r"\W", "", key)[:120] + ".json")
     if p.exists():
         return json.loads(p.read_text())
-    for attempt in range(3):
+    for attempt in range(tries):
         try:
             data = fetch()
             p.write_text(json.dumps(data))
-            time.sleep(PAUSE)
+            time.sleep(pause)
             return data
         except Exception as e:
-            if attempt == 2:
+            if attempt == tries - 1:
                 print(f"  miss {key}: {e}", file=sys.stderr)
-                time.sleep(PAUSE * 2)
+                time.sleep(pause)
             else:
                 time.sleep(2 * (attempt + 1))
     return None
@@ -69,7 +69,7 @@ def match_titles(titles, tier=2, lean=0):
     for title in titles:
         text = title.lower()
         for term, spec in TERMS.items():
-            if not re.search(rf"\b{re.escape(term)}\b", text):
+            if re.search(rf"\b{re.escape(term)}\b", text):
                 for realm, p in spec["pts"].items():
                     raw[realm] += p * tier
                     dims[spec["dim"]] += p
@@ -82,10 +82,9 @@ def hn_month(y, m):
 
     def fetch_page(qi, page):
         qs = ["artificial%20intelligence", "machine%20learning"][qi]
+        flt = urllib.parse.quote(f"created_at_i>{int(s.timestamp())} AND created_at_i<{int(e.timestamp())}")
         url = ("https://hn.algolia.com/api/v1/search_by_date?tags=story"
-               f"&query={qs}&hitsPerPage=100&page={page}"
-               f"&numericFilters=created_at_i>{int(s.timestamp())}"
-               f",created_at_i<{int(e.timestamp())}")
+               f"&query={qs}&hitsPerPage=100&page={page}&filters={flt}")
         d = collect._json(url)
         return [h.get("title") or "" for h in d.get("hits", []) if h.get("title")]
 
@@ -107,7 +106,7 @@ def gdelt_month(y, m):
     def fetch():
         return collect._json(url)
 
-    d = cached(f"gd-{y}-{m}", fetch)
+    d = cached(f"gd-{y}-{m}", fetch, tries=1, pause=6)
     if not d:
         return []
     arts = d.get("articles", [])

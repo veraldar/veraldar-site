@@ -39,9 +39,10 @@ def hn(hours=24, limit=120):
     items = []
     for q in ("artificial%20intelligence", "AI%20safety", "open%20source%20LLM"):
         try:
+            flt = urllib.parse.quote(f"created_at_i>{since}")
             d = _json(
                 "https://hn.algolia.com/api/v1/search_by_date?tags=story"
-                f"&numericFilters=created_at_i>{since}&hitsPerPage=60&query={q}"
+                f"&query={q}&hitsPerPage=60&filters={flt}"
             )
         except Exception:
             continue
