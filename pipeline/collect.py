@@ -142,6 +142,35 @@ def reddit(sub):
     return items
 
 
+def gnews_query(query, hours=48, outlet=None):
+    """Outlet-agnostic Google News query; maps each hit's domain to the outlet table."""
+    site = f" site:{outlet}" if outlet else ""
+    q = urllib.parse.quote(f'"{query}" when:{hours}h{site}')
+    url = f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
+    items = []
+    try:
+        root = ET.fromstring(_get(url))
+    except Exception:
+        return items
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        if not title:
+            continue
+        src = it.find("source")
+        dom = ""
+        if src is not None and src.get("url"):
+            dom = urllib.parse.urlparse(src.get("url")).netloc.lower()
+        outlet_info = OUTLETS.get(dom, OUTLETS.get(outlet, DEFAULT_OUTLET))
+        items.append({
+            "id": "gn:" + re.sub(r"\W", "", title)[:60],
+            "source": f"gnews:{outlet_info['name']}", "outlet": outlet_info["name"],
+            "lean": outlet_info["lean"], "tier": outlet_info["tier"],
+            "ts": int(_clean(it.findtext("pubDate") or "")),
+            "title": title, "pop": 0,
+        })
+    return items
+
+
 def arxiv(hours=48, limit=80):
     q = urllib.parse.quote("cat:cs.AI")
     url = (f"http://export.arxiv.org/api/query?search_query={q}"
@@ -170,12 +199,15 @@ def arxiv(hours=48, limit=80):
 
 
 def collect_all():
+    from lexicons import DIMENSION_QUERIES, REDDIT_SUBS
     items = []
     items += hn()
     items += gdelt()
     for dom in OUTLETS:
         items += gnews(dom)
-    for sub in ("singularity", "MachineLearning"):
+    for q in DIMENSION_QUERIES:
+        items += gnews_query(q)
+    for sub in REDDIT_SUBS:
         items += reddit(sub)
     items += arxiv()
     seen, unique = set(), []

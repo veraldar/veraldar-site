@@ -23,6 +23,9 @@ OUTLETS = {
     "foxnews.com": {"name": "Fox", "lean": 1, "tier": 3},
     "nypost.com": {"name": "NY Post", "lean": 1, "tier": 3},
     "telegraph.co.uk": {"name": "Telegraph", "lean": 1, "tier": 3},
+    "scmp.com": {"name": "SCMP", "lean": 0, "tier": 2},
+    "nhk.or.jp": {"name": "NHK", "lean": 0, "tier": 2},
+    "timesofindia.indiatimes.com": {"name": "Times of India", "lean": 1, "tier": 3},
 }
 TIER_W = {1: 1.0, 2: 0.8, 3: 0.55}
 DEFAULT_OUTLET = {"name": "web", "lean": 0, "tier": 2}
@@ -50,6 +53,11 @@ DEFINITIONS = {
 
 TERMS = {
     "cure": {"dim": "tech", "pts": {"utopia": 3}},
+    "breakthrough": {"dim": "tech", "pts": {"utopia": 2}},
+    "diagnosis": {"dim": "tech", "pts": {"utopia": 2}},
+    "vaccine": {"dim": "tech", "pts": {"utopia": 2}},
+    "brain implant": {"dim": "tech", "pts": {"utopia": 3}},
+    "walks again": {"dim": "tech", "pts": {"utopia": 3}},
     "longevity": {"dim": "tech", "pts": {"utopia": 2}},
     "drug discovery": {"dim": "tech", "pts": {"utopia": 3}},
     "medical breakthrough": {"dim": "tech", "pts": {"utopia": 3}},
@@ -71,20 +79,22 @@ TERMS = {
     "edge ai": {"dim": "tech", "pts": {"divergence": 2}},
     "agent framework": {"dim": "tech", "pts": {"divergence": 2}},
     "viral": {"dim": "tech", "pts": {"drift": 2}},
+    "voice clone": {"dim": "tech", "pts": {"drift": 2, "terminus": 1}},
+    "impersonated": {"dim": "tech", "pts": {"drift": 2, "terminus": 1}},
     "influencer": {"dim": "tech", "pts": {"drift": 1}},
     "ai slop": {"dim": "tech", "pts": {"drift": 3}},
     "hype": {"dim": "tech", "pts": {"drift": 2}},
     "companion chatbot": {"dim": "tech", "pts": {"drift": 2}},
     "deepfake": {"dim": "tech", "pts": {"drift": 2, "terminus": 1}},
-    "regulation": {"dim": "geopolitics", "pts": {"control": 3}},
-    "ai act": {"dim": "geopolitics", "pts": {"control": 3}},
-    "lawsuit": {"dim": "geopolitics", "pts": {"control": 2}},
+    "regulation": {"dim": "geopolitics", "pts": {"control": 2}},
+    "ai act": {"dim": "geopolitics", "pts": {"control": 2}},
+    "lawsuit": {"dim": "geopolitics", "pts": {"control": 1}},
     "copyright": {"dim": "geopolitics", "pts": {"control": 2}},
     "audit": {"dim": "geopolitics", "pts": {"control": 2}},
     "compliance": {"dim": "geopolitics", "pts": {"control": 1}},
     "safety institute": {"dim": "geopolitics", "pts": {"control": 2, "utopia": 1}},
-    "executive order": {"dim": "geopolitics", "pts": {"control": 2}},
-    "export control": {"dim": "geopolitics", "pts": {"control": 3}},
+    "executive order": {"dim": "geopolitics", "pts": {"control": 1}},
+    "export control": {"dim": "geopolitics", "pts": {"control": 2}},
     "sanction": {"dim": "geopolitics", "pts": {"control": 2, "terminus": 1}},
     "treaty": {"dim": "geopolitics", "pts": {"control": 2, "utopia": 1}},
     "summit": {"dim": "geopolitics", "pts": {"control": 1, "utopia": 1}},
@@ -155,4 +165,28 @@ WIKI_PAGES = {
     "Technological_singularity": {"transcendence": 1},
     "AI_winter": {"stagnation": 1},
     "Superintelligence": {"transcendence": 1},
+    "Artificial_intelligence_arms_race": {"terminus": 1, "control": 1},
+    "Universal_basic_income": {"utopia": 1, "drift": 1},
+    "Automation": {"terminus": 1},
+    "Renewable_energy": {"utopia": 1},
 }
+
+DIMENSION_QUERIES = [
+    "AI regulation",
+    "AI layoffs",
+    "AI chip export",
+    "data center energy",
+    "AI weapons",
+    "AI safety",
+    "AI medicine",
+    "AI discovery",
+    "open source AI",
+    "AI education",
+]
+
+REDDIT_SUBS = [
+    "singularity", "MachineLearning", "geopolitics", "worldnews",
+    "economics", "technology", "Futurology", "LocalLLaMA",
+]
+
+STOOQ_SYMBOLS = ["nvda.us", "msft.us", "googl.us"]

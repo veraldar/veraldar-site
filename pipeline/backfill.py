@@ -70,11 +70,15 @@ def match_titles(titles, tier=2, lean=0):
         text = title.lower()
         if not any(re.search(rf"\b{re.escape(t)}\b", text) for t in AI_CONTEXT):
             continue
+        best = {}
         for term, spec in TERMS.items():
             if re.search(rf"\b{re.escape(term)}\b", text):
                 for realm, p in spec["pts"].items():
-                    raw[realm] += p * tier
-                    dims[spec["dim"]] += p
+                    best.setdefault(realm, []).append((p, spec["dim"]))
+        for realm, lst in best.items():
+            for p, dim in sorted(lst, reverse=True)[:2]:
+                raw[realm] += p * tier
+                dims[dim] += p
     return raw, dims
 
 

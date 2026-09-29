@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import time
+import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +25,48 @@ EMA_NEW = 0.35
 def decay(ts):
     age_h = max(0.0, (time.time() - ts) / 3600)
     return 0.5 ** (age_h / HALF_LIFE_H)
+
+
+def stooq_signals():
+    """AI-stock 30d momentum (Yahoo Finance) -> drift/divergence or terminus/stagnation."""
+    bonuses = {}
+    ups = []
+    for sym in ("NVDA", "MSFT", "GOOGL"):
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=3mo&interval=1d"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            d = json.loads(urllib.request.urlopen(req, timeout=20).read())
+            closes = d["chart"]["result"][0]["indicators"]["quote"][0]["close"]
+            closes = [c for c in closes if c is not None]
+        except Exception:
+            continue
+        if len(closes) < 35:
+            continue
+        ups.append(closes[-1] / closes[-31] - 1)
+    if not ups:
+        return bonuses
+    avg = sum(ups) / len(ups)
+    if avg > 0.08:
+        bonuses["drift"] = bonuses.get("drift", 0) + 6
+        bonuses["divergence"] = bonuses.get("divergence", 0) + 3
+    elif avg < -0.12:
+        bonuses["terminus"] = bonuses.get("terminus", 0) + 5
+        bonuses["stagnation"] = bonuses.get("stagnation", 0) + 4
+    return bonuses
+
+
+def carbon_signals():
+    """UK grid carbon intensity (real, free, no key) as a live environment pulse."""
+    try:
+        d = collect._json("https://api.carbonintensity.org.uk/intensity", timeout=15)
+        inten = d["data"][0]["intensity"]["forecast"]
+    except Exception:
+        return {}
+    if inten > 250:
+        return {"terminus": 2}
+    if inten < 120:
+        return {"utopia": 1}
+    return {}
 
 
 def wiki_signals():
@@ -51,34 +94,57 @@ def wiki_signals():
 
 def score(items, bonuses=None):
     raw = {r: 0.0 for r in REALMS}
+    dim_matrix = {d: {r: 0.0 for r in REALMS} for d in DIMENSIONS}
     dims = {d: 0.0 for d in DIMENSIONS}
+    dims_volume = {d: 0.0 for d in DIMENSIONS}
     lean_pts = {r: {-1: 0.0, 0: 0.0, 1: 0.0} for r in REALMS}
     tier3_only = {r: True for r in REALMS}
     top = {r: [] for r in REALMS}
 
+    gate_passes = []
     for it in items:
         text = it["title"].lower()
         if not any(re.search(rf"\b{re.escape(t)}\b", text) for t in AI_CONTEXT):
             continue
+        tw = {1: 1.0, 2: 0.8, 3: 0.55}[it["tier"]]
+        pop = 1 + min(1.0, it.get("pop", 0) / 200)
+        m_raw = []
         for term, spec in TERMS.items():
             if not re.search(rf"\b{re.escape(term)}\b", text):
                 continue
-            tw = {1: 1.0, 2: 0.8, 3: 0.55}[it["tier"]]
-            pop = 1 + min(1.0, it.get("pop", 0) / 200)
             for realm, p in spec["pts"].items():
                 pts = p * tw * decay(it["ts"]) * pop
-                raw[realm] += pts
-                dims[spec["dim"]] += pts
-                lean_pts[realm][it["lean"]] += pts
-                if it["tier"] < 3:
-                    tier3_only[realm] = False
-                top[realm].append((pts, it["title"]))
+                m_raw.append((spec["dim"], realm, pts))
+        best = {}
+        for dim, realm, pts in m_raw:
+            best.setdefault(realm, []).append((pts, dim))
+        m = []
+        for realm, lst in best.items():
+            for pts, dim in sorted(lst, reverse=True)[:2]:
+                m.append((dim, realm, pts))
+                dim_matrix[dim][realm] += pts
+        if m:
+            gate_passes.append((it, m))
+
+    totals = {d: sum(dim_matrix[d].values()) for d in DIMENSIONS}
+    W = 100.0 / len(DIMENSIONS) if DIMENSIONS else 0.0
+
+    for it, m in gate_passes:
+        for dim, realm, pts in m:
+            tot = totals[dim]
+            s = (pts / tot) * W if tot > 0 else 0.0
+            raw[realm] += s
+            dims_volume[dim] += pts
+            lean_pts[realm][it["lean"]] += s
+            if it["tier"] < 3:
+                tier3_only[realm] = False
+            top[realm].append((s, it["title"]))
 
     if bonuses:
         for realm, pts in bonuses.items():
             if realm in raw:
                 raw[realm] += pts
-                dims["tech"] += pts
+                dims_volume["tech"] += pts
 
     corr = {}
     for realm in REALMS:
@@ -101,8 +167,8 @@ def score(items, bonuses=None):
     s = sum(weights.values())
     weights = {r: round(100 * w / s, 1) for r, w in weights.items()}
 
-    dim_total = sum(dims.values()) or 1
-    dims_pct = {d: round(100 * v / dim_total, 1) for d, v in dims.items()}
+    dim_total = sum(dims_volume.values()) or 1
+    dims_pct = {d: round(100 * v / dim_total, 1) for d, v in dims_volume.items()}
     top_signals = {
         r: [t for _, t in sorted(top[r], reverse=True)[:2]] for r in REALMS
     }
@@ -174,7 +240,11 @@ def merge_history(now):
 def main():
     os.makedirs(STATE, exist_ok=True)
     items = collect.collect_all()
-    scored = score(items, bonuses=wiki_signals())
+    bonuses = wiki_signals()
+    for extra in (stooq_signals(), carbon_signals()):
+        for realm, pts in extra.items():
+            bonuses[realm] = bonuses.get(realm, 0) + pts
+    scored = score(items, bonuses=bonuses)
     if scored is None:
         print("no signal; keeping last snapshot", file=sys.stderr)
         return 1
