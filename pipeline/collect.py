@@ -1,0 +1,191 @@
+"""Veraldar pipeline: collectors — one function per source, returns item dicts.
+
+Item shape: {id, source, outlet, lean, tier, ts (epoch sec), title}
+"""
+import json
+import re
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+
+from lexicons import DEFAULT_OUTLET, OUTLETS
+
+UA = {"User-Agent": "veraldar-pipeline/0.1 (local-first signal scorer)"}
+
+
+def _get(url, timeout=25):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def _json(url):
+    return json.loads(_get(url))
+
+
+def _clean(ts_str):
+    for fmt in ("%a, %d %b %Y %H:%M:%S %Z", "%a, %d %b %Y %H:%M:%S %z"):
+        try:
+            return datetime.strptime(ts_str.strip(), fmt).timestamp()
+        except ValueError:
+            continue
+    return time.time()
+
+
+def hn(hours=24, limit=120):
+    since = int(time.time()) - hours * 3600
+    items = []
+    for q in ("artificial%20intelligence", "AI%20safety", "open%20source%20LLM"):
+        try:
+            d = _json(
+                "https://hn.algolia.com/api/v1/search_by_date?tags=story"
+                f"&numericFilters=created_at_i>{since}&hitsPerPage=60&query={q}"
+            )
+        except Exception:
+            continue
+        for h in d.get("hits", []):
+            title = h.get("title") or ""
+            if not title:
+                continue
+            items.append({
+                "id": "hn:" + str(h["objectID"]),
+                "source": "hn", "outlet": "hn", "lean": 0, "tier": 2,
+                "ts": h.get("created_at_i", int(time.time())),
+                "title": title,
+                "pop": max(0, (h.get("points") or 0) + (h.get("num_comments") or 0)),
+            })
+            if len(items) >= limit:
+                return items
+    return items
+
+
+def gdelt(hours=24):
+    since = datetime.now(timezone.utc).timestamp() - hours * 3600
+    start = datetime.fromtimestamp(since, timezone.utc).strftime("%Y%m%d%H%M%S")
+    end = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    q = urllib.parse.quote('(artificial intelligence OR "AI") sourcelang:english')
+    url = ("https://api.gdeltproject.org/api/v2/doc/doc?query=" + q +
+           f"&mode=artlist&maxrecords=150&format=json&startdatetime={start}&enddatetime={end}")
+    items = []
+    try:
+        d = _json(url)
+    except Exception:
+        return items
+    for a in d.get("articles", []):
+        dom = (a.get("domain") or "").lower()
+        outlet = OUTLETS.get(dom, DEFAULT_OUTLET)
+        title = a.get("title") or ""
+        if not title:
+            continue
+        seen = a.get("seendate", "")
+        try:
+            ts = datetime.strptime(seen, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc).timestamp()
+        except ValueError:
+            ts = time.time()
+        items.append({
+            "id": "gd:" + re.sub(r"\W", "", title)[:60],
+            "source": "gdelt", "outlet": outlet["name"], "lean": outlet["lean"],
+            "tier": outlet["tier"], "ts": int(ts), "title": title, "pop": 0,
+        })
+    return items
+
+
+def gnews(outlet_domain, hours=48):
+    site = outlet_domain.split(".")[0] if "." in outlet_domain else outlet_domain
+    q = urllib.parse.quote(f'"artificial intelligence" OR "AI" when:{hours}h site:{outlet_domain}')
+    url = f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
+    items = []
+    try:
+        root = ET.fromstring(_get(url))
+    except Exception:
+        return items
+    outlet = OUTLETS.get(outlet_domain, DEFAULT_OUTLET)
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        if not title:
+            continue
+        items.append({
+            "id": "gn:" + re.sub(r"\W", "", title)[:60],
+            "source": f"gnews:{outlet['name']}", "outlet": outlet["name"],
+            "lean": outlet["lean"], "tier": outlet["tier"],
+            "ts": int(_clean(it.findtext("pubDate") or "")),
+            "title": title, "pop": 0,
+        })
+    return items
+
+
+def reddit(sub):
+    url = f"https://www.reddit.com/r/{sub}/new/.rss?limit=50"
+    items = []
+    try:
+        root = ET.fromstring(_get(url))
+    except Exception:
+        return items
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    for e in root.findall("a:entry", ns):
+        title = (e.findtext("a:title", "", ns) or "").strip()
+        updated = e.findtext("a:updated", "", ns)
+        if not title:
+            continue
+        try:
+            ts = int(datetime.fromisoformat(updated).timestamp())
+        except ValueError:
+            ts = int(time.time())
+        items.append({
+            "id": "rd:" + re.sub(r"\W", "", title)[:60],
+            "source": f"reddit:{sub}", "outlet": "reddit", "lean": 0, "tier": 3,
+            "ts": ts, "title": title, "pop": 0,
+        })
+    return items
+
+
+def arxiv(hours=48, limit=80):
+    q = urllib.parse.quote("cat:cs.AI")
+    url = (f"http://export.arxiv.org/api/query?search_query={q}"
+           "&sortBy=submittedDate&sortOrder=descending&max_results=" + str(limit))
+    items = []
+    try:
+        root = ET.fromstring(_get(url))
+    except Exception:
+        return items
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    for e in root.findall("a:entry", ns):
+        title = re.sub(r"\s+", " ", (e.findtext("a:title", "", ns) or "")).strip()
+        pub = e.findtext("a:published", "", ns)
+        if not title:
+            continue
+        try:
+            ts = int(datetime.fromisoformat(pub).timestamp())
+        except ValueError:
+            ts = int(time.time())
+        items.append({
+            "id": "ax:" + re.sub(r"\W", "", title)[:60],
+            "source": "arxiv", "outlet": "arxiv", "lean": 0, "tier": 2,
+            "ts": ts, "title": title, "pop": 0,
+        })
+    return items
+
+
+def collect_all():
+    items = []
+    items += hn()
+    items += gdelt()
+    for dom in OUTLETS:
+        items += gnews(dom)
+    for sub in ("singularity", "MachineLearning"):
+        items += reddit(sub)
+    items += arxiv()
+    seen, unique = set(), []
+    for it in items:
+        if it["id"] in seen:
+            continue
+        seen.add(it["id"])
+        unique.append(it)
+    return unique
+
+
+if __name__ == "__main__":
+    items = collect_all()
+    print(json.dumps({"count": len(items), "items": items}))
