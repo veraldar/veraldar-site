@@ -129,7 +129,7 @@ WIKI_PAGES = {
     "ChatGPT": {"drift": 1},
     "AI_alignment": {"control": 1},
     "Technological_unemployment": {"terminus": 1},
-    "Data_center": {"environment": 1, "terminus": 1},
+    "Data_center": {"terminus": 1, "stagnation": 1},
     "Deepfake": {"drift": 1, "terminus": 1},
     "Artificial_intelligence": {"drift": 1},
     "OpenAI": {"drift": 1},

@@ -74,8 +74,9 @@ def score(items, bonuses=None):
 
     if bonuses:
         for realm, pts in bonuses.items():
-            raw[realm] += pts
-            dims["tech"] += pts
+            if realm in raw:
+                raw[realm] += pts
+                dims["tech"] += pts
 
     corr = {}
     for realm in REALMS:

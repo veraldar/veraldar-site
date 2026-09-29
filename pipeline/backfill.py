@@ -197,6 +197,8 @@ def main():
             base = sum(hist) / len(hist) if hist else views
             if base and views > 1.35 * base:
                 for realm, w in WIKI_PAGES[page].items():
+                    if realm not in raw:
+                        continue
                     raw[realm] += 6 * w
                     dims["tech"] += 6 * w
 
