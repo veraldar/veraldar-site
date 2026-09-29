@@ -9,12 +9,15 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect
-from lexicons import AI_CONTEXT, DEFINITIONS, DIMENSIONS, REALMS, TERMS, WIKI_PAGES
+from lexicons import (
+    AI_CONTEXT, DEFINITIONS, DIMENSIONS, MARKET_DIM, MARKETS, REALMS, TERMS, WIKI_PAGES,
+)
 
 STATE = os.environ.get("VERALDAR_STATE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "state"))
 REALMS_JSON = os.environ.get("VERALDAR_REALMS", "/var/www/veraldar/realms.json")
@@ -69,6 +72,98 @@ def carbon_signals():
     return {}
 
 
+def yahoo_momentum(sym, days=30):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=3mo&interval=1d"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    d = json.loads(urllib.request.urlopen(req, timeout=20).read())
+    closes = [c for c in d["chart"]["result"][0]["indicators"]["quote"][0]["close"] if c is not None]
+    if len(closes) < days + 5:
+        return None
+    return closes[-1] / closes[-(days + 1)] - 1
+
+
+def market_signals():
+    """War/oil/ai/crypto/fx/indices momentum -> realm bonuses (economy+geopolitics dims)."""
+    bonuses = {}
+    cache = {}
+
+    def mom(sym):
+        if sym not in cache:
+            try:
+                cache[sym] = yahoo_momentum(sym)
+            except Exception:
+                cache[sym] = None
+        return cache[sym]
+
+    for group, spec in MARKETS.items():
+        moms = [m for m in (mom(s) for s in spec["symbols"]) if m is not None]
+        if not moms:
+            continue
+        avg = sum(moms) / len(moms)
+        if avg > 0.06:
+            for realm, pts in spec["up"].items():
+                bonuses[realm] = bonuses.get(realm, 0) + pts
+        elif avg < -0.06:
+            for realm, pts in spec["down"].items():
+                bonuses[realm] = bonuses.get(realm, 0) + pts
+    return bonuses
+
+
+def el_nino_signal():
+    """NOAA ONI: El Niño / La Niña state -> environment-driven terminus pressure."""
+    try:
+        txt = collect._get(
+            "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", timeout=20
+        ).decode()
+        lines = [l for l in txt.strip().splitlines() if l.strip()]
+        last = float(lines[-1].split()[-1])
+    except Exception:
+        return {}
+    if abs(last) >= 0.8:
+        return {"terminus": 3}
+    if abs(last) >= 0.5:
+        return {"terminus": 1}
+    return {}
+
+
+def co2_signal():
+    """NOAA Mauna Loa weekly CO2: accelerating growth year-over-year -> terminus."""
+    try:
+        txt = collect._get(
+            "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_weekly_mlo.txt", timeout=20
+        ).decode()
+        vals = [float(l.split()[4]) for l in txt.splitlines()
+                if l and l[0].isdigit() and float(l.split()[4]) > 0]
+    except Exception:
+        return {}
+    if len(vals) < 110:
+        return {}
+    now = vals[-1] - vals[-53]
+    prev = vals[-53] - vals[-105]
+    if prev > 0 and now > prev * 1.15:
+        return {"terminus": 2}
+    return {}
+
+
+def pubmed_signal():
+    """PubMed count: AI × molecules/drugs/proteins papers last 30d -> utopia/divergence."""
+    q = ('(artificial intelligence[Title/Abstract]) AND '
+         '(drug discovery[Title/Abstract] OR protein[Title/Abstract] OR '
+         'molecular[Title/Abstract] OR battery[Title/Abstract] OR catalyst[Title/Abstract]) '
+         'AND "last 30 days"[PDAT]')
+    url = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed"
+           f"&term={urllib.parse.quote(q)}&retmode=json")
+    try:
+        d = collect._json(url)
+        count = int(d["esearchresult"]["count"])
+    except Exception:
+        return {}
+    if count < 100:
+        return {}
+    pts = min(4.0, count / 2500.0)
+    return {"utopia": pts, "divergence": pts / 2}
+
+
 def wiki_signals():
     """Attention ratios from Wikipedia pageviews -> small fixed realm bonuses."""
     bonuses = {}
@@ -104,7 +199,9 @@ def score(items, bonuses=None):
     gate_passes = []
     for it in items:
         text = it["title"].lower()
-        if not any(re.search(rf"\b{re.escape(t)}\b", text) for t in AI_CONTEXT):
+        if it.get("gate", True) and not any(
+            re.search(rf"\b{re.escape(t)}\b", text) for t in AI_CONTEXT
+        ):
             continue
         tw = {1: 1.0, 2: 0.8, 3: 0.55}[it["tier"]]
         pop = 1 + min(1.0, it.get("pop", 0) / 200)
@@ -241,7 +338,12 @@ def main():
     os.makedirs(STATE, exist_ok=True)
     items = collect.collect_all()
     bonuses = wiki_signals()
-    for extra in (stooq_signals(), carbon_signals()):
+    for extra, dim in (
+        (market_signals(), "economy"),
+        (el_nino_signal(), "environment"),
+        (co2_signal(), "environment"),
+        (pubmed_signal(), "tech"),
+    ):
         for realm, pts in extra.items():
             bonuses[realm] = bonuses.get(realm, 0) + pts
     scored = score(items, bonuses=bonuses)

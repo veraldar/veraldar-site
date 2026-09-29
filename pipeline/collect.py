@@ -117,7 +117,7 @@ def gnews(outlet_domain, hours=48):
     return items
 
 
-def reddit(sub):
+def reddit(sub, gate=True):
     url = f"https://www.reddit.com/r/{sub}/new/.rss?limit=50"
     items = []
     try:
@@ -137,12 +137,12 @@ def reddit(sub):
         items.append({
             "id": "rd:" + re.sub(r"\W", "", title)[:60],
             "source": f"reddit:{sub}", "outlet": "reddit", "lean": 0, "tier": 3,
-            "ts": ts, "title": title, "pop": 0,
+            "ts": ts, "title": title, "pop": 0, "gate": gate,
         })
     return items
 
 
-def gnews_query(query, hours=48, outlet=None):
+def gnews_query(query, hours=48, outlet=None, gate=True):
     """Outlet-agnostic Google News query; maps each hit's domain to the outlet table."""
     site = f" site:{outlet}" if outlet else ""
     q = urllib.parse.quote(f'"{query}" when:{hours}h{site}')
@@ -166,13 +166,37 @@ def gnews_query(query, hours=48, outlet=None):
             "source": f"gnews:{outlet_info['name']}", "outlet": outlet_info["name"],
             "lean": outlet_info["lean"], "tier": outlet_info["tier"],
             "ts": int(_clean(it.findtext("pubDate") or "")),
-            "title": title, "pop": 0,
+            "title": title, "pop": 0, "gate": gate,
         })
     return items
 
 
-def arxiv(hours=48, limit=80):
-    q = urllib.parse.quote("cat:cs.AI")
+def gnews_regional(region):
+    """AI coverage from a specific country's Google News edition (Global South + Asia)."""
+    gl, ceid = region["gl"], region["ceid"]
+    q = urllib.parse.quote('"artificial intelligence" OR AI when:7d')
+    url = f"https://news.google.com/rss/search?q={q}&hl=en-US&gl={gl}&ceid={ceid}"
+    items = []
+    try:
+        root = ET.fromstring(_get(url))
+    except Exception:
+        return items
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        if not title:
+            continue
+        items.append({
+            "id": "gr:" + gl + re.sub(r"\W", "", title)[:55],
+            "source": f"regional:{gl}", "outlet": f"press:{gl}",
+            "lean": 0, "tier": 2,
+            "ts": int(_clean(it.findtext("pubDate") or "")),
+            "title": title, "pop": 0, "gate": True,
+        })
+    return items
+
+
+def arxiv(cat="cs.AI", hours=48, limit=80):
+    q = urllib.parse.quote(f"cat:{cat}")
     url = (f"http://export.arxiv.org/api/query?search_query={q}"
            "&sortBy=submittedDate&sortOrder=descending&max_results=" + str(limit))
     items = []
@@ -199,7 +223,9 @@ def arxiv(hours=48, limit=80):
 
 
 def collect_all():
-    from lexicons import DIMENSION_QUERIES, REDDIT_SUBS
+    from lexicons import (
+        DIMENSION_QUERIES, REDDIT_SUBS, REGIONS, WORLD_QUERIES,
+    )
     items = []
     items += hn()
     items += gdelt()
@@ -207,9 +233,14 @@ def collect_all():
         items += gnews(dom)
     for q in DIMENSION_QUERIES:
         items += gnews_query(q)
-    for sub in REDDIT_SUBS:
-        items += reddit(sub)
-    items += arxiv()
+    for q in WORLD_QUERIES:
+        items += gnews_query(q, gate=False, hours=24)
+    for region in REGIONS:
+        items += gnews_regional(region)
+    for sub, gate in REDDIT_SUBS:
+        items += reddit(sub, gate=gate)
+    items += arxiv("cs.AI")
+    items += arxiv("cs.RO")
     seen, unique = set(), []
     for it in items:
         if it["id"] in seen:

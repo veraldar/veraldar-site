@@ -26,6 +26,9 @@ OUTLETS = {
     "scmp.com": {"name": "SCMP", "lean": 0, "tier": 2},
     "nhk.or.jp": {"name": "NHK", "lean": 0, "tier": 2},
     "timesofindia.indiatimes.com": {"name": "Times of India", "lean": 1, "tier": 3},
+    "globaltimes.cn": {"name": "Global Times", "lean": 0, "tier": 3},
+    "xinhuanet.com": {"name": "Xinhua", "lean": 0, "tier": 3},
+    "allafrica.com": {"name": "AllAfrica", "lean": 0, "tier": 2},
 }
 TIER_W = {1: 1.0, 2: 0.8, 3: 0.55}
 DEFAULT_OUTLET = {"name": "web", "lean": 0, "tier": 2}
@@ -82,6 +85,34 @@ TERMS = {
     "voice clone": {"dim": "tech", "pts": {"drift": 2, "terminus": 1}},
     "impersonated": {"dim": "tech", "pts": {"drift": 2, "terminus": 1}},
     "influencer": {"dim": "tech", "pts": {"drift": 1}},
+    "ukraine": {"dim": "geopolitics", "pts": {"terminus": 3}},
+    "russia": {"dim": "geopolitics", "pts": {"terminus": 2}},
+    "hormuz": {"dim": "geopolitics", "pts": {"terminus": 3}},
+    "oil price": {"dim": "economy", "pts": {"terminus": 2}},
+    "crude oil": {"dim": "economy", "pts": {"terminus": 1}},
+    "el nino": {"dim": "environment", "pts": {"terminus": 2}},
+    "la nina": {"dim": "environment", "pts": {"terminus": 1}},
+    "drought": {"dim": "environment", "pts": {"terminus": 2}},
+    "flood": {"dim": "environment", "pts": {"terminus": 1}},
+    "wildfire": {"dim": "environment", "pts": {"terminus": 2}},
+    "hurricane": {"dim": "environment", "pts": {"terminus": 2}},
+    "heat wave": {"dim": "environment", "pts": {"terminus": 2}},
+    "nato": {"dim": "geopolitics", "pts": {"control": 1, "terminus": 1}},
+    "ceasefire": {"dim": "geopolitics", "pts": {"utopia": 2}},
+    "peace talks": {"dim": "geopolitics", "pts": {"utopia": 2}},
+    "coup": {"dim": "geopolitics", "pts": {"terminus": 3}},
+    "inflation": {"dim": "economy", "pts": {"terminus": 1}},
+    "interest rate": {"dim": "economy", "pts": {"stagnation": 1, "control": 1}},
+    "rate hike": {"dim": "economy", "pts": {"stagnation": 2}},
+    "bitcoin": {"dim": "economy", "pts": {"drift": 1}},
+    "crypto": {"dim": "economy", "pts": {"drift": 1}},
+    "humanoid": {"dim": "tech", "pts": {"divergence": 2, "terminus": 1}},
+    "dexterous": {"dim": "tech", "pts": {"divergence": 2}},
+    "quadruped": {"dim": "tech", "pts": {"divergence": 1}},
+    "antibiotic": {"dim": "tech", "pts": {"utopia": 3}},
+    "drug design": {"dim": "tech", "pts": {"utopia": 3}},
+    "clean energy": {"dim": "environment", "pts": {"utopia": 2}},
+    "early detection": {"dim": "tech", "pts": {"utopia": 2}},
     "ai slop": {"dim": "tech", "pts": {"drift": 3}},
     "hype": {"dim": "tech", "pts": {"drift": 2}},
     "companion chatbot": {"dim": "tech", "pts": {"drift": 2}},
@@ -169,6 +200,11 @@ WIKI_PAGES = {
     "Universal_basic_income": {"utopia": 1, "drift": 1},
     "Automation": {"terminus": 1},
     "Renewable_energy": {"utopia": 1},
+    "Russo-Ukrainian_War": {"terminus": 1},
+    "Strait_of_Hormuz": {"terminus": 1},
+    "Cryptocurrency": {"drift": 1},
+    "Humanoid_robot": {"divergence": 1},
+    "Drug_design": {"utopia": 1},
 }
 
 DIMENSION_QUERIES = [
@@ -182,11 +218,66 @@ DIMENSION_QUERIES = [
     "AI discovery",
     "open source AI",
     "AI education",
+    "China AI chip",
+    "AI robotics",
+]
+
+WORLD_QUERIES = [
+    "Ukraine Russia war",
+    "Strait of Hormuz oil",
+    "El Nino",
+    "China economy",
+    "crypto market",
+    "global markets",
+    "climate change",
+    "drought flood",
+    "central bank rates",
+]
+
+REGIONS = [
+    {"gl": "BR", "ceid": "BR:en-419"},
+    {"gl": "NG", "ceid": "NG:en"},
+    {"gl": "KE", "ceid": "KE:en"},
+    {"gl": "IN", "ceid": "IN:en"},
+    {"gl": "JP", "ceid": "JP:en"},
+    {"gl": "ID", "ceid": "ID:en"},
 ]
 
 REDDIT_SUBS = [
-    "singularity", "MachineLearning", "geopolitics", "worldnews",
-    "economics", "technology", "Futurology", "LocalLLaMA",
+    ("singularity", True),
+    ("MachineLearning", True),
+    ("LocalLLaMA", True),
+    ("technology", True),
+    ("robotics", True),
+    ("Futurology", True),
+    ("geopolitics", False),
+    ("worldnews", False),
+    ("economics", False),
+    ("energy", False),
+    ("climate", False),
+    ("CryptoCurrency", False),
+    ("ukraine", False),
 ]
 
-STOOQ_SYMBOLS = ["nvda.us", "msft.us", "googl.us"]
+MARKETS = {
+    "ai_stocks": {"symbols": ["NVDA", "MSFT", "GOOGL"],
+                  "up": {"drift": 4, "divergence": 2},
+                  "down": {"terminus": 3, "stagnation": 3}},
+    "defense": {"symbols": ["LMT", "RHM.DE"],
+                "up": {"terminus": 4},
+                "down": {"control": 1}},
+    "oil": {"symbols": ["CL=F", "BZ=F"],
+            "up": {"terminus": 3},
+            "down": {"utopia": 1}},
+    "crypto": {"symbols": ["BTC-USD", "ETH-USD"],
+               "up": {"drift": 3, "divergence": 1},
+               "down": {"stagnation": 2, "terminus": 2}},
+    "fx": {"symbols": ["DX-Y.NYB"],
+           "up": {"stagnation": 2, "terminus": 1},
+           "down": {"divergence": 1}},
+    "indices": {"symbols": ["^GSPC", "^N225", "^HSI", "^STOXX50E"],
+                "up": {"drift": 2, "divergence": 1},
+                "down": {"terminus": 2, "stagnation": 2}},
+}
+MARKET_DIM = {"ai_stocks": "economy", "defense": "geopolitics", "oil": "economy",
+              "crypto": "economy", "fx": "economy", "indices": "economy"}
