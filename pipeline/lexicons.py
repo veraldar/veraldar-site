@@ -29,6 +29,25 @@ DEFAULT_OUTLET = {"name": "web", "lean": 0, "tier": 2}
 
 DIMENSIONS = ["tech", "geopolitics", "economy", "environment"]
 
+AI_CONTEXT = [
+    "ai", "a.i.", "artificial intelligence", "llm", "llms", "gpt", "chatgpt",
+    "gemini", "copilot", "claude", "openai", "anthropic", "deepmind", "mistral",
+    "chatbot", "machine learning", "deep learning", "neural network", "algorithm",
+    "deepfake", "robot", "robotics", "automation", "autonomous", "self-driving",
+    "data center", "datacenter", "agi", "superintelligence", "singularity",
+    "semiconductor", "silicon valley", "big tech", "tech giant", "nvidia", "agent",
+]
+
+DEFINITIONS = {
+    "utopia": "AI broadly solves material problems — health, abundance, education",
+    "divergence": "intelligence escapes the few — open weights, local models, many small actors",
+    "drift": "attention eats everything — virality, slop, synthetic media, no direction",
+    "control": "humans keep the leash — regulation, audits, lawsuits, treaties",
+    "terminus": "the leash breaks badly — job losses, weapons, scams, existential risk",
+    "stagnation": "the revolution stalls — winters, plateaus, overpromising, disillusion",
+    "transcendence": "the horizon dissolves — superintelligence, minds beyond minds",
+}
+
 TERMS = {
     "cure": {"dim": "tech", "pts": {"utopia": 3}},
     "longevity": {"dim": "tech", "pts": {"utopia": 2}},

@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect
-from lexicons import DIMENSIONS, REALMS, TERMS, WIKI_PAGES
+from lexicons import AI_CONTEXT, DEFINITIONS, DIMENSIONS, REALMS, TERMS, WIKI_PAGES
 
 STATE = os.environ.get("VERALDAR_STATE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "state"))
 REALMS_JSON = os.environ.get("VERALDAR_REALMS", "/var/www/veraldar/realms.json")
@@ -58,6 +58,8 @@ def score(items, bonuses=None):
 
     for it in items:
         text = it["title"].lower()
+        if not any(re.search(rf"\b{re.escape(t)}\b", text) for t in AI_CONTEXT):
+            continue
         for term, spec in TERMS.items():
             if not re.search(rf"\b{re.escape(term)}\b", text):
                 continue
@@ -124,6 +126,7 @@ def publish(scored, source_count, source_counts):
                    "control": "#fbbf24", "terminus": "#f87171",
                    "stagnation": "#94a3b8", "transcendence": "#f0abfc"},
         "dimensions": scored["dimensions"],
+        "definitions": DEFINITIONS,
         "top": scored["top"],
         "sources": source_counts,
         "weights": scored["weights"],

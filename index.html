@@ -331,10 +331,13 @@ async function renderTrend(realmsData, weights, colors) {
   const chips = sources && typeof sources === "object" && Object.keys(sources).length
     ? Object.entries(sources).map(([n, c]) => `<span class="chip">${esc(n)} ${esc(c)}</span>`).join("")
     : `<span class="chip">signal sources: news wires, forums, papers, attention metrics</span>`;
+  const defs = realmsData?.definitions ?? {};
   target.innerHTML = chart +
     `<div class="legend">` + REALMS.map(r =>
-      `<span class="li"><span class="sw" style="background:${colors[r]}"></span>${r} <span class="pct">${weights[r]}%</span></span>`).join("") +
+      `<span class="li" title="${esc(defs[r] ?? "")}"><span class="sw" style="background:${colors[r]}"></span>${r} <span class="pct">${weights[r]}%</span></span>`).join("") +
     `</div>` +
+    `<div class="section">WHAT THE REALMS MEAN</div>` +
+    REALMS.map(r => `<div class="sig"><b style="color:${colors[r]}">${r}</b> — ${esc(defs[r] ?? "")}</div>`).join("") +
     (signals ? `<div class="section">TOP SIGNALS</div>${signals}` : "") +
     `<div class="section">SOURCES</div><div class="chips">${chips}</div>`;
 }

@@ -1,1 +1,31 @@
-{"updated": "2026-09-29T00:00:00Z", "window": "seed v1 — seven realms, hand-balanced until the pipeline overwrites", "colors": {"utopia": "#4ade80", "divergence": "#38bdf8", "drift": "#a78bfa", "control": "#fbbf24", "terminus": "#f87171", "stagnation": "#94a3b8", "transcendence": "#f0abfc"}, "weights": {"utopia": 14.3, "divergence": 14.3, "drift": 14.3, "control": 14.3, "terminus": 14.3, "stagnation": 14.2, "transcendence": 14.3}}
+{
+ "updated": "2026-09-29T00:00:00Z",
+ "window": "seed v1 \u2014 seven realms, hand-balanced until the pipeline overwrites",
+ "colors": {
+  "utopia": "#4ade80",
+  "divergence": "#38bdf8",
+  "drift": "#a78bfa",
+  "control": "#fbbf24",
+  "terminus": "#f87171",
+  "stagnation": "#94a3b8",
+  "transcendence": "#f0abfc"
+ },
+ "weights": {
+  "utopia": 14.3,
+  "divergence": 14.3,
+  "drift": 14.3,
+  "control": 14.3,
+  "terminus": 14.3,
+  "stagnation": 14.2,
+  "transcendence": 14.3
+ },
+ "definitions": {
+  "utopia": "AI broadly solves material problems \u2014 health, abundance, education",
+  "divergence": "intelligence escapes the few \u2014 open weights, local models, many small actors",
+  "drift": "attention eats everything \u2014 virality, slop, synthetic media, no direction",
+  "control": "humans keep the leash \u2014 regulation, audits, lawsuits, treaties",
+  "terminus": "the leash breaks badly \u2014 job losses, weapons, scams, existential risk",
+  "stagnation": "the revolution stalls \u2014 winters, plateaus, overpromising, disillusion",
+  "transcendence": "the horizon dissolves \u2014 superintelligence, minds beyond minds"
+ }
+}

@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect
-from lexicons import DIMENSIONS, OUTLETS, REALMS, TERMS, TIER_W, WIKI_PAGES, DEFAULT_OUTLET
+from lexicons import AI_CONTEXT, DIMENSIONS, OUTLETS, REALMS, TERMS, TIER_W, WIKI_PAGES, DEFAULT_OUTLET
 
 STATE = Path(os.environ.get("VERALDAR_STATE", Path(__file__).parent / "state"))
 CACHE = STATE / "cache"
@@ -68,6 +68,8 @@ def match_titles(titles, tier=2, lean=0):
     dims = {d: 0.0 for d in DIMENSIONS}
     for title in titles:
         text = title.lower()
+        if not any(re.search(rf"\b{re.escape(t)}\b", text) for t in AI_CONTEXT):
+            continue
         for term, spec in TERMS.items():
             if re.search(rf"\b{re.escape(term)}\b", text):
                 for realm, p in spec["pts"].items():
