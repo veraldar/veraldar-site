@@ -202,10 +202,28 @@ WIKI_PAGES = {
     "Renewable_energy": {"utopia": 1},
     "Russo-Ukrainian_War": {"terminus": 1},
     "Strait_of_Hormuz": {"terminus": 1},
+    "Gaza_war": {"terminus": 1},
+    "Red_Sea_crisis": {"terminus": 1},
     "Cryptocurrency": {"drift": 1},
     "Humanoid_robot": {"divergence": 1},
     "Drug_design": {"utopia": 1},
 }
+
+WAR_TERMS = ["ukraine", "russia", "gaza", "hormuz", "coup", "war"]
+
+SOURCES_CATALOG = [
+    ("Google News — 23 outlets, left/center/right tiers", "bias-damped"),
+    ("Regional editions: BR NG KE IN JP ID", "global south + asia"),
+    ("GDELT global news monitor", "news"),
+    ("Hacker News (Algolia)", "forums"),
+    ("Reddit — 13 communities", "forums"),
+    ("arXiv cs.AI + cs.RO", "papers"),
+    ("Wikipedia pageviews — attention", "attention"),
+    ("NOAA ONI — El Niño index", "hard data"),
+    ("NOAA Mauna Loa CO₂ growth", "hard data"),
+    ("Yahoo Finance — AI stocks, defense, oil, crypto, FX, indices", "hard data"),
+    ("PubMed — AI × molecules/drugs/proteins (30d)", "hard data"),
+]
 
 DIMENSION_QUERIES = [
     "AI regulation",

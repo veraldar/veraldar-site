@@ -16,8 +16,11 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect
 from lexicons import (
-    AI_CONTEXT, DEFINITIONS, DIMENSIONS, MARKET_DIM, MARKETS, REALMS, TERMS, WIKI_PAGES,
+    AI_CONTEXT, DEFINITIONS, DIMENSIONS, MARKETS, REALMS, SOURCES_CATALOG,
+    TERMS, WAR_TERMS, WIKI_PAGES,
 )
+
+SIGNALS_LOG = {}
 
 STATE = os.environ.get("VERALDAR_STATE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "state"))
 REALMS_JSON = os.environ.get("VERALDAR_REALMS", "/var/www/veraldar/realms.json")
@@ -103,9 +106,13 @@ def market_signals():
         if avg > 0.06:
             for realm, pts in spec["up"].items():
                 bonuses[realm] = bonuses.get(realm, 0) + pts
+            SIGNALS_LOG[f"markets:{group}"] = f"up {avg:+.0%}"
         elif avg < -0.06:
             for realm, pts in spec["down"].items():
                 bonuses[realm] = bonuses.get(realm, 0) + pts
+            SIGNALS_LOG[f"markets:{group}"] = f"down {avg:+.0%}"
+    if not bonuses:
+        SIGNALS_LOG["markets"] = "neutral"
     return bonuses
 
 
@@ -120,9 +127,12 @@ def el_nino_signal():
     except Exception:
         return {}
     if abs(last) >= 0.8:
+        SIGNALS_LOG["NOAA ONI (El Niño)"] = f"{last:+.1f} — strong event"
         return {"terminus": 3}
     if abs(last) >= 0.5:
+        SIGNALS_LOG["NOAA ONI (El Niño)"] = f"{last:+.1f} — weak event"
         return {"terminus": 1}
+    SIGNALS_LOG["NOAA ONI (El Niño)"] = f"{last:+.1f} — neutral"
     return {}
 
 
@@ -140,6 +150,7 @@ def co2_signal():
         return {}
     now = vals[-1] - vals[-53]
     prev = vals[-53] - vals[-105]
+    SIGNALS_LOG["NOAA CO₂ growth"] = f"{now:.2f} ppm/yr (prev {prev:.2f})"
     if prev > 0 and now > prev * 1.15:
         return {"terminus": 2}
     return {}
@@ -161,12 +172,27 @@ def pubmed_signal():
     if count < 100:
         return {}
     pts = min(4.0, count / 2500.0)
+    SIGNALS_LOG["PubMed AI×molecules (30d)"] = f"{count} papers"
     return {"utopia": pts, "divergence": pts / 2}
+
+
+def war_volume_signal(items):
+    """War news volume across feeds -> scaled terminus (news-based hard-ish signal)."""
+    count = 0
+    for it in items:
+        text = it["title"].lower()
+        if any(re.search(rf"\b{re.escape(t)}\b", text) for t in WAR_TERMS):
+            count += 1
+    SIGNALS_LOG["war news volume"] = f"{count} items"
+    if count > 15:
+        return {"terminus": min(6.0, count / 8.0)}
+    return {}
 
 
 def wiki_signals():
     """Attention ratios from Wikipedia pageviews -> small fixed realm bonuses."""
     bonuses = {}
+    spikes = []
     end = datetime.now(timezone.utc).strftime("%Y%m%d")
     start = datetime.fromtimestamp(time.time() - 31 * 86400, timezone.utc).strftime("%Y%m%d")
     for page, pts in WIKI_PAGES.items():
@@ -182,12 +208,14 @@ def wiki_signals():
         recent = sum(daily[-3:]) / 3
         baseline = sum(daily[:-3]) / max(1, len(daily) - 3)
         if baseline > 0 and recent > 1.35 * baseline:
+            spikes.append(page)
             for realm, w in pts.items():
                 bonuses[realm] = bonuses.get(realm, 0) + 8 * w
+    SIGNALS_LOG["Wikipedia attention spikes"] = ", ".join(spikes) if spikes else "none"
     return bonuses
 
 
-def score(items, bonuses=None):
+def score(items, bonus_groups=None):
     raw = {r: 0.0 for r in REALMS}
     dim_matrix = {d: {r: 0.0 for r in REALMS} for d in DIMENSIONS}
     dims = {d: 0.0 for d in DIMENSIONS}
@@ -237,11 +265,11 @@ def score(items, bonuses=None):
                 tier3_only[realm] = False
             top[realm].append((s, it["title"]))
 
-    if bonuses:
-        for realm, pts in bonuses.items():
+    for bdict, dim in (bonus_groups or []):
+        for realm, pts in bdict.items():
             if realm in raw:
                 raw[realm] += pts
-                dims_volume["tech"] += pts
+                dims_volume[dim] += pts
 
     corr = {}
     for realm in REALMS:
@@ -292,6 +320,8 @@ def publish(scored, source_count, source_counts):
         "definitions": DEFINITIONS,
         "top": scored["top"],
         "sources": source_counts,
+        "feeds": [{"name": k, "state": v} for k, v in SIGNALS_LOG.items()]
+        + [{"name": n, "state": s} for n, s in SOURCES_CATALOG],
         "weights": scored["weights"],
     }
     os.makedirs(os.path.dirname(REALMS_JSON), exist_ok=True)
@@ -337,16 +367,15 @@ def merge_history(now):
 def main():
     os.makedirs(STATE, exist_ok=True)
     items = collect.collect_all()
-    bonuses = wiki_signals()
-    for extra, dim in (
+    bonus_groups = [
+        (wiki_signals(), "tech"),
         (market_signals(), "economy"),
         (el_nino_signal(), "environment"),
         (co2_signal(), "environment"),
         (pubmed_signal(), "tech"),
-    ):
-        for realm, pts in extra.items():
-            bonuses[realm] = bonuses.get(realm, 0) + pts
-    scored = score(items, bonuses=bonuses)
+        (war_volume_signal(items), "geopolitics"),
+    ]
+    scored = score(items, bonus_groups=bonus_groups)
     if scored is None:
         print("no signal; keeping last snapshot", file=sys.stderr)
         return 1
