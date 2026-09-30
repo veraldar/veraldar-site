@@ -68,6 +68,18 @@
   .neg .influence .track { height: 7px; background: var(--oz-bg); border: 1px solid var(--oz-border); margin-top: 4px; position: relative; }
   .neg .influence .fill { position: absolute; top: 1px; bottom: 1px; left: 1px; background: #f0abfc; transition: width 1.2s steps(24); }
   footer { margin-top: 2.25rem; font-size: 0.62rem; letter-spacing: 0.22em; color: var(--oz-dim); text-align: center; line-height: 1.7; }
+  .name, .legend .li, .sig b { cursor: pointer; }
+  .bar .name:hover, .neg .name:hover, .legend .li:hover { text-decoration: underline dotted; }
+  #pop {
+    position: fixed; z-index: 50; display: none;
+    width: min(84vw, 320px);
+    background: var(--oz-bg); border: 1px solid var(--oz-border);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.6);
+    padding: 0.7rem 0.8rem; font-size: 0.7rem; line-height: 1.7;
+    letter-spacing: 0.06em;
+  }
+  #pop b { font-weight: normal; letter-spacing: 0.14em; display: block; margin-bottom: 0.25rem; }
+  #pop .pw { color: var(--oz-dim); margin-top: 0.35rem; display: block; }
   .overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(2,3,10,0.92); padding: 1rem; }
   .overlay[hidden] { display: none; }
   .panel { position: relative; width: min(94vw, 560px); max-height: 86svh; overflow-y: auto; background: var(--oz-bg); border: 1px solid var(--oz-border); padding: 1.25rem; padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
@@ -95,6 +107,7 @@
   <h1>VERALDAR</h1>
   <p class="tag">the world-tree · where is humanity going with AI</p>
   <canvas id="tree" width="384" height="416" role="button" aria-label="toggle trend view"></canvas>
+  <div id="pop" role="dialog"></div>
   <p class="verdict" id="verdict"></p>
   <div class="bars" id="bars"></div>
   <div class="neg" id="neg" hidden></div>
@@ -111,6 +124,15 @@ const CELL = 4, W = 96, H = 104;
 const REALMS = ["utopia", "divergence", "drift", "control", "terminus", "stagnation", "transcendence"];
 const FALLBACK = Object.fromEntries(REALMS.map(r => [r, 20]));
 const FALLBACK_COLORS = {utopia: "#4ade80", divergence: "#38bdf8", drift: "#a78bfa", control: "#fbbf24", terminus: "#f87171", stagnation: "#94a3b8", transcendence: "#f0abfc"};
+const POP_DEFS = {
+  utopia: "AI broadly solves material problems — health, abundance, education",
+  divergence: "intelligence escapes the few — open weights, local models, many small actors",
+  drift: "attention eats everything — virality, slop, synthetic media, no direction",
+  control: "humans keep the leash — regulation, audits, lawsuits, treaties",
+  terminus: "the leash breaks badly — job losses, weapons, scams, existential risk",
+  stagnation: "the revolution stalls — winters, plateaus, overpromising, disillusion",
+  transcendence: "the horizon dissolves — superintelligence, minds beyond minds",
+};
 
 const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
 const rgba = (c,a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
@@ -272,6 +294,7 @@ function pickWeighted(weights) {
 }
 
 function renderUI(realms) {
+  Object.assign(POP_DEFS, realms?.definitions ?? {});
   const weights = realms?.weights ?? FALLBACK;
   const colors = realms?.colors ?? FALLBACK_COLORS;
   const dominant = REALMS.reduce((a, b) => weights[b] > weights[a] ? b : a);
@@ -366,6 +389,7 @@ async function renderTrend(realmsData, weights, colors) {
 (async () => {
   const { theme, realms } = await load();
   const { weights, colors } = renderUI(realms);
+  const world_weights = realms?.world_weights ?? weights;
 
   function renderNegotiation(realmsData, current) {
     const neg = document.getElementById("neg");
@@ -394,6 +418,31 @@ async function renderTrend(realmsData, weights, colors) {
       `<div class="track"><div class="fill" style="width:${Math.min(100, (alpha / 0.15) * 100)}%"></div></div></div>`;
   }
   renderNegotiation(realms, weights);
+
+  const pop = document.getElementById("pop");
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest(".name, .li, .sig b");
+    const realm = el ? el.textContent.trim().split(/[\s·%]/)[0].toLowerCase() : "";
+    if (!el || !REALMS.includes(realm)) {
+      if (!pop.contains(e.target)) pop.style.display = "none";
+      return;
+    }
+    e.stopPropagation();
+    pop.innerHTML = `<b style="color:${FALLBACK_COLORS[realm]}">${realm.toUpperCase()}</b>` +
+      `${POP_DEFS[realm] ?? ""}` +
+      `<span class="pw">news ${Math.round(world_weights[realm] ?? 0)}% · tree ${Math.round(weights[realm] ?? 0)}%</span>`;
+    const vw = innerWidth, vh = innerHeight;
+    pop.style.display = "block";
+    const r = el.getBoundingClientRect(), pw = Math.min(vw * 0.84, 320);
+    let x = Math.min(Math.max(6, r.left), vw - pw - 6);
+    let y = r.bottom + 8;
+    if (y + pop.offsetHeight > vh - 6) y = Math.max(6, r.top - pop.offsetHeight - 8);
+    pop.style.left = x + "px";
+    pop.style.top = y + "px";
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") pop.style.display = "none";
+  });
   const canvas = document.getElementById("tree");
   const ctx = canvas.getContext("2d");
   let seed = 42;

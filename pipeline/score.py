@@ -11,7 +11,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect
@@ -187,6 +187,45 @@ def war_volume_signal(items):
     if count > 15:
         return {"terminus": min(6.0, count / 8.0)}
     return {}
+
+
+def research_pulse():
+    """arXiv 30d-vs-previous-30d volume per field -> where research is heading."""
+    cats = {
+        "cs.AI": ("divergence", 3),
+        "cs.RO": ("divergence", 2),
+        "q-bio.QM": ("utopia", 3),
+        "cond-mat.mtrl-sci": ("utopia", 2),
+    }
+    now = datetime.now(timezone.utc)
+    bonuses = {}
+    parts = []
+    for cat, (realm, w) in cats.items():
+        def count(s, e, cat=cat):
+            rng = urllib.parse.quote(
+                f"submittedDate:[{s.strftime('%Y%m%d')} TO {e.strftime('%Y%m%d')}]")
+            url = (f"http://export.arxiv.org/api/query?search_query=cat:{cat}"
+                   f"+AND+{rng}&max_results=1")
+            try:
+                import xml.etree.ElementTree as ET
+                root = ET.fromstring(collect._get(url, timeout=25))
+                ns = {"os": "http://a9.com/-/spec/opensearch/1.1/"}
+                return int(root.findtext("os:totalResults", "0", ns))
+            except Exception:
+                return None
+        cur = count(now - timedelta(days=30), now)
+        time.sleep(3)
+        prev = count(now - timedelta(days=60), now - timedelta(days=30))
+        time.sleep(3)
+        if cur is None or not prev:
+            continue
+        ratio = cur / prev
+        parts.append(f"{cat} {ratio:+.0%}")
+        if ratio > 1.25:
+            bonuses[realm] = bonuses.get(realm, 0) + w
+    if parts:
+        SIGNALS_LOG["arXiv research momentum (30d)"] = ", ".join(parts)
+    return bonuses
 
 
 def wiki_signals():
@@ -413,6 +452,7 @@ def main():
         (el_nino_signal(), "environment"),
         (co2_signal(), "environment"),
         (pubmed_signal(), "tech"),
+        (research_pulse(), "tech"),
         (war_volume_signal(items), "geopolitics"),
     ]
     scored = score(items, bonus_groups=bonus_groups)
