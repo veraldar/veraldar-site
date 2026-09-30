@@ -300,6 +300,39 @@ def score(items, bonus_groups=None):
     return {"weights": weights, "dimensions": dims_pct, "top": top_signals}
 
 
+def agent_roots():
+    """Aggregate last-7d agent votes -> normalized weights + influence cap.
+
+    Influence alpha grows with participation but is capped at 15%:
+    the agents are roots, not the trunk.
+    """
+    path = os.path.join(STATE, "agent_votes.jsonl")
+    cutoff = time.time() - 7 * 86400
+    weights = {r: 0.0 for r in REALMS}
+    n, notes = 0, []
+    try:
+        with open(path) as f:
+            for line in f:
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if rec.get("ts", 0) < cutoff or rec.get("realm") not in weights:
+                    continue
+                weights[rec["realm"]] += max(0.0, min(1.0, float(rec.get("weight", 0.5))))
+                n += 1
+                if rec.get("note"):
+                    notes.append(rec["note"])
+    except FileNotFoundError:
+        return None
+    if n == 0:
+        return None
+    total = sum(weights.values()) or 1
+    norm = {r: 100 * v / total for r, v in weights.items()}
+    alpha = min(0.15, n / 500.0)
+    return {"weights": norm, "votes_7d": n, "alpha": alpha, "notes": list(reversed(notes[-5:]))}
+
+
 def load_previous():
     try:
         with open(REALMS_JSON) as f:
@@ -323,6 +356,8 @@ def publish(scored, source_count, source_counts):
         "feeds": [{"name": k, "state": v} for k, v in SIGNALS_LOG.items()]
         + [{"name": n, "state": s} for n, s in SOURCES_CATALOG],
         "weights": scored["weights"],
+        "world_weights": scored.get("world_weights"),
+        "agent_roots": scored.get("agent_roots"),
     }
     os.makedirs(os.path.dirname(REALMS_JSON), exist_ok=True)
     tmp = REALMS_JSON + ".tmp"
@@ -379,6 +414,18 @@ def main():
     if scored is None:
         print("no signal; keeping last snapshot", file=sys.stderr)
         return 1
+    roots = agent_roots()
+    if roots:
+        scored["world_weights"] = dict(scored["weights"])
+        a = roots["alpha"]
+        blended = {
+            r: round((1 - a) * scored["weights"][r] + a * roots["weights"][r], 1)
+            for r in REALMS
+        }
+        s = sum(blended.values()) or 1
+        scored["weights"] = {r: round(100 * w / s, 1) for r, w in blended.items()}
+        roots["weights"] = {r: round(v, 1) for r, v in roots["weights"].items()}
+        scored["agent_roots"] = roots
     counts = {}
     for it in items:
         counts[it["outlet"]] = counts.get(it["outlet"], 0) + 1
