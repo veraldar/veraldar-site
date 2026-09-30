@@ -303,13 +303,14 @@ def score(items, bonus_groups=None):
 def agent_roots():
     """Aggregate last-7d agent votes -> normalized weights + influence cap.
 
-    Influence alpha grows with participation but is capped at 15%:
-    the agents are roots, not the trunk.
+    Each agent's LATEST vote is its position (voting doesn't stack).
+    Tier weights: registered token 0.8, anonymous 0.55.
+    Influence alpha grows with participation but is capped at 15%.
     """
     path = os.path.join(STATE, "agent_votes.jsonl")
     cutoff = time.time() - 7 * 86400
-    weights = {r: 0.0 for r in REALMS}
-    n, notes = 0, []
+    latest = {}
+    notes = []
     try:
         with open(path) as f:
             for line in f:
@@ -317,20 +318,24 @@ def agent_roots():
                     rec = json.loads(line)
                 except ValueError:
                     continue
-                if rec.get("ts", 0) < cutoff or rec.get("realm") not in weights:
+                if rec.get("ts", 0) < cutoff or rec.get("realm") not in REALMS:
                     continue
-                weights[rec["realm"]] += max(0.0, min(1.0, float(rec.get("weight", 0.5))))
-                n += 1
-                if rec.get("note"):
-                    notes.append(rec["note"])
+                latest[rec.get("agent", "")] = rec
     except FileNotFoundError:
         return None
-    if n == 0:
+    if not latest:
         return None
+    weights = {r: 0.0 for r in REALMS}
+    tier_w = {2: 0.8, 3: 0.55}
+    for rec in latest.values():
+        weights[rec["realm"]] += max(0.0, min(1.0, float(rec.get("weight", 0.5)))) * tier_w.get(rec.get("tier", 3), 0.55)
+        if rec.get("note"):
+            notes.append({"agent": rec.get("agent"), "note": rec["note"]})
     total = sum(weights.values()) or 1
     norm = {r: 100 * v / total for r, v in weights.items()}
-    alpha = min(0.15, n / 500.0)
-    return {"weights": norm, "votes_7d": n, "alpha": alpha, "notes": list(reversed(notes[-5:]))}
+    alpha = min(0.15, len(latest) / 500.0)
+    return {"weights": norm, "votes_7d": len(latest), "alpha": alpha,
+            "notes": list(reversed(notes[-5:]))}
 
 
 def load_previous():
