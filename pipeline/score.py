@@ -476,8 +476,9 @@ def main():
         scored["agent_roots"] = roots
     counts = {}
     for it in items:
-        counts[it["outlet"]] = counts.get(it["outlet"], 0) + 1
-    top_sources = dict(sorted(counts.items(), key=lambda kv: -kv[1])[:14])
+        family = it["outlet"].split(":")[0] if it["outlet"].startswith("youtube:") else it["outlet"]
+        counts[family] = counts.get(family, 0) + 1
+    top_sources = dict(sorted(counts.items(), key=lambda kv: -kv[1])[:18])
     publish(scored, len(items), top_sources)
     print(json.dumps(scored["weights"]))
     return 0

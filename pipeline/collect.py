@@ -222,9 +222,61 @@ def arxiv(cat="cs.AI", hours=48, limit=80):
     return items
 
 
+def google_trends(geo):
+    """Daily trending searches — what a country is paying attention to today."""
+    url = f"https://trends.google.com/trending/rss?geo={geo}"
+    items = []
+    try:
+        root = ET.fromstring(_get(url))
+    except Exception:
+        return items
+    n = 0
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        if not title:
+            continue
+        n += 1
+        if n > 20:
+            break
+        items.append({
+            "id": f"gt:{geo}:" + re.sub(r"\W", "", title)[:50],
+            "source": f"trends:{geo}", "outlet": "google-trends",
+            "lean": 0, "tier": 3, "ts": int(time.time()),
+            "title": title, "pop": 0, "gate": False,
+        })
+    return items
+
+
+def youtube_channel(channel_id, name):
+    """Latest videos from an AI/science creator — research-optimism attention."""
+    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+    items = []
+    try:
+        root = ET.fromstring(_get(url))
+    except Exception:
+        return items
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    for e in root.findall("a:entry", ns)[:10]:
+        title = (e.findtext("a:title", "", ns) or "").strip()
+        updated = e.findtext("a:published", "", ns)
+        if not title:
+            continue
+        try:
+            ts = int(datetime.fromisoformat(updated).timestamp())
+        except ValueError:
+            ts = int(time.time())
+        items.append({
+            "id": "yt:" + re.sub(r"\W", "", title)[:55],
+            "source": f"youtube:{name}", "outlet": f"youtube:{name}",
+            "lean": 0, "tier": 2, "ts": ts, "title": title, "pop": 0,
+        })
+    return items
+
+
 def collect_all():
     from lexicons import (
-        DIMENSION_QUERIES, REDDIT_SUBS, REGIONS, WORLD_QUERIES,
+        DIMENSION_QUERIES, REDDIT_SUBS, REGIONS, TRENDING_GEOS,
+        WORLD_QUERIES, YOUTUBE_CHANNELS,
     )
     items = []
     items += hn()
@@ -239,6 +291,10 @@ def collect_all():
         items += gnews_regional(region)
     for sub, gate in REDDIT_SUBS:
         items += reddit(sub, gate=gate)
+    for cid, name in YOUTUBE_CHANNELS:
+        items += youtube_channel(cid, name)
+    for geo in TRENDING_GEOS:
+        items += google_trends(geo)
     items += arxiv("cs.AI")
     items += arxiv("cs.RO")
     seen, unique = set(), []

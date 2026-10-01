@@ -286,6 +286,13 @@ REDDIT_SUBS = [
     ("ukraine", False),
 ]
 
+TRENDING_GEOS = ["US", "GB", "IN", "BR", "NG", "JP"]
+
+YOUTUBE_CHANNELS = [
+    ("UCbfYPyITQ-7l4upoX8nvctg", "Two Minute Papers"),
+    ("UCsBjURrPoezykLs9EqgamOA", "Fireship"),
+]
+
 MARKETS = {
     "ai_stocks": {"symbols": ["NVDA", "MSFT", "GOOGL"],
                   "up": {"drift": 4, "divergence": 2},
