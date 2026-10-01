@@ -22,16 +22,6 @@
     padding: clamp(1.5rem, 4vh, 3rem) 1rem calc(1.25rem + env(safe-area-inset-bottom));
     position: relative;
   }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: url('theme-assets/backdrop.svg') center / cover no-repeat;
-    opacity: 0.16;
-    pointer-events: none;
-    image-rendering: pixelated;
-  }
-  body > * { position: relative; }
   h1 {
     font-size: clamp(2rem, 7vw, 3.4rem);
     letter-spacing: 0.4em;
@@ -39,11 +29,11 @@
     text-shadow: 3px 3px 0 var(--oz-surface-hover);
   }
   .tag { margin-top: 0.6rem; font-size: 0.72rem; letter-spacing: 0.18em; color: var(--oz-dim); }
-  canvas {
+  svg#tree {
     margin-top: 1rem;
     width: min(94vw, 440px);
     height: auto;
-    aspect-ratio: 96 / 104;
+    display: block;
   }
   .verdict { margin-top: 1rem; font-size: clamp(0.78rem, 3vw, 1rem); letter-spacing: 0.12em; min-height: 1.4em; text-align: center; }
   .verdict b { font-weight: normal; }
@@ -105,7 +95,7 @@
 <body>
   <h1>VERALDAR</h1>
   <p class="tag">the world-tree · where is humanity going with AI</p>
-  <canvas id="tree" width="768" height="832" role="button" aria-label="toggle trend view"></canvas>
+  <svg id="tree" viewBox="0 0 384 416" role="button" aria-label="toggle trend view"></svg>
   <div id="pop" role="dialog"></div>
   <p class="verdict" id="verdict"></p>
   <div class="bars" id="bars"></div>
@@ -221,71 +211,6 @@ function buildGeometry(rng) {
   const groundVias = [];
   for (let x = 8; x < W-8; x += 4) if (rng() > 0.3) groundVias.push([x, groundY]);
   return { trunkPath, branches, roots, leaves, groundBus, groundVias, tips, tipRealm };
-}
-
-function draw(ctx, geo, theme, weights, colors, t) {
-  const pal = theme.palette;
-  const bg = parseColor(pal.bg), surf = parseColor(pal.surface), bor = parseColor(pal.border);
-  const dim = parseColor(pal.dim), txt = parseColor(pal.text);
-  const trunkC = blend(blend(surf, bor, 0.7), dim, 0.25);
-  const branchC = blend(bor, dim, 0.4);
-  const rootC = blend(surf, bor, 0.5);
-  const groundC = blend(surf, bor, 0.35);
-  ctx.fillStyle = rgba(bg, 1);
-  ctx.fillRect(0, 0, W*CELL, H*CELL);
-  const line = (path, color, width) => {
-    if (!path.length) return;
-    ctx.strokeStyle = color; ctx.lineWidth = width;
-    ctx.lineJoin = "miter"; ctx.lineCap = "square";
-    ctx.beginPath();
-    ctx.moveTo(path[0][0]*CELL, path[0][1]*CELL);
-    for (const pt of path.slice(1)) ctx.lineTo(pt[0]*CELL, pt[1]*CELL);
-    ctx.stroke();
-  };
-  const via = (x, y, col, r) => {
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(x*CELL, y*CELL, r, 0, 6.283); ctx.fill();
-  };
-  line(geo.groundBus, rgba(groundC, 1), 2);
-  for (const p of geo.groundVias) via(p[0], p[1], rgba(groundC, 1), 1.6);
-  for (const path of geo.roots) {
-    line(path, rgba(rootC, 1), 2);
-    const e = path[path.length-1];
-    via(e[0], e[1], rgba(rootC, 1), 2);
-  }
-  line(geo.trunkPath, rgba(trunkC, 1), 5);
-  for (const path of geo.branches) line(path, rgba(branchC, 1), 2);
-  const maxW = Math.max(...REALMS.map(r => weights[r]), 1);
-  for (const [lx, ly, sector] of geo.leaves) {
-    const realm = REALMS[sector];
-    const col = hex(colors[realm]);
-    const strength = 0.3 + 0.7 * (weights[realm] / maxW);
-    const shimmer = 0.85 + 0.15 * Math.sin(t*0.002 + lx*1.7 + ly*2.3);
-    via(lx, ly, rgba(col, Math.min(1, strength * shimmer)), 1.8);
-  }
-  for (const [ti, [tx, ty]] of geo.tips.entries()) {
-    const realm = REALMS[geo.tipRealm[ti]];
-    const col = hex(colors[realm]);
-    const strength = Math.max(0.15, weights[realm] / maxW);
-    const pulse = 0.75 + 0.25 * Math.sin(t*0.003 + ti*1.3);
-    ctx.shadowColor = rgba(col, 0.9 * strength * pulse);
-    ctx.shadowBlur = 12 * strength;
-    via(tx, ty, rgba(blend(col, txt, 0.35), 0.35 + 0.65*strength), 3);
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = rgba(col, 0.8);
-    ctx.lineWidth = 1;
-    ctx.strokeRect(tx*CELL - 4.5, ty*CELL - 4.5, 9, 9);
-  }
-}
-
-function drawSpores(ctx, geo, colors, spores, t) {
-  for (const s of spores) {
-    const p = (t - s.t0) / s.dur;
-    if (p < 0 || p > 1) continue;
-    const [x, y] = s.path[Math.floor(p * (s.path.length - 1))];
-    ctx.fillStyle = rgba(hex(colors[s.realm]), 0.55 + 0.45*Math.sin(p*Math.PI));
-    ctx.beginPath(); ctx.arc(x*CELL, y*CELL, 2.2, 0, 6.283); ctx.fill();
-  }
 }
 
 function makeSpores(geo, weights, t) {
@@ -469,29 +394,93 @@ async function renderTrend(realmsData, weights, colors) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") pop.style.display = "none";
   });
-  const canvas = document.getElementById("tree");
-  const ctx = canvas.getContext("2d");
-  ctx.scale(2, 2);
+  const svg = document.getElementById("tree");
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n);
+    return n;
+  };
   let seed = 42;
   const rng = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
   const geo = buildGeometry(rng);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const gTraces = el("g", {}, svg);
+  const gVias = el("g", {}, svg);
+  const gPads = el("g", {}, svg);
+  const gPulses = el("g", {}, svg);
+
+  const pts = path => path.map(p => p[0]*CELL + "," + p[1]*CELL).join(" ");
+  el("polyline", { points: pts(geo.groundBus), fill: "none", stroke: "#3a3a55", "stroke-width": 2 }, gTraces);
+  for (const p of geo.groundVias)
+    el("circle", { cx: p[0]*CELL, cy: p[1]*CELL, r: 1.6, fill: "#3a3a55" }, gTraces);
+  for (const path of geo.roots) {
+    el("polyline", { points: pts(path), fill: "none", stroke: "#3a3a55", "stroke-width": 2, "stroke-linejoin": "miter" }, gTraces);
+    const e = path[path.length-1];
+    el("circle", { cx: e[0]*CELL, cy: e[1]*CELL, r: 2, fill: "#3a3a55" }, gTraces);
+  }
+  el("polyline", { points: pts(geo.trunkPath), fill: "none", stroke: "#55556e", "stroke-width": 5 }, gTraces);
+  for (const path of geo.branches)
+    el("polyline", { points: pts(path), fill: "none", stroke: "#4a4a63", "stroke-width": 2, "stroke-linejoin": "miter" }, gTraces);
+
+  const maxW0 = Math.max(...REALMS.map(r => weights[r]), 1);
+  const viaEls = geo.leaves.map(([lx, ly, sector]) => ({
+    el: el("circle", { cx: lx*CELL, cy: ly*CELL, r: 1.8, fill: colors[REALMS[sector]], opacity: 0.5 }, gVias),
+    realm: REALMS[sector], lx, ly,
+  }));
+  const padEls = geo.tips.map(([tx, ty], ti) => {
+    const realm = REALMS[geo.tipRealm[ti]];
+    return {
+      realm, tx, ty, ti,
+      halo: el("circle", { cx: tx*CELL, cy: ty*CELL, r: 9, fill: colors[realm], opacity: 0.12 }, gPads),
+      pad: el("rect", { x: tx*CELL - 4.5, y: ty*CELL - 4.5, width: 9, height: 9, fill: "none", stroke: colors[realm], "stroke-width": 1, opacity: 0.8 }, gPads),
+      core: el("circle", { cx: tx*CELL, cy: ty*CELL, r: 3, fill: colors[realm], opacity: 0.7 }, gPads),
+    };
+  });
+  const pulseEls = Array.from({length: 6}, () =>
+    el("circle", { r: 2.2, opacity: 0 }, gPulses));
+
+  let spores = [], sporesUntil = 0;
   const frame = (t) => {
-    draw(ctx, geo, theme, weights, colors, t);
-    if (!reduceMotion) {
-      if (!frame.spores || t > frame.sporesUntil) {
-        frame.spores = makeSpores(geo, weights, t);
-        frame.sporesUntil = t + 12000;
+    const maxW = Math.max(...REALMS.map(r => weights[r]), 1);
+    if (frame.viaTick === undefined || t - frame.viaTick > 90) {
+      frame.viaTick = t;
+      for (const v of viaEls) {
+        const strength = 0.3 + 0.7 * (weights[v.realm] / maxW);
+        const shimmer = 0.85 + 0.15 * Math.sin(t*0.002 + v.lx*1.7 + v.ly*2.3);
+        v.el.setAttribute("opacity", Math.min(1, strength * shimmer).toFixed(3));
       }
-      drawSpores(ctx, geo, colors, frame.spores, t);
-      if (!frame.paused) requestAnimationFrame(frame);
     }
+    for (const p of padEls) {
+      const strength = Math.max(0.15, weights[p.realm] / maxW);
+      const pulse = 0.75 + 0.25 * Math.sin(t*0.003 + p.ti*1.3);
+      p.halo.setAttribute("opacity", (0.12 * strength * pulse).toFixed(3));
+      p.halo.setAttribute("r", (7 + 5 * strength * pulse).toFixed(1));
+      p.core.setAttribute("opacity", (0.35 + 0.65 * strength).toFixed(3));
+    }
+    if (t > sporesUntil) {
+      spores = makeSpores(geo, weights, t);
+      sporesUntil = t + 12000;
+    }
+    spores.forEach((s, i) => {
+      const el2 = pulseEls[i];
+      const p = (t - s.t0) / s.dur;
+      if (p < 0 || p > 1) { el2.setAttribute("opacity", 0); return; }
+      const [x, y] = s.path[Math.floor(p * (s.path.length - 1))];
+      el2.setAttribute("cx", x*CELL); el2.setAttribute("cy", y*CELL);
+      el2.setAttribute("fill", colors[s.realm]);
+      el2.setAttribute("opacity", (0.55 + 0.45*Math.sin(p*Math.PI)).toFixed(3));
+    });
+    if (!frame.paused && !reduceMotion) requestAnimationFrame(frame);
   };
+  if (reduceMotion) frame(0);
+  else requestAnimationFrame(frame);
   document.addEventListener("visibilitychange", () => {
     frame.paused = document.hidden;
     if (!frame.paused && !reduceMotion) requestAnimationFrame(frame);
   });
-  requestAnimationFrame(frame);
   const overlay = document.getElementById("overlay");
   const closeBtn = document.getElementById("overlay-close");
   let open = false;
