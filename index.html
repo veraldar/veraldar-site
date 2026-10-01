@@ -44,8 +44,6 @@
     width: min(94vw, 440px);
     height: auto;
     aspect-ratio: 96 / 104;
-    image-rendering: pixelated;
-    cursor: pointer;
   }
   .verdict { margin-top: 1rem; font-size: clamp(0.78rem, 3vw, 1rem); letter-spacing: 0.12em; min-height: 1.4em; text-align: center; }
   .verdict b { font-weight: normal; }
@@ -107,7 +105,7 @@
 <body>
   <h1>VERALDAR</h1>
   <p class="tag">the world-tree · where is humanity going with AI</p>
-  <canvas id="tree" width="384" height="416" role="button" aria-label="toggle trend view"></canvas>
+  <canvas id="tree" width="768" height="832" role="button" aria-label="toggle trend view"></canvas>
   <div id="pop" role="dialog"></div>
   <p class="verdict" id="verdict"></p>
   <div class="bars" id="bars"></div>
@@ -160,31 +158,30 @@ async function load() {
 }
 
 function buildGeometry(rng) {
-  const trunk = [], branches = [], tips = [], roots = [], leaves = [];
+  const trunkPath = [], branches = [], tips = [], roots = [], leaves = [];
   const groundY = 72, cx = 48;
-  for (let y = groundY; y >= 50; y--) {
-    const half = y > 62 ? 3 : 2;
-    for (let x = cx-half; x <= cx+half; x++)
-      if (rng() > 0.12) trunk.push([x, y]);
-  }
+  const snap = a => Math.round(a / (Math.PI / 4)) * (Math.PI / 4);
+  trunkPath.push([cx, groundY], [cx, 50]);
   const grow = (x, y, angle, len, depth) => {
-    const path = [];
+    let a = snap(angle);
+    const path = [[Math.round(x), Math.round(y)]];
     for (let i = 0; i < len; i++) {
-      x += Math.cos(angle); y -= Math.sin(angle);
+      x += Math.cos(a); y -= Math.sin(a);
       if (x < 4 || x > W-4 || y < 6) break;
-      path.push([Math.round(x), Math.round(y)]);
+      if (i % 2 === 1) path.push([Math.round(x), Math.round(y)]);
     }
+    path.push([Math.round(x), Math.round(y)]);
     branches.push(path);
     if (depth >= 3 || len < 5) { tips.push(path[path.length-1]); return; }
     const n = rng() < 0.7 ? 2 : 3;
     for (let k = 0; k < n; k++) {
-      const spread = 0.35 + rng()*0.5;
-      const a = angle + (k/(n-1 || 1) - 0.5)*2*spread;
-      grow(x, y, a, len*(0.62 + rng()*0.25), depth+1);
+      const off = n === 2 ? (k === 0 ? -Math.PI/4 : Math.PI/4)
+                          : (k === 0 ? -Math.PI/4 : k === 1 ? 0 : Math.PI/4);
+      grow(x, y, a + off, len * (0.6 + rng() * 0.25), depth + 1);
     }
   };
-  grow(cx, 50, Math.PI/2 - 0.22, 14, 0);
-  grow(cx, 50, Math.PI/2 + 0.22, 14, 0);
+  grow(cx, 50, Math.PI/2 - 0.3, 14, 0);
+  grow(cx, 50, Math.PI/2 + 0.3, 14, 0);
   grow(cx, 52, Math.PI/2, 12, 0);
   const canopyCx = 48, canopyCy = 34;
   const order = tips.map((p, i) => i).sort((a, b) =>
@@ -204,23 +201,26 @@ function buildGeometry(rng) {
     }
   }
   const growRoot = (x, y, angle, len, depth) => {
-    const path = [];
+    let a = snap(angle);
+    const path = [[Math.round(x), Math.round(y)]];
     for (let i = 0; i < len; i++) {
-      x += Math.cos(angle); y += Math.sin(angle);
+      x += Math.cos(a); y += Math.sin(a);
       if (x < 3 || x > W-3 || y > H-6) break;
-      path.push([Math.round(x), Math.round(y)]);
+      if (i % 2 === 1) path.push([Math.round(x), Math.round(y)]);
     }
+    path.push([Math.round(x), Math.round(y)]);
     roots.push(path);
     if (depth < 2) {
-      growRoot(x, y, angle-0.4-rng()*0.2, len*0.6, depth+1);
-      growRoot(x, y, angle+0.4+rng()*0.2, len*0.6, depth+1);
+      growRoot(x, y, a-Math.PI/4, len*0.6, depth+1);
+      growRoot(x, y, a+Math.PI/4, len*0.6, depth+1);
     }
   };
   growRoot(cx-1, groundY+1, Math.PI/2+0.5, 8, 0);
   growRoot(cx+1, groundY+1, Math.PI/2-0.5, 8, 0);
-  const ground = [];
-  for (let x = 6; x < W-6; x++) if (rng() > 0.25) ground.push([x, groundY]);
-  return { trunk, branches, roots, leaves, ground };
+  const groundBus = [[6, groundY], [W-6, groundY]];
+  const groundVias = [];
+  for (let x = 8; x < W-8; x += 4) if (rng() > 0.3) groundVias.push([x, groundY]);
+  return { trunkPath, branches, roots, leaves, groundBus, groundVias, tips, tipRealm };
 }
 
 function draw(ctx, geo, theme, weights, colors, t) {
@@ -233,22 +233,49 @@ function draw(ctx, geo, theme, weights, colors, t) {
   const groundC = blend(surf, bor, 0.35);
   ctx.fillStyle = rgba(bg, 1);
   ctx.fillRect(0, 0, W*CELL, H*CELL);
-  const put = (x, y, color) => { ctx.fillStyle = color; ctx.fillRect(x*CELL, y*CELL, CELL, CELL); };
-  for (const [x, y] of geo.ground) put(x, y, rgba(groundC, 1));
-  for (const [x, y] of geo.roots.flat()) put(x, y, rgba(rootC, 1));
-  for (const [x, y] of geo.trunk) put(x, y, rgba(trunkC, 1));
-  for (const path of geo.branches) for (const [x, y] of path) put(x, y, rgba(branchC, 1));
+  const line = (path, color, width) => {
+    if (!path.length) return;
+    ctx.strokeStyle = color; ctx.lineWidth = width;
+    ctx.lineJoin = "miter"; ctx.lineCap = "square";
+    ctx.beginPath();
+    ctx.moveTo(path[0][0]*CELL, path[0][1]*CELL);
+    for (const pt of path.slice(1)) ctx.lineTo(pt[0]*CELL, pt[1]*CELL);
+    ctx.stroke();
+  };
+  const via = (x, y, col, r) => {
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(x*CELL, y*CELL, r, 0, 6.283); ctx.fill();
+  };
+  line(geo.groundBus, rgba(groundC, 1), 2);
+  for (const p of geo.groundVias) via(p[0], p[1], rgba(groundC, 1), 1.6);
+  for (const path of geo.roots) {
+    line(path, rgba(rootC, 1), 2);
+    const e = path[path.length-1];
+    via(e[0], e[1], rgba(rootC, 1), 2);
+  }
+  line(geo.trunkPath, rgba(trunkC, 1), 5);
+  for (const path of geo.branches) line(path, rgba(branchC, 1), 2);
   const maxW = Math.max(...REALMS.map(r => weights[r]), 1);
   for (const [lx, ly, sector] of geo.leaves) {
     const realm = REALMS[sector];
     const col = hex(colors[realm]);
-    const strength = 0.25 + 0.75 * (weights[realm] / maxW);
+    const strength = 0.3 + 0.7 * (weights[realm] / maxW);
     const shimmer = 0.85 + 0.15 * Math.sin(t*0.002 + lx*1.7 + ly*2.3);
-    put(lx, ly, rgba(col, Math.min(1, strength * shimmer)));
-    if (weights[realm] === maxW && ((lx*7 + ly*13) % 23 === 0))
-      put(lx, ly, rgba(blend(col, txt, 0.55), 0.9));
+    via(lx, ly, rgba(col, Math.min(1, strength * shimmer)), 1.8);
   }
-  return { trunkC, branchC };
+  for (const [ti, [tx, ty]] of geo.tips.entries()) {
+    const realm = REALMS[geo.tipRealm[ti]];
+    const col = hex(colors[realm]);
+    const strength = Math.max(0.15, weights[realm] / maxW);
+    const pulse = 0.75 + 0.25 * Math.sin(t*0.003 + ti*1.3);
+    ctx.shadowColor = rgba(col, 0.9 * strength * pulse);
+    ctx.shadowBlur = 12 * strength;
+    via(tx, ty, rgba(blend(col, txt, 0.35), 0.35 + 0.65*strength), 3);
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = rgba(col, 0.8);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(tx*CELL - 4.5, ty*CELL - 4.5, 9, 9);
+  }
 }
 
 function drawSpores(ctx, geo, colors, spores, t) {
@@ -257,7 +284,7 @@ function drawSpores(ctx, geo, colors, spores, t) {
     if (p < 0 || p > 1) continue;
     const [x, y] = s.path[Math.floor(p * (s.path.length - 1))];
     ctx.fillStyle = rgba(hex(colors[s.realm]), 0.55 + 0.45*Math.sin(p*Math.PI));
-    ctx.fillRect(x*CELL, y*CELL, CELL, CELL);
+    ctx.beginPath(); ctx.arc(x*CELL, y*CELL, 2.2, 0, 6.283); ctx.fill();
   }
 }
 
@@ -270,19 +297,16 @@ function makeSpores(geo, weights, t) {
     if (!targets.length) continue;
     const target = targets[Math.floor(Math.random()*targets.length)];
     const start = starts[i % starts.length];
+    const wx = 48, wy = 70, topY = 50;
+    const wp = [[start[0],start[1]],[start[0],wy],[wx,wy],[wx,topY],[target[0],topY],[target[0],target[1]]];
     const path = [];
-    const mx = start[0], my = start[1];
-    const wx = 48, wy = 70, tx = target[0], ty = target[1];
-    for (let k = 0; k <= 26; k++) {
-      const u = k/26;
-      const x = u < 0.25 ? mx + (wx-mx)*(u/0.25)
-              : u < 0.55 ? wx
-              : wx + (tx-wx)*((u-0.55)/0.45);
-      const y = u < 0.25 ? my + (wy-my)*(u/0.25)
-              : u < 0.55 ? wy + (50-wy)*((u-0.25)/0.3)
-              : 50 + (ty-50)*((u-0.55)/0.45);
-      path.push([Math.round(x), Math.round(y)]);
+    for (let k = 0; k < wp.length - 1; k++) {
+      const [x1,y1] = wp[k], [x2,y2] = wp[k+1];
+      const steps = Math.max(1, Math.round(Math.hypot(x2-x1, y2-y1)));
+      for (let s2 = 0; s2 < steps; s2++)
+        path.push([x1+(x2-x1)*s2/steps, y1+(y2-y1)*s2/steps]);
     }
+    path.push(wp[wp.length-1]);
     spores.push({ realm, path, t0: t + i*1400, dur: 9000 + Math.random()*3000 });
   }
   return spores;
@@ -447,6 +471,7 @@ async function renderTrend(realmsData, weights, colors) {
   });
   const canvas = document.getElementById("tree");
   const ctx = canvas.getContext("2d");
+  ctx.scale(2, 2);
   let seed = 42;
   const rng = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
   const geo = buildGeometry(rng);
