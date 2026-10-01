@@ -26,6 +26,7 @@ STATE = os.environ.get("VERALDAR_STATE", os.path.join(os.path.dirname(os.path.ab
 REALMS_JSON = os.environ.get("VERALDAR_REALMS", "/var/www/veraldar/realms.json")
 HALF_LIFE_H = 72
 EMA_NEW = 0.35
+NEGATIVITY_DISCOUNT = 0.8
 
 
 def decay(ts):
@@ -317,6 +318,8 @@ def score(items, bonus_groups=None):
         if tier3_only[realm] and raw[realm] > 0:
             corr[realm] *= 0.5
         raw[realm] *= corr[realm]
+
+    raw["terminus"] *= NEGATIVITY_DISCOUNT
 
     total = sum(raw.values())
     if total <= 0:

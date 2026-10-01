@@ -157,6 +157,8 @@ def wiki_monthly():
 
 
 def normalize(raw):
+    raw = dict(raw)
+    raw["terminus"] *= 0.8
     total = sum(raw.values())
     if total <= 0:
         return None
