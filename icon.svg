@@ -6,8 +6,8 @@
   <path d="M256 300 L356 200 H416"/>
   <path d="M256 240 V150"/>
 </g>
-<rect x="72" y="176" width="48" height="48" fill="#4ade80"/>
-<rect x="392" y="176" width="48" height="48" fill="#f87171"/>
+<rect x="72" y="176" width="48" height="48" fill="#e8e8f0"/>
+<rect x="392" y="176" width="48" height="48" fill="#e8e8f0"/>
 <rect x="232" y="126" width="48" height="48" fill="#e8e8f0"/>
 <g stroke="#55556e" stroke-width="8" fill="none">
   <path d="M200 396 L184 428 M256 396 V436 M312 396 L328 428"/>
