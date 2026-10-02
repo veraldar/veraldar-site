@@ -40,8 +40,9 @@ a:hover{text-decoration-color:var(--oz-text)}
 ::selection{background:var(--oz-active);color:var(--oz-bg)}
 :focus-visible{outline:1px solid var(--oz-text);outline-offset:2px}
 section{padding:48px 0;border-top:1px var(--rule) var(--oz-border)}
-h2{font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:lowercase;color:var(--oz-dim);margin-bottom:20px}
-h2::before{content:"## ";content:"## " / "";opacity:.5}
+h2{font-size:12px;font-weight:400;letter-spacing:.22em;text-transform:lowercase;color:var(--oz-dim);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--oz-border)}
+h2::before{content:"";content:none}
 
 @keyframes blink{50%{opacity:0}}
 @keyframes breathe{0%,100%{opacity:1}50%{opacity:.45}}
@@ -300,7 +301,7 @@ veraldar/                <span class="c"># the world</span>
 <footer>
   <span class="lic">AGPL-3.0. Free for everyone. Your hardware, your words.</span>
   <div class="row"><span>veraldar.org</span><a href="world-tree.html">world-tree</a><a href="https://github.com/veraldar">source</a></div>
-  <span>green alive · amber heard · red stop · sky info</span>
+  <span>green — alive · amber — heard · red — stop · sky — info</span>
 </footer>
 
 <script>
