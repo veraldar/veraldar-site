@@ -446,6 +446,45 @@ def merge_history(now):
     os.chmod(out, 0o644)
 
 
+def emit_rss(now):
+    """RSS 2.0 feed of realm readings — rss readers can follow the tree."""
+    import html as H
+    entries = []
+    path = os.path.join(STATE, "history.jsonl")
+    if os.path.exists(path):
+        with open(path) as f:
+            for line in f:
+                try:
+                    entries.append(json.loads(line))
+                except ValueError:
+                    continue
+    items = []
+    for e in entries[-20:]:
+        w = e.get("weights", {})
+        if len(w) != len(REALMS):
+            continue
+        lead = max(w, key=w.get)
+        title = f"{lead} leads · {w[lead]}%"
+        link = "https://veraldar.org/world-tree.html"
+        desc = " · ".join(f"{k} {v}%" for k, v in w.items())
+        items.append(
+            f"<item><title>{H.escape(title)}</title><link>{link}</link>"
+            f"<description>{H.escape(desc)}</description>"
+            f"<guid>{link}#{e.get('ts','').replace(':','')}</guid>"
+            f"<pubDate>{datetime.strptime(e['ts'], '%Y-%m-%dT%H:%M:%SZ').strftime('%a, %d %b %Y %H:%M:%S GMT')}</pubDate></item>")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>'
+           '<rss version="2.0"><channel><title>Veraldar — the world-tree</title>'
+           '<link>https://veraldar.org</link>'
+           '<description>Where is civilization heading with AI? Realm weights from live signals.</description>'
+           + "".join(items) + "</channel></rss>")
+    out = os.path.join(os.path.dirname(REALMS_JSON), "feed.xml")
+    tmp = out + ".tmp"
+    with open(tmp, "w") as f:
+        f.write(xml)
+    os.replace(tmp, out)
+    os.chmod(out, 0o644)
+
+
 def main():
     os.makedirs(STATE, exist_ok=True)
     items = collect.collect_all()
