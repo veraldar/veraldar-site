@@ -7,6 +7,7 @@
 <title>Veraldar — tools you own outright</title>
 <meta name="description" content="Veraldar builds self-hosted tools you own outright. AGPL-3.0. Free for everyone.">
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=2">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/commit-mono-400-regular.woff" as="font" type="font/woff" crossorigin>
 <!-- public contract: tokens.css is the aether palette (generated, consumed by
@@ -191,6 +192,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
     <button data-t="aether" aria-pressed="true">aether</button>
     <button data-t="terminus" aria-pressed="false">terminus</button>
     <button data-t="drift" aria-pressed="false">drift</button>
+    <button id="install" hidden>install</button>
   </div>
 </header>
 <p class="wtline"><a href="world-tree.html" id="wt">the world-tree <b id="wt-realm">terminus</b> leads · <span id="wt-pct">30.7%</span><span class="arr">→</span></a></p>
@@ -303,7 +305,7 @@ veraldar/                <span class="c"># the world</span>
 
 <footer>
   <span class="lic">AGPL-3.0. Free for everyone. Your hardware, your words.</span>
-  <div class="row"><span>veraldar.org</span><a href="world-tree.html">world-tree</a><a href="https://github.com/veraldar">source</a></div>
+  <div class="row"><span>veraldar.org</span><a href="world-tree.html">world-tree</a><a href="feed.xml">rss</a><a href="https://github.com/veraldar">source</a></div>
   <span>green — alive · amber — heard · red — stop · sky — info</span>
 </footer>
 
@@ -331,6 +333,11 @@ function setTheme(t,save){
   if(save)try{localStorage.setItem('veraldar-theme',t)}catch(e){}
 }
 $$('.themes button').forEach(b=>b.addEventListener('click',()=>{setTheme(b.dataset.t,true);wake(t)}));
+let installEvt=null;
+const installBtn=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;installBtn.hidden=false});
+installBtn&&installBtn.addEventListener('click',async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;installBtn.hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 setTheme(root.dataset.theme||'aether',false);
 
 /* hold the tree: amber means you are heard, dim means you are not */

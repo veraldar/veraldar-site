@@ -418,6 +418,7 @@ def publish(scored, source_count, source_counts):
         f.write(json.dumps({"ts": now, "weights": scored["weights"],
                             "dimensions": scored["dimensions"]}) + "\n")
     merge_history(now)
+    emit_rss(now)
 
 
 def merge_history(now):
