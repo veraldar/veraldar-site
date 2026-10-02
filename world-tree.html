@@ -89,7 +89,7 @@ code{font:inherit;color:var(--info)}
 .top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 14px 34px;
   background:linear-gradient(var(--bg) 70%,transparent)}
 .brand{display:flex;align-items:baseline;gap:12px;min-width:0}
-.brand b{letter-spacing:.24em;font-size:12px;font-weight:600}
+.brand a{color:inherit;text-decoration:none}.brand b{letter-spacing:.24em;font-size:12px;font-weight:600;cursor:pointer}
 .brand span{color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
 .status{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);padding:4px 9px;font-size:10px;letter-spacing:.06em;
   background:color-mix(in srgb,var(--surface) 70%,transparent);white-space:nowrap;color:var(--dim)}
@@ -374,7 +374,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>VERALDAR</b><span>which way civilization is bending with AI</span></div>
+  <div class="brand"><a href="/" style="color:inherit;text-decoration:none"><b>VERALDAR</b></a><span>which way civilization is bending with AI</span></div>
   <div id="status" class="status sync" role="status" aria-live="polite"><i></i><span class="txt">syncing…</span></div>
 </header>
 <nav class="rail" id="rail" aria-label="Chapters, sized by current strength"></nav>
