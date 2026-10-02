@@ -1,384 +1,878 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="aether">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080810">
-<meta name="description" content="Veraldar — the world-tree. Where is humanity going with AI?">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Veraldar — the world-tree</title>
-<link rel="stylesheet" href="tokens.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Veraldar — which way the world is bending</title>
+<meta name="description" content="A living instrument: seven futures of civilization with AI, grown as one circuit tree from live signals.">
 <style>
-  @font-face { font-family: CommitMono; src: url(fonts/commit-mono-400-regular.woff) format('woff'); font-weight: 400; font-display: swap; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  .home { align-self: flex-start; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--oz-dim); text-decoration: none; margin-bottom: 1rem; }
-  .home:hover { color: var(--oz-text); }
-  body {
-    background: var(--oz-bg);
-    color: var(--oz-text);
-    font-family: CommitMono, ui-monospace, 'Cascadia Mono', monospace;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: clamp(1.5rem, 4vh, 3rem) 1rem calc(1.25rem + env(safe-area-inset-bottom));
-    position: relative;
-  }
-  h1 {
-    font-size: clamp(2rem, 7vw, 3.4rem);
-    letter-spacing: 0.4em;
-    margin-right: -0.4em;
-    text-shadow: 3px 3px 0 var(--oz-surface-hover);
-  }
-  .tag { margin-top: 0.6rem; font-size: 0.72rem; letter-spacing: 0.18em; color: var(--oz-dim); }
-  svg#tree {
-    margin-top: 1rem;
-    width: min(94vw, 560px);
-    height: auto;
-    display: block;
-  }
-  .verdict { margin-top: 1rem; font-size: clamp(0.78rem, 3vw, 1rem); letter-spacing: 0.12em; min-height: 1.4em; text-align: center; }
-  .verdict b { font-weight: normal; }
-  .bars { margin-top: 1.2rem; width: min(94vw, 460px); display: flex; flex-direction: column; gap: 0.4rem; }
-  .bar { display: grid; grid-template-columns: 7rem 1fr 2.8rem; align-items: center; gap: 0.55rem; font-size: 0.68rem; letter-spacing: 0.1em; }
-  .bar .name { color: var(--oz-dim); }
-  .bar .track { height: 10px; background: var(--oz-surface); border: 1px solid var(--oz-border); position: relative; }
-  .bar .fill { position: absolute; inset: 1px auto 1px 1px; width: 20%; }
-  .bar .pct { text-align: right; color: var(--oz-dim); }
-  .neg { margin-top: 1.6rem; width: min(94vw, 460px); border: 1px solid var(--oz-border); background: var(--oz-surface); padding: 0.9rem 0.9rem 0.75rem; }
-  .neg h3 { font-size: 0.62rem; letter-spacing: 0.22em; color: var(--oz-dim); font-weight: normal; margin-bottom: 0.7rem; }
-  .neg .nrow { display: grid; grid-template-columns: 6.4rem 1fr auto; gap: 0.5rem; align-items: center; font-size: 0.64rem; letter-spacing: 0.08em; margin-bottom: 0.45rem; }
-  .neg .nrow .name { color: var(--oz-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .neg .nrow .dual { display: flex; flex-direction: column; gap: 2px; }
-  .neg .nrow .dual .w { height: 5px; }
-  .neg .nrow .dual .a { height: 5px; background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 5px); opacity: 0.85; }
-  .neg .nrow .vals { color: var(--oz-dim); font-size: 0.6rem; white-space: nowrap; }
-  .neg .versus { text-align: center; font-size: 0.55rem; letter-spacing: 0.3em; color: var(--oz-dim); margin: 0.6rem 0 0.5rem; }
-  .neg .influence { margin-top: 0.8rem; font-size: 0.6rem; letter-spacing: 0.14em; color: var(--oz-dim); }
-  .neg .influence .track { height: 7px; background: var(--oz-bg); border: 1px solid var(--oz-border); margin-top: 4px; position: relative; }
-  .neg .influence .fill { position: absolute; top: 1px; bottom: 1px; left: 1px; background: #f0abfc; transition: width 1.2s steps(24); }
-  footer { margin-top: 2.25rem; font-size: 0.62rem; letter-spacing: 0.22em; color: var(--oz-dim); text-align: center; line-height: 1.7; }
-  .meditation { margin-top: 2rem; max-width: min(94vw, 460px); font-style: italic; font-size: 0.72rem; line-height: 1.9; color: var(--oz-dim); text-align: center; letter-spacing: 0.05em; }
-  .name, .legend .li, .sig b { cursor: pointer; }
-  .bar .name:hover, .neg .name:hover, .legend .li:hover { text-decoration: underline dotted; }
-  #pop {
-    position: fixed; z-index: 50; display: none;
-    width: min(84vw, 320px);
-    background: var(--oz-bg); border: 1px solid var(--oz-border);
-    box-shadow: 4px 4px 0 rgba(0,0,0,0.6);
-    padding: 0.7rem 0.8rem; font-size: 0.7rem; line-height: 1.7;
-    letter-spacing: 0.06em;
-  }
-  #pop b { font-weight: normal; letter-spacing: 0.14em; display: block; margin-bottom: 0.25rem; }
-  #pop .pw { color: var(--oz-dim); margin-top: 0.35rem; display: block; }
-  .overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(2,3,10,0.92); padding: 1rem; }
-  .overlay[hidden] { display: none; }
-  .panel { position: relative; width: min(94vw, 560px); max-height: 86svh; overflow-y: auto; background: var(--oz-bg); border: 1px solid var(--oz-border); padding: 1.25rem; padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
-  .panel h2 { font-size: 0.68rem; font-weight: normal; letter-spacing: 0.22em; }
-  .panel .close { position: absolute; top: 0.45rem; right: 0.45rem; width: 1.7rem; height: 1.7rem; border: 1px solid var(--oz-border); background: var(--oz-surface); color: var(--oz-text); font-family: inherit; font-size: 0.95rem; line-height: 1; cursor: pointer; }
-  .panel svg { display: block; width: 100%; height: auto; margin-top: 1rem; }
-  .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.35rem 0.9rem; margin-top: 1rem; font-size: 0.68rem; letter-spacing: 0.1em; }
-  .legend .sw { display: inline-block; width: 0.65em; height: 0.65em; border: 1px solid var(--oz-border); margin-right: 0.45rem; }
-  .legend .pct { color: var(--oz-dim); }
-  .section { margin-top: 1.2rem; font-size: 0.62rem; letter-spacing: 0.22em; color: var(--oz-dim); }
-  .sig { margin-top: 0.45rem; font-size: 0.62rem; letter-spacing: 0.06em; color: var(--oz-dim); line-height: 1.6; }
-  .sig b { font-weight: normal; }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
-  .chip { border: 1px solid var(--oz-border); background: var(--oz-surface); padding: 0.15rem 0.5rem; font-size: 0.62rem; letter-spacing: 0.08em; color: var(--oz-dim); }
-  .no-history { margin-top: 1rem; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--oz-dim); }
-  @media (max-width: 420px) {
-    .bar { grid-template-columns: 5.4rem 1fr 2.4rem; font-size: 0.62rem; }
-    footer { letter-spacing: 0.14em; }
-  }
-  @media (prefers-reduced-motion: reduce) { .bar .fill { transition: none; } }
-  .bar .fill { transition: width 1.2s steps(24); }
+/* palettes: the eight [data-theme] blocks, verbatim from source-themes.html. During realm X's chapter <html data-theme=X>;
+   aether is the neutral state. Tokens registered as <color> so a takeover crossfades the whole page. */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#07080e}
+@property --surface{syntax:'<color>';inherits:true;initial-value:#0d0f18}
+@property --hover{syntax:'<color>';inherits:true;initial-value:#161a26}
+@property --border{syntax:'<color>';inherits:true;initial-value:rgba(196,204,255,.13)}
+@property --text{syntax:'<color>';inherits:true;initial-value:#e9ebf5}
+@property --dim{syntax:'<color>';inherits:true;initial-value:#8b90a8}
+@property --ok{syntax:'<color>';inherits:true;initial-value:#72d19a}
+@property --act{syntax:'<color>';inherits:true;initial-value:#e6b35a}
+@property --danger{syntax:'<color>';inherits:true;initial-value:#ec7c7c}
+@property --info{syntax:'<color>';inherits:true;initial-value:#7ab4e6}
+@property --accent{syntax:'<color>';inherits:true;initial-value:#e9ebf5}
+:root,[data-theme=aether]{color-scheme:dark;
+  --bg:#07080e;--surface:#0d0f18;--hover:#161a26;--border:rgba(196,204,255,.13);
+  --text:#e9ebf5;--dim:#8b90a8;--ok:#72d19a;--act:#e6b35a;--danger:#ec7c7c;--info:#7ab4e6;
+  --glow:rgba(114,209,154,.05);--rl:solid;--tick:0}
+[data-theme=terminus]{color-scheme:dark;
+  --bg:#1c1013;--surface:#26161b;--hover:#321e24;--border:rgba(239,200,170,.16);
+  --text:#efdccb;--dim:#a68a85;--ok:#a8c47e;--act:#f09a56;--danger:#e8667f;--info:#a9a6e0;
+  --glow:rgba(240,154,86,.07);--rl:solid;--tick:1}
+[data-theme=drift]{color-scheme:light;
+  --bg:#e6e0f6;--surface:#f4f1fc;--hover:#ece6fa;--border:rgba(36,29,69,.18);
+  --text:#241d45;--dim:#625b80;--ok:#1f6f6a;--act:#845710;--danger:#a3354f;--info:#3e56a0;
+  --glow:rgba(167,139,250,.16);--rl:dotted;--tick:0}
+[data-theme=divergence]{color-scheme:dark;
+  --bg:#071a33;--surface:#0b2242;--hover:#112c52;--border:rgba(120,190,255,.20);
+  --text:#e2f0ff;--dim:#8aa6c8;--ok:#8ad67e;--act:#ecc05a;--danger:#f27f72;--info:#62c2f2;
+  --glow:rgba(98,194,242,.08);--rl:dashed;--tick:0}
+[data-theme=transcendence]{color-scheme:dark;
+  --bg:#170c2a;--surface:#1f1236;--hover:#291844;--border:rgba(220,170,255,.18);
+  --text:#f3e9ff;--dim:#a590c2;--ok:#92dcc4;--act:#f2b48e;--danger:#f07499;--info:#c4a0f4;
+  --glow:rgba(240,171,252,.07);--rl:double;--tick:0}
+[data-theme=control]{color-scheme:dark;
+  --bg:#1a1709;--surface:#221e0f;--hover:#2c2715;--border:rgba(232,190,90,.20);
+  --text:#f1e8cf;--dim:#a49a78;--ok:#6fbcb8;--act:#e8b04a;--danger:#e8705a;--info:#a0b0c4;
+  --glow:rgba(232,176,74,.06);--rl:solid;--tick:1}
+[data-theme=utopia]{color-scheme:light;
+  --bg:#e9efd8;--surface:#f6f8ee;--hover:#eef3e0;--border:rgba(26,46,28,.18);
+  --text:#1a2e1c;--dim:#55664f;--ok:#2c6a3a;--act:#8a5e10;--danger:#a63e2c;--info:#2c6a86;
+  --glow:rgba(214,170,60,.14);--rl:solid;--tick:0}
+[data-theme=stagnation]{color-scheme:dark;
+  --bg:#1d2126;--surface:#24292f;--hover:#2c3239;--border:rgba(170,182,198,.16);
+  --text:#d6dce3;--dim:#97a1ac;--ok:#8fb0a0;--act:#cfa968;--danger:#d8899a;--info:#93a9c0;
+  --glow:rgba(148,163,184,.05);--rl:solid;--tick:0}
+
+/* p11 role names, aliased onto the theme tokens on the same element so they follow every takeover */
+:root{
+  --surface-hover:var(--hover);--success:var(--ok);--active:var(--act);
+  --c-drift:#a78bfa;--c-stagnation:#94a3b8;--c-transcendence:#f0abfc;
+  --r-utopia:var(--success);--r-control:var(--active);--r-terminus:var(--danger);--r-divergence:var(--info);
+  --r-drift:var(--c-drift);--r-stagnation:var(--c-stagnation);--r-transcendence:var(--c-transcendence);
+  --ink:var(--text);--glo:.34;--accent:var(--text);
+  --mono:"CommitMono","Commit Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  transition:--bg .6s,--surface .6s,--hover .6s,--border .6s,--text .6s,--dim .6s,--ok .6s,--act .6s,--danger .6s,--info .6s,--accent 1.1s ease;
+}
+/* p11 light/warm skin adjustments (html[data-skin] → html[data-theme]) */
+html[data-theme="drift"],html[data-theme="utopia"]{
+  --glo:.30;
+  --r-drift:color-mix(in oklab,var(--c-drift) 62%,var(--text));
+  --r-stagnation:color-mix(in oklab,var(--c-stagnation) 55%,var(--text));
+  --r-transcendence:color-mix(in oklab,var(--c-transcendence) 55%,var(--text));
+}
+html[data-theme="terminus"]{
+  --glo:.30;
+  --r-drift:color-mix(in oklab,var(--c-drift) 78%,var(--text));
+  --r-stagnation:color-mix(in oklab,var(--c-stagnation) 70%,var(--text));
+  --r-transcendence:color-mix(in oklab,var(--c-transcendence) 75%,var(--text));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;transition:background-color .6s,color .6s}
+body{font:14px/1.6 var(--mono);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--bg)}
+code{font:inherit;color:var(--info)}
+
+/* ───────── header (p11 HUD framing) ───────── */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 14px 34px;
+  background:linear-gradient(var(--bg) 70%,transparent)}
+.brand{display:flex;align-items:baseline;gap:12px;min-width:0}
+.brand b{letter-spacing:.24em;font-size:12px;font-weight:600}
+.brand span{color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
+.status{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);padding:4px 9px;font-size:10px;letter-spacing:.06em;
+  background:color-mix(in srgb,var(--surface) 70%,transparent);white-space:nowrap;color:var(--dim)}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.status .long{display:none}
+.status.live{color:var(--success);border-color:color-mix(in srgb,var(--success) 45%,transparent)}
+.status.live i { background: var(--success); box-shadow: 0 0 0 0 var(--success); animation: beat 2.4s ease-out infinite; }
+.status.stale{color:var(--active);border-color:var(--active)}
+.status.offline{color:var(--danger);border-color:var(--danger);background:color-mix(in srgb,var(--surface) 92%,transparent)}
+@keyframes beat { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 70%, transparent); } 70%,100% { box-shadow: 0 0 0 8px transparent; } }
+
+/* realm strength rail = chapter nav */
+.rail{position:fixed;z-index:20;left:14px;right:14px;top:44px;height:16px;display:flex;gap:2px;align-items:center}
+.rail button{all:unset;cursor:pointer;height:16px;position:relative;flex:0 0 auto;min-width:4px}
+.rail button::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--c);opacity:.35;transition:opacity .5s,top .5s,height .5s}
+.rail button.on::before{opacity:1;top:5px;height:6px}
+.rail button:focus-visible{outline:1px solid var(--text)}
+
+/* ───────── story: the sticky stage ───────── */
+#story{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#tree{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+/* p11 glows */
+#glows{position:absolute;inset:0;pointer-events:none}
+.glow{position:absolute;inset:-10%;opacity:0;will-change:opacity;background:radial-gradient(60% 55% at 50% 56%,var(--c),transparent 70%);transition:opacity 1.2s ease}
+.glow.show{opacity:var(--glo)}
+.stage.m-all .glow{opacity:calc(var(--glo) * .16)}
+
+/* ───────── tree animation: verbatim from source-p11-animation.html (selectors already match this page's tree) ───────── */
+/* tree */
+.limb { stroke: var(--ink); opacity: .66; transition: opacity 1s ease, stroke 1s ease; }
+.limb path.b { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; transition: stroke-width .9s ease; }
+.b0 { stroke-width: var(--sw0); } .b1 { stroke-width: 1.5; } .b2 { stroke-width: 1.1; } .b3, .b4 { stroke-width: .8; }
+.pad { fill: var(--bg); stroke-width: 1.4; }
+.pad.tip0 { stroke-width: 2; }
+.via { fill: currentColor; stroke: none; }
+.limb { color: var(--ink); }
+.pulse { fill: none; stroke: var(--c); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: .016 .984; opacity: 0;
+  animation: run var(--dur, 3s) linear infinite; animation-delay: var(--dl, 0s); transition: opacity .8s; }
+.pulse.p1 { stroke-width: 2.4; }
+@keyframes run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes runback { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+
+.stage.m-intro .limb .pulse.p0 { opacity: .5; stroke: var(--ink); }
+.stage.m-realm .limb { opacity: .12; }
+.stage.m-realm .limb.on { opacity: 1; stroke: var(--c); color: var(--c); }
+.stage.m-realm .limb.on .b0 { stroke-width: calc(var(--sw0) + 1.2px); }
+.stage.m-realm .limb.on .b1 { stroke-width: 2.2; }
+.stage.m-realm .limb.on .pulse { opacity: 1; }
+.stage.m-all .limb { stroke: var(--c); color: var(--c); opacity: var(--wo); }
+.stage.m-all .limb .pulse { opacity: .95; }
+.stage.m-roots .limb { opacity: .2; }
+
+.casing { stroke: var(--ink); fill: none; opacity: .28; stroke-width: 1; transition: opacity 1s; }
+.casing .v { fill: var(--ink); stroke: none; }
+.stage.m-realm .casing { opacity: .16; }
+.ground line { stroke: var(--ink); stroke-width: 1; opacity: .35; }
+.ground text { fill: var(--dim); font: 11px var(--mono); letter-spacing: .2em; }
+
+.roots { stroke: var(--ink); opacity: .5; transition: opacity 1s, stroke 1s; }
+.roots path.r { fill: none; stroke-width: 1.3; stroke-linejoin: round; stroke-dasharray: 1 1; }
+.roots .rpad { fill: var(--bg); stroke-width: 1.5; }
+.roots .rnum { fill: var(--dim); stroke: none; font: 13px var(--mono); text-anchor: middle; }
+.roots .rpulse { fill: none; stroke: var(--info); stroke-width: 3; stroke-linecap: round; stroke-dasharray: .02 .98; opacity: 0;
+  animation: runback var(--dur, 4s) linear infinite; animation-delay: var(--dl, 0s); transition: opacity .8s; }
+.stage.m-roots .roots { opacity: 1; }
+.stage.m-roots .roots .rpulse { opacity: .9; }
+.roots .root.hl { stroke: var(--active); }
+.roots .root.hl .rnum { fill: var(--active); }
+.roots .root.hl path.r { stroke-width: 2.6; }
+
+/* fx layers */
+.fx { opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; }
+.fx.show { opacity: 1; visibility: visible; transition: opacity .9s ease, visibility 0s; }
+.fx:not(.show) * { animation-play-state: paused !important; }
+.fx * { transform-box: fill-box; transform-origin: center; }
+
+/* terminus — the warning spreads */
+.fx-terminus .ring { fill: none; stroke: var(--r-terminus); stroke-width: 1.5; vector-effect: non-scaling-stroke; animation: ring 3.6s cubic-bezier(.2,.6,.3,1) infinite; animation-delay: var(--dl); }
+@keyframes ring { from { transform: scale(.3); opacity: .9; } to { transform: scale(9); opacity: 0; } }
+.fx-terminus .inf { fill: var(--r-terminus); opacity: clamp(0, calc((var(--p) * 1.5 - var(--s)) * 6), 1); }
+.fx-terminus .inf circle { animation: alarm 1.1s steps(2, jump-none) infinite; animation-delay: var(--dl); }
+@keyframes alarm { 0% { opacity: 1; } 100% { opacity: .15; } }
+.stage.m-terminus .limb.on .pad { animation: alarm .9s steps(2, jump-none) infinite; }
+
+/* drift — attention flickers */
+.stage.m-drift .limb:not(.on) { animation: flick var(--fd, 1.7s) steps(1) infinite; }
+@keyframes flick { 0%{opacity:.08} 13%{opacity:.4} 17%{opacity:.08} 51%{opacity:.26} 55%{opacity:.06} 83%{opacity:.34} 86%{opacity:.1} }
+.fx-drift .ghost { fill: none; stroke: var(--r-drift); stroke-width: 1.2; opacity: .45; animation: smear 2.2s steps(1) infinite; }
+.fx-drift .ghost.g2 { opacity: .25; animation-duration: 3.1s; animation-direction: reverse; }
+@keyframes smear { 0%{transform:translate(0,0)} 20%{transform:translate(14px,-3px)} 40%{transform:translate(-9px,4px)} 60%{transform:translate(22px,2px)} 80%{transform:translate(-4px,-6px)} }
+.fx-drift .bar { fill: var(--r-drift); opacity: 0; animation: glitch var(--dur) steps(1) infinite; animation-delay: var(--dl); }
+@keyframes glitch { 0%{opacity:0} 8%{opacity:.75} 12%{opacity:0} 50%{opacity:.4} 53%{opacity:0} }
+
+/* control — the grid locks */
+.fx-control .grid { opacity: clamp(0, calc(var(--p) * 2.4), .9); }
+.fx-control .lock { fill: none; stroke: var(--r-control); stroke-width: 1.4; opacity: clamp(0, calc((var(--p) * 1.6 - var(--s)) * 10), 1); }
+.fx-control .scan { stroke: var(--r-control); stroke-width: 1; opacity: .6; }
+.fx-control .scan.h { animation: scanh 4.8s steps(12) infinite; }
+.fx-control .scan.v { animation: scanv 6.4s steps(16) infinite; }
+@keyframes scanh { from { transform: translateY(-340px); } to { transform: translateY(340px); } }
+@keyframes scanv { from { transform: translateX(-440px); } to { transform: translateX(440px); } }
+.stage.m-control .limb.on .pulse { animation-timing-function: steps(14); }
+
+/* divergence — it escapes to the many */
+.fx-divergence .actor { fill: var(--r-divergence); opacity: 0; animation: escape var(--dur) cubic-bezier(.3,.1,.4,1) infinite; animation-delay: var(--dl); }
+@keyframes escape { 0% { transform: translate(0,0) scale(.4); opacity: 0; } 10% { opacity: 1; } 80% { opacity: .9; } 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+.fx-divergence .node { fill: none; stroke: var(--r-divergence); stroke-width: 1.2; opacity: clamp(0, calc((var(--p) * 1.4 - var(--s)) * 8), .9); }
+
+/* utopia — it blooms */
+.fx-utopia .bloom { transform: scale(clamp(0, calc((var(--p) * 1.6 - var(--s)) * 4), 1)); }
+.fx-utopia .petals { animation: spin 18s linear infinite; }
+.fx-utopia .petals circle { fill: color-mix(in srgb, var(--r-utopia) 30%, transparent); stroke: var(--r-utopia); stroke-width: 1; }
+.fx-utopia .heart { fill: var(--r-utopia); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* transcendence — the horizon dissolves */
+.fx-transcendence .halo { fill: none; stroke: var(--r-transcendence); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .35; animation: breathe 7s ease-in-out infinite; animation-delay: var(--dl); }
+@keyframes breathe { 0%,100% { transform: scale(.94); opacity: .15; } 50% { transform: scale(1.08); opacity: .5; } }
+.fx-transcendence .mote { fill: var(--r-transcendence); opacity: 0; animation: rise var(--dur) ease-out infinite; animation-delay: var(--dl); }
+@keyframes rise { 0% { transform: translateY(0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-320px) scale(.2); opacity: 0; } }
+.fx-transcendence .horizon { stroke: url(#hz); stroke-width: 1.4; stroke-dasharray: 40 calc(2px + var(--p) * 60px); }
+
+/* stagnation — it stalls */
+.stage.m-stagnation .pulse { animation-play-state: paused; }
+.stage.m-stagnation .limb { stroke: var(--r-stagnation); color: var(--r-stagnation); opacity: .28; }
+.stage.m-stagnation .limb.on { opacity: .9; }
+.fx-stagnation .flat { fill: none; stroke: var(--r-stagnation); stroke-width: 1.4; }
+.fx-stagnation .blip { fill: none; stroke: var(--r-stagnation); stroke-width: 3; stroke-linecap: round; stroke-dasharray: .03 .97; animation: run 11s linear infinite; }
+
+/* negotiation ring */
+.fx-all .arc { fill: none; stroke-width: 7; stroke-dasharray: var(--len) 100; stroke-dashoffset: var(--off); transform: rotate(-90deg); }
+.fx-all .arc-wrap { opacity: clamp(0, calc(var(--p) * 3), 1); }
+.fx-all .arc-lbl { font: 15px var(--mono); letter-spacing: .1em; }
+
+/* realm t-descriptions, worn by the whole page */
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s;
+  background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--text) 5%,transparent) 0 1px,transparent 1px 3px)}
+html[data-theme="terminus"] #stage::after{opacity:1}
+.panel::before{content:"";position:absolute;inset:-6px;pointer-events:none;opacity:0;transition:opacity .6s;--tk:var(--active);
+  background:linear-gradient(var(--tk),var(--tk)) 0 0/10px 1px,linear-gradient(var(--tk),var(--tk)) 0 0/1px 10px,
+    linear-gradient(var(--tk),var(--tk)) 100% 0/10px 1px,linear-gradient(var(--tk),var(--tk)) 100% 0/1px 10px,
+    linear-gradient(var(--tk),var(--tk)) 0 100%/10px 1px,linear-gradient(var(--tk),var(--tk)) 0 100%/1px 10px,
+    linear-gradient(var(--tk),var(--tk)) 100% 100%/10px 1px,linear-gradient(var(--tk),var(--tk)) 100% 100%/1px 10px;background-repeat:no-repeat}
+html[data-theme="terminus"] .panel::before{opacity:1}
+html[data-theme="terminus"] .panel .name{text-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
+html[data-theme="drift"] .panel{border-style:dotted;border-left-style:solid;border-radius:6px}
+html[data-theme="drift"] .prov{border-top-style:dotted}
+
+#scrim{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 60% at 0% 0%,color-mix(in srgb,var(--bg) 88%,transparent) 0%,color-mix(in srgb,var(--bg) 60%,transparent) 45%,transparent 80%),
+             radial-gradient(140% 90% at 50% 100%,transparent 55%,color-mix(in srgb,var(--bg) 50%,transparent) 100%)}
+
+/* ───────── HUD cards (p11 voice) ───────── */
+.panel{position:absolute;left:12px;top:76px;width:calc(100vw - 24px);max-width:460px;padding:14px 16px 16px;
+  border:1px solid var(--border);border-left:2px solid var(--c);background:color-mix(in srgb,var(--surface) 74%,transparent);color:var(--text);
+  opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
+.panel.on{pointer-events:auto}
+.kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--dim);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.kicker .sw{width:22px;height:2px;background:var(--c);box-shadow:0 0 8px var(--g,var(--c))}
+.name{margin-top:8px;font-weight:400;font-size:min(36px,calc(118vw / var(--n,8)));line-height:1;letter-spacing:-.02em;color:var(--c);white-space:nowrap}
+.name span{display:inline-block;transform:translate3d(0,calc((1 - var(--v,0)) * (.5em + var(--i) * .08em)),0);opacity:calc(var(--v,0) * 1.6 - var(--i) * .06)}
+.pct{display:flex;align-items:baseline;margin-top:4px;font-size:46px;line-height:1;letter-spacing:-.04em}
+.pct small{font-size:.4em;color:var(--dim);margin-left:4px;letter-spacing:0}
+.pct em{font-style:normal;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-left:12px;align-self:center;max-width:12ch;line-height:1.4}
+.def{margin-top:10px;font-size:14px;line-height:1.5}
+.film{display:inline-flex;gap:8px;margin-top:12px;padding:8px 12px;border:1px solid var(--border);text-decoration:none;font-size:12px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.film:hover,.film:focus-visible{border-color:var(--c);background:var(--surface-hover);outline:none}
+.sig{margin-top:12px;font-size:11px;color:var(--dim);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sig span{letter-spacing:.18em;text-transform:uppercase;font-size:10px;color:var(--g,var(--dim))}
+.prov{margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;letter-spacing:.08em;color:var(--dim);line-height:1.6}
+.prov b{font-weight:400;color:var(--text)}
+#p0 h1{margin-top:10px;font-size:26px;line-height:1.12;font-weight:400;letter-spacing:-.02em}
+#p0 .lede{margin-top:12px;font-size:13px;color:var(--dim);display:none}
+#p0 .now{margin-top:12px;font-size:13px}
+#p0 .now b{font-weight:400;color:var(--lc)}
+.legend{list-style:none;margin-top:12px;display:grid;gap:6px}
+.legend li{display:grid;grid-template-columns:104px 1fr 46px;gap:8px;align-items:center;font-size:12px}
+.legend .lb{height:4px;background:var(--border);position:relative}
+.legend .lb i{position:absolute;inset:0 auto 0 0;background:var(--c);box-shadow:0 0 8px var(--c)}
+.legend .v{text-align:right}
+.skins{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.skins span{display:inline-flex;align-items:center;gap:4px}
+.skins i{width:9px;height:9px;display:inline-block;border:1px solid var(--border)}
+.cue { margin-top: 20px; font-size: 11px; letter-spacing: .3em; color: var(--dim); }
+.cue i { display: inline-block; font-style: normal; animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(4px); } }
+
+/* ───────── roots: provenance ───────── */
+#roots{position:relative;padding:var(--collar,180px) 0 100px;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 85%,#000) 60%)}
+#rootsvg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#rootsvg .r{fill:none;stroke:var(--dim);stroke-opacity:.7;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:1 1}
+#rootsvg .s{fill:var(--text);fill-opacity:.55}
+#rootsvg .f{fill:none;stroke-linecap:round;stroke-dasharray:.016 .984;opacity:0;transition:opacity 1.2s;animation:up var(--d,5s) linear infinite}
+#rootsvg .f.lit{opacity:.95}
+@keyframes up{from{stroke-dashoffset:0}to{stroke-dashoffset:1}}
+.rgrid{position:relative;display:grid;grid-template-columns:1fr 66px;padding:0 0 0 14px;max-width:1240px;margin:0 auto}
+.rL,.rR{grid-column:1}
+.rL{grid-row:1}.rR{grid-row:2;margin-top:40px}
+#gutter{grid-column:2;grid-row:1/3}
+.rhead{padding-bottom:26px}
+.rhead .kicker{margin-bottom:10px}
+.rhead h2{font-weight:400;font-size:40px;line-height:1;letter-spacing:-.02em}
+.rhead p{margin-top:10px;font-size:13px;max-width:44ch}
+.rhead p b{color:var(--danger);font-weight:400}
+.meta{font-size:11px;line-height:1.75;letter-spacing:.06em;color:var(--dim)}
+.meta .big{display:block;font-size:26px;letter-spacing:-.02em;color:var(--text);margin:.1em 0 .4em;line-height:1.1}
+.meta .warn{color:var(--active)}
+.meta .bad{color:var(--danger)}
+.meta .ok{color:var(--success)}
+.kv{display:grid;grid-template-columns:84px 1fr;gap:3px 10px;margin-top:10px;font-size:11px}
+.kv dt{color:var(--dim)}.kv dd{color:var(--text)}
+.dims{display:grid;gap:4px;margin-top:12px;font-size:11px}
+.dims div{display:grid;grid-template-columns:96px 1fr 38px;gap:8px;align-items:center}
+.dims .lb{height:4px;background:var(--border);position:relative}
+.dims .lb i{position:absolute;inset:0 auto 0 0;background:var(--active)}
+.dims .v{text-align:right;color:var(--dim)}
+.lst h3{font-size:10.5px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+.lst ul{list-style:none}
+.lst li{display:flex;align-items:center;gap:14px;min-height:48px;padding:6px 0;opacity:.2;transform:translate3d(0,6px,0);transition:opacity .7s,transform .7s}
+.lst li.lit{opacity:1;transform:none}
+.lst .tx{flex:1;min-width:0}
+.lst .nm{display:block;font-size:13px;line-height:1.3;color:var(--text)}
+.lst .st{display:block;font-size:10.5px;line-height:1.45;color:var(--dim);overflow-wrap:anywhere}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--text);background:var(--bg);box-shadow:0 0 0 3px var(--bg)}
+.lit .dot{background:var(--text);box-shadow:0 0 0 3px var(--bg),0 0 14px color-mix(in srgb,var(--text) 70%,transparent)}
+.lst .bar{display:block;height:3px;margin-top:5px;background:linear-gradient(90deg,var(--info),color-mix(in srgb,var(--info) 15%,transparent));width:calc(var(--w) * 100%)}
+.tap{position:relative;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:14px;margin:64px 0 0;padding:0 0 0 14px}
+.tap .dot{margin:6px 0 0;width:15px;height:15px}
+.tap>div{flex:1;padding-right:58px}
+.tap h3{font-size:10.5px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.tap .when{margin-top:.4em;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.tap .win{margin-top:.6em;font-size:11px;line-height:1.6;letter-spacing:.06em;color:var(--dim)}
+.tap blockquote{margin-top:1.4em;font-size:15px;line-height:1.5;max-width:40ch}
+.tap blockquote cite{display:block;margin-top:.5em;font-size:10.5px;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.tap.lit .dot{background:var(--text)}
+.colophon{margin-top:2.2em;font-size:10.5px;line-height:1.8;color:var(--dim)}
+
+@media (max-width:819px){
+  #pf .legend{grid-template-columns:1fr 1fr;gap:4px 14px}
+  #pf .legend li{grid-template-columns:1fr auto;font-size:11px}
+  #pf .legend .lb{display:none}
+  #pf .def{font-size:13px}
+}
+@media (min-width:820px){
+  .top{padding:14px 24px 36px}
+  .brand span{display:inline}
+  .brand b{font-size:13px;letter-spacing:.32em}
+  .status{font-size:11px;padding:4px 12px}
+  .status .long{display:inline}
+  .rail{left:24px;right:24px;top:50px}
+  .panel{left:clamp(24px,5vw,76px);top:clamp(96px,14vh,150px);width:min(460px,36vw);padding:20px 24px 22px}
+  .name{font-size:min(clamp(40px,4.6vw,64px),calc((min(460px,36vw) - 50px) / (var(--n,8) * .62)))}
+  .pct{font-size:clamp(56px,6vw,88px)}
+  .def{font-size:15px}
+  #p0 h1{font-size:clamp(32px,3.4vw,50px)}
+  #p0 .lede{display:block}
+  .sig{-webkit-line-clamp:3}
+  .rgrid{grid-template-columns:1fr 170px 1fr;padding:0 clamp(16px,3vw,32px)}
+  .rL{grid-column:1;text-align:right}
+  .rR{grid-column:3;grid-row:1;margin-top:0}
+  #gutter{grid-column:2;grid-row:1}
+  .rhead{min-height:300px}
+  .rhead h2{font-size:clamp(44px,5vw,68px)}
+  .rL .rhead p{margin-left:auto}
+  .rL .kicker{justify-content:flex-end}
+  .rL .bar{margin-left:auto}
+  .rR .lst li .dot{order:-1}
+  .tap{display:block;max-width:620px;margin:90px auto 0;padding:0 24px;text-align:center}
+  .tap .dot{margin:0 auto 22px}
+  .tap>div{padding:0}
+  .tap blockquote{margin-left:auto;margin-right:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  :root,html{transition:none!important}
+  .stage.m-realm .limb.on .pulse, .stage.m-all .limb .pulse, .stage.m-roots .roots .rpulse, .pulse, #rootsvg .f { opacity: 0 !important; }
+  .fx-divergence .actor,.fx-transcendence .mote{opacity:.7}
+  .lst li{transform:none}
+}
 </style>
 </head>
 <body>
-  <a class="home" href="./">← veraldar.org</a>
-  <h1>VERALDAR</h1>
-  <p class="tag">the world-tree · where is humanity going with AI</p>
-  <svg id="tree" viewBox="0 0 1408 768" role="button" aria-label="toggle trend view"></svg>
-  <div id="pop" role="dialog"></div>
-  <p class="verdict" id="verdict"></p>
-  <div class="bars" id="bars"></div>
-  <div class="neg" id="neg" hidden></div>
-  <p class="meditation">Coders may initially accelerate the rise of autonomous companies, but they are only a transitional layer. Once AI can create, own, finance, operate, and reproduce companies independently, it becomes the dominant economic actor. Humans then face a new question: not how to work with AI, but how to preserve agency and access to resources in an economy increasingly owned and governed by AI.</p>
-  <footer id="updated">calibrating signals…</footer>
-  <div class="overlay" id="overlay" hidden>
-    <div class="panel" role="dialog" aria-modal="true" aria-label="trend view">
-      <button class="close" id="overlay-close" aria-label="close">×</button>
-      <h2>TREND · THE WORLD-TREE OVER TIME</h2>
-      <div id="trend"></div>
+<header class="top">
+  <div class="brand"><b>VERALDAR</b><span>which way civilization is bending with AI</span></div>
+  <div id="status" class="status sync" role="status" aria-live="polite"><i></i><span class="txt">syncing…</span></div>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters, sized by current strength"></nav>
+
+<main>
+  <section id="story" aria-label="Seven futures, told by one tree">
+    <div id="stage" class="stage m-intro">
+      <div id="glows" aria-hidden="true"></div>
+      <svg id="tree" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="gridp" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" style="stroke:var(--r-control)" stroke-width=".7" opacity=".5"/>
+          </pattern>
+          <linearGradient id="hz" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" style="stop-color:var(--r-transcendence)" stop-opacity="0"/>
+            <stop offset=".5" style="stop-color:var(--r-transcendence)" stop-opacity="1"/>
+            <stop offset="1" style="stop-color:var(--r-transcendence)" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="fog" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" style="stop-color:var(--dim)" stop-opacity="0"/>
+            <stop offset=".5" style="stop-color:var(--dim)" stop-opacity=".32"/>
+            <stop offset="1" style="stop-color:var(--dim)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g id="fit"><g id="world">
+          <g id="fxBack"></g>
+          <g id="limbs"></g>
+          <g id="fxFront"></g>
+        </g></g>
+      </svg>
+      <div id="scrim"></div>
+      <div id="huds"></div>
     </div>
-  </div>
+  </section>
+
+  <section id="roots" aria-label="The roots: where the numbers come from">
+    <svg id="rootsvg" aria-hidden="true"></svg>
+    <div class="rgrid">
+      <div class="rL">
+        <div class="rhead">
+          <div class="kicker"><span>09 · provenance</span></div>
+          <h2>The roots</h2>
+          <p id="rootLede">Where the numbers come from.</p>
+        </div>
+        <div class="lst"><h3 id="feedsH">Feeds</h3><ul id="feedList"></ul></div>
+      </div>
+      <div id="gutter"></div>
+      <div class="rR">
+        <div class="rhead meta" id="rootMeta"></div>
+        <div class="lst"><h3 id="srcH">Sources</h3><ul id="srcList"></ul></div>
+      </div>
+    </div>
+    <div class="tap" id="tap"><span class="dot"></span><div id="tapBody"></div></div>
+  </section>
+</main>
+<noscript><p style="padding:6rem 1.5rem;font-family:monospace">This tree is grown with JavaScript. Enable it to watch the seven futures take it in turn.</p></noscript>
+
+<!-- LIVE DATA: on load this page fetches ./realms.json (same directory); every number, timestamp and branch of colour is driven from it.
+     The embedded snapshot below is used only when that fetch fails, and the page says so. -->
 <script>
-const CELL = 4, W = 96, H = 104;
-const REALMS = ["utopia", "divergence", "drift", "control", "terminus", "stagnation", "transcendence"];
-const FALLBACK = Object.fromEntries(REALMS.map(r => [r, 20]));
-const FALLBACK_COLORS = {utopia: "#4ade80", divergence: "#38bdf8", drift: "#a78bfa", control: "#fbbf24", terminus: "#f87171", stagnation: "#94a3b8", transcendence: "#f0abfc"};
-const POP_DEFS = {
-  utopia: "AI broadly solves material problems — health, abundance, education",
-  divergence: "intelligence escapes the few — open weights, local models, many small actors",
-  drift: "attention eats everything — virality, slop, synthetic media, no direction",
-  control: "humans keep the leash — regulation, audits, lawsuits, treaties",
-  terminus: "the leash breaks badly — job losses, weapons, scams, existential risk",
-  stagnation: "the revolution stalls — winters, plateaus, overpromising, disillusion",
-  transcendence: "the horizon dissolves — superintelligence, minds beyond minds",
+(()=>{'use strict';
+
+/* ================= per-realm skins: palettes live in the [data-theme] CSS blocks; these are the words ================= */
+const REALMS={
+ aether:{t:"the deep-space terminal. the void you start in — not a realm, the space between them."},
+ terminus:{t:"the warm CRT — corner ticks, lit finish. the world's current direction, worn honestly."},
+ drift:{t:"the lavender paper — dotted rules, soft edges. the light world you drift in."},
+ divergence:{t:"the fork — the trunk splits into equal crowns; many small winners."},
+ transcendence:{t:"the dissolve — solid trunk, crown scatters into climbing points. the only tree allowed to not end."},
+ control:{t:"the topiary — trimmed to right angles, a disciplined crown. nothing grows where it wasn't put."},
+ utopia:{t:"the orchard — full crown, gold fruit, never more than seven. abundance is calm, not loud."},
+ stagnation:{t:"the winter — bare branches, one fog band. nothing moves unless something is true."}
 };
+/* ================= embedded snapshot (verbatim realms.json at build time) ================= */
+const SNAP={"updated":"2026-10-02T12:01:54Z","window":"live signals · 3703 items · news+forums+papers+attention","colors":{"utopia":"#4ade80","divergence":"#38bdf8","drift":"#a78bfa","control":"#fbbf24","terminus":"#f87171","stagnation":"#94a3b8","transcendence":"#f0abfc"},"dimensions":{"tech":22.4,"geopolitics":40.5,"economy":20.8,"environment":16.2},"definitions":{"utopia":"AI broadly solves material problems — health, abundance, education","divergence":"intelligence escapes the few — open weights, local models, many small actors","drift":"attention eats everything — virality, slop, synthetic media, no direction","control":"humans keep the leash — regulation, audits, lawsuits, treaties","terminus":"the leash breaks badly — job losses, weapons, scams, existential risk","stagnation":"the revolution stalls — winters, plateaus, overpromising, disillusion","transcendence":"the horizon dissolves — superintelligence, minds beyond minds"},"top":{"utopia":["IRENA NewGen 2026 Proves Yet Again Youth’s Potential to Bring Impactful Change - International Renewable Energy Agency (IRENA)","DaltonTx, the decision engine for drug discovery, launches advanced AI-powered antibody discovery platform - The Manila Times"],"divergence":["A timeline of developments in AI safety since the attack on Hugging Face - AP News","SoK: Decentralized Agent Economic Infrastructure"],"drift":["Chinese hackers impersonated ex-US official to steal emails from AI experts - Reuters","Shark! Busan’s latest viral sensation raises a climate question - Asia News Network"],"control":["Why Dario Amodei needs AI regulation for Anthropic to stay on top - Washington Examiner","The Social Skinny: Snapchat and the Cornell University case; Trump’s AI regulation pledge: Safety in tech culture takes center stage - Campaign US"],"terminus":["Eco Watch | Super El Nino: Killer heat ahead - India Today","Historical Fossil Fuel Emissions Could Influence Global Warming Until 2500 - AZoCleantech"],"stagnation":["Euro Zone Inflation Rises Sharply, ECB Faces Rate Hike Pressure - Global Banking & Finance Review","States Can Facilitate an AI Slowdown Without the Federal Government - promarket.org"],"transcendence":["Physics grad student starting to see the singularity","The reverse singularity technique"]},"sources":{"web":804,"BBC":163,"arxiv":155,"AP":101,"Times of India":101,"Reuters":100,"Guardian":100,"NYT":100,"Bloomberg":100,"FT":100,"Fox":100,"press:NG":100,"press:KE":100,"press:IN":100,"press:ID":100,"reddit":100,"WSJ":99,"press:BR":99},"feeds":[{"name":"Wikipedia attention spikes","state":"Artificial_intelligence"},{"name":"markets:defense","state":"down -16%"},{"name":"markets:crypto","state":"up +13%"},{"name":"NOAA ONI (El Niño)","state":"+1.8 — strong event"},{"name":"PubMed AI×molecules (30d)","state":"625 papers"},{"name":"arXiv research momentum (30d)","state":"cs.AI +113%, cs.RO +184%, q-bio.QM +89%, cond-mat.mtrl-sci +105%"},{"name":"war news volume","state":"104 items"},{"name":"Google News — 23 outlets, left/center/right tiers","state":"bias-damped"},{"name":"Regional editions: BR NG KE IN JP ID","state":"global south + asia"},{"name":"GDELT global news monitor","state":"news"},{"name":"Hacker News (Algolia)","state":"forums"},{"name":"Reddit — 13 communities","state":"forums"},{"name":"arXiv cs.AI + cs.RO","state":"papers"},{"name":"Wikipedia pageviews — attention","state":"attention"},{"name":"NOAA ONI — El Niño index","state":"hard data"},{"name":"NOAA Mauna Loa CO₂ growth","state":"hard data"},{"name":"Yahoo Finance — AI stocks, defense, oil, crypto, FX, indices","state":"hard data"},{"name":"PubMed — AI × molecules/drugs/proteins (30d)","state":"hard data"}],"weights":{"utopia":9.0,"divergence":8.4,"drift":27.8,"control":15.0,"terminus":31.5,"stagnation":0.5,"transcendence":7.9},"world_weights":{"utopia":9.0,"divergence":8.2,"drift":27.9,"control":15.0,"terminus":31.6,"stagnation":0.5,"transcendence":7.9},"agent_roots":{"weights":{"utopia":0.0,"divergence":100.0,"drift":0.0,"control":0.0,"terminus":0.0,"stagnation":0.0,"transcendence":0.0},"votes_7d":1,"alpha":0.002,"notes":[{"agent":"omarchy-root","note":"open weights keep outrunning the headlines"}]}};
+/* ================= the real yggdrasil circuit (from base-p9) ================= */
+const YGG=["M 195.0 0.0 L 296.0 102.0 L 296.0 178.0 L 358.0 242.0 L 488.0 243.0 L 528.0 284.0 L 527.0 305.0 L 355.0 305.0 L 373.0 325.0 L 545.0 325.0 L 650.0 431.0 L 650.0 489.0 L 508.0 344.0 L 345.0 344.0 L 228.0 222.0 L 199.0 222.0 L 335.0 364.0 L 498.0 364.0 L 568.0 435.0 L 512.0 436.0 L 429.0 520.0 L 323.0 520.0 L 243.0 600.0 L 272.0 600.0 L 332.0 540.0 L 438.0 540.0 L 521.0 456.0 L 588.0 456.0 L 651.0 520.0 L 651.0 641.0 L 525.0 767.0 L 555.0 767.0 L 650.0 672.0 L 651.0 703.0 L 587.0 767.0 L 617.0 767.0 L 672.0 712.0 L 671.0 423.0 L 549.0 299.0 L 548.0 275.0 L 497.0 223.0 L 369.0 223.0 L 335.0 188.0 L 544.0 187.0 L 594.0 237.0 L 594.0 308.0 L 671.0 386.0 L 671.0 313.0 L 714.0 270.0 L 714.0 154.0 L 777.0 92.0 L 777.0 0.0 L 756.0 0.0 L 756.0 83.0 L 693.0 146.0 L 694.0 260.0 L 671.0 283.0 L 670.0 96.0 L 714.0 52.0 L 714.0 0.0 L 693.0 0.0 L 693.0 44.0 L 671.0 65.0 L 670.0 20.0 L 650.0 0.0 L 621.0 0.0 L 650.0 30.0 L 649.0 176.0 L 556.0 81.0 L 556.0 0.0 L 535.0 0.0 L 534.0 70.0 L 462.0 0.0 L 432.0 0.0 L 472.0 41.0 L 409.0 41.0 L 368.0 0.0 L 338.0 0.0 L 400.0 62.0 L 495.0 62.0 L 516.0 82.0 L 419.0 83.0 L 438.0 103.0 L 548.0 104.0 L 567.0 123.0 L 461.0 124.0 L 481.0 145.0 L 589.0 145.0 L 650.0 207.0 L 649.0 335.0 L 615.0 299.0 L 615.0 229.0 L 554.0 167.0 L 422.0 167.0 L 354.0 99.0 L 353.0 64.0 L 289.0 0.0 L 259.0 0.0 L 333.0 74.0 L 333.0 108.0 L 391.0 165.0 L 390.0 167.0 L 318.0 167.0 L 317.0 93.0 L 225.0 0.0 Z","M 1407.0 58.0 L 1284.0 183.0 L 1213.0 183.0 L 1066.0 344.0 L 900.0 344.0 L 737.0 510.0 L 737.0 711.0 L 792.0 767.0 L 821.0 767.0 L 758.0 703.0 L 759.0 673.0 L 852.0 767.0 L 882.0 767.0 L 758.0 642.0 L 758.0 518.0 L 819.0 456.0 L 887.0 457.0 L 969.0 540.0 L 1076.0 540.0 L 1136.0 600.0 L 1164.0 600.0 L 1106.0 542.0 L 1107.0 540.0 L 1139.0 540.0 L 1181.0 582.0 L 1407.0 582.0 L 1407.0 562.0 L 1191.0 562.0 L 1148.0 520.0 L 978.0 520.0 L 895.0 436.0 L 840.0 435.0 L 909.0 364.0 L 1047.0 365.0 L 1009.0 407.0 L 905.0 407.0 L 886.0 427.0 L 1075.0 427.0 L 1209.0 281.0 L 1321.0 281.0 L 1341.0 261.0 L 1199.0 261.0 L 1065.0 407.0 L 1039.0 407.0 L 1044.0 399.0 L 1187.0 242.0 L 1407.0 242.0 L 1407.0 222.0 L 1206.0 221.0 L 1223.0 203.0 L 1294.0 203.0 L 1407.0 88.0 Z","M 1211.0 0.0 L 1181.0 0.0 L 1065.0 117.0 L 1065.0 196.0 L 1033.0 229.0 L 905.0 229.0 L 860.0 275.0 L 860.0 329.0 L 825.0 366.0 L 816.0 366.0 L 816.0 236.0 L 865.0 187.0 L 963.0 187.0 L 1025.0 124.0 L 1026.0 159.0 L 975.0 210.0 L 1003.0 211.0 L 1047.0 166.0 L 1047.0 102.0 L 1148.0 0.0 L 1118.0 0.0 L 953.0 167.0 L 855.0 167.0 L 794.0 229.0 L 794.0 359.0 L 737.0 417.0 L 737.0 473.0 L 814.0 386.0 L 834.0 386.0 L 894.0 325.0 L 1034.0 325.0 L 1053.0 305.0 L 882.0 306.0 L 881.0 284.0 L 915.0 249.0 L 1042.0 249.0 L 1085.0 205.0 L 1086.0 125.0 Z","M 1069.0 0.0 L 1040.0 0.0 L 999.0 41.0 L 936.0 41.0 L 975.0 0.0 L 946.0 0.0 L 874.0 70.0 L 873.0 0.0 L 852.0 0.0 L 853.0 80.0 L 737.0 198.0 L 737.0 320.0 L 693.0 364.0 L 694.0 767.0 L 714.0 767.0 L 714.0 373.0 L 758.0 329.0 L 758.0 207.0 L 819.0 145.0 L 878.0 145.0 L 918.0 104.0 L 968.0 104.0 L 990.0 83.0 L 910.0 83.0 L 869.0 124.0 L 840.0 123.0 L 875.0 88.0 L 886.0 88.0 L 912.0 62.0 L 1007.0 62.0 Z","M 0.0 582.0 L 226.0 582.0 L 306.0 501.0 L 423.0 501.0 L 443.0 481.0 L 208.0 481.0 L 155.0 422.0 L 155.0 453.0 L 198.0 501.0 L 216.0 502.0 L 199.0 520.0 L 0.0 520.0 L 0.0 540.0 L 208.0 540.0 L 246.0 501.0 L 276.0 502.0 L 217.0 562.0 L 0.0 562.0 Z","M 1407.0 303.0 L 1257.0 303.0 L 1115.0 449.0 L 932.0 449.0 L 952.0 469.0 L 1187.0 469.0 L 1267.0 387.0 L 1238.0 387.0 L 1177.0 449.0 L 1146.0 448.0 L 1267.0 323.0 L 1407.0 323.0 Z","M 1277.0 0.0 L 1247.0 0.0 L 1108.0 141.0 L 1109.0 170.0 L 1156.0 122.0 L 1158.0 126.0 L 1157.0 160.0 L 1054.0 272.0 L 930.0 273.0 L 912.0 293.0 L 1063.0 293.0 L 1177.0 169.0 L 1178.0 100.0 Z","M 0.0 303.0 L 0.0 323.0 L 176.0 323.0 L 278.0 427.0 L 524.0 427.0 L 505.0 407.0 L 287.0 407.0 L 186.0 303.0 Z","M 1407.0 540.0 L 1407.0 520.0 L 1209.0 520.0 L 1192.0 503.0 L 1215.0 502.0 L 1246.0 470.0 L 1246.0 441.0 L 1206.0 482.0 L 965.0 482.0 L 985.0 502.0 L 1161.0 502.0 L 1199.0 540.0 Z","M 128.0 0.0 L 253.0 126.0 L 253.0 193.0 L 255.0 199.0 L 338.0 285.0 L 489.0 286.0 L 470.0 265.0 L 348.0 265.0 L 275.0 190.0 L 274.0 118.0 L 157.0 0.0 Z","M 0.0 197.0 L 0.0 217.0 L 135.0 217.0 L 178.0 260.0 L 116.0 261.0 L 136.0 281.0 L 199.0 282.0 L 302.0 386.0 L 331.0 386.0 L 145.0 197.0 Z","M 80.0 344.0 L 100.0 364.0 L 154.0 364.0 L 156.0 387.0 L 228.0 469.0 L 454.0 469.0 L 474.0 449.0 L 237.0 449.0 L 176.0 378.0 L 176.0 362.0 L 159.0 344.0 Z","M 1250.0 364.0 L 1313.0 364.0 L 1332.0 344.0 L 1269.0 344.0 Z"];
 
-const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
-const rgba = (c,a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-const shade = (c,f) => c.map(v => Math.max(0, Math.min(255, Math.round(v*f))));
-const blend = (a,b,t) => a.map((v,i) => Math.round(v+(b[i]-v)*t));
+const KEYS=['terminus','drift','control','divergence','utopia','transcendence','stagnation'];
+const FILMS={
+  terminus:['Terminator 2 — the opening','Terminator 2 Judgment Day opening scene'],
+  drift:['WALL·E — the screens','WALL-E humans hover chairs screens scene'],
+  control:['Minority Report — pre-crime','Minority Report precrime scene'],
+  divergence:['Her — 8,316 others','Her Samantha talking to 8316 others scene'],
+  utopia:['Star Trek — the future economy','Star Trek First Contact economics of the future scene'],
+  transcendence:['2001 — the star child','2001 A Space Odyssey star child ending'],
+  stagnation:['Interstellar — we used to look up','Interstellar we used to look up at the sky scene']};
+const FALLBACK_DEF={
+  terminus:'the leash breaks badly — job losses, weapons, scams, existential risk',
+  drift:'attention eats everything — virality, slop, synthetic media, no direction',
+  control:'humans keep the leash — regulation, audits, lawsuits, treaties',
+  divergence:'intelligence escapes the few — open weights, local models, many small actors',
+  utopia:'AI broadly solves material problems — health, abundance, education',
+  transcendence:'the horizon dissolves — superintelligence, minds beyond minds',
+  stagnation:'the revolution stalls — winters, plateaus, overpromising, disillusion'};
+const STALE_H=24; // data older than this is flagged STALE
+// p11 per-realm pulse traversal times
+const DUR={terminus:1.8,drift:2.6,control:3.4,divergence:2.2,utopia:3,transcendence:4.2,stagnation:9};
 
-function parseColor(s) {
-  s = s.trim();
-  if (s.startsWith("#")) return hex(s.length === 4 ? "#"+[...s.slice(1)].map(ch=>ch+ch).join("") : s);
-  const m = s.match(/rgba?\(([^)]+)\)/);
-  if (m) return m[1].split(",").slice(0,3).map(Number);
-  return [128,128,128];
+const rootStyle=document.documentElement.style;
+// INK: the realm's colour on aether grounds (rail, legend, negotiation, roots) — realms.json's own colours
+let INK={};
+function inks(){const c=(data&&data.colors)||{};KEYS.forEach(k=>{const v=String(c[k]||'');INK[k]=/^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(v)?v:SNAP.colors[k]});
+  ['drift','stagnation','transcendence'].forEach(k=>rootStyle.setProperty('--c-'+k,INK[k]))}
+
+/* ================= utils ================= */
+const $=q=>document.querySelector(q);
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const ss=x=>{x=clamp(x);return x*x*(3-2*x)};
+const eo=x=>{x=clamp(x);return 1-(1-x)*(1-x)*(1-x)};
+const hash=x=>{const v=Math.sin(x*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=v=>(Math.round(v*10)/10).toFixed(1);
+const r1=v=>Math.round(v*10)/10;
+const pad2=n=>String(n).padStart(2,'0');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const step=(x,y,dir,len)=>{const r=dir*Math.PI/180;return[x+Math.cos(r)*len,y+Math.sin(r)*len]};
+function ago(iso){const d=(Date.now()-Date.parse(iso))/1000;if(!isFinite(d))return'time unknown';if(d<90)return'just now';
+  if(d<5400)return Math.round(d/60)+' min ago';if(d<172800)return Math.round(d/3600)+' h ago';return Math.round(d/86400)+' days ago'}
+function utc(iso){const t=Date.parse(iso);if(!isFinite(t))return String(iso||'—');return new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC'}
+function isStale(){const t=Date.parse(data.updated);return!isFinite(t)||(Date.now()-t)/36e5>STALE_H}
+function items(){const m=/(\d[\d,]*)\s*items/i.exec(data.window||'');return m?m[1]:null}
+function att(el,k,v){if(el['_'+k]!==v){el['_'+k]=v;el.setAttribute(k,v)}}
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let reduce=RM.matches;
+(RM.addEventListener?RM.addEventListener('change',e=>{reduce=e.matches;lastG=-1}):RM.addListener(e=>{reduce=e.matches;lastG=-1}));
+
+/* ================= geometry ================= */
+const W=1408,H=768,CX=704,CY=430;
+const PATHS=YGG.map(d=>{const n=d.match(/-?\d+(?:\.\d+)?/g).map(Number),pts=[];
+  for(let i=0;i+1<n.length;i+=2)pts.push([n[i],n[i+1]]);return{d,pts}});
+const P=pts=>'M'+pts.map(v=>v[0]+' '+v[1]).join('L');
+// each trace is re-started at the vertex nearest the root and split into two halves, so p11's dasharray draw-on
+// and its pulses both run outward from the root along either edge of the trace
+PATHS.forEach(p=>{let bi=0,bd=1e9;p.pts.forEach((v,i)=>{const d=Math.hypot(v[0]-704,v[1]-767);if(d<bd){bd=d;bi=i}});
+  const r=p.pts.slice(bi).concat(p.pts.slice(0,bi)),n=r.length,seg=[];let L=0;
+  for(let i=0;i<n;i++){const a=r[i],b=r[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push(l);L+=l}
+  let acc=0,m=1;for(let i=0;i<n-1;i++){acc+=seg[i];m=i+1;if(acc>=L/2)break}
+  p.fw=P(r.slice(0,m+1));p.rv=P([r[0]].concat(r.slice(m).reverse()));p.root=r[0];p.L=L;p.md=bd;
+  // pads: where a trace terminates on the canvas edge (a short pair of vertices on the same border)
+  const edge=v=>v[1]<=.5?'t':v[0]<=.5?'l':v[0]>=W-1.5?'r':null,tips=[];
+  for(let i=0;i<n;i++){const a=r[i],b=r[(i+1)%n],ea=edge(a);
+    if(ea&&ea===edge(b)&&Math.hypot(b[0]-a[0],b[1]-a[1])<48){const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
+      tips.push(ea==='t'?[x,y+8]:ea==='l'?[x+8,y]:[x-8,y])}}
+  if(!tips.length){let fi=0,fd=-1;r.forEach((v,i)=>{const d=Math.hypot(v[0]-704,v[1]-767);if(d>fd){fd=d;fi=i}});tips.push(r[fi])}
+  p.tips=tips;p.vias=r.filter((v,i)=>i%5===3&&v[1]<760)});
+const MDMAX=Math.max(...PATHS.map(p=>p.md));
+PATHS.forEach(p=>p.dep=Math.min(3,Math.round(3*p.md/MDMAX))); // p11 depth: trunk traces 0, outer crown 3
+
+/* ================= data ================= */
+let data=SNAP,status='sync',order=KEYS.slice(),WT={},WMAX=1,WSUM=1;
+
+/* ================= build the tree (p11 render + buildFx, on the circuit) ================= */
+const world=$('#world'),fit=$('#fit'),limbsG=$('#limbs'),stage=$('#stage');
+let growEls=[],limbEls=[],fxEls=[],glowEls=[],lastG=-1,curMode=null;
+$('#glows').innerHTML=KEYS.map(k=>`<div class="glow" data-k="${k}" style="--c:var(--r-${k})"></div>`).join('');
+glowEls=[...document.querySelectorAll('#glows .glow')];
+
+function buildTree(){
+  // live weights decide how much of the circuit each future owns: longest traces to the strongest, then by deficit
+  const idx=PATHS.map((_,i)=>i).sort((a,b)=>PATHS[b].L-PATHS[a].L),tot=PATHS.reduce((a,p)=>a+p.L,0),got={},OWN={};
+  KEYS.forEach(k=>{got[k]=0;OWN[k]=[]});
+  idx.forEach((pi,j)=>{const need=x=>WT[x]/WSUM*tot-got[x];
+    const k=j<order.length?order[j]:order.reduce((b,x)=>need(x)>need(b)?x:b);OWN[k].push(PATHS[pi]);got[k]+=PATHS[pi].L});
+  let html='';
+  order.forEach((k,li)=>{
+    const wo=(.42+.58*WT[k]/WMAX).toFixed(2),sw0=(1.3+WT[k]*.1).toFixed(2),dur=DUR[k];
+    // p11 depth per limb: the limb's own stem (nearest the root) is depth 0, the rest keep their circuit depth (1–3)
+    const own=OWN[k].slice().sort((a,b)=>a.md-b.md).map((p,r)=>({p,dep:r?Math.max(1,p.dep):0}));
+    const br=[];own.forEach(({p,dep})=>[p.fw,p.rv].forEach(d=>br.push({d,dep})));
+    html+=`<g class="limb" data-k="${k}" style="--c:var(--r-${k});--wo:${wo};--sw0:${sw0}px;--fd:${(1.3+li*.23).toFixed(2)}s">`;
+    br.forEach(b=>{html+=`<path class="b b${b.dep}" pathLength="1" data-d="${b.dep}" d="${b.d}"/>`});
+    own.forEach(({p,dep})=>p.vias.forEach(v=>{html+=`<circle class="via" data-d="${dep+1}" cx="${v[0]}" cy="${v[1]}" r="2.4"/>`}));
+    own.forEach(({p,dep})=>p.tips.forEach(t=>{html+=`<circle class="pad tip${dep?'':'0'}" data-d="${dep+1}" cx="${r1(t[0])}" cy="${r1(t[1])}" r="${dep?3.4:6}"/>`}));
+    br.forEach((b,bi)=>{if(b.dep>1)return;
+      for(let n=0;n<(b.dep?1:3);n++)
+        html+=`<path class="pulse p${b.dep}" pathLength="1" style="--dur:${(dur*(b.dep?.55:1)).toFixed(2)}s;--dl:${(-(bi*.37+n*dur/3)).toFixed(2)}s" d="${b.d}"/>`});
+    html+=`</g>`});
+  limbsG.innerHTML=html;
+  buildFx(OWN);
+  growEls=[...limbsG.querySelectorAll('[data-d]')].map(el=>({el,d:+el.dataset.d,path:el.tagName==='path'}));
+  limbEls=[...limbsG.querySelectorAll('.limb')];fxEls=[...world.querySelectorAll('.fx')];
+  lastG=-1;curMode=null;
 }
 
-async function load() {
-  const [themeRes, realmsRes] = await Promise.all([
-    fetch("theme.json").then(r => r.json()),
-    fetch("realms.json?v=" + Date.now()).then(r => r.json()).catch(() => null)
-  ]);
-  for (const k in themeRes.palette)
-    if (typeof themeRes.palette[k] === "object") themeRes.palette[k] = themeRes.palette[k].$value;
-  return { theme: themeRes, realms: realmsRes };
+function buildFx(OWN){
+  const R=mulberry(77),allTips=[];
+  order.forEach(k=>OWN[k].slice().sort((a,b)=>a.md-b.md).forEach((p,r)=>p.tips.forEach(t=>allTips.push({k,x:t[0],y:t[1],depth:r?Math.max(1,p.dep):0}))));
+  const tipsOf=k=>allTips.filter(t=>t.k===k);
+  let back='',front='',s;
+
+  /* terminus: rings + contagion on every other pad */
+  const peel=OWN.terminus.slice().sort((a,b)=>a.md-b.md)[0].root;
+  s=`<g class="fx fx-terminus" data-fx="terminus">`;
+  for(let i=0;i<4;i++)s+=`<circle class="ring" cx="${peel[0]}" cy="${peel[1]}" r="40" style="--dl:${-i*.9}s"/>`;
+  s+=`<g>`;
+  allTips.filter(t=>t.k!=='terminus').forEach(t=>{const d=Math.hypot(t.x-CX,t.y-CY)/740;s+=`<g class="inf" style="--s:${(.15+d*.8).toFixed(2)}"><circle cx="${r1(t.x)}" cy="${r1(t.y)}" r="${t.depth?3.6:6}" style="--dl:${(-R()).toFixed(2)}s"/></g>`});
+  front+=s+`</g></g>`;
+
+  /* drift: ghosts + glitch bars */
+  const dp=OWN.drift.map(p=>p.d).join(' ');
+  s=`<g class="fx fx-drift" data-fx="drift"><path class="ghost" d="${dp}"/><path class="ghost g2" d="${dp}"/>`;
+  for(let i=0;i<16;i++)s+=`<rect class="bar" x="${r1(84+R()*1070)}" y="${r1(60+R()*640)}" width="${r1(42+R()*210)}" height="${r1(2+R()*5)}" style="--dur:${(1.2+R()*2.4).toFixed(2)}s;--dl:${(-R()*3).toFixed(2)}s"/>`;
+  back+=s+`</g>`;
+
+  /* control: grid + locks + scan lines */
+  s=`<g class="fx fx-control" data-fx="control"><rect class="grid" x="0" y="0" width="${W}" height="${H}" fill="url(#gridp)"/>`;
+  s+=`<line class="scan h" x1="0" x2="${W}" y1="${H/2}" y2="${H/2}"/><line class="scan v" x1="${CX}" x2="${CX}" y1="0" y2="${H}"/>`;
+  allTips.filter(t=>t.k!=='control').forEach(t=>{const gx=Math.round(t.x/40)*40,gy=Math.round(t.y/40)*40;s+=`<rect class="lock" x="${gx-6}" y="${gy-6}" width="12" height="12" style="--s:${R().toFixed(2)}"/>`});
+  back+=s+`</g>`;
+
+  /* divergence: actors escape to every pad */
+  s=`<g class="fx fx-divergence" data-fx="divergence">`;
+  const dsrc=tipsOf('divergence');
+  allTips.filter(t=>t.k!=='divergence').forEach(t=>{s+=`<circle class="node" cx="${r1(t.x)}" cy="${r1(t.y)}" r="8" style="--s:${R().toFixed(2)}"/>`});
+  for(let i=0;i<64;i++){const a=dsrc[i%dsrc.length],b=allTips[Math.floor(R()*allTips.length)];
+    s+=`<circle class="actor" cx="${r1(a.x)}" cy="${r1(a.y)}" r="${r1(1.6+R()*1.6)}" style="--dx:${r1(b.x-a.x)}px;--dy:${r1(b.y-a.y)}px;--dur:${(3.5+R()*3).toFixed(2)}s;--dl:${(-R()*6).toFixed(2)}s"/>`}
+  front+=s+`</g>`;
+
+  /* utopia: blooms — the orchard never bears more than seven */
+  s=`<g class="fx fx-utopia" data-fx="utopia">`;
+  const bloom=(x,y,sz,sv)=>{let p=`<g class="bloom" style="--s:${sv}"><g class="petals">`;
+    for(let i=0;i<6;i++){const[px,py]=step(x,y,i*60,sz*1.25);p+=`<circle cx="${r1(px)}" cy="${r1(py)}" r="${r1(sz)}"/>`}
+    return p+`</g><circle class="heart" cx="${r1(x)}" cy="${r1(y)}" r="${r1(sz*.55)}"/></g>`};
+  const fruit=tipsOf('utopia').slice(0,7);
+  allTips.filter(t=>t.k!=='utopia').map(t=>[R(),t]).sort((a,b)=>a[0]-b[0]).forEach(([,t])=>{if(fruit.length<7)fruit.push(t)});
+  fruit.forEach((t,i)=>s+=bloom(t.x,t.y,t.k==='utopia'?(t.depth?6:10):5,(i/12).toFixed(2)));
+  front+=s+`</g>`;
+
+  /* transcendence: halo, horizon, rising motes */
+  s=`<g class="fx fx-transcendence" data-fx="transcendence">`;
+  const tt=tipsOf('transcendence').reduce((a,b)=>(b.y+Math.abs(b.x-CX)*.3<a.y+Math.abs(a.x-CX)*.3?b:a));
+  [110,190,280,380].forEach((r,i)=>s+=`<circle class="halo" cx="${r1(tt.x)}" cy="${r1(tt.y)}" r="${r}" style="--dl:${-i*1.6}s"/>`);
+  const hy=r1(Math.max(70,tt.y-30));
+  s+=`<line class="horizon" x1="0" x2="${W}" y1="${hy}" y2="${hy}"/>`;
+  for(let i=0;i<44;i++){const t=allTips[Math.floor(R()*allTips.length)];s+=`<circle class="mote" cx="${r1(t.x+(R()-.5)*20)}" cy="${r1(t.y)}" r="${r1(1+R()*1.8)}" style="--dur:${(5+R()*5).toFixed(2)}s;--dl:${(-R()*9).toFixed(2)}s"/>`}
+  back+=s+`</g>`;
+
+  /* stagnation: flatline + one fog band */
+  const fy=330,fl=`M0 ${fy} H664 L678 ${fy-14} L692 ${fy+8} L704 ${fy} H${W}`;
+  back+=`<g class="fx fx-stagnation" data-fx="stagnation"><rect x="-200" y="${fy-80}" width="${W+400}" height="160" fill="url(#fog)"/><path class="flat" d="${fl}" opacity=".45"/><path class="blip" pathLength="1" d="${fl}"/></g>`;
+
+  /* negotiation: the ring of all seven */
+  const gap=.8,avail=100-gap*7;let off=0;
+  s=`<g class="fx fx-all" data-fx="all"><g class="arc-wrap">`;
+  order.forEach(k=>{const len=WT[k]/WSUM*avail;
+    s+=`<circle class="arc" cx="${CX}" cy="${CY}" r="400" pathLength="100" style="stroke:var(--r-${k});--len:${len.toFixed(2)};--off:${(-off).toFixed(2)}"/>`;
+    const mid=(off+len/2)/100*360-90,[lx,ly]=step(CX,CY,mid,426);
+    if(WT[k]/WSUM>.06)s+=`<text class="arc-lbl" x="${r1(lx)}" y="${r1(ly)}" fill="var(--r-${k})" text-anchor="${lx<CX-20?'end':lx>CX+20?'start':'middle'}" dominant-baseline="middle">${f1(WT[k])}</text>`;
+    off+=len+gap});
+  back+=s+`</g></g>`;
+
+  $('#fxBack').innerHTML=back;$('#fxFront').innerHTML=front;
 }
 
-function renderUI(realms) {
-  Object.assign(POP_DEFS, realms?.definitions ?? {});
-  const weights = realms?.weights ?? FALLBACK;
-  const colors = realms?.colors ?? FALLBACK_COLORS;
-  const dominant = REALMS.reduce((a, b) => weights[b] > weights[a] ? b : a);
-  const verdict = document.getElementById("verdict");
-  verdict.innerHTML = `the world-tree <b style="color:${colors[dominant]}">${dominant.toUpperCase()}</b> leads · ${weights[dominant]}%`;
-  const bars = document.getElementById("bars");
-  bars.innerHTML = "";
-  for (const r of REALMS) {
-    const row = document.createElement("div");
-    row.className = "bar";
-    row.innerHTML = `<span class="name">${r}</span><span class="track"><span class="fill" style="background:${colors[r]}"></span></span><span class="pct">${weights[r]}%</span>`;
-    bars.appendChild(row);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      row.querySelector(".fill").style.width = `calc(${weights[r]}% - 2px)`;
-    }));
+/* ================= layout ================= */
+const story=$('#story');const rootsTop=()=>storyTop+story.offsetHeight;
+const SEGS=[1.3,1.75,1.75,1.75,1.75,1.75,1.75,1.75,2.5];const SEGSUM=SEGS.reduce((a,b)=>a+b,0);
+let vw=0,vh=0,s=1,ox=0,oy=0,storyTop=0,lastW=0,lastH=0;
+function layout(){
+  vw=document.documentElement.clientWidth;vh=stage.clientHeight||innerHeight;
+  $('#tree').setAttribute('viewBox',`0 0 ${vw} ${vh}`);
+  s=Math.max(vw/W,vh*.5/H);if(H*s>vh*.92)s=vh*.92/H;
+  ox=vw/2-704*s;oy=vh-H*s;
+  story.style.height=Math.round((SEGSUM+1)*vh)+'px';
+  storyTop=story.getBoundingClientRect().top+scrollY;
+  lastW=vw;lastH=vh;
+  layoutRoots();
+}
+function timeline(){const u=(scrollY-storyTop)/vh;if(u<=0)return 0;let acc=0;
+  for(let i=0;i<SEGS.length;i++){if(u<acc+SEGS[i])return i+(u-acc)/SEGS[i];acc+=SEGS[i]}return SEGS.length}
+function scrollToSeg(sg,f){let u=0;for(let i=0;i<sg;i++)u+=SEGS[i];u+=f*SEGS[sg];
+  scrollTo({top:storyTop+u*vh,behavior:reduce?'auto':'smooth'})}
+
+/* ================= HUD ================= */
+const huds=$('#huds'),rail=$('#rail'),badge=$('#status');
+let P0=null,PF=null,PCH=[],RAILB=[];
+function nameSpans(t){return[...t].map((ch,i)=>`<span style="--i:${i}">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('')}
+function provLine(extra){
+  const st=status==='offline'?`<b style="color:var(--danger)">offline snapshot</b>`:status==='sync'?'syncing':isStale()?`<b style="color:var(--active)">stale</b> · realms.json`:'live · realms.json';
+  return`${st}${extra||''} · updated ${esc(utc(data.updated))} · ${esc(ago(data.updated))}`}
+function buildHUD(){
+  const lead=order[0],second=order[1],n=items();
+  const defs=data.definitions||{},top=data.top||{};
+  const def=k=>{const t=String(defs[k]||FALLBACK_DEF[k]).trim();return cap(t).replace(/\.?$/,'.')};
+  let h=`<div class="panel" id="p0" style="--c:var(--text)">
+    <div class="kicker"><span>a living instrument</span><span class="sw"></span><span>${status==='offline'?'offline snapshot':'live signals'}</span></div>
+    <h1>Seven futures.<br>One tree.<br>Which one is winning?</h1>
+    <p class="lede">Every glow on this circuit is one direction human civilization could take with AI. Scroll, and let each future take the tree in turn — strongest first.</p>
+    <p class="now">Right now the signal leans toward <b style="--lc:var(--r-${lead})">${esc(lead)} · ${f1(WT[lead])}%</b>, with <b style="--lc:var(--r-${second})">${esc(second)} · ${f1(WT[second])}%</b> close behind.</p>
+    <p class="prov">${provLine(n?` · ${esc(n)} signals`:'')}</p>
+    <div class="cue">SCROLL <i>↓</i></div>
+  </div>`;
+  order.forEach((k,i)=>{const f=FILMS[k],sig=(top[k]||[])[0];
+    h+=`<div class="panel ch" style="--c:var(--r-${k});--g:var(--r-${k})">
+      <div class="kicker"><span>${pad2(i+1)} / 07</span><span class="sw"></span><span>${i===0?'leading':'rank '+(i+1)+' of 7'}</span></div>
+      <h2 class="name" style="--n:${k.length}">${nameSpans(k)}</h2>
+      <div class="pct"><span class="num">0.0</span><small>%</small><em>of today's signal</em></div>
+      <p class="def">${esc(def(k))}</p>
+      <span class="film" title="${esc(f[1])}">▶ ${esc(f[0])}</span>
+      ${sig?`<p class="sig"><span>loudest signal · </span>${esc(sig)}</p>`:''}
+      <p class="prov">theme · <b>${k}</b> · ${provLine(` · weights.${k}`)}</p>
+    </div>`});
+  const rest=Math.max(0,WSUM-WT[lead]);
+  h+=`<div class="panel" id="pf" style="--c:var(--text)">
+    <div class="kicker"><span>08 · after the takeovers</span><span class="sw"></span><span>all seven at once</span></div>
+    <h2 class="name" style="--n:15">${nameSpans('The negotiation')}</h2>
+    <p class="def">No future owns the tree. <b style="color:var(--r-${lead});font-weight:400">${esc(lead)}</b> leads with ${f1(WT[lead])}% — yet ${f1(rest)}% of the signal points somewhere else. Every branch is still alive, pulling at once.</p>
+    <ul class="legend">${order.map(k=>`<li style="--c:var(--r-${k})"><span style="color:var(--c)">${esc(k)}</span><span class="lb"><i style="width:${(WT[k]/WMAX*100).toFixed(1)}%"></i></span><span class="v">${f1(WT[k])}%</span></li>`).join('')}</ul>
+    <div class="skins">${['aether',...KEYS].map(sk=>`<span data-theme="${sk}" title="${esc(REALMS[sk].t)}">${['bg','danger','act','ok','info'].map(f=>`<i style="background:var(--${f})"></i>`).join('')} ${sk}</span>`).join('')}</div>
+    <p class="prov">${provLine()}</p>
+  </div>`;
+  huds.innerHTML=h;
+  P0=$('#p0');PF=$('#pf');PCH=[...huds.querySelectorAll('.panel.ch')];
+  PCH.forEach(p=>p._num=p.querySelector('.num'));
+  [P0,PF,...PCH].forEach(p=>{p._v=-1;p._n=''});
+  rail.innerHTML=order.map((k,i)=>`<button data-i="${i}" style="--c:var(--r-${k});width:calc((100% - 12px) * ${(WT[k]/WSUM).toFixed(4)})" title="${esc(k)} ${f1(WT[k])}%" aria-label="${esc(k)}, ${f1(WT[k])} percent"></button>`).join('');
+  RAILB=[...rail.children];curRail=-9;
+}
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)scrollToSeg(+b.dataset.i+1,.42)});
+function setPanel(p,v){
+  if(Math.abs(p._v-v)<.0015)return;p._v=v;
+  if(v<=.001){p.style.visibility='hidden';p.style.opacity=0;p.classList.remove('on');return}
+  p.style.visibility='visible';p.style.opacity=v.toFixed(3);
+  p.style.transform=reduce?'none':`translate3d(0,${((1-v)*22).toFixed(1)}px,0)`;
+  p.style.setProperty('--v',reduce?1:v.toFixed(3));p.classList.toggle('on',v>.55);
+}
+let curRail=-9;
+function setRail(i){if(i===curRail)return;curRail=i;RAILB.forEach((el,j)=>el.classList.toggle('on',i===-2||j===i))}
+function updateBadge(){
+  const stale=isStale();
+  let cls,txt;
+  if(status==='sync'){cls='sync';txt='syncing…'}
+  else if(status==='offline'){cls='offline';txt=`OFFLINE SNAPSHOT${stale?' · STALE':''}<span class="long"> · ${esc(utc(data.updated))}</span>`}
+  else if(stale){cls='stale';txt=`STALE · <span class="long">realms.json · updated </span>${esc(ago(data.updated))}`}
+  else{cls='live';txt=`LIVE · <span class="long">realms.json · updated </span>${esc(ago(data.updated))}`}
+  badge.className='status '+cls;badge.querySelector('.txt').innerHTML=txt;
+  badge.title=status==='offline'?`realms.json could not be fetched (${fetchErr}) — showing the snapshot embedded in this page, last updated ${utc(data.updated)}.`
+    :stale?`realms.json fetched, but its data is older than ${STALE_H} h (updated ${utc(data.updated)}).`:status==='live'?'Fetched realms.json — updated '+utc(data.updated):'';
+}
+
+/* ================= theme takeover: the whole page wears the chapter's realm ================= */
+function applyTheme(k){
+  document.documentElement.dataset.theme=k;
+  rootStyle.setProperty('--accent',k==='aether'?'var(--text)':`var(--r-${k})`);
+}
+// p11 setMode: one class on the stage, one limb lit, one fx layer shown
+function setMode(kind,k){
+  stage.className='stage '+(k?'m-realm m-'+k:'m-'+kind);
+  limbEls.forEach(l=>l.classList.toggle('on',l.dataset.k===k));
+  glowEls.forEach(g=>g.classList.toggle('show',kind==='all'||g.dataset.k===k));
+  fxEls.forEach(f=>f.classList.toggle('show',f.dataset.fx===(k||kind)));
+  setRail(k?order.indexOf(k):kind==='all'?-2:-9);
+  applyTheme(k||'aether');
+}
+
+/* ================= roots (provenance) ================= */
+const rsvg=$('#rootsvg'),rootsEl=$('#roots');let ROUTES=[];let fetchErr='';
+function buildRoots(){
+  const feeds=Array.isArray(data.feeds)?data.feeds:[];
+  const src=Object.entries(data.sources||{}).filter(e=>isFinite(+e[1])).sort((a,b)=>b[1]-a[1]);const smax=src.length?+src[0][1]:1;
+  const ssum=src.reduce((a,b)=>a+ +b[1],0),n=items(),stale=isStale();
+  $('#rootLede').innerHTML=status==='offline'
+    ?`<b>Offline snapshot.</b> <code>realms.json</code> could not be fetched (${esc(fetchErr)}), so every figure above is the snapshot embedded in this page at build time. Nothing here is live.`
+    :status==='sync'?'Where the numbers come from. Reading <code>realms.json</code>…'
+    :`Where the numbers come from. Everything above was drawn from <code>realms.json</code>, fetched when you opened this page.${stale?` <b style="color:var(--active)">Its data is more than ${STALE_H} hours old.</b>`:''} Each root below is one feed; light travels up them into the trunk.`;
+  $('#feedsH').textContent=`Feeds · ${feeds.length} · each one a root`;
+  $('#srcH').textContent=`Sources · ${src.length} · ${ssum.toLocaleString('en-US')} items tallied`;
+  $('#feedList').innerHTML=feeds.map((f,i)=>`<li><span class="tx"><span class="nm">${pad2(i+1)} · ${esc(f.name)}</span><span class="st">${esc(f.state)}</span></span><span class="dot"></span></li>`).join('');
+  $('#srcList').innerHTML=src.map(([k,v])=>`<li data-c="${+v}"><span class="tx"><span class="nm">${esc(k)}</span><span class="st">${(+v).toLocaleString('en-US')} items</span><span class="bar" style="--w:${(v/smax).toFixed(3)}"></span></span><span class="dot"></span></li>`).join('');
+  const state=status==='offline'?`<span class="bad">offline snapshot · embedded${stale?' · stale':''}</span>`:status==='sync'?'syncing…':stale?`<span class="warn">stale · realms.json</span>`:`<span class="ok">live · realms.json</span>`;
+  const ww=data.world_weights?KEYS.filter(k=>isFinite(+data.world_weights[k])).map(k=>`${k} ${f1(+data.world_weights[k])}`).join(' · '):'';
+  const dims=Object.entries(data.dimensions||{}).filter(e=>isFinite(+e[1])).sort((a,b)=>b[1]-a[1]),dmax=dims.length?+dims[0][1]:1;
+  $('#rootMeta').innerHTML=`${state}<span class="big">${esc(utc(data.updated))}</span>${esc(ago(data.updated))}${n?` · ${esc(n)} signals`:''}
+    <dl class="kv"><dt>leader</dt><dd style="color:var(--r-${order[0]})">${esc(order[0])} ${f1(WT[order[0]])}%</dd>
+    <dt>window</dt><dd>${esc(data.window||'—')}</dd>
+    ${ww?`<dt>world only</dt><dd style="color:var(--dim)">${esc(ww)}</dd>`:''}
+    <dt>skins</dt><dd style="color:var(--dim)">each future wears its own theme · aether between them</dd></dl>
+    ${dims.length?`<div class="dims">${dims.map(([k,v])=>`<div><span>${esc(k)}</span><span class="lb"><i style="width:${(v/dmax*100).toFixed(1)}%"></i></span><span class="v">${f1(+v)}</span></div>`).join('')}</div>`:''}`;
+  const ar=data.agent_roots,notes=ar&&Array.isArray(ar.notes)?ar.notes:[];
+  $('#tapBody').innerHTML=`<h3>Taproot · the window</h3><div class="when">${esc(utc(data.updated))}</div>
+    <div class="win">${esc(data.window||'')}</div>
+    ${ar?`<blockquote>${notes.length?notes.map(x=>`“${esc(x.note)}”<cite>${esc(x.agent)}</cite>`).join(''):'No agent notes.'}<cite>agent roots · ${esc(ar.votes_7d??'?')} vote${ar.votes_7d===1?'':'s'} in 7 days · blended at α = ${esc(ar.alpha??'?')}</cite></blockquote>`:''}
+    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load — the only request this page makes.${status==='offline'?' That request failed; you are reading the embedded snapshot.':''}</p>`;
+}
+function layoutRoots(){
+  if(!vw)return;
+  const desk=vw>=820;
+  const strands=[[540,30],[602,30],[704,20],[806.5,29],[867,30]].map(([x,w])=>[ox+x*s,Math.max(w*s,3)]);
+  const gut=$('#gutter');
+  const r0=rootsEl.getBoundingClientRect(),g0=gut.getBoundingClientRect(),g={l:g0.left-r0.left,r:g0.right-r0.left};
+  const lanes=desk?{feeds:g.l+34,tap:(g.l+g.r)/2,src:g.r-34}:{feeds:g.l+18,src:g.l+32,tap:g.l+46};
+  const drop=Math.max(...strands.map(st=>Math.max(Math.abs(st[0]-lanes.feeds),Math.abs(st[0]-lanes.src),Math.abs(st[0]-lanes.tap))));
+  rootsEl.style.setProperty('--collar',Math.round(Math.min(drop+70,desk?260:340))+'px');
+  const r=rootsEl.getBoundingClientRect(),w=rootsEl.clientWidth,h=rootsEl.scrollHeight;
+  rsvg.setAttribute('width',w);rsvg.setAttribute('height',h);rsvg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const y0=22;const route=(st,L,dx,dy)=>{const sx=st[0];const yd=y0+Math.abs(L-sx);const yk=Math.max(yd,dy-Math.abs(dx-L));
+    return`M${sx.toFixed(1)} 0V${y0}L${L.toFixed(1)} ${yd.toFixed(1)}V${yk.toFixed(1)}L${dx.toFixed(1)} ${dy.toFixed(1)}`};
+  let out='';
+  strands.forEach(([x,wd])=>{out+=`<path class="s" d="M${(x-wd/2).toFixed(1)} 0H${(x+wd/2).toFixed(1)}L${(x+wd*.18).toFixed(1)} ${y0+6}H${(x-wd*.18).toFixed(1)}Z"/>`});
+  ROUTES=[];const pal=order.map(k=>INK[k]);let ci=0;
+  const add=(li,st,L,wd)=>{const d=li.querySelector('.dot').getBoundingClientRect();const dx=d.left+d.width/2-r.left,dy=d.top+d.height/2-r.top;
+    const pd=route(st,L,dx,dy);const c=pal[ci++%pal.length];
+    out+=`<path class="r" pathLength="1" stroke-width="${wd.toFixed(2)}" d="${pd}"/><path class="f" pathLength="1" stroke="${c}" stroke-width="${(wd+1.4).toFixed(2)}" style="--d:${(3.6+hash(ci)*3.4).toFixed(2)}s;animation-delay:-${(hash(ci*3)*6).toFixed(2)}s" d="${pd}"/>`;
+    ROUTES.push({li,dy,last:-1})};
+  document.querySelectorAll('#feedList li').forEach((li,i)=>add(li,strands[i%2],lanes.feeds,2));
+  document.querySelectorAll('#srcList li').forEach((li,i)=>add(li,strands[3+i%2],lanes.src,1.1+Math.sqrt(+li.dataset.c||1)*.26));
+  add($('#tap'),strands[2],lanes.tap,5);
+  rsvg.innerHTML=out;
+  const rs=rsvg.querySelectorAll('path.r'),fs=rsvg.querySelectorAll('path.f');
+  ROUTES.forEach((R,i)=>{R.el=rs[i];R.fl=fs[i]});
+}
+function updateRoots(){
+  const top=rootsEl.getBoundingClientRect().top;if(top>vh*1.05)return;
+  const line=vh*.86-top;
+  for(const Rt of ROUTES){const p=reduce?(line>Rt.dy-40?1:0):clamp(line/Rt.dy);
+    if(Math.abs(p-Rt.last)<.002)continue;Rt.last=p;
+    Rt.el.style.strokeDashoffset=(1-p).toFixed(4);
+    const lit=p>=.995;Rt.li.classList.toggle('lit',lit);Rt.fl.classList.toggle('lit',lit)}
+}
+
+/* ================= data load ================= */
+function setData(d,st){
+  data=d;status=st;WT={};KEYS.forEach(k=>{const v=Number(d.weights&&d.weights[k]);WT[k]=isFinite(v)?v:0});
+  order=KEYS.slice().sort((a,b)=>WT[b]-WT[a]);
+  WMAX=Math.max(...order.map(k=>WT[k]),.0001);WSUM=order.reduce((a,k)=>a+WT[k],0)||1;
+  inks();buildTree();buildHUD();buildRoots();updateBadge();if(vw)layoutRoots();
+}
+setData(SNAP,'sync');
+(async()=>{
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+    const res=await fetch('realms.json',{cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const j=await res.json();
+    if(!j||typeof j.weights!=='object'||KEYS.some(k=>typeof j.weights[k]!=='number'||!isFinite(j.weights[k])))throw new Error('unexpected shape');
+    setData(j,'live');
+  }catch(err){fetchErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err);setData(SNAP,'offline')}
+})();
+setInterval(()=>{if(status!=='sync'){const was=badge.className;updateBadge();if(badge.className!==was){buildHUD();buildRoots();layoutRoots();curRail=-9;curMode=null}}},60000);
+
+/* ================= p11 growth: stroke-dasharray draw-on, depth by depth ================= */
+function applyGrow(g){
+  for(const o of growEls){
+    const local=clamp(g*5.2-o.d);
+    if(o.path)o.el.style.strokeDashoffset=(1-local).toFixed(3);
+    else o.el.style.opacity=local>=1?'':local.toFixed(2);
   }
-  document.getElementById("updated").textContent =
-    (realms?.window ? realms.window + " · " : "") + "signals updated " + (realms?.updated ?? "never");
-  return { weights, colors };
 }
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ================= frame ================= */
+const cur={lift:0,scale:1};let born=performance.now(),lastP=-1;
+function frame(now){
+  requestAnimationFrame(frame);
+  const t=timeline(),y=scrollY-storyTop,onStage=y<SEGSUM*vh+vh;
 
-function trendSVG(pts, colors) {
-  const SW = 560, SH = 260, L = 34, R = 12, T = 12, B = 24;
-  const times = pts.map(p => Date.parse(p.ts));
-  const numeric = times.every(t => !isNaN(t));
-  const s0 = numeric ? times[0] : 0;
-  const s1 = numeric ? times[times.length - 1] : pts.length - 1;
-  const span = Math.max(1, s1 - s0);
-  const px = i => L + ((numeric ? times[i] : i) - s0) / span * (SW - L - R);
-  const py = v => T + (100 - Math.max(0, Math.min(100, Number(v) || 0))) / 100 * (SH - T - B);
-  const avg = r => pts.reduce((s, p) => s + (Number(p.weights[r]) || 0), 0) / pts.length;
-  const order = [...REALMS].sort((a, b) => avg(b) - avg(a));
-  const lines = order.map(r =>
-    `<polyline fill="none" stroke="${colors[r]}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((p, i) => px(i).toFixed(1) + "," + py(p.weights[r]).toFixed(1)).join(" ")}"/>`
-  ).join("");
-  const year = ts => { const d = new Date(ts); return isNaN(d) ? "" : d.getUTCFullYear(); };
-  const mid = Math.floor((pts.length - 1) / 2);
-  const xl = [[0, "start"], [mid, "middle"], [pts.length - 1, "end"]]
-    .map(([i, a]) => `<text x="${px(i).toFixed(1)}" y="${SH - 6}" text-anchor="${a}" font-size="8" fill="var(--oz-dim)">${year(pts[i].ts)}</text>`).join("");
-  const yl = [0, 50, 100].map(v => `<text x="${L - 5}" y="${(py(v) + 3).toFixed(1)}" text-anchor="end" font-size="8" fill="var(--oz-dim)">${v}</text>`).join("");
-  const axis = `stroke="var(--oz-border)" stroke-width="1"`;
-  const axes = `<line x1="${L}" y1="${T}" x2="${L}" y2="${SH - B}" ${axis}/><line x1="${L}" y1="${SH - B}" x2="${SW - R}" y2="${SH - B}" ${axis}/><line x1="${L}" y1="${py(50).toFixed(1)}" x2="${SW - R}" y2="${py(50).toFixed(1)}" ${axis}/>`;
-  const tx = px(pts.length - 1).toFixed(1);
-  const today = `<line x1="${tx}" y1="${T}" x2="${tx}" y2="${SH - B}" stroke="var(--oz-dim)" stroke-width="1" stroke-dasharray="2 3"/>`;
-  return `<svg viewBox="0 0 ${SW} ${SH}" role="img" aria-label="realm weights over time">${axes}${today}${lines}${yl}${xl}</svg>`;
+  // HUD
+  const grow=reduce?1:clamp((now-born)/2600);
+  setPanel(P0,ss((grow-.35)/.6)*(1-ss((t-.62)/.32)));
+  for(let i=0;i<7;i++){const sg=i+1,p=PCH[i];if(!p)continue;
+    const v=ss((t-sg+.06)/.28)*(1-ss((t-sg-.8)/.18));setPanel(p,v);
+    if(v>0){const n=f1(WT[order[i]]*(reduce?1:eo((t-sg+.05)/.5)));if(n!==p._n){p._n=n;p._num.textContent=n}}}
+  setPanel(PF,ss((t-8+.02)/.3));
+
+  // p11 sections → stage mode + --p progress
+  let kind,k=null,p;
+  if(t<.7){kind='intro';p=clamp(t/.7)}
+  else if(t<7.7){const i=clamp(Math.floor(t+.3)-1,0,6);kind='realm';k=order[i];p=clamp(t-(i+.7))}
+  else if(t<8.85){kind='all';p=clamp((t-7.7)/1.15)}
+  else{kind='roots';p=1}
+  if((k||kind)!==curMode){curMode=k||kind;setMode(kind,k)}
+  if(Math.abs(p-lastP)>.002){lastP=p;stage.style.setProperty('--p',p.toFixed(3))}
+
+  updateRoots();
+
+  // trunk grows in on load, scroll finishes the crown
+  const g=reduce?1:Math.min(1,.45*ss((now-born)/2200)+.55*clamp(t/.6));
+  if(Math.abs(g-lastG)>.001){applyGrow(g);lastG=g}
+
+  // p11 world motion: transcendence lifts, stagnation sinks, the negotiation pulls back, the roots pull the tree up
+  const rp=clamp((scrollY+vh-rootsTop())/(vh*.95)),rl=reduce?(rp>0?1:0):ss(rp);
+  if(!onStage&&rl>=1&&Math.abs(cur.lift+600)<.5)return;
+  let lift=0,scale=1;
+  if(kind==='realm'&&k==='transcendence'){lift=-40*ss(clamp(p*3));scale=1.03}
+  if(kind==='realm'&&k==='stagnation')lift=18;
+  if(kind==='all')scale=.86;
+  lift=lift*(1-rl)-600*rl;scale=scale*(1-rl)+.98*rl;
+  const kk=reduce?1:.1;cur.lift+=(lift-cur.lift)*kk;cur.scale+=(scale-cur.scale)*kk;
+  att(fit,'transform',`translate(${ox.toFixed(2)} ${oy.toFixed(2)}) scale(${s.toFixed(5)})`);
+  att(world,'transform',`translate(0 ${cur.lift.toFixed(2)}) translate(${CX} ${CY}) scale(${cur.scale.toFixed(4)}) translate(${-CX} ${-CY})`);
 }
 
-async function renderTrend(realmsData, weights, colors) {
-  const target = document.getElementById("trend");
-  let chart;
-  try {
-    const res = await fetch("history.json?t=" + Date.now());
-    if (!res.ok) throw new Error("http");
-    const hist = await res.json();
-    const pts = (Array.isArray(hist?.points) ? hist.points : [])
-      .filter(p => p && REALMS.every(r => typeof p.weights?.[r] === "number"));
-    if (pts.length < 2) throw new Error("empty");
-    chart = trendSVG(pts, colors);
-  } catch {
-    chart = `<p class="no-history">no history yet</p>`;
-  }
-  const top = realmsData?.top ?? {};
-  const signals = REALMS.map(r => {
-    const titles = (Array.isArray(top[r]) ? top[r] : []).slice(0, 2);
-    return titles.length ? `<div class="sig"><b style="color:${colors[r]}">${r}</b> — ${titles.map(esc).join(" · ")}</div>` : "";
-  }).filter(Boolean).join("");
-  const sources = realmsData?.sources;
-  const chips = sources && typeof sources === "object" && Object.keys(sources).length
-    ? Object.entries(sources).map(([n, c]) => `<span class="chip">${esc(n)} ${esc(c)}</span>`).join("")
-    : `<span class="chip">signal sources: news wires, forums, papers, attention metrics</span>`;
-  const feeds = Array.isArray(realmsData?.feeds) ? realmsData.feeds : [];
-  const feedRows = feeds.map(f =>
-    `<div class="sig">${esc(f.name)} <span class="pct">— ${esc(f.state ?? "on")}</span></div>`).join("");
-  const defs = realmsData?.definitions ?? {};
-  target.innerHTML = chart +
-    `<div class="legend">` + REALMS.map(r =>
-      `<span class="li" title="${esc(defs[r] ?? "")}"><span class="sw" style="background:${colors[r]}"></span>${r} <span class="pct">${weights[r]}%</span></span>`).join("") +
-    `</div>` +
-    `<div class="section">WHAT THE REALMS MEAN</div>` +
-    REALMS.map(r => `<div class="sig"><b style="color:${colors[r]}">${r}</b> — ${esc(defs[r] ?? "")}</div>`).join("") +
-    (signals ? `<div class="section">TOP SIGNALS</div>${signals}` : "") +
-    `<div class="section">AGENT ROOTS</div>` +
-    (realmsData?.agent_roots
-      ? `<div class="sig">${realmsData.agent_roots.votes_7d} agent votes this week · influence ${Math.round(realmsData.agent_roots.alpha * 100)}% (capped at 15%)</div>`
-      : `<div class="sig">no agent votes yet — agents: POST https://veraldar.org/api/v1/vote (see /api/v1/about)</div>`) +
-    `<div class="section">SOURCES — LIVE COUNTS</div><div class="chips">${chips}</div>` +
-    `<div class="section">DATA FEEDS — EVERYTHING WE DRINK FROM</div>${feedRows}`;
-}
-
-(async () => {
-  const { theme, realms } = await load();
-  const { weights, colors } = renderUI(realms);
-  const world_weights = realms?.world_weights ?? weights;
-
-  function renderNegotiation(realmsData, current) {
-    const neg = document.getElementById("neg");
-    const roots = realmsData?.agent_roots;
-    const world = realmsData?.world_weights ?? current;
-    const agentW = roots?.weights;
-    if (!agentW) {
-      neg.hidden = false;
-      neg.innerHTML = `<h3>THE NEGOTIATION</h3><div style="font-size:.64rem;color:var(--oz-dim);letter-spacing:.1em;line-height:1.7">no agent votes yet — the roots are empty.<br>agents: POST https://veraldar.org/api/v1/vote · docs at /api/v1/about</div>`;
-      return;
-    }
-    const alpha = roots.alpha ?? 0;
-    neg.hidden = false;
-    neg.innerHTML =
-      `<h3>THE NEGOTIATION — WORLD VS AGENTS</h3>` +
-      REALMS.map(r => {
-        const wv = Math.round(world[r] ?? 0), av = Math.round(agentW[r] ?? 0);
-        return `<div class="nrow"><span class="name" style="color:${colors[r]}">${r}</span>` +
-          `<span class="dual">` +
-          `<span class="w" style="width:${wv}%;background:${colors[r]}"></span>` +
-          `<span class="a" style="width:${av}%;color:${colors[r]}"></span>` +
-          `</span><span class="vals">${wv}% · ${av}%</span></div>`;
-      }).join("") +
-      `<div class="versus">— SOLID: NEWS · STRIPED: AGENTS —</div>` +
-      `<div class="influence">AGENT INFLUENCE ON THE TREE — ${Math.round(alpha * 100)}% OF 15% CAP` +
-      `<div class="track"><div class="fill" style="width:${Math.min(100, (alpha / 0.15) * 100)}%"></div></div></div>`;
-  }
-  renderNegotiation(realms, weights);
-
-  const pop = document.getElementById("pop");
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest(".name, .li, .sig b");
-    const realm = el ? el.textContent.trim().split(/[\s·%]/)[0].toLowerCase() : "";
-    if (!el || !REALMS.includes(realm)) {
-      if (!pop.contains(e.target)) pop.style.display = "none";
-      return;
-    }
-    e.stopPropagation();
-    pop.innerHTML = `<b style="color:${FALLBACK_COLORS[realm]}">${realm.toUpperCase()}</b>` +
-      `${POP_DEFS[realm] ?? ""}` +
-      `<span class="pw">news ${Math.round(world_weights[realm] ?? 0)}% · tree ${Math.round(weights[realm] ?? 0)}%</span>`;
-    const vw = innerWidth, vh = innerHeight;
-    pop.style.display = "block";
-    const r = el.getBoundingClientRect(), pw = Math.min(vw * 0.84, 320);
-    let x = Math.min(Math.max(6, r.left), vw - pw - 6);
-    let y = r.bottom + 8;
-    if (y + pop.offsetHeight > vh - 6) y = Math.max(6, r.top - pop.offsetHeight - 8);
-    pop.style.left = x + "px";
-    pop.style.top = y + "px";
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") pop.style.display = "none";
-  });
-  const svg = document.getElementById("tree");
-  const NS = "http://www.w3.org/2000/svg";
-  const el = (tag, attrs, parent) => {
-    const n = document.createElementNS(NS, tag);
-    for (const k in attrs) n.setAttribute(k, attrs[k]);
-    parent.appendChild(n);
-    return n;
-  };
-  const gTraces = el("g", {}, svg);
-  const gPulses = el("g", {}, svg);
-  const txt = parseColor(theme.palette.text);
-  const rawSvg = await (await fetch("theme-assets/backdrop.svg")).text();
-  const srcDoc = new DOMParser().parseFromString(rawSvg, "image/svg+xml");
-  const BASE = [38, 38, 64];
-  const realmPaths = REALMS.map(() => []);
-  let nodePath = null;
-  for (const child of [...srcDoc.documentElement.children]) {
-    if (child.tagName.toLowerCase() === "rect") continue;
-    const clone = document.importNode(child, true);
-    clone.setAttribute("fill", rgba(BASE, 1));
-    gTraces.appendChild(clone);
-    if (child.tagName.toLowerCase() !== "path") continue;
-    const bb = clone.getBBox();
-    if (bb.width < 150) { nodePath = clone; continue; }
-    const sector = Math.min(REALMS.length - 1,
-      Math.max(0, Math.floor((bb.x + bb.width / 2) / 1408 * REALMS.length)));
-    realmPaths[sector].push(clone);
-  }
-  const pulseEls = REALMS.map(() => el("circle", { r: 3, opacity: 0 }, gPulses));
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const frame = (t) => {
-    const maxW = Math.max(...REALMS.map(r => weights[r]), 1);
-    if (t - (frame.colTick || 0) > 120) {
-      frame.colTick = t;
-      realmPaths.forEach((paths, ri) => {
-        const strength = 0.25 + 0.75 * (weights[REALMS[ri]] / maxW);
-        const shimmer = 0.85 + 0.15 * Math.sin(t * 0.002 + ri * 1.7);
-        const col = rgba(blend(BASE, hex(colors[REALMS[ri]]), Math.min(1, strength * shimmer)), 1);
-        for (const p of paths) p.setAttribute("fill", col);
-      });
-      if (nodePath) nodePath.setAttribute("fill", rgba(blend(BASE, txt, 0.5), 1));
-    }
-    REALMS.forEach((realm, ri) => {
-      const dot = pulseEls[ri];
-      const paths = realmPaths[ri];
-      const cyc = 9000 + ri * 900;
-      const cycIdx = Math.floor((t - ri * 700) / cyc);
-      const p = ((t - ri * 700) % cyc) / cyc;
-      if (!paths.length || p < 0.08 || p > 0.92) { dot.setAttribute("opacity", 0); return; }
-      if (dot._c !== cycIdx) {
-        dot._c = cycIdx;
-        dot._path = paths[Math.floor(Math.random() * paths.length)];
-        dot._len = dot._path.getTotalLength();
-      }
-      const pt = dot._path.getPointAtLength(p * dot._len * 0.5);
-      dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
-      dot.setAttribute("fill", colors[realm]);
-      dot.setAttribute("opacity", (0.5 + 0.5 * Math.sin(p * Math.PI)).toFixed(3));
-    });
-    if (!frame.paused && !reduceMotion) requestAnimationFrame(frame);
-  };
-  if (reduceMotion) frame(0);
-  else requestAnimationFrame(frame);
-  document.addEventListener("visibilitychange", () => {
-    frame.paused = document.hidden;
-    if (!frame.paused && !reduceMotion) requestAnimationFrame(frame);
-  });
-  const overlay = document.getElementById("overlay");
-  const closeBtn = document.getElementById("overlay-close");
-  let open = false;
-  const openOverlay = () => { open = true; overlay.hidden = false; renderTrend(realms, weights, colors); };
-  const closeOverlay = () => { open = false; overlay.hidden = true; };
-  svg.addEventListener("click", () => (open ? closeOverlay() : openOverlay()));
-  closeBtn.addEventListener("click", closeOverlay);
-  overlay.addEventListener("click", e => { if (e.target === overlay) closeOverlay(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && open) closeOverlay(); });
-
-
+/* ================= boot ================= */
+layout();
+addEventListener('resize',()=>{const w=document.documentElement.clientWidth,h=stage.clientHeight;if(w!==lastW||Math.abs(h-lastH)>2)layout()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutRoots);
+addEventListener('load',layoutRoots);
+requestAnimationFrame(frame);
 })();
 </script>
 </body>
