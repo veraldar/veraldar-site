@@ -164,6 +164,8 @@ footer{border-top:1px var(--rule) var(--oz-border);padding:32px 0 48px;font-size
 .support .s-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .support .s-links a{color:var(--oz-text);text-decoration:none;font-size:11px;letter-spacing:.12em;border:1px solid var(--oz-border);padding:8px 16px;transition:background .15s steps(3),color .15s steps(3)}
 .support .s-links a:hover,.support .s-links a:focus-visible{background:var(--oz-text);color:var(--oz-bg);outline:none}
+.support .pending{font-size:11px;letter-spacing:.12em;color:var(--oz-dim);border:1px dashed var(--oz-border);padding:8px 16px;cursor:default}
+.support .s-pending{font-size:10px;letter-spacing:.08em;color:var(--oz-dim);opacity:.75;margin:10px 0 0}
 footer .lic{color:var(--oz-text)}
 footer .row{display:flex;flex-wrap:wrap;gap:16px}
 
@@ -293,9 +295,10 @@ veraldar/                <span class="c"># the world</span>
   <h3>SUPPORT VERALDAR</h3>
   <p>Veraldar is free and stays free — donations go to hardware, hosting, and keeping the voice local.</p>
   <div class="s-links">
-    <a href="https://github.com/sponsors/veraldar" rel="noopener" target="_blank">GitHub Sponsors</a>
-    <a href="https://opencollective.com/veraldar" rel="noopener" target="_blank">OpenCollective</a>
+    <span class="pending" title="github.com/sponsors/veraldar — activates when the veraldar account enables Sponsors">GitHub Sponsors · pending</span>
+    <span class="pending" title="opencollective.com/veraldar — activates when the collective is created">OpenCollective · pending</span>
   </div>
+  <p class="s-pending">activation pending — the two funding accounts don't exist yet; buttons go live the moment they do</p>
 </section>
 
 <footer>
