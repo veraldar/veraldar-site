@@ -383,9 +383,9 @@ setTheme(root.dataset.theme||'aether',false);
 const t=$('#tree'),cap=$('#cap');
 const on=e=>{e&&e.preventDefault();t.classList.remove('wake');t.classList.add('heard');cap.textContent='heard'};
 const onboarded=()=>{try{return localStorage.getItem('bifrost-onboarded')==='1'}catch(_){return false}};
-const capIdle=()=>onboarded()?'hold to talk':'hold to start';
+const capIdle=()=>onboarded()?'hold to start — again':'hold to start';
 cap.textContent=capIdle();
-const off=()=>{if(!t.classList.contains('heard'))return;t.classList.remove('heard');cap.textContent=capIdle();if(!onboarded())openDoor()};
+const off=()=>{if(!t.classList.contains('heard'))return;t.classList.remove('heard');cap.textContent=capIdle();openDoor()};
 t.addEventListener('pointerdown',on);
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>t.addEventListener(ev,off));
 t.addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='Enter')&&!e.repeat)on(e)});
@@ -401,6 +401,7 @@ const CMDS = {
   windows:'bifrost speaks to any box on your network — a small linux box (omarchy/arch/debian) is its natural home: git clone https://github.com/veraldar/bifrost && cd bifrost/lab/yggdrasil/install && ./install.sh --now',
   mobile:'open https://veraldar.org/start on the box that will run bifrost'
 };
+const DSEEN = (()=>{try{return localStorage.getItem('bifrost-onboarded')==='1'}catch(_){return false}})();
 const door=$('#door'), dsay=$('#dsay'), dopts=$('#dopts'), dnext=$('#dnext'), dprog=$('#dprog'), dskip=$('#dskip');
 let doorOpen=false, DSTEP=-1;
 const STEP_N = 6;
@@ -425,7 +426,7 @@ function speak(txt){
 }
 const progEl = n => { dprog.innerHTML=''; for(let i=0;i<STEP_N;i++){ const b=document.createElement('i'); if(i<=n-1) b.className='on'; dprog.append(b);} };
 const STEPS = {
-  0(){ dprog.innerHTML=''; dsay.textContent='bifrost is a self-hosted remote: an app on your phone talks to a coding agent living on your own computer — your box. the agent is the open-source bifrost runner — it executes coding tasks you approve, in the folder you point it at: your repos, your rules. the box, the code and the data stay yours. the brain is your choice — cloud or local, switchable anytime. you will need: a linux box (omarchy, arch, debian — any systemd distro) with git · a free Tailscale account — install it on the box AND your phone, join the same tailnet. no root, no docker. five minutes. ready?'; dopts.textContent=''; dskip.textContent='skip — just show the install line'; dnext.disabled=false; dnext.textContent='ready'; },
+  0(){ dprog.innerHTML=''; dsay.textContent = onboarded() ? 'welcome back. your answers are pre-filled — redo anything, change anything, or just look. ready?' : 'bifrost is a self-hosted remote: an app on your phone talks to a coding agent living on your own computer — your box. the agent is the open-source bifrost runner — it executes coding tasks you approve, in the folder you point it at: your repos, your rules. the box, the code and the data stay yours. the brain is your choice — cloud or local, switchable anytime. you will need: a linux box (omarchy, arch, debian — any systemd distro) with git · a free Tailscale account — install it on the box AND your phone, join the same tailnet. no root, no docker. five minutes. ready?'; dopts.textContent=''; dskip.textContent='skip — just show the install line'; dnext.disabled=false; dnext.textContent='ready'; },
   1(){ progEl(1); dsay.textContent='first — what language do we speak? (copy stays english for now — the brain already understands more.)'; speak('first. what language do we speak?');
        opts([{v:'english',l:'english'},{v:'nederlands',l:'nederlands',s:'meer languages land soon — het brein verstaat ze al'}], v=>{DSTATE.lang=v}, DSTATE.lang);
        dnext.disabled=false; dnext.textContent='continue'; },
