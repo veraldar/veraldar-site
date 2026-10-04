@@ -392,6 +392,98 @@ t.addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='Enter')&&!e.repe
 t.addEventListener('keyup',e=>{if(e.code==='Space'||e.key==='Enter')off()});
 t.addEventListener('contextmenu',e=>e.preventDefault());
 
+/* ─── the door: first-contact onboarding ─── */
+const DSTATE = Object.assign({ lang:'english', voice:'', vname:'', style:'terse', brain:'plan' }, (()=>{try{return JSON.parse(localStorage.getItem('bifrost-onboarding')||'{}')}catch(_){return {}}})());
+const OS = /win/i.test(navigator.userAgent) ? 'windows' : /mac/i.test(navigator.userAgent) ? 'mac' : /android|iphone|ipad/i.test(navigator.userAgent) ? 'mobile' : 'linux';
+const CMDS = {
+  linux:'git clone https://github.com/veraldar/bifrost && cd bifrost/deploy && docker compose up -d',
+  mac:'git clone https://github.com/veraldar/bifrost && cd bifrost/deploy && docker compose up -d',
+  windows:'git clone https://github.com/veraldar/bifrost; cd bifrost\\deploy; docker compose up -d',
+  mobile:'open https://veraldar.org/start on the box that will run bifrost'
+};
+const door=$('#door'), dsay=$('#dsay'), dopts=$('#dopts'), dnext=$('#dnext'), dprog=$('#dprog'), dskip=$('#dskip');
+let doorOpen=false, DSTEP=-1;
+const STEP_N = 6;
+function detectVoiceList(){
+  if(!('speechSynthesis' in window)) return [];
+  const v = speechSynthesis.getVoices().filter(x=>/en/i.test(x.lang));
+  const seen = new Set(), out = [];
+  for(const x of (v.length?v:speechSynthesis.getVoices())){
+    if(seen.has(x.name)) continue; seen.add(x.name);
+    out.push({name:x.name});
+    if(out.length>=6) break;
+  }
+  return out;
+}
+function speak(txt){
+  if(!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(txt);
+  const v = speechSynthesis.getVoices().find(x=>x.name===DSTATE.voice);
+  if(v) u.voice = v;
+  u.rate = DSTATE.style==='terse' ? 1.12 : 0.98;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+const progEl = n => { dprog.innerHTML=''; for(let i=0;i<STEP_N;i++){ const b=document.createElement('i'); if(i<=n-1) b.className='on'; dprog.append(b);} };
+const STEPS = {
+  0(){ dprog.innerHTML=''; dsay.textContent='bifrost is a self-hosted remote: an app on your phone talks to a coding agent living on your own computer — your box. the agent is the open-source bifrost runner — it executes coding tasks you approve, in the folder you point it at: your repos, your rules. the box, the code and the data stay yours. the brain is your choice — cloud or local, switchable anytime. you will need: a computer with git + docker (linux, mac or windows) · a free Tailscale account — install Tailscale on this computer AND your phone, join the same tailnet · installing docker is the one admin step. five minutes if docker is already there. ready?'; dopts.textContent=''; dskip.textContent='skip — just show the install line'; dnext.disabled=false; dnext.textContent='ready'; },
+  1(){ progEl(1); dsay.textContent='first — what language do we speak? (copy stays english for now — the brain already understands more.)'; speak('first. what language do we speak?');
+       opts([{v:'english',l:'english'},{v:'nederlands',l:'nederlands',s:'meer languages land soon — het brein verstaat ze al'}], v=>{DSTATE.lang=v}, DSTATE.lang);
+       dnext.disabled=false; dnext.textContent='continue'; },
+  2(){ progEl(2); dsay.textContent='pick the voice bifrost will use. tap one — it plays out loud, right here.'; speak('pick the voice bifrost will use. tap one to hear it.');
+       const vs = detectVoiceList();
+       const list = vs.length ? vs.map(x=>({v:x.name, l:x.name})) : [{v:'(system default)', l:'system default', s:'this browser hides its voice list — the sample still plays on your phone'}];
+       opts(list, v=>{ DSTATE.voice=v;
+         const u=new SpeechSynthesisUtterance('i am bifrost. i live on your box.');
+         const ref=(detectVoiceList().find(x=>x.name===v)||{}).ref; if(ref) u.voice=ref;
+         speechSynthesis.cancel(); speechSynthesis.speak(u); }, DSTATE.voice);
+       dnext.disabled=false; dnext.textContent='that one — continue'; },
+  3(){ progEl(3); dsay.textContent='how should i talk?'; speak('how should i talk?');
+       opts([{v:'terse',l:'terse',s:'signal only. no filler.'},{v:'warm',l:'warm',s:'full sentences. a little human.'}], v=>{DSTATE.style=v; speak(DSTATE.style==='warm'?'warm it is. i will keep it human.':'terse. signal only.')}, DSTATE.style);
+       dnext.disabled=false; dnext.textContent='continue'; },
+  4(){ progEl(4); dsay.textContent='who does the thinking? pick your brain — the data facts differ.'; speak('who does the thinking? three brains. the data facts differ.');
+       opts([
+         {v:'plan', l:'coding plan', s:'a flat subscription on the z.ai platform — pricing on their site. you paste the key into <code>bifrost/deploy/.env</code> on the box — bifrost prints exactly where on first run. prompts and code travel to the plan cloud model. easiest start.'},
+         {v:'openrouter', l:'openrouter', s:'your own api key — pasted into <code>bifrost/deploy/.env</code> on the box, like the plan key. pay per token, route to hundreds of models.'},
+         {v:'local', l:'local model', s:'the model runs on your own gpu (24gb+ vram is comfortable) — its files and config live on the box. nothing leaves your network.'}
+       ], v=>{DSTATE.brain=v}, DSTATE.brain);
+       dnext.disabled=false; dnext.textContent='continue'; },
+  5(){ progEl(5); const c = CMDS[OS] || CMDS.linux;
+       dsay.textContent='your answers stay on this device. four asked here; the box will re-ask the two that matter there — voice and brain — answer the same and it comes up sounding like yours. the install line is identical for everyone (docker, any OS). the agent works in the folder you point bifrost at on the box — you choose it in the bifrost config on the box, and red ■ stops it at any moment.';
+       speak('done. the voice collected. the terminal installs.');
+       dopts.innerHTML=`<div class="cmd"><code>${c}</code></div>
+         <p style="font-size:10.5px;color:var(--oz-dim);margin:6px 0 0">what it does: clones the public bifrost code (<a href="https://github.com/veraldar/bifrost" style="color:inherit" target="_blank" rel="noopener">read it before you run it</a>, AGPL-3.0) · starts it with docker (runtime needs no root) · runs on linux, mac and windows · it listens on your tailnet address only — never the public internet. undo anytime: <code>docker compose down</code> + delete the folder.</p>
+         <img class="qr" src="qr-start.png" alt="QR — opens veraldar.org/start">
+         <p style="font-size:10.5px;color:var(--oz-dim);margin:4px 0 0">the command runs ON THE COMPUTER — the qr is for your phone: it opens veraldar.org/start so the line is easy to copy over. after docker boots, run <code>docker compose logs</code> inside bifrost/deploy on the box — bifrost prints its address there (the tailnet URL; the container uses the box's tailnet, nothing extra to configure). open that address on the phone: this same site, now talking to your box. everything runs over your tailnet — only devices you approved there can reach bifrost. <span style="color:var(--oz-active)">⚠ honest note: until per-device keys land in v0.8, that tailnet approval is the lock — keep the tailnet list short.</span> then hold to talk.</p>`;
+       const cp=document.createElement('button'); cp.className='opt'; cp.textContent='copy the command';
+       cp.onclick=()=>{ if(navigator.clipboard) navigator.clipboard.writeText(c); cp.textContent='copied ✓'; };
+       dopts.append(cp);
+       dnext.disabled=false; dnext.textContent='enter the tree ↘'; dskip.hidden=true; },
+};
+function opts(list, onpick, sel){
+  dopts.textContent='';
+  list.forEach(o=>{
+    const b=document.createElement('button'); b.className='opt'; b.type='button';
+    b.setAttribute('aria-pressed', sel===o.v ? 'true':'false');
+    b.innerHTML = `<span>${o.l}</span>` + (o.s?`<small>${o.s}</small>`:'');
+    b.onclick=()=>{ onpick(o.v); speak(o.speak||o.l); renderStep(DSTEP); };
+    dopts.append(b);
+  });
+}
+function renderStep(n){ (STEPS[n]||STEPS[0])(); }
+function next(){ DSTEP++; if(DSTEP>=STEP_N){ closeDoor(true); return; } renderStep(DSTEP); }
+function closeDoor(done){
+  doorOpen=false; door.hidden=true;
+  if(done){ try{localStorage.setItem('bifrost-onboarded','1');localStorage.setItem('bifrost-onboarding',JSON.stringify(DSTATE))}catch(_){}
+    cap.textContent='hold to talk';
+    t.classList.add('heard'); setTimeout(()=>t.classList.remove('heard'),2400);
+  }
+}
+dskip.addEventListener('click',()=>{ DSTEP=5; renderStep(5); });
+door.addEventListener('click',e=>{ if(e.target===door) closeDoor(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&doorOpen) closeDoor(false); });
+dnext.addEventListener('click', next);
+function openDoor(){ doorOpen=true; door.hidden=false; DSTEP=-1; next(); }
+
 /* first sight: the hero tree answers once, when it is actually on screen */
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.5){io.disconnect();setTimeout(()=>{if(!t.classList.contains('heard'))wake(t)},400)}}),{threshold:[.5,.6]});
