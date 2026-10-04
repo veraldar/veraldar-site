@@ -346,6 +346,11 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 #tchart .now{stroke:var(--dim);stroke-dasharray:1 2}
 #tchart .cur{stroke:var(--text);stroke-opacity:.35}
 #tchart .pt{stroke:var(--bg);stroke-width:1.5}
+#tchart .gh{fill:none;stroke-width:1.3;stroke-dasharray:9 3 2 3;stroke-linejoin:round;opacity:.8}
+#tchart .gh.rel{stroke:var(--info)}
+#tchart .gh.com{stroke:var(--text);opacity:.45}
+#tchart .ghl{font-size:9px}
+.tnote .k{display:inline-block;width:22px;height:0;border-top:1.3px dashed;vertical-align:middle;margin:0 4px 0 10px}
 .tnote{margin-top:8px;font-size:10px;letter-spacing:.08em;color:var(--dim)}
 .tread .legend{margin-top:10px}
 .tread .legend li.pv{opacity:.55}
@@ -481,7 +486,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
       </div>
       <div class="sgrid">
         <div><svg id="tchart" tabindex="0" role="slider" aria-label="Year"></svg>
-          <p class="tnote">dashed = provisional · thin data before ~2021 — honesty, not style</p></div>
+          <p class="tnote">dashed = provisional · thin data before ~2021 — honesty, not style<span id="tghk"></span></p></div>
         <div class="tread" id="tread" aria-live="polite"></div>
       </div>
       <p class="prov" id="tprov"></p>
@@ -855,7 +860,7 @@ function buildRoots(){
   $('#tapBody').innerHTML=`<h3>Taproot · the window</h3><div class="when">${esc(utc(data.updated))}</div>
     <div class="win">${esc(data.window||'')}</div>
     ${ar?`<blockquote>${notes.length?notes.map(x=>`“${esc(x.note)}”<cite>${esc(x.agent)}</cite>`).join(''):'No agent notes.'}<cite>agent roots · ${esc(ar.votes_7d??'?')} vote${ar.votes_7d===1?'':'s'} in 7 days · blended at α = ${esc(ar.alpha??'?')}</cite></blockquote>`:''}
-    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load, and <code>realms-history.json</code> for the rings — the only requests this page makes.${status==='offline'?' That request failed; you are reading the embedded snapshot.':''}</p>`;
+    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load, <code>realms-history.json</code> for the rings, <code>github-trends.json</code> for the dashed GitHub lines and <code>countries.json</code> for the atlas — the only requests this page makes.${status==='offline'?' That request failed; you are reading the embedded snapshot.':''}</p>`;
 }
 function layoutRoots(){
   if(!vw)return;
@@ -914,6 +919,7 @@ function renderRings(){
     const pv=i=>!!(Y[i].provisional||{})[k],runs=[];let cur=null;
     for(let i=0;i<n-1;i++){const d=pv(i)||pv(i+1);if(!cur||cur.d!==d){cur={d,pts:[i]};runs.push(cur)}cur.pts.push(i+1)}
     runs.forEach(r=>{o+=`<polyline class="ln${r.d?' pv':''}" stroke="${INK[k]}" points="${r.pts.map(i=>X(i).toFixed(1)+','+V(+Y[i].weights[k]||0).toFixed(1)).join(' ')}"/>`})});
+  o+=ghLines(Y,X,T,ih);
   o+=`<g id="tcur"></g>`;
   tchart.innerHTML=o;
   att(tchart,'aria-valuemin',String(Y[0].year));att(tchart,'aria-valuemax',String(Y[n-1].year));
@@ -927,9 +933,27 @@ function ringSel(i){
   att(tchart,'aria-valuenow',String(y.year));
   att(tchart,'aria-valuetext',`${y.year}: `+vals.map(([k,v])=>`${k} ${f1(v)}%${pv[k]?' provisional':''}`).join(', '));
   $('#tread').innerHTML=`<h3>Ring · ${last?'now':'Dec 31'}</h3><div class="meta"><span class="big">${esc(y.year)}${last?' · now':''}</span>as of ${esc(y.as_of||'—')} · ${esc(y.sources_used??'?')} sources · ${esc(y.indicators_used??'?')} indicators</div>
-    <ul class="legend">${vals.map(([k,v])=>`<li class="${pv[k]?'pv':''}" style="--c:${INK[k]}"${pv[k]?` title="provisional — mapped-weight coverage ${esc(cv[k]??'?')} &lt; 0.5"`:''}><span style="color:var(--c)">${esc(k)}${pv[k]?' ·p':''}</span><span class="lb"><i style="width:${(v/vm*100).toFixed(1)}%"></i></span><span class="v">${f1(v)}%</span></li>`).join('')}</ul>`;
+    <ul class="legend">${vals.map(([k,v])=>`<li class="${pv[k]?'pv':''}" style="--c:${INK[k]}"${pv[k]?` title="provisional — mapped-weight coverage ${esc(cv[k]??'?')} &lt; 0.5"`:''}><span style="color:var(--c)">${esc(k)}${pv[k]?' ·p':''}</span><span class="lb"><i style="width:${(v/vm*100).toFixed(1)}%"></i></span><span class="v">${f1(v)}%</span></li>`).join('')}</ul>${ghRead(y.year)}`;
   const ys=String((y.provenance&&y.provenance.sha256)||''),hs=String((data.history&&data.history.sha256)||(HIST.provenance&&HIST.provenance.sha256)||'');
   $('#tprov').innerHTML=`every point traces · <b>${esc(y.year)}</b> → <code>realms-history.json</code> years[${esc(y.year)}] sha256 <b title="${esc(ys)}">${esc(ys.slice(0,16)||'—')}…</b>${hs?` · file sha256 <span title="${esc(hs)}">${esc(hs.slice(0,12))}…</span>`:''} · now → <code>realms.provenance.json</code> · raw series <a href="/data/">veraldar.org/data/</a> · method ${esc(HIST.method_version||'—')}<br>${esc(refreshLine())}`;
+}
+/* GitHub context (github-trends.json): AI-ecosystem evolution speed as dashed lines on their own scale (max = top) */
+let GHT=null;
+function ghLines(Y,X,T,ih){
+  const k=$('#tghk');if(!GHT){if(k)k.innerHTML='';return''}
+  const y0=Y[0].year,yi=yr=>yr-y0,xa=f=>{const a=Math.floor(f),b=Math.min(a+1,Y.length-1);return X(Math.max(0,a))+(X(b)-X(Math.max(0,a)))*(f-a)};
+  const line=(pts,cls,lab,dy)=>{if(pts.length<2)return'';const m=Math.max(...pts.map(p=>p[1]),1),q=pts.map(([f,v])=>[xa(f),T+ih-v/m*ih]),e=q[q.length-1];
+    return`<polyline class="gh ${cls}" points="${q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/><text class="ghl" x="${(e[0]-8).toFixed(1)}" y="${Math.max(T+8,e[1]+dy).toFixed(1)}" text-anchor="end">${esc(lab)}</text>`};
+  const rel=(GHT.releases_by_year||[]).filter(r=>yi(r.year)>=0&&yi(r.year)<Y.length).map(r=>[yi(r.year),+r.releases||0]);
+  const com=(GHT.commits_by_month||[]).map(c=>{const[a,b]=String(c.month).split('-').map(Number);return[yi(a-1)+b/12,+c.commits||0]}).filter(p=>p[0]>=0&&p[0]<=Y.length-1);
+  if(k)k.innerHTML=`<br><i class="k" style="color:var(--info)"></i>GitHub releases / yr<i class="k" style="color:var(--text);opacity:.45"></i>commits / mo — AI repos, own scale (max = top), not a realm`;
+  return line(rel,'rel',rel.length?`releases ${rel[rel.length-1][1]}/yr`:'',14)+line(com,'com',com.length?`commits ${(com[com.length-1][1]/1000).toFixed(1)}k/mo`:'',26);
+}
+function ghRead(yr){
+  if(!GHT)return'';const r=(GHT.releases_by_year||[]).find(x=>x.year===yr),r0=(GHT.releases_by_year||[]).find(x=>x.releases>0);
+  const cs=(GHT.commits_by_month||[]).filter(c=>String(c.month).startsWith(yr+'-')),cm=cs.reduce((a,c)=>a+(+c.commits||0),0);
+  if(!r&&!cs.length)return'';
+  return`<p class="prov">GitHub · ${esc(yr)}: ${r?`<b>${esc(r.releases)}</b> releases from ${esc(r.repos_releasing)} repos${r.median_gap_days!==''?` · median ${esc(r.median_gap_days)} d between releases`:''}${r0&&r0.year!==yr&&r0.releases?` · ×${(r.releases/r0.releases).toFixed(1)} vs ${esc(r0.year)}`:''}`:'releases: year not complete'}${cs.length?` · commits <b>${(cm/1000).toFixed(1)}k</b> over ${cs.length} mo`:''} · <code>github-trends.json</code> sha256 → <code>github-trends.provenance.json</code></p>`;
 }
 tchart.addEventListener('pointerdown',e=>ringPick(e));
 tchart.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')ringPick(e)});
@@ -971,7 +995,7 @@ const atlas=$('#atlas'),amap=$('#amap'),achips=$('#achips');let ATC=null,ATP=nul
 function renderAtlas(){
   if(!ATC||!ATP){atlas.hidden=true;return}
   atlas.hidden=false;
-  if(!aSel||!CTY.realms[aSel])aSel=order[0]||'utopia';
+  if(!aSel||!ATC.realms[aSel])aSel=order[0]||'utopia';
   achips.innerHTML=order.map(k=>`<button class="chip" type="button" data-r="${esc(k)}" aria-pressed="false" style="--c:${INK[k]||'var(--dim)'}">${esc(k)}</button>`).join('');
   drawAtlas();
 }
@@ -988,17 +1012,17 @@ function drawAtlas(){
   atlasSel(aCty);
 }
 function atlasSel(iso){
-  aCty=iso||null;const cs=(CTY.realms||{})[aSel]||{},c=aCty?cs.countries[aCty]:null;
+  aCty=iso||null;const cs=(ATC.realms||{})[aSel]||{},c=aCty?cs.countries[aCty]:null;
   amap.querySelectorAll('.cn').forEach(p=>p.classList.toggle('hot',p.dataset.i===aCty));
   achips.querySelectorAll('.chip').forEach(c=>att(c,'aria-pressed',String(c.dataset.r===aSel)));
   const gsha=String((ATC.provenance&&ATC.provenance.mapping_geo_sha256)||'');
   if(!c){
     const csAll=cs.countries||{},scored=Object.keys(csAll).filter(k=>csAll[k].score!=null);
     const small=scored.filter(k=>!ATP.paths[k]).slice(0,10).map(k=>ATC.names&&ATC.names[k]||k);
-    $('#acap').innerHTML=`<p class="def" style="color:var(--dim)">${esc(CTY.as_of)} · pick a realm, then a country — score = weighted percentile of open country data, this country against all reporting</p><p class="prov">${scored.length} countries scored${small.length?` · with data but too small for the map: ${esc(small.join(', '))}`:''} · dashed outline = provisional (coverage &lt; 0.5)</p>`;
+    $('#acap').innerHTML=`<p class="def" style="color:var(--dim)">${esc(ATC.as_of)} · pick a realm, then a country — score = weighted percentile of open country data, this country against all reporting</p><p class="prov">${scored.length} countries scored${small.length?` · with data but too small for the map: ${esc(small.join(', '))}`:''} · dashed outline = provisional (coverage &lt; 0.5)</p>`;
     return}
   const nm=(ATC.names||{})[aCty]||aCty;
-  $('#acap').innerHTML=`<p class="def"><b>${esc(nm)}</b> <span style="color:var(--dim)">· ${esc(aCty)} · ${esc(aSel)}</span> — <b>${f1(c.score)}</b> / 100 · coverage ${Math.round(c.coverage*100)}% · ${c.n_indicators} indicators${c.provisional?' · <b>provisional — coverage &lt; 0.5</b>':''}</p><p class="prov">traces: <code>countries.json</code> → mapping_geo sha256 <span title="${esc(gsha)}">${esc(gsha.slice(0,12))}…</span> → <code>series/</code> → raw snapshot → source · <a href="/data/">veraldar.org/data/</a> · method ${esc(CTY.method_version)} · ${esc(refreshLine())}</p>`;
+  $('#acap').innerHTML=`<p class="def"><b>${esc(nm)}</b> <span style="color:var(--dim)">· ${esc(aCty)} · ${esc(aSel)}</span> — <b>${f1(c.score)}</b> / 100 · coverage ${Math.round(c.coverage*100)}% · ${c.n_indicators} indicators${c.provisional?' · <b>provisional — coverage &lt; 0.5</b>':''}</p><p class="prov">traces: <code>countries.json</code> → mapping_geo sha256 <span title="${esc(gsha)}">${esc(gsha.slice(0,12))}…</span> → <code>series/</code> → raw snapshot → source · <a href="/data/">veraldar.org/data/</a> · method ${esc(ATC.method_version)} · ${esc(refreshLine())}</p>`;
 }
 amap.addEventListener('click',e=>{const p=e.target.closest('.cn');if(p)atlasSel(p.dataset.i===aCty?null:p.dataset.i)});
 achips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){aSel=b.dataset.r;aCty=null;drawAtlas()}});
@@ -1034,6 +1058,17 @@ setData(SNAP,'sync');
     j.years.sort((a,b)=>a.year-b.year);HIST=j;
   }catch(err){HIST=null}
   renderRings();
+})();
+(async()=>{
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+    const res=await fetch('github-trends.json',{cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const j=await res.json();
+    if(!j||j.schema!=='worldtree.github/1'||!Array.isArray(j.releases_by_year)||!Array.isArray(j.commits_by_month))throw new Error('unexpected shape');
+    GHT=j;
+  }catch(err){GHT=null}
+  if(HIST)renderRings();
 })();
 (async()=>{
   try{

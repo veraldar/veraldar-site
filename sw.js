@@ -1,4 +1,4 @@
-const CACHE = 'veraldar-v3';
+const CACHE = 'veraldar-v4';
 const CORE = ['/', '/world-tree.html', '/icon.svg', '/tokens.css', '/theme.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
@@ -9,7 +9,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (/realms\.json|feed\.xml|history\.json/.test(url.pathname)) {
+  if (/realms\.json|feed\.xml|history\.json|trends\.json/.test(url.pathname)) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;
   }
