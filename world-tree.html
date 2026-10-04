@@ -350,6 +350,13 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .tread .legend{margin-top:10px}
 .tread .legend li.pv{opacity:.55}
 .sect .prov{max-width:96ch;overflow-wrap:anywhere}
+/* atlas (country choropleth): same grammar, country granularity */
+#amap{display:block;width:100%;height:auto;overflow:visible;cursor:pointer}
+#amap .cn{fill:var(--dim);fill-opacity:.06;stroke:var(--bg);stroke-width:.6}
+#amap .cn.nd{fill:transparent;stroke:var(--border)}
+#amap .cn.hot{stroke:var(--text);stroke-width:1.1}
+#amap .cn.pv{stroke-dasharray:2.5 1.8;stroke:var(--dim)}
+#amap .cn:focus-visible{outline:none;stroke:var(--text);stroke-width:1.1}
 .sect .prov a{color:var(--info)}
 #gmap .rg{fill:color-mix(in srgb,var(--text) 4%,transparent);stroke:var(--dim);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1 2;opacity:.45;transition:opacity .6s,fill .6s,stroke .6s}
 #gmap .rg.lit{opacity:1;stroke:var(--info);stroke-dasharray:none;fill:color-mix(in srgb,var(--info) 10%,transparent)}
@@ -493,6 +500,20 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
         <div><h3 id="gsrcH">Sources</h3><div class="chips" id="chips" role="group" aria-label="Sources"></div><div class="gcap" id="gcap" aria-live="polite"></div></div>
       </div>
       <p class="prov" id="gprov"></p>
+    </div>
+  </section>
+  <section id="atlas" class="sect" aria-label="The atlas: every country, scored by the seven futures" hidden>
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>12 · atlas</span></div>
+        <h2>The atlas</h2>
+        <p>The seven futures, scored per country — weighted percentiles of open country data, each country against all reporting countries. Pick a realm; countries light by their score. Thin data is dashed, never hidden. Outlines: Natural Earth (public domain).</p>
+      </div>
+      <div class="sgrid">
+        <svg id="amap" viewBox="0 0 720 360" role="group" aria-label="World map, countries scored by the selected realm"></svg>
+        <div><h3 id="arealH">Realms</h3><div class="chips" id="achips" role="group" aria-label="Realms"></div><div class="gcap" id="acap" aria-live="polite"></div></div>
+      </div>
+      <p class="prov" id="aprov"></p>
     </div>
   </section>
 </main>
@@ -945,13 +966,52 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)soilSe
 chips.addEventListener('focusin',e=>{const b=e.target.closest('.chip');if(b)soilSel(b.dataset.s)});
 chips.addEventListener('keydown',e=>{if(e.key==='Escape')soilSel(null)});
 
+/* ================= atlas (country scores): countries.json + data/countries-paths.json; missing → hidden ================= */
+const atlas=$('#atlas'),amap=$('#amap'),achips=$('#achips');let ATC=null,ATP=null,aSel=null,aCty=null;
+function renderAtlas(){
+  if(!ATC||!ATP){atlas.hidden=true;return}
+  atlas.hidden=false;
+  if(!aSel||!CTY.realms[aSel])aSel=order[0]||'utopia';
+  achips.innerHTML=order.map(k=>`<button class="chip" type="button" data-r="${esc(k)}" aria-pressed="false" style="--c:${INK[k]||'var(--dim)'}">${esc(k)}</button>`).join('');
+  drawAtlas();
+}
+function drawAtlas(){
+  const R=(ATC.realms||{})[aSel]||{},cs=R.countries||{};
+  amap.innerHTML=Object.entries(ATP.paths).map(([iso,d])=>{
+    const c=cs[iso];
+    if(!c||c.score==null)return`<path class="cn nd" data-i="${esc(iso)}" d="${d}"/>`;
+    return`<path class="cn${c.provisional?' pv':''}" data-i="${esc(iso)}" d="${d}"/>`;
+  }).join('');
+  amap.querySelectorAll('.cn').forEach(p=>{const c=cs[p.dataset.i];if(c&&c.score!=null){p.style.fill=INK[aSel]||'';p.style.fillOpacity=(0.12+0.78*c.score/100).toFixed(2)}});
+  achips.querySelectorAll('.chip').forEach(c=>att(c,'aria-pressed',String(c.dataset.r===aSel)));
+  if(aCty&&!cs[aCty])aCty=null;
+  atlasSel(aCty);
+}
+function atlasSel(iso){
+  aCty=iso||null;const cs=(CTY.realms||{})[aSel]||{},c=aCty?cs.countries[aCty]:null;
+  amap.querySelectorAll('.cn').forEach(p=>p.classList.toggle('hot',p.dataset.i===aCty));
+  achips.querySelectorAll('.chip').forEach(c=>att(c,'aria-pressed',String(c.dataset.r===aSel)));
+  const gsha=String((ATC.provenance&&ATC.provenance.mapping_geo_sha256)||'');
+  if(!c){
+    const csAll=cs.countries||{},scored=Object.keys(csAll).filter(k=>csAll[k].score!=null);
+    const small=scored.filter(k=>!ATP.paths[k]).slice(0,10).map(k=>ATC.names&&ATC.names[k]||k);
+    $('#acap').innerHTML=`<p class="def" style="color:var(--dim)">${esc(CTY.as_of)} · pick a realm, then a country — score = weighted percentile of open country data, this country against all reporting</p><p class="prov">${scored.length} countries scored${small.length?` · with data but too small for the map: ${esc(small.join(', '))}`:''} · dashed outline = provisional (coverage &lt; 0.5)</p>`;
+    return}
+  const nm=(ATC.names||{})[aCty]||aCty;
+  $('#acap').innerHTML=`<p class="def"><b>${esc(nm)}</b> <span style="color:var(--dim)">· ${esc(aCty)} · ${esc(aSel)}</span> — <b>${f1(c.score)}</b> / 100 · coverage ${Math.round(c.coverage*100)}% · ${c.n_indicators} indicators${c.provisional?' · <b>provisional — coverage &lt; 0.5</b>':''}</p><p class="prov">traces: <code>countries.json</code> → mapping_geo sha256 <span title="${esc(gsha)}">${esc(gsha.slice(0,12))}…</span> → <code>series/</code> → raw snapshot → source · <a href="/data/">veraldar.org/data/</a> · method ${esc(CTY.method_version)} · ${esc(refreshLine())}</p>`;
+}
+amap.addEventListener('click',e=>{const p=e.target.closest('.cn');if(p)atlasSel(p.dataset.i===aCty?null:p.dataset.i)});
+achips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){aSel=b.dataset.r;aCty=null;drawAtlas()}});
+achips.addEventListener('focusin',e=>{const b=e.target.closest('.chip');if(b){aSel=b.dataset.r;aCty=null;drawAtlas()}});
+achips.addEventListener('keydown',e=>{if(e.key==='Escape'){aCty=null;drawAtlas()}});
+
 /* ================= data load ================= */
 function setData(d,st){
   data=d;status=st;WT={};KEYS.forEach(k=>{const v=Number(d.weights&&d.weights[k]);WT[k]=isFinite(v)?v:0});
   order=KEYS.slice().sort((a,b)=>WT[b]-WT[a]);
   WMAX=Math.max(...order.map(k=>WT[k]),.0001);WSUM=order.reduce((a,k)=>a+WT[k],0)||1;
   inks();buildTree();buildHUD();buildRoots();updateBadge();if(vw)layoutRoots();
-  renderRings();renderSoil();
+  renderRings();renderSoil();renderAtlas();
 }
 setData(SNAP,'sync');
 (async()=>{
@@ -974,6 +1034,21 @@ setData(SNAP,'sync');
     j.years.sort((a,b)=>a.year-b.year);HIST=j;
   }catch(err){HIST=null}
   renderRings();
+})();
+(async()=>{
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+    const [rc,pc]=await Promise.all([
+      fetch('countries.json',{cache:'no-store',signal:ctl.signal}),
+      fetch('data/countries-paths.json',{cache:'no-store',signal:ctl.signal})]);
+    clearTimeout(to);
+    if(!rc.ok||!pc.ok)throw new Error('HTTP '+rc.status+'/'+pc.status);
+    const cj=await rc.json(),pj=await pc.json();
+    if(!cj||cj.schema!=='worldtree.countries/1'||!cj.realms||!cj.names)throw new Error('unexpected shape');
+    if(!pj||pj.schema!=='worldtree.map/1'||!pj.paths)throw new Error('unexpected map shape');
+    ATC=cj;ATP=pj;
+  }catch(err){ATC=null;ATP=null}
+  renderAtlas();
 })();
 setInterval(()=>{if(status!=='sync'){const was=badge.className;updateBadge();if(badge.className!==was){buildHUD();buildRoots();layoutRoots();curRail=-9;curMode=null}}},60000);
 
