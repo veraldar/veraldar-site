@@ -328,6 +328,39 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .tap.lit .dot{background:var(--text)}
 .colophon{margin-top:2.2em;font-size:10.5px;line-height:1.8;color:var(--dim)}
 
+/* ───────── rings (trend) + soil (geography): the roots' grammar, continued ───────── */
+.sect{position:relative;background:color-mix(in srgb,var(--bg) 85%,#000)}
+.sect[hidden]{display:none}
+.swrap{max-width:1240px;margin:0 auto;padding:40px 14px 80px}
+.sect .rhead{min-height:0}
+.sect .rhead p{color:var(--dim)}
+.sgrid{display:grid;gap:22px}
+.sect h3{font-size:10.5px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+#tchart,#gmap{display:block;width:100%;overflow:visible}
+#tchart{touch-action:pan-y;cursor:crosshair}
+#tchart:focus-visible,.chip:focus-visible{outline:1px solid var(--text);outline-offset:4px}
+#tchart .gl{stroke:var(--border);stroke-width:1;stroke-dasharray:1 3}
+#tchart text{fill:var(--dim);font:10px var(--mono);letter-spacing:.06em}
+#tchart .ln{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#tchart .ln.pv{stroke-dasharray:3 4;opacity:.55}
+#tchart .now{stroke:var(--dim);stroke-dasharray:1 2}
+#tchart .cur{stroke:var(--text);stroke-opacity:.35}
+#tchart .pt{stroke:var(--bg);stroke-width:1.5}
+.tnote{margin-top:8px;font-size:10px;letter-spacing:.08em;color:var(--dim)}
+.tread .legend{margin-top:10px}
+.tread .legend li.pv{opacity:.55}
+.sect .prov{max-width:96ch;overflow-wrap:anywhere}
+.sect .prov a{color:var(--info)}
+#gmap .rg{fill:color-mix(in srgb,var(--text) 4%,transparent);stroke:var(--dim);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1 2;opacity:.45;transition:opacity .6s,fill .6s,stroke .6s}
+#gmap .rg.lit{opacity:1;stroke:var(--info);stroke-dasharray:none;fill:color-mix(in srgb,var(--info) 10%,transparent)}
+#gmap .rg.hot{fill:color-mix(in srgb,var(--info) 30%,transparent);stroke-width:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;padding:6px 10px;border:1px solid var(--border);font-size:12px;background:color-mix(in srgb,var(--surface) 60%,transparent);transition:border-color .3s,color .3s}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--info);background:var(--surface-hover)}
+.chip[aria-pressed=true]{color:var(--info)}
+.gcap{min-height:6.4em;margin-top:14px}
+.gcap .def{font-size:13px}
+
 @media (max-width:819px){
   #pf .legend{grid-template-columns:1fr 1fr;gap:4px 14px}
   #pf .legend li{grid-template-columns:1fr auto;font-size:11px}
@@ -362,6 +395,8 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   .tap .dot{margin:0 auto 22px}
   .tap>div{padding:0}
   .tap blockquote{margin-left:auto;margin-right:auto}
+  .swrap{padding:60px clamp(16px,3vw,32px) 100px}
+  .sgrid{grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -429,6 +464,37 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
     </div>
     <div class="tap" id="tap"><span class="dot"></span><div id="tapBody"></div></div>
   </section>
+
+  <section id="rings" class="sect" aria-label="The rings: the seven futures, year by year" hidden>
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>10 · trend</span></div>
+        <h2>The rings</h2>
+        <p>One ring a year. The tree above is now; these lines are the direction it grew from — the same method, run on observations dated up to each Dec 31.</p>
+      </div>
+      <div class="sgrid">
+        <div><svg id="tchart" tabindex="0" role="slider" aria-label="Year"></svg>
+          <p class="tnote">dashed = provisional · thin data before ~2021 — honesty, not style</p></div>
+        <div class="tread" id="tread" aria-live="polite"></div>
+      </div>
+      <p class="prov" id="tprov"></p>
+    </div>
+  </section>
+
+  <section id="soil" class="sect" aria-label="The soil: where each source's data comes from" hidden>
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>11 · geography</span></div>
+        <h2>The soil</h2>
+        <p>Where the data comes from. Pick a source; the regions it measures light up. Most are world aggregates — said plainly, not drawn bigger.</p>
+      </div>
+      <div class="sgrid">
+        <svg id="gmap" viewBox="8 4 352 146" aria-hidden="true"></svg>
+        <div><h3 id="gsrcH">Sources</h3><div class="chips" id="chips" role="group" aria-label="Sources"></div><div class="gcap" id="gcap" aria-live="polite"></div></div>
+      </div>
+      <p class="prov" id="gprov"></p>
+    </div>
+  </section>
 </main>
 <noscript><p style="padding:6rem 1.5rem;font-family:monospace">This tree is grown with JavaScript. Enable it to watch the seven futures take it in turn.</p></noscript>
 
@@ -450,6 +516,8 @@ const REALMS={
 };
 /* ================= embedded snapshot (verbatim realms.json at build time) ================= */
 const SNAP={"updated":"2026-10-02T12:01:54Z","window":"live signals · 3703 items · news+forums+papers+attention","colors":{"utopia":"#4ade80","divergence":"#38bdf8","drift":"#a78bfa","control":"#fbbf24","terminus":"#f87171","stagnation":"#94a3b8","transcendence":"#f0abfc"},"dimensions":{"tech":22.4,"geopolitics":40.5,"economy":20.8,"environment":16.2},"definitions":{"utopia":"AI broadly solves material problems — health, abundance, education","divergence":"intelligence escapes the few — open weights, local models, many small actors","drift":"attention eats everything — virality, slop, synthetic media, no direction","control":"humans keep the leash — regulation, audits, lawsuits, treaties","terminus":"the leash breaks badly — job losses, weapons, scams, existential risk","stagnation":"the revolution stalls — winters, plateaus, overpromising, disillusion","transcendence":"the horizon dissolves — superintelligence, minds beyond minds"},"top":{"utopia":["IRENA NewGen 2026 Proves Yet Again Youth’s Potential to Bring Impactful Change - International Renewable Energy Agency (IRENA)","DaltonTx, the decision engine for drug discovery, launches advanced AI-powered antibody discovery platform - The Manila Times"],"divergence":["A timeline of developments in AI safety since the attack on Hugging Face - AP News","SoK: Decentralized Agent Economic Infrastructure"],"drift":["Chinese hackers impersonated ex-US official to steal emails from AI experts - Reuters","Shark! Busan’s latest viral sensation raises a climate question - Asia News Network"],"control":["Why Dario Amodei needs AI regulation for Anthropic to stay on top - Washington Examiner","The Social Skinny: Snapchat and the Cornell University case; Trump’s AI regulation pledge: Safety in tech culture takes center stage - Campaign US"],"terminus":["Eco Watch | Super El Nino: Killer heat ahead - India Today","Historical Fossil Fuel Emissions Could Influence Global Warming Until 2500 - AZoCleantech"],"stagnation":["Euro Zone Inflation Rises Sharply, ECB Faces Rate Hike Pressure - Global Banking & Finance Review","States Can Facilitate an AI Slowdown Without the Federal Government - promarket.org"],"transcendence":["Physics grad student starting to see the singularity","The reverse singularity technique"]},"sources":{"web":804,"BBC":163,"arxiv":155,"AP":101,"Times of India":101,"Reuters":100,"Guardian":100,"NYT":100,"Bloomberg":100,"FT":100,"Fox":100,"press:NG":100,"press:KE":100,"press:IN":100,"press:ID":100,"reddit":100,"WSJ":99,"press:BR":99},"feeds":[{"name":"Wikipedia attention spikes","state":"Artificial_intelligence"},{"name":"markets:defense","state":"down -16%"},{"name":"markets:crypto","state":"up +13%"},{"name":"NOAA ONI (El Niño)","state":"+1.8 — strong event"},{"name":"PubMed AI×molecules (30d)","state":"625 papers"},{"name":"arXiv research momentum (30d)","state":"cs.AI +113%, cs.RO +184%, q-bio.QM +89%, cond-mat.mtrl-sci +105%"},{"name":"war news volume","state":"104 items"},{"name":"Google News — 23 outlets, left/center/right tiers","state":"bias-damped"},{"name":"Regional editions: BR NG KE IN JP ID","state":"global south + asia"},{"name":"GDELT global news monitor","state":"news"},{"name":"Hacker News (Algolia)","state":"forums"},{"name":"Reddit — 13 communities","state":"forums"},{"name":"arXiv cs.AI + cs.RO","state":"papers"},{"name":"Wikipedia pageviews — attention","state":"attention"},{"name":"NOAA ONI — El Niño index","state":"hard data"},{"name":"NOAA Mauna Loa CO₂ growth","state":"hard data"},{"name":"Yahoo Finance — AI stocks, defense, oil, crypto, FX, indices","state":"hard data"},{"name":"PubMed — AI × molecules/drugs/proteins (30d)","state":"hard data"}],"weights":{"utopia":9.0,"divergence":8.4,"drift":27.8,"control":15.0,"terminus":31.5,"stagnation":0.5,"transcendence":7.9},"world_weights":{"utopia":9.0,"divergence":8.2,"drift":27.9,"control":15.0,"terminus":31.6,"stagnation":0.5,"transcendence":7.9},"agent_roots":{"weights":{"utopia":0.0,"divergence":100.0,"drift":0.0,"control":0.0,"terminus":0.0,"stagnation":0.0,"transcendence":0.0},"votes_7d":1,"alpha":0.002,"notes":[{"agent":"omarchy-root","note":"open weights keep outrunning the headlines"}]}};
+// additive realms.json blocks (refresh, geography) at M5 build time — the offline fallback for the cadence line and the soil
+Object.assign(SNAP,{"refresh":{"cadence":"nightly","local_time":"14:30 Europe/Berlin","utc_time":"12:30 UTC","utc_note":"12:30 UTC while Central European Summer Time applies; 13:30 UTC in winter (CET) — the timer fires at 14:30 local","pipeline":"worldtree-data method 0.3.0","sources":[{"id":"owid"},{"id":"worldbank"},{"id":"epoch"},{"id":"wikimedia"},{"id":"arxiv"},{"id":"pubmed"},{"id":"fedreg"},{"id":"noaa_gml"}]},"geography":{"regions":{"NA":"North America","LATAM":"Latin America & Caribbean","EUR":"Europe","AF":"Sub-Saharan Africa","MENA":"Middle East & North Africa","ASIA":"Asia","OC":"Oceania","GLOBAL":"world aggregate / not regionally split"},"owid":{"regions":["GLOBAL"],"detail":"World aggregates only (entity World / All geographies) — OWID compiles UN WPP, World Bank PIP, V-Dem, UCDP, Stanford AI Index; no regional series used","license":"CC BY 4.0","source_doc":"https://ourworldindata.org/faqs#how-is-the-data-for-world-calculated"},"worldbank":{"regions":["GLOBAL"],"detail":"WLD aggregate over the 217 economies in World Development Indicators","license":"CC BY 4.0","source_doc":"https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"},"epoch":{"regions":["NA","ASIA","EUR","GLOBAL"],"detail":"notable AI models attributed to the developer organisation's country (mostly US, CN, UK, EU, CA, KR, JP) — global industry, concentrated in a few countries","license":"CC BY 4.0","source_doc":"https://epoch.ai/data/notable-ai-models"},"wikimedia":{"regions":["GLOBAL"],"detail":"English-Wikipedia page views from readers worldwide — English-language skew disclosed (bias B1)","license":"CC0 1.0","source_doc":"https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews"},"arxiv":{"regions":["GLOBAL"],"detail":"cs.AI preprints submitted worldwide (US, CN, EU authors largest); counts not split by country","license":"CC0 1.0 (metadata)","source_doc":"https://info.arxiv.org/help/api/"},"pubmed":{"regions":["GLOBAL"],"detail":"biomedical literature indexed by the US National Library of Medicine from journals worldwide","license":"public domain (NLM; US gov)","source_doc":"https://www.nlm.nih.gov/bsd/difference.html"},"fedreg":{"regions":["NA"],"detail":"US federal rulemaking and notices only — no other government is covered","license":"public domain (US gov work)","source_doc":"https://www.federalregister.gov/reader-aids/using-federalregister-gov/understanding-the-federal-register"},"noaa_gml":{"regions":["GLOBAL"],"detail":"one station: Mauna Loa Observatory (US-HI), the long-running reference for well-mixed global background CO₂ (bias B13)","license":"public domain (US gov)","source_doc":"https://gml.noaa.gov/ccgg/trends/data.html"}}});
 /* ================= the real yggdrasil circuit (from base-p9) ================= */
 const YGG=["M 195.0 0.0 L 296.0 102.0 L 296.0 178.0 L 358.0 242.0 L 488.0 243.0 L 528.0 284.0 L 527.0 305.0 L 355.0 305.0 L 373.0 325.0 L 545.0 325.0 L 650.0 431.0 L 650.0 489.0 L 508.0 344.0 L 345.0 344.0 L 228.0 222.0 L 199.0 222.0 L 335.0 364.0 L 498.0 364.0 L 568.0 435.0 L 512.0 436.0 L 429.0 520.0 L 323.0 520.0 L 243.0 600.0 L 272.0 600.0 L 332.0 540.0 L 438.0 540.0 L 521.0 456.0 L 588.0 456.0 L 651.0 520.0 L 651.0 641.0 L 525.0 767.0 L 555.0 767.0 L 650.0 672.0 L 651.0 703.0 L 587.0 767.0 L 617.0 767.0 L 672.0 712.0 L 671.0 423.0 L 549.0 299.0 L 548.0 275.0 L 497.0 223.0 L 369.0 223.0 L 335.0 188.0 L 544.0 187.0 L 594.0 237.0 L 594.0 308.0 L 671.0 386.0 L 671.0 313.0 L 714.0 270.0 L 714.0 154.0 L 777.0 92.0 L 777.0 0.0 L 756.0 0.0 L 756.0 83.0 L 693.0 146.0 L 694.0 260.0 L 671.0 283.0 L 670.0 96.0 L 714.0 52.0 L 714.0 0.0 L 693.0 0.0 L 693.0 44.0 L 671.0 65.0 L 670.0 20.0 L 650.0 0.0 L 621.0 0.0 L 650.0 30.0 L 649.0 176.0 L 556.0 81.0 L 556.0 0.0 L 535.0 0.0 L 534.0 70.0 L 462.0 0.0 L 432.0 0.0 L 472.0 41.0 L 409.0 41.0 L 368.0 0.0 L 338.0 0.0 L 400.0 62.0 L 495.0 62.0 L 516.0 82.0 L 419.0 83.0 L 438.0 103.0 L 548.0 104.0 L 567.0 123.0 L 461.0 124.0 L 481.0 145.0 L 589.0 145.0 L 650.0 207.0 L 649.0 335.0 L 615.0 299.0 L 615.0 229.0 L 554.0 167.0 L 422.0 167.0 L 354.0 99.0 L 353.0 64.0 L 289.0 0.0 L 259.0 0.0 L 333.0 74.0 L 333.0 108.0 L 391.0 165.0 L 390.0 167.0 L 318.0 167.0 L 317.0 93.0 L 225.0 0.0 Z","M 1407.0 58.0 L 1284.0 183.0 L 1213.0 183.0 L 1066.0 344.0 L 900.0 344.0 L 737.0 510.0 L 737.0 711.0 L 792.0 767.0 L 821.0 767.0 L 758.0 703.0 L 759.0 673.0 L 852.0 767.0 L 882.0 767.0 L 758.0 642.0 L 758.0 518.0 L 819.0 456.0 L 887.0 457.0 L 969.0 540.0 L 1076.0 540.0 L 1136.0 600.0 L 1164.0 600.0 L 1106.0 542.0 L 1107.0 540.0 L 1139.0 540.0 L 1181.0 582.0 L 1407.0 582.0 L 1407.0 562.0 L 1191.0 562.0 L 1148.0 520.0 L 978.0 520.0 L 895.0 436.0 L 840.0 435.0 L 909.0 364.0 L 1047.0 365.0 L 1009.0 407.0 L 905.0 407.0 L 886.0 427.0 L 1075.0 427.0 L 1209.0 281.0 L 1321.0 281.0 L 1341.0 261.0 L 1199.0 261.0 L 1065.0 407.0 L 1039.0 407.0 L 1044.0 399.0 L 1187.0 242.0 L 1407.0 242.0 L 1407.0 222.0 L 1206.0 221.0 L 1223.0 203.0 L 1294.0 203.0 L 1407.0 88.0 Z","M 1211.0 0.0 L 1181.0 0.0 L 1065.0 117.0 L 1065.0 196.0 L 1033.0 229.0 L 905.0 229.0 L 860.0 275.0 L 860.0 329.0 L 825.0 366.0 L 816.0 366.0 L 816.0 236.0 L 865.0 187.0 L 963.0 187.0 L 1025.0 124.0 L 1026.0 159.0 L 975.0 210.0 L 1003.0 211.0 L 1047.0 166.0 L 1047.0 102.0 L 1148.0 0.0 L 1118.0 0.0 L 953.0 167.0 L 855.0 167.0 L 794.0 229.0 L 794.0 359.0 L 737.0 417.0 L 737.0 473.0 L 814.0 386.0 L 834.0 386.0 L 894.0 325.0 L 1034.0 325.0 L 1053.0 305.0 L 882.0 306.0 L 881.0 284.0 L 915.0 249.0 L 1042.0 249.0 L 1085.0 205.0 L 1086.0 125.0 Z","M 1069.0 0.0 L 1040.0 0.0 L 999.0 41.0 L 936.0 41.0 L 975.0 0.0 L 946.0 0.0 L 874.0 70.0 L 873.0 0.0 L 852.0 0.0 L 853.0 80.0 L 737.0 198.0 L 737.0 320.0 L 693.0 364.0 L 694.0 767.0 L 714.0 767.0 L 714.0 373.0 L 758.0 329.0 L 758.0 207.0 L 819.0 145.0 L 878.0 145.0 L 918.0 104.0 L 968.0 104.0 L 990.0 83.0 L 910.0 83.0 L 869.0 124.0 L 840.0 123.0 L 875.0 88.0 L 886.0 88.0 L 912.0 62.0 L 1007.0 62.0 Z","M 0.0 582.0 L 226.0 582.0 L 306.0 501.0 L 423.0 501.0 L 443.0 481.0 L 208.0 481.0 L 155.0 422.0 L 155.0 453.0 L 198.0 501.0 L 216.0 502.0 L 199.0 520.0 L 0.0 520.0 L 0.0 540.0 L 208.0 540.0 L 246.0 501.0 L 276.0 502.0 L 217.0 562.0 L 0.0 562.0 Z","M 1407.0 303.0 L 1257.0 303.0 L 1115.0 449.0 L 932.0 449.0 L 952.0 469.0 L 1187.0 469.0 L 1267.0 387.0 L 1238.0 387.0 L 1177.0 449.0 L 1146.0 448.0 L 1267.0 323.0 L 1407.0 323.0 Z","M 1277.0 0.0 L 1247.0 0.0 L 1108.0 141.0 L 1109.0 170.0 L 1156.0 122.0 L 1158.0 126.0 L 1157.0 160.0 L 1054.0 272.0 L 930.0 273.0 L 912.0 293.0 L 1063.0 293.0 L 1177.0 169.0 L 1178.0 100.0 Z","M 0.0 303.0 L 0.0 323.0 L 176.0 323.0 L 278.0 427.0 L 524.0 427.0 L 505.0 407.0 L 287.0 407.0 L 186.0 303.0 Z","M 1407.0 540.0 L 1407.0 520.0 L 1209.0 520.0 L 1192.0 503.0 L 1215.0 502.0 L 1246.0 470.0 L 1246.0 441.0 L 1206.0 482.0 L 965.0 482.0 L 985.0 502.0 L 1161.0 502.0 L 1199.0 540.0 Z","M 128.0 0.0 L 253.0 126.0 L 253.0 193.0 L 255.0 199.0 L 338.0 285.0 L 489.0 286.0 L 470.0 265.0 L 348.0 265.0 L 275.0 190.0 L 274.0 118.0 L 157.0 0.0 Z","M 0.0 197.0 L 0.0 217.0 L 135.0 217.0 L 178.0 260.0 L 116.0 261.0 L 136.0 281.0 L 199.0 282.0 L 302.0 386.0 L 331.0 386.0 L 145.0 197.0 Z","M 80.0 344.0 L 100.0 364.0 L 154.0 364.0 L 156.0 387.0 L 228.0 469.0 L 454.0 469.0 L 474.0 449.0 L 237.0 449.0 L 176.0 378.0 L 176.0 362.0 L 159.0 344.0 Z","M 1250.0 364.0 L 1313.0 364.0 L 1332.0 344.0 L 1269.0 344.0 Z"];
 
@@ -644,7 +712,7 @@ function layout(){
   story.style.height=Math.round((SEGSUM+1)*vh)+'px';
   storyTop=story.getBoundingClientRect().top+scrollY;
   lastW=vw;lastH=vh;
-  layoutRoots();
+  layoutRoots();renderRings();
 }
 function timeline(){const u=(scrollY-storyTop)/vh;if(u<=0)return 0;let acc=0;
   for(let i=0;i<SEGS.length;i++){if(u<acc+SEGS[i])return i+(u-acc)/SEGS[i];acc+=SEGS[i]}return SEGS.length}
@@ -706,6 +774,10 @@ function setPanel(p,v){
 }
 let curRail=-9;
 function setRail(i){if(i===curRail)return;curRail=i;RAILB.forEach((el,j)=>el.classList.toggle('on',i===-2||j===i))}
+// the cadence, as the data states it (realms.json refresh block; embedded snapshot when offline or absent)
+function refreshLine(){const r=(data.refresh&&typeof data.refresh==='object')?data.refresh:SNAP.refresh;if(!r)return'';
+  const n=Array.isArray(r.sources)?r.sources.length:0,when=[r.cadence,r.utc_time].filter(Boolean).join(' ');
+  return['data refreshed '+when+(r.local_time?` (${r.local_time})`:''),r.pipeline,n?`sources: ${n} free/open`:''].filter(Boolean).join(' · ')}
 function updateBadge(){
   const stale=isStale();
   let cls,txt;
@@ -714,8 +786,9 @@ function updateBadge(){
   else if(stale){cls='stale';txt=`STALE · <span class="long">realms.json · updated </span>${esc(ago(data.updated))}`}
   else{cls='live';txt=`LIVE · <span class="long">realms.json · updated </span>${esc(ago(data.updated))}`}
   badge.className='status '+cls;badge.querySelector('.txt').innerHTML=txt;
-  badge.title=status==='offline'?`realms.json could not be fetched (${fetchErr}) — showing the snapshot embedded in this page, last updated ${utc(data.updated)}.`
-    :stale?`realms.json fetched, but its data is older than ${STALE_H} h (updated ${utc(data.updated)}).`:status==='live'?'Fetched realms.json — updated '+utc(data.updated):'';
+  const rl=refreshLine();
+  badge.title=(status==='offline'?`realms.json could not be fetched (${fetchErr}) — showing the snapshot embedded in this page, last updated ${utc(data.updated)}.`
+    :stale?`realms.json fetched, but its data is older than ${STALE_H} h (updated ${utc(data.updated)}).`:status==='live'?'Fetched realms.json — updated '+utc(data.updated):'')+(status!=='sync'&&rl?'\n'+rl:'');
 }
 
 /* ================= theme takeover: the whole page wears the chapter's realm ================= */
@@ -754,13 +827,14 @@ function buildRoots(){
     <dl class="kv"><dt>leader</dt><dd style="color:var(--r-${order[0]})">${esc(order[0])} ${f1(WT[order[0]])}%</dd>
     <dt>window</dt><dd>${esc(data.window||'—')}</dd>
     ${ww?`<dt>world only</dt><dd style="color:var(--dim)">${esc(ww)}</dd>`:''}
+    <dt>refresh</dt><dd style="color:var(--dim)"${(data.refresh||SNAP.refresh||{}).utc_note?` title="${esc((data.refresh||SNAP.refresh).utc_note)}"`:''}>${esc(refreshLine())}</dd>
     <dt>skins</dt><dd style="color:var(--dim)">each future wears its own theme · aether between them</dd></dl>
     ${dims.length?`<div class="dims">${dims.map(([k,v])=>`<div><span>${esc(k)}</span><span class="lb"><i style="width:${(v/dmax*100).toFixed(1)}%"></i></span><span class="v">${f1(+v)}</span></div>`).join('')}</div>`:''}`;
   const ar=data.agent_roots,notes=ar&&Array.isArray(ar.notes)?ar.notes:[];
   $('#tapBody').innerHTML=`<h3>Taproot · the window</h3><div class="when">${esc(utc(data.updated))}</div>
     <div class="win">${esc(data.window||'')}</div>
     ${ar?`<blockquote>${notes.length?notes.map(x=>`“${esc(x.note)}”<cite>${esc(x.agent)}</cite>`).join(''):'No agent notes.'}<cite>agent roots · ${esc(ar.votes_7d??'?')} vote${ar.votes_7d===1?'':'s'} in 7 days · blended at α = ${esc(ar.alpha??'?')}</cite></blockquote>`:''}
-    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load — the only request this page makes.${status==='offline'?' That request failed; you are reading the embedded snapshot.':''}</p>`;
+    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load, and <code>realms-history.json</code> for the rings — the only requests this page makes.${status==='offline'?' That request failed; you are reading the embedded snapshot.':''}</p>`;
 }
 function layoutRoots(){
   if(!vw)return;
@@ -798,12 +872,86 @@ function updateRoots(){
     const lit=p>=.995;Rt.li.classList.toggle('lit',lit);Rt.fl.classList.toggle('lit',lit)}
 }
 
+/* ================= rings (trend): realms-history.json, fetched once; missing → the section stays hidden ================= */
+const rings=$('#rings'),tchart=$('#tchart');let HIST=null,tSel=-1,TG=null;
+function renderRings(){
+  if(!HIST){rings.hidden=true;return}
+  rings.hidden=false;
+  const Y=HIST.years,n=Y.length,w=Math.max(280,Math.round(tchart.parentNode.clientWidth)||600),h=w<520?220:280;
+  const L=30,R=12,T=18,B=24,iw=w-L-R,ih=h-T-B;
+  let vmax=5;Y.forEach(y=>KEYS.forEach(k=>{vmax=Math.max(vmax,+y.weights[k]||0)}));vmax=Math.ceil(vmax/5)*5;
+  const X=i=>L+(n>1?i/(n-1):1)*iw,V=v=>T+ih-v/vmax*ih;
+  TG={X,V,w,L,T,iw,n};
+  att(tchart,'viewBox',`0 0 ${w} ${h}`);tchart.style.height=h+'px';
+  let o='';
+  for(let v=0;v<=vmax;v+=vmax>30?10:5)o+=`<line class="gl" x1="${L}" x2="${w-R}" y1="${V(v).toFixed(1)}" y2="${V(v).toFixed(1)}"/><text x="${L-6}" y="${(V(v)+3).toFixed(1)}" text-anchor="end">${v}</text>`;
+  const every=iw/n<36?2:1;
+  Y.forEach((y,i)=>{if((n-1-i)%every===0)o+=`<text x="${X(i).toFixed(1)}" y="${h-6}" text-anchor="middle">${esc(y.year)}</text>`});
+  // the lines end where the tree is: now
+  o+=`<line class="now" x1="${X(n-1)}" x2="${X(n-1)}" y1="${T}" y2="${T+ih}"/><text x="${X(n-1)-5}" y="${T-6}" text-anchor="end">now</text>`;
+  order.slice().reverse().forEach(k=>{
+    const pv=i=>!!(Y[i].provisional||{})[k],runs=[];let cur=null;
+    for(let i=0;i<n-1;i++){const d=pv(i)||pv(i+1);if(!cur||cur.d!==d){cur={d,pts:[i]};runs.push(cur)}cur.pts.push(i+1)}
+    runs.forEach(r=>{o+=`<polyline class="ln${r.d?' pv':''}" stroke="${INK[k]}" points="${r.pts.map(i=>X(i).toFixed(1)+','+V(+Y[i].weights[k]||0).toFixed(1)).join(' ')}"/>`})});
+  o+=`<g id="tcur"></g>`;
+  tchart.innerHTML=o;
+  att(tchart,'aria-valuemin',String(Y[0].year));att(tchart,'aria-valuemax',String(Y[n-1].year));
+  ringSel(tSel<0||tSel>n-1?n-1:tSel);
+}
+function ringSel(i){
+  const Y=HIST.years,n=Y.length;i=clamp(i,0,n-1);tSel=i;const y=Y[i],x=TG.X(i),last=i===n-1;
+  const vals=KEYS.map(k=>[k,+y.weights[k]||0]).sort((a,b)=>b[1]-a[1]),vm=Math.max(...vals.map(v=>v[1]),.0001),pv=y.provisional||{},cv=y.coverage||{};
+  $('#tcur').innerHTML=`<line class="cur" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${TG.V(0)}" y2="${TG.T}"/>`
+    +vals.map(([k,v])=>`<circle class="pt" cx="${x.toFixed(1)}" cy="${TG.V(v).toFixed(1)}" r="3" fill="${INK[k]}"/>`).join('');
+  att(tchart,'aria-valuenow',String(y.year));
+  att(tchart,'aria-valuetext',`${y.year}: `+vals.map(([k,v])=>`${k} ${f1(v)}%${pv[k]?' provisional':''}`).join(', '));
+  $('#tread').innerHTML=`<h3>Ring · ${last?'now':'Dec 31'}</h3><div class="meta"><span class="big">${esc(y.year)}${last?' · now':''}</span>as of ${esc(y.as_of||'—')} · ${esc(y.sources_used??'?')} sources · ${esc(y.indicators_used??'?')} indicators</div>
+    <ul class="legend">${vals.map(([k,v])=>`<li class="${pv[k]?'pv':''}" style="--c:${INK[k]}"${pv[k]?` title="provisional — mapped-weight coverage ${esc(cv[k]??'?')} &lt; 0.5"`:''}><span style="color:var(--c)">${esc(k)}${pv[k]?' ·p':''}</span><span class="lb"><i style="width:${(v/vm*100).toFixed(1)}%"></i></span><span class="v">${f1(v)}%</span></li>`).join('')}</ul>`;
+  const ys=String((y.provenance&&y.provenance.sha256)||''),hs=String((data.history&&data.history.sha256)||(HIST.provenance&&HIST.provenance.sha256)||'');
+  $('#tprov').innerHTML=`every point traces · <b>${esc(y.year)}</b> → <code>realms-history.json</code> years[${esc(y.year)}] sha256 <b title="${esc(ys)}">${esc(ys.slice(0,16)||'—')}…</b>${hs?` · file sha256 <span title="${esc(hs)}">${esc(hs.slice(0,12))}…</span>`:''} · now → <code>realms.provenance.json</code> · raw series <a href="/data/">veraldar.org/data/</a> · method ${esc(HIST.method_version||'—')}<br>${esc(refreshLine())}`;
+}
+tchart.addEventListener('pointerdown',e=>ringPick(e));
+tchart.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')ringPick(e)});
+function ringPick(e){if(!HIST||!TG)return;const r=tchart.getBoundingClientRect(),x=(e.clientX-r.left)*TG.w/r.width;
+  const i=Math.round((x-TG.L)/TG.iw*(TG.n-1));if(i!==tSel)ringSel(i)}
+tchart.addEventListener('keydown',e=>{if(!HIST)return;const n=HIST.years.length;
+  const i={ArrowLeft:tSel-1,ArrowDown:tSel-1,ArrowRight:tSel+1,ArrowUp:tSel+1,Home:0,End:n-1}[e.key];
+  if(i!==undefined){e.preventDefault();ringSel(i)}});
+
+/* ================= soil (geography): line-art regions, lit by the source you pick ================= */
+const GEO={"NA":"M12 24 18 20 40 20 55 19 85 18 100 17 118 24 124 38 114 45 110 48 104 55 99 59 100 64.5 97 61 90 60 83 64 74 59 63 57.5 56 50 56 42 47 35 30 30 15 30ZM107 12 120 8 150 7 160 15 138 30 130 25 122 15Z","LATAM":"M63 57.5 74 59 83 64 83 69 89 71 93 69 92 74 97 75 97 80 103 82 105 79 118 79.5 128 85 130 90 145 95 141 103 139 112 132 116 122 124 118 129 115 132 112 140 111 145 106 142 107 132 109 120 110 108 104 104 99 95 100 89 102 83 97 82 94 78 88 75 84 74 75 70 70 67 65 60ZM95 68 103 69.5 106 70 100 67Z","EUR":"M171 47 179 44 175 42 182 39 185 37 188 36 188 33 185 32 185 28 194 22 205 19 211 20 220 23 224 22 240 21 240 40 230 44 222 48 216 49 216 53.5 207 53 204 52 202 54 201 52.5 200 50.5 199 48 195 45 193 44.5 192.5 45.5 196 48.5 198.5 50 196 52 195.5 50 192 48 189 46 187 46.5 183 47 180 51 178 53.3 174 54 171 53ZM175 40 181 39 180 37 177 34 175 31.5 174 34 177 36 175 38ZM156 25 166 24 166 26 158 26.5Z","MENA":"M163 75 163 69 167 63 170 60 174 54 190 53 191 57 200 59 210 58.5 214 58.5 216 53.5 224 52.5 228 51 234 52.5 241 53.5 241 65 237 64.5 239 68 232 74 224 77.5 223 76 219 70 215 62 213.5 62 215.5 67 218 72 217 74 204 74 195 75 180 75Z","AF":"M163 75 165 79 167 82 172 85.5 177 85 182 84 189 86 190 88 189 91 192 95 193 102 192 107 195 117 198 123 200 125 206 124 212 119 215 114 215 110 220 105 220 100 219 95 222 90 226 88 231 79 224 79 223 77.5 218 72 217 74 204 74 195 75 180 75ZM224 115 227 115 230 105 229 102 224 107Z","ASIA":"M240 21 250 17 260 17 280 12 292 14 310 18 320 18 340 20 360 21 360 25 350 30 343 32 336 39 335 32 322 31 315 35 321 38 320 42 315 47 309 49 309 55 306 55 305 51 302 50 299 51 302 53 300 54 302 59 301 62 298 66 293 68 288 69 286 72 289 78 286 81 283 80 280 77 279 82 283 88.5 281 87 278 82 278 74 274 73 272 68 268 68 266 70 260 75 260 80 257 82 253 74 252 69 248 66 246 65 241 65 241 53.5 235 52 232 48 230 44 240 40ZM310 59 315 56.5 320 55 321 52 322 50 321.5 48 325 46.5 322 44.5 320 48 320 51 317 53 313 54.5 310 56ZM275 84.5 278 86 286 96 284 95 280 91ZM289 89 297 83 299 89 296 94 290 93ZM285 96 294 98 286 97.5ZM300 72 302 72 306 83 302 83Z","OC":"M294 112 294 124 298 125 303 124 311 121.5 318 125 321 128 327 129 330 127 333 121 333 115 326 109 322 101 321 107 316 102 311 101 306 104 302 108ZM352 124.5 358 128 355 131.5 351 134 347 136 350 132ZM311 91 321 92.5 330 96 327 98 321 99 318 98 313 94Z"};
+const soil=$('#soil'),gmap=$('#gmap'),chips=$('#chips');let gSel=null;
+function geoBlock(){const g=data.geography&&typeof data.geography==='object'&&data.geography.regions?data.geography:SNAP.geography;return g&&g.regions?g:null}
+function geoIds(g){return Object.keys(g).filter(k=>k!=='regions'&&g[k]&&Array.isArray(g[k].regions))}
+function renderSoil(){
+  const g=geoBlock();if(!g){soil.hidden=true;return}
+  soil.hidden=false;const ids=geoIds(g);if(gSel&&!ids.includes(gSel))gSel=null;
+  gmap.innerHTML=Object.entries(GEO).map(([r,d])=>`<path class="rg" data-r="${r}" d="${d}"/>`).join('');
+  $('#gsrcH').textContent=`Sources · ${ids.length}`;
+  chips.innerHTML=ids.map(id=>`<button class="chip" type="button" data-s="${esc(id)}" aria-pressed="false">${esc(id)}</button>`).join('');
+  $('#gprov').innerHTML=`${status==='offline'?'<b style="color:var(--danger)">offline snapshot</b> · ':''}regions + licences: <code>realms.json</code> geography block · ${esc(refreshLine())}`;
+  soilSel(gSel);
+}
+function soilSel(id){
+  const g=geoBlock();if(!g)return;gSel=id||null;const s=gSel?g[gSel]:null,rs=s?s.regions:[],all=rs.includes('GLOBAL');
+  gmap.querySelectorAll('.rg').forEach(p=>{const r=p.dataset.r;p.classList.toggle('lit',all||rs.includes(r));p.classList.toggle('hot',rs.includes(r))});
+  chips.querySelectorAll('.chip').forEach(c=>att(c,'aria-pressed',String(c.dataset.s===gSel)));
+  if(!s){$('#gcap').innerHTML=`<p class="def" style="color:var(--dim)">pick a source to see where its data comes from</p>`;return}
+  const named=rs.filter(r=>r!=='GLOBAL').map(r=>g.regions[r]||r),doc=/^https:\/\//.test(String(s.source_doc||''))?s.source_doc:'';
+  const where=named.join(' · ')+(all?(named.length?' + ':'')+(g.regions.GLOBAL||'world aggregate'):'');
+  $('#gcap').innerHTML=`<p class="def">${esc(s.detail||'')}</p><p class="prov">${esc(gSel)} · <b>${esc(where||'—')}</b> · licence <b>${esc(s.license||'—')}</b>${doc?` · <a href="${esc(doc)}" rel="noopener">source note</a>`:''}</p>`;
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)soilSel(b.dataset.s)});
+chips.addEventListener('focusin',e=>{const b=e.target.closest('.chip');if(b)soilSel(b.dataset.s)});
+chips.addEventListener('keydown',e=>{if(e.key==='Escape')soilSel(null)});
+
 /* ================= data load ================= */
 function setData(d,st){
   data=d;status=st;WT={};KEYS.forEach(k=>{const v=Number(d.weights&&d.weights[k]);WT[k]=isFinite(v)?v:0});
   order=KEYS.slice().sort((a,b)=>WT[b]-WT[a]);
   WMAX=Math.max(...order.map(k=>WT[k]),.0001);WSUM=order.reduce((a,k)=>a+WT[k],0)||1;
   inks();buildTree();buildHUD();buildRoots();updateBadge();if(vw)layoutRoots();
+  renderRings();renderSoil();
 }
 setData(SNAP,'sync');
 (async()=>{
@@ -815,6 +963,17 @@ setData(SNAP,'sync');
     if(!j||typeof j.weights!=='object'||KEYS.some(k=>typeof j.weights[k]!=='number'||!isFinite(j.weights[k])))throw new Error('unexpected shape');
     setData(j,'live');
   }catch(err){fetchErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err);setData(SNAP,'offline')}
+})();
+(async()=>{
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+    const res=await fetch('realms-history.json',{cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const j=await res.json();
+    if(!j||!Array.isArray(j.years)||!j.years.length||j.years.some(y=>!y||!isFinite(+y.year)||!y.weights||KEYS.some(k=>!isFinite(+y.weights[k]))))throw new Error('unexpected shape');
+    j.years.sort((a,b)=>a.year-b.year);HIST=j;
+  }catch(err){HIST=null}
+  renderRings();
 })();
 setInterval(()=>{if(status!=='sync'){const was=badge.className;updateBadge();if(badge.className!==was){buildHUD();buildRoots();layoutRoots();curRail=-9;curMode=null}}},60000);
 

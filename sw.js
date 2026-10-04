@@ -1,4 +1,4 @@
-const CACHE = 'veraldar-v1';
+const CACHE = 'veraldar-v2';
 const CORE = ['/', '/world-tree.html', '/icon.svg', '/tokens.css', '/theme.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
