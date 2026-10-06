@@ -7,10 +7,30 @@ TOPICS = ["ai", "llm", "ai-agents", "rag"]
 YEARS = list(range(2019, 2027))
 OUT = os.environ.get("VERALDAR_GITHUB", "/var/www/veraldar/github.json")
 
+CACHE = os.environ.get("VERALDAR_GH_CACHE", "/tmp/gh-cache.json")
+def _load_cache():
+    try:
+        with open(CACHE) as f: return json.load(f)
+    except Exception: return {}
 def _get(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read())
+    cache = _load_cache()
+    if url in cache: return cache[url]
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.loads(r.read())
+            cache[url] = data
+            with open(CACHE, "w") as f: json.dump(cache, f)
+            time.sleep(12)
+            return data
+        except urllib.error.HTTPError as e:
+            if e.code == 403 or e.code == 429:
+                print("rate limited, waiting 75s...", flush=True)
+                time.sleep(75)
+            else:
+                raise
+    raise RuntimeError("rate limited after retries: " + url)
 
 def topic_year(topic, year):
     q = f"topic:{topic}+created:{year}-01-01..{year}-12-31"

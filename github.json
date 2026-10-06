@@ -1,0 +1,228 @@
+{
+ "updated": "2026-10-06T21:01:36Z",
+ "note": "ai growth on github: repos created per year per topic (search counts) + current star mass",
+ "topics": {
+  "ai": {
+   "repos_per_year": {
+    "2019": 1833,
+    "2020": 2816,
+    "2021": 3198,
+    "2022": 3874,
+    "2023": 11186,
+    "2024": 15703,
+    "2025": 40578,
+    "2026": 102766
+   },
+   "stars_in_top30": 4397440
+  },
+  "llm": {
+   "repos_per_year": {
+    "2019": 90,
+    "2020": 102,
+    "2021": 142,
+    "2022": 323,
+    "2023": 4684,
+    "2024": 9977,
+    "2025": 23190,
+    "2026": 108613
+   },
+   "stars_in_top30": 3791334
+  },
+  "ai-agents": {
+   "repos_per_year": {
+    "2019": 40,
+    "2020": 55,
+    "2021": 69,
+    "2022": 108,
+    "2023": 243,
+    "2024": 716,
+    "2025": 7516,
+    "2026": 98781
+   },
+   "stars_in_top30": 3179764
+  },
+  "rag": {
+   "repos_per_year": {
+    "2019": 22,
+    "2020": 25,
+    "2021": 31,
+    "2022": 56,
+    "2023": 629,
+    "2024": 3616,
+    "2025": 9441,
+    "2026": 39152
+   },
+   "stars_in_top30": 2037487
+  }
+ },
+ "top": {
+  "ai": [
+   {
+    "name": "openclaw/openclaw",
+    "stars": 391508
+   },
+   {
+    "name": "obra/superpowers",
+    "stars": 295981
+   },
+   {
+    "name": "NousResearch/hermes-agent",
+    "stars": 251668
+   },
+   {
+    "name": "n8n-io/n8n",
+    "stars": 206772
+   },
+   {
+    "name": "firecrawl/firecrawl",
+    "stars": 189156
+   },
+   {
+    "name": "Significant-Gravitas/AutoGPT",
+    "stars": 187667
+   },
+   {
+    "name": "f/prompts.chat",
+    "stars": 172190
+   },
+   {
+    "name": "AUTOMATIC1111/stable-diffusion-webui",
+    "stars": 165198
+   },
+   {
+    "name": "Snailclimb/JavaGuide",
+    "stars": 159050
+   },
+   {
+    "name": "langgenius/dify",
+    "stars": 157963
+   }
+  ],
+  "llm": [
+   {
+    "name": "affaan-m/ECC",
+    "stars": 274224
+   },
+   {
+    "name": "NousResearch/hermes-agent",
+    "stars": 251671
+   },
+   {
+    "name": "firecrawl/firecrawl",
+    "stars": 189167
+   },
+   {
+    "name": "Significant-Gravitas/AutoGPT",
+    "stars": 187668
+   },
+   {
+    "name": "ollama/ollama",
+    "stars": 182385
+   },
+   {
+    "name": "f/prompts.chat",
+    "stars": 172189
+   },
+   {
+    "name": "huggingface/transformers",
+    "stars": 166998
+   },
+   {
+    "name": "langgenius/dify",
+    "stars": 157964
+   },
+   {
+    "name": "DietrichGebert/ponytail",
+    "stars": 156740
+   },
+   {
+    "name": "open-webui/open-webui",
+    "stars": 154092
+   }
+  ],
+  "ai-agents": [
+   {
+    "name": "affaan-m/ECC",
+    "stars": 274224
+   },
+   {
+    "name": "NousResearch/hermes-agent",
+    "stars": 251671
+   },
+   {
+    "name": "deepseek-ai/deepseek-harness",
+    "stars": 244557
+   },
+   {
+    "name": "firecrawl/firecrawl",
+    "stars": 189168
+   },
+   {
+    "name": "DietrichGebert/ponytail",
+    "stars": 156741
+   },
+   {
+    "name": "langchain-ai/langchain",
+    "stars": 147497
+   },
+   {
+    "name": "Graphify-Labs/graphify",
+    "stars": 124384
+   },
+   {
+    "name": "browser-use/browser-use",
+    "stars": 117272
+   },
+   {
+    "name": "google-gemini/gemini-cli",
+    "stars": 107245
+   },
+   {
+    "name": "thedotmack/claude-mem",
+    "stars": 97090
+   }
+  ],
+  "rag": [
+   {
+    "name": "open-webui/open-webui",
+    "stars": 154092
+   },
+   {
+    "name": "langchain-ai/langchain",
+    "stars": 147497
+   },
+   {
+    "name": "Shubhamsaboo/awesome-llm-apps",
+    "stars": 140861
+   },
+   {
+    "name": "Graphify-Labs/graphify",
+    "stars": 124384
+   },
+   {
+    "name": "thedotmack/claude-mem",
+    "stars": 97090
+   },
+   {
+    "name": "infiniflow/ragflow",
+    "stars": 91736
+   },
+   {
+    "name": "PaddlePaddle/PaddleOCR",
+    "stars": 90701
+   },
+   {
+    "name": "unclecode/crawl4ai",
+    "stars": 84848
+   },
+   {
+    "name": "datawhalechina/hello-agents",
+    "stars": 81787
+   },
+   {
+    "name": "dair-ai/Prompt-Engineering-Guide",
+    "stars": 78852
+   }
+  ]
+ }
+}

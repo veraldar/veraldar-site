@@ -244,7 +244,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
              radial-gradient(140% 90% at 50% 100%,transparent 55%,color-mix(in srgb,var(--bg) 50%,transparent) 100%)}
 
 /* ───────── HUD cards (p11 voice) ───────── */
-.panel{position:absolute;left:12px;top:76px;width:calc(100vw - 24px);max-width:460px;padding:14px 16px 16px;
+.panel{position:absolute;left:12px;top:160px;width:calc(100vw - 24px);max-width:460px;padding:14px 16px 16px;
   border:1px solid var(--border);border-left:2px solid var(--c);background:color-mix(in srgb,var(--surface) 74%,transparent);color:var(--text);
   opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
 .panel.on{pointer-events:auto}
@@ -328,33 +328,91 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .tap.lit .dot{background:var(--text)}
 .colophon{margin-top:2.2em;font-size:10.5px;line-height:1.8;color:var(--dim)}
 
-/* ───────── rings (trend) + soil (geography): the roots' grammar, continued ───────── */
+/* ───────── pertinence: the lens, fixed under the rail. One control, three levels; it decides how much of the collection this page shows ───────── */
+.lens{position:fixed;z-index:21;left:14px;right:14px;top:66px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border:1px solid color-mix(in srgb,var(--text) 38%,transparent);background:color-mix(in srgb,var(--surface) 92%,transparent);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lens .lk{display:none}
+.lens button{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:42px;padding:6px 4px;text-align:center;transition:background-color .4s,color .4s}
+.lens button+button{border-left:1px solid var(--border)}
+.lens button b{font-weight:600;font-size:11px;letter-spacing:.12em;white-space:nowrap}
+.lens button small{font-size:9.5px;color:var(--dim);white-space:nowrap}
+.lens button[aria-checked=true]{background:var(--text);color:var(--bg)}
+.lens button[aria-checked=true] small{color:color-mix(in srgb,var(--bg) 72%,var(--text))}
+.lens button:not([aria-checked=true]):hover{background:var(--surface-hover)}
+.lens button:focus-visible{outline:2px solid var(--active);outline-offset:-4px}
+.inv{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:5px 10px 6px;border-top:1px solid var(--border);font-size:10px;line-height:1.45;color:var(--dim);min-width:0}
+.inv .ib{flex:0 0 56px;height:4px;background:var(--border);position:relative}
+.inv .ib i{position:absolute;inset:0 auto 0 0;background:var(--text);transition:width .9s cubic-bezier(.3,0,.2,1)}
+.inv .it{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv.toast .it{white-space:normal}
+.inv .it b{font-weight:400;color:var(--text)}
+.lens.hello{animation:hello 1.5s ease-out 4}
+@keyframes hello{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--text) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.tier{display:inline-block;margin-left:6px;padding:0 4px;font-size:9px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;vertical-align:1px;border:1px solid var(--border);color:var(--dim)}
+.tier.t-ai{color:var(--info);border-color:color-mix(in srgb,var(--info) 55%,transparent)}
+.tier.t-world{color:var(--success);border-color:color-mix(in srgb,var(--success) 55%,transparent)}
+.tier.t-collection{color:var(--active);border-color:color-mix(in srgb,var(--active) 55%,transparent)}
+.hid{margin-top:12px;font-size:10.5px;line-height:1.6;color:var(--dim);max-width:62ch}
+.rL .hid{margin-left:auto}
+.hid button{all:unset;cursor:pointer;color:var(--text);border-bottom:1px solid var(--active);white-space:nowrap}
+.hid button:focus-visible{outline:1px solid var(--text);outline-offset:3px}
+#p0 .lensl{margin-top:10px;font-size:11px;color:var(--dim);line-height:1.5}
+#p0 .lensl b{font-weight:400;color:var(--text)}
+
+/* ───────── sections below the roots: dials, pertinence, soil, atlas — the roots' grammar, continued ───────── */
 .sect{position:relative;background:color-mix(in srgb,var(--bg) 85%,#000)}
 .sect[hidden]{display:none}
 .swrap{max-width:1240px;margin:0 auto;padding:40px 14px 80px}
 .sect .rhead{min-height:0}
 .sect .rhead p{color:var(--dim)}
+.sect .rhead p b{color:var(--text);font-weight:400}
 .sgrid{display:grid;gap:22px}
 .sect h3{font-size:10.5px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
-#tchart,#gmap{display:block;width:100%;overflow:visible}
-#tchart{touch-action:pan-y;cursor:crosshair}
-#tchart:focus-visible,.chip:focus-visible{outline:1px solid var(--text);outline-offset:4px}
-#tchart .gl{stroke:var(--border);stroke-width:1;stroke-dasharray:1 3}
-#tchart text{fill:var(--dim);font:10px var(--mono);letter-spacing:.06em}
-#tchart .ln{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-#tchart .ln.pv{stroke-dasharray:3 4;opacity:.55}
-#tchart .now{stroke:var(--dim);stroke-dasharray:1 2}
-#tchart .cur{stroke:var(--text);stroke-opacity:.35}
-#tchart .pt{stroke:var(--bg);stroke-width:1.5}
-#tchart .gh{fill:none;stroke-width:1.3;stroke-dasharray:9 3 2 3;stroke-linejoin:round;opacity:.8}
-#tchart .gh.rel{stroke:var(--info)}
-#tchart .gh.com{stroke:var(--text);opacity:.45}
-#tchart .ghl{font-size:9px}
-.tnote .k{display:inline-block;width:22px;height:0;border-top:1.3px dashed;vertical-align:middle;margin:0 4px 0 10px}
-.tnote{margin-top:8px;font-size:10px;letter-spacing:.08em;color:var(--dim)}
-.tread .legend{margin-top:10px}
-.tread .legend li.pv{opacity:.55}
+#gmap{display:block;width:100%;overflow:visible}
+.chip:focus-visible{outline:1px solid var(--text);outline-offset:4px}
 .sect .prov{max-width:96ch;overflow-wrap:anywhere}
+/* dials: fixed realm order, so a lens change moves the needles, never the seats */
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}
+.dial{text-align:center;min-width:0}
+.dial svg{display:block;width:100%;max-width:132px;margin:0 auto;overflow:visible}
+.dial .tr{fill:none;stroke:var(--border);stroke-width:7;stroke-linecap:round}
+.dial .vl{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;transition:stroke-dasharray 1s cubic-bezier(.3,0,.2,1)}
+.dial .tk{stroke:var(--text);stroke-width:2;stroke-linecap:round;opacity:.7}
+.dial .dv{fill:var(--text);font:24px var(--mono);letter-spacing:-.03em}
+.dial .du{fill:var(--dim);font:10px var(--mono);letter-spacing:.12em}
+.dial figcaption{margin-top:2px;font-size:12px;line-height:1.35}
+.dial figcaption .dn{display:inline-flex;align-items:center;gap:6px}
+.dial figcaption .dn::before{content:"";width:12px;height:2px;background:var(--c)}
+.dial figcaption em{display:block;font-style:normal;font-size:10px;color:var(--dim);min-height:1.35em}
+.full{margin-top:34px}
+.full h3{margin-top:30px}
+.ftab{overflow-x:auto}
+.ftab table{border-collapse:collapse;font-size:11.5px;min-width:100%}
+.ftab th,.ftab td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.ftab th{font-weight:400;color:var(--dim);font-size:10px;letter-spacing:.06em;vertical-align:bottom}
+.ftab th:first-child,.ftab td:first-child{text-align:left}
+.ftab td.cur,.ftab th.cur{background:var(--surface-hover);color:var(--text)}
+.ftab td .sw2{display:inline-block;width:12px;height:2px;background:var(--c);vertical-align:middle;margin-right:8px}
+.coll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.coll div{background:color-mix(in srgb,var(--bg) 85%,#000);padding:10px 12px;font-size:11px;color:var(--dim)}
+.coll b{display:block;font-weight:400;font-size:22px;letter-spacing:-.02em;color:var(--text);line-height:1.2}
+.coll .warn{color:var(--active)}
+.heads{list-style:none;display:grid;gap:8px;font-size:12px;line-height:1.45}
+.heads li{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.heads .rk{color:var(--dim);display:inline-flex;align-items:baseline;gap:6px}
+.heads .rk::before{content:"";width:10px;height:2px;background:var(--c);flex:none;align-self:center}
+.heads .fl{display:block;font-size:10px;letter-spacing:.06em;color:var(--dim)}
+.heads .fl.no{color:var(--active)}
+.rules{list-style:none;display:grid;gap:10px;font-size:11.5px;line-height:1.55;max-width:96ch}
+.rules li span{color:var(--dim)}
+.essay{max-width:66ch}
+.essay p{margin-top:1.05em;font-size:14px;line-height:1.7}
+.essay p:first-child{margin-top:0}
+.essay b{font-weight:600}
+.essay q{color:var(--dim)}
+.essay .signed{margin-top:1.6em;font-size:11px;letter-spacing:.08em;color:var(--dim)}
 /* atlas (country choropleth): same grammar, country granularity */
 #amap{display:block;width:100%;height:auto;overflow:visible;cursor:pointer}
 #amap .cn{fill:var(--dim);fill-opacity:.06;stroke:var(--bg);stroke-width:.6}
@@ -386,7 +444,13 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   .status{font-size:11px;padding:4px 12px}
   .status .long{display:inline}
   .rail{left:24px;right:24px;top:50px}
-  .panel{left:clamp(24px,5vw,76px);top:clamp(96px,14vh,150px);width:min(460px,36vw);padding:20px 24px 22px}
+  .lens{left:24px;right:24px;top:74px;grid-template-columns:auto repeat(3,auto) minmax(0,1fr)}
+  .lens .lk{display:flex;align-items:center;padding:0 14px;font-size:10px;letter-spacing:.26em;color:var(--dim);border-right:1px solid var(--border)}
+  .lens button{padding:6px 18px;min-height:44px}
+  .lens button b{font-size:11.5px}
+  .inv{grid-column:auto;border-top:0;border-left:1px solid var(--border);padding:6px 14px;font-size:10.5px}
+  .inv .ib{flex-basis:72px}
+  .panel{left:clamp(24px,5vw,76px);top:clamp(140px,17vh,176px);width:min(460px,36vw);padding:20px 24px 22px}
   .name{font-size:min(clamp(40px,4.6vw,64px),calc((min(460px,36vw) - 50px) / (var(--n,8) * .62)))}
   .pct{font-size:clamp(56px,6vw,88px)}
   .def{font-size:15px}
@@ -409,6 +473,10 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   .tap blockquote{margin-left:auto;margin-right:auto}
   .swrap{padding:60px clamp(16px,3vw,32px) 100px}
   .sgrid{grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
+  .dgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+  .coll{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .heads li{grid-template-columns:140px 1fr}
+  .essay p{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -416,15 +484,23 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   .stage.m-realm .limb.on .pulse, .stage.m-all .limb .pulse, .stage.m-roots .roots .rpulse, .pulse, #rootsvg .f { opacity: 0 !important; }
   .fx-divergence .actor,.fx-transcendence .mote{opacity:.7}
   .lst li{transform:none}
+  .lens.hello{animation:none}
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><a href="/" style="color:inherit;text-decoration:none"><b>VERALDAR</b></a><span>which way civilization is bending with AI</span></div><nav style="display:flex;gap:14px;margin-left:auto"><a href="/aitrend.html" style="color:var(--dim);font-size:11px;text-decoration:none">ai trend</a><a href="/reports/index.html" style="color:var(--dim);font-size:11px;text-decoration:none">reports</a></nav>
+  <div class="brand"><a href="/" style="color:inherit;text-decoration:none"><b>VERALDAR</b></a><span>which way civilization is bending with AI</span></div><nav style="display:flex;gap:14px;margin-left:auto"><a href="aitrend.html" style="color:var(--dim);font-size:11px;text-decoration:none">ai trend</a><a href="/reports/index.html" style="color:var(--dim);font-size:11px;text-decoration:none">reports</a></nav>
   <div id="status" class="status sync" role="status" aria-live="polite"><i></i><span class="txt">syncing…</span></div>
 </header>
 <nav class="rail" id="rail" aria-label="Chapters, sized by current strength"></nav>
+<div class="lens" id="lens" role="radiogroup" aria-label="Pertinence: how much of the collection this page shows">
+  <span class="lk" aria-hidden="true">PERTINENCE</span>
+  <button type="button" role="radio" data-lv="strict" aria-checked="false" tabindex="-1"><b>STRICT AI</b><small>ai-pertinent only</small></button>
+  <button type="button" role="radio" data-lv="balanced" aria-checked="true" tabindex="0"><b>BALANCED</b><small>ai + world data</small></button>
+  <button type="button" role="radio" data-lv="everything" aria-checked="false" tabindex="-1"><b>EVERYTHING</b><small>full collection</small></button>
+  <div class="inv" id="inv" aria-live="polite"><span class="ib" aria-hidden="true"><i id="invBar"></i></span><span class="it" id="invTxt">pertinence</span></div>
+</div>
 
 <main>
   <section id="story" aria-label="Seven futures, told by one tree">
@@ -466,37 +542,44 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
           <h2>The roots</h2>
           <p id="rootLede">Where the numbers come from.</p>
         </div>
-        <div class="lst"><h3 id="feedsH">Feeds</h3><ul id="feedList"></ul></div>
+        <div class="lst"><h3 id="feedsH">Feeds</h3><ul id="feedList"></ul><p class="hid" id="feedHid"></p></div>
       </div>
       <div id="gutter"></div>
       <div class="rR">
         <div class="rhead meta" id="rootMeta"></div>
-        <div class="lst"><h3 id="srcH">Sources</h3><ul id="srcList"></ul></div>
+        <div class="lst"><h3 id="srcH">Sources</h3><ul id="srcList"></ul><p class="hid" id="srcHid"></p></div>
       </div>
     </div>
     <div class="tap" id="tap"><span class="dot"></span><div id="tapBody"></div></div>
   </section>
 
-  <section id="rings" class="sect" aria-label="The rings: the seven futures, year by year" hidden>
+  <section id="dials" class="sect" aria-labelledby="dialsH">
     <div class="swrap">
       <div class="rhead">
-        <div class="kicker"><span>10 · trend</span></div>
-        <h2>The rings</h2>
-        <p>One ring a year. The tree above is now; these lines are the direction it grew from — the same method, run on observations dated up to each Dec 31.</p>
+        <div class="kicker"><span>10 · the dials</span><span class="sw" style="--c:var(--text)"></span><span id="dialLens">balanced</span></div>
+        <h2 id="dialsH">The dials</h2>
+        <p id="dialLede">The seven futures under the selected lens.</p>
       </div>
-      <div class="sgrid">
-        <div><svg id="tchart" tabindex="0" role="slider" aria-label="Year"></svg>
-          <p class="tnote">dashed = provisional · thin data before ~2021 — honesty, not style<span id="tghk"></span></p></div>
-        <div class="tread" id="tread" aria-live="polite"></div>
+      <div class="dgrid" id="dgrid"></div>
+      <p class="prov" id="dialNote"></p>
+      <div class="full" id="full"></div>
+    </div>
+  </section>
+
+  <section id="pertinence" class="sect" aria-labelledby="pertH">
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>11 · pertinence</span><span class="sw" style="--c:var(--text)"></span><span>in the machine's own words</span></div>
+        <h2 id="pertH">What the machine thinks pertinence means</h2>
       </div>
-      <p class="prov" id="tprov"></p>
+      <div class="essay" id="essay"></div>
     </div>
   </section>
 
   <section id="soil" class="sect" aria-label="The soil: where each source's data comes from" hidden>
     <div class="swrap">
       <div class="rhead">
-        <div class="kicker"><span>11 · geography</span></div>
+        <div class="kicker"><span>12 · geography</span></div>
         <h2>The soil</h2>
         <p>Where the data comes from. Pick a source; the regions it measures light up. Most are world aggregates — said plainly, not drawn bigger.</p>
       </div>
@@ -510,7 +593,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   <section id="atlas" class="sect" aria-label="The atlas: every country, scored by the seven futures" hidden>
     <div class="swrap">
       <div class="rhead">
-        <div class="kicker"><span>12 · atlas</span></div>
+        <div class="kicker"><span>13 · atlas</span></div>
         <h2>The atlas</h2>
         <p>The seven futures, scored per country — weighted percentiles of open country data, each country against all reporting countries. Pick a realm; countries light by their score. Thin data is dashed, never hidden. Outlines: Natural Earth (public domain).</p>
       </div>
@@ -540,8 +623,8 @@ const REALMS={
  utopia:{t:"the orchard — full crown, gold fruit, never more than seven. abundance is calm, not loud."},
  stagnation:{t:"the winter — bare branches, one fog band. nothing moves unless something is true."}
 };
-/* ================= embedded snapshot (verbatim realms.json at build time) ================= */
-const SNAP={"updated":"2026-10-02T12:01:54Z","window":"live signals · 3703 items · news+forums+papers+attention","colors":{"utopia":"#4ade80","divergence":"#38bdf8","drift":"#a78bfa","control":"#fbbf24","terminus":"#f87171","stagnation":"#94a3b8","transcendence":"#f0abfc"},"dimensions":{"tech":22.4,"geopolitics":40.5,"economy":20.8,"environment":16.2},"definitions":{"utopia":"AI broadly solves material problems — health, abundance, education","divergence":"intelligence escapes the few — open weights, local models, many small actors","drift":"attention eats everything — virality, slop, synthetic media, no direction","control":"humans keep the leash — regulation, audits, lawsuits, treaties","terminus":"the leash breaks badly — job losses, weapons, scams, existential risk","stagnation":"the revolution stalls — winters, plateaus, overpromising, disillusion","transcendence":"the horizon dissolves — superintelligence, minds beyond minds"},"top":{"utopia":["IRENA NewGen 2026 Proves Yet Again Youth’s Potential to Bring Impactful Change - International Renewable Energy Agency (IRENA)","DaltonTx, the decision engine for drug discovery, launches advanced AI-powered antibody discovery platform - The Manila Times"],"divergence":["A timeline of developments in AI safety since the attack on Hugging Face - AP News","SoK: Decentralized Agent Economic Infrastructure"],"drift":["Chinese hackers impersonated ex-US official to steal emails from AI experts - Reuters","Shark! Busan’s latest viral sensation raises a climate question - Asia News Network"],"control":["Why Dario Amodei needs AI regulation for Anthropic to stay on top - Washington Examiner","The Social Skinny: Snapchat and the Cornell University case; Trump’s AI regulation pledge: Safety in tech culture takes center stage - Campaign US"],"terminus":["Eco Watch | Super El Nino: Killer heat ahead - India Today","Historical Fossil Fuel Emissions Could Influence Global Warming Until 2500 - AZoCleantech"],"stagnation":["Euro Zone Inflation Rises Sharply, ECB Faces Rate Hike Pressure - Global Banking & Finance Review","States Can Facilitate an AI Slowdown Without the Federal Government - promarket.org"],"transcendence":["Physics grad student starting to see the singularity","The reverse singularity technique"]},"sources":{"web":804,"BBC":163,"arxiv":155,"AP":101,"Times of India":101,"Reuters":100,"Guardian":100,"NYT":100,"Bloomberg":100,"FT":100,"Fox":100,"press:NG":100,"press:KE":100,"press:IN":100,"press:ID":100,"reddit":100,"WSJ":99,"press:BR":99},"feeds":[{"name":"Wikipedia attention spikes","state":"Artificial_intelligence"},{"name":"markets:defense","state":"down -16%"},{"name":"markets:crypto","state":"up +13%"},{"name":"NOAA ONI (El Niño)","state":"+1.8 — strong event"},{"name":"PubMed AI×molecules (30d)","state":"625 papers"},{"name":"arXiv research momentum (30d)","state":"cs.AI +113%, cs.RO +184%, q-bio.QM +89%, cond-mat.mtrl-sci +105%"},{"name":"war news volume","state":"104 items"},{"name":"Google News — 23 outlets, left/center/right tiers","state":"bias-damped"},{"name":"Regional editions: BR NG KE IN JP ID","state":"global south + asia"},{"name":"GDELT global news monitor","state":"news"},{"name":"Hacker News (Algolia)","state":"forums"},{"name":"Reddit — 13 communities","state":"forums"},{"name":"arXiv cs.AI + cs.RO","state":"papers"},{"name":"Wikipedia pageviews — attention","state":"attention"},{"name":"NOAA ONI — El Niño index","state":"hard data"},{"name":"NOAA Mauna Loa CO₂ growth","state":"hard data"},{"name":"Yahoo Finance — AI stocks, defense, oil, crypto, FX, indices","state":"hard data"},{"name":"PubMed — AI × molecules/drugs/proteins (30d)","state":"hard data"}],"weights":{"utopia":9.0,"divergence":8.4,"drift":27.8,"control":15.0,"terminus":31.5,"stagnation":0.5,"transcendence":7.9},"world_weights":{"utopia":9.0,"divergence":8.2,"drift":27.9,"control":15.0,"terminus":31.6,"stagnation":0.5,"transcendence":7.9},"agent_roots":{"weights":{"utopia":0.0,"divergence":100.0,"drift":0.0,"control":0.0,"terminus":0.0,"stagnation":0.0,"transcendence":0.0},"votes_7d":1,"alpha":0.002,"notes":[{"agent":"omarchy-root","note":"open weights keep outrunning the headlines"}]}};
+/* ================= embedded snapshot (verbatim realms.json at build time, 2026-10-06 — includes modes + collection for the three lenses) ================= */
+const SNAP={"updated":"2026-10-06T16:16:09Z","window":"live signals · 3563 items · news+forums+papers+attention","colors":{"utopia":"#4ade80","divergence":"#38bdf8","drift":"#a78bfa","control":"#fbbf24","terminus":"#f87171","stagnation":"#94a3b8","transcendence":"#f0abfc"},"dimensions":{"tech":18.9,"geopolitics":44.6,"economy":22.0,"environment":14.5},"definitions":{"utopia":"AI broadly solves material problems — health, abundance, education","divergence":"intelligence escapes the few — open weights, local models, many small actors","drift":"attention eats everything — virality, slop, synthetic media, no direction","control":"humans keep the leash — regulation, audits, lawsuits, treaties","terminus":"the leash breaks badly — job losses, weapons, scams, existential risk","stagnation":"the revolution stalls — winters, plateaus, overpromising, disillusion","transcendence":"the horizon dissolves — superintelligence, minds beyond minds"},"top":{"utopia":["Type One Energy Raises $200M with Siemens Energy Backing for Fusion - Global Banking & Finance Review","AI replaces doctors in diagnosis and prescriptions as Nolla Health tests AI medicine in U.S. - 디지털투데이"],"divergence":["Kawasaki bets on physical AI to make Kaleido humanoid fully autonomous - Interesting Engineering","BazaarBench: Delegation Safety in Decentralized C2C Marketplaces Run by LLM Agents"],"drift":["AI Slop Forces Google To Suspend Open Source Bug Bounty Programme - opensourceforu.com","‘This pause is due to a significant rise in automated submissions, the vast majority of which are not valid’: Google pauses open source bug bounty scheme over AI slop submissions - IT Pro"],"control":["German publishers call for AI regulation over copyright concerns - Yahoo","German publishers call for AI regulation over copyright concerns - Yahoo"],"terminus":["What will El Nino and potential extreme weather mean for travel? - The Independent","Hurricane Rachel forecast to turn back toward land, bringing dangerous surf to California as Simon looms - FOX Weather"],"stagnation":["Bubble, Shock, or Slowdown? Global Markets Confront the AI Era’s Reckoning - Vocal","The AI Slowdown Debate: Insights For Business Leaders - Forbes"],"transcendence":["Book Review: ‘The AGI Chronicles,’ by Kevin Roose - The New York Times","Can superintelligence ever be controlled? Sam Altman on AI safety, doomsday scenarios, and OpenAI's delayed IPO - Fortune"]},"sources":{"web":793,"BBC":175,"arxiv":154,"Times of India":101,"Reuters":100,"AP":100,"Guardian":100,"NYT":100,"WSJ":100,"press:BR":100,"press:NG":100,"press:KE":100,"press:IN":100,"press:JP":100,"press:ID":100,"Bloomberg":99,"FT":99,"NBC":99},"feeds":[{"name":"Wikipedia attention spikes","state":"none"},{"name":"markets:ai_stocks","state":"up +8%"},{"name":"markets:defense","state":"down -12%"},{"name":"markets:oil","state":"up +6%"},{"name":"markets:crypto","state":"up +7%"},{"name":"NOAA ONI (El Niño)","state":"+2.2 — strong event"},{"name":"PubMed AI×molecules (30d)","state":"615 papers"},{"name":"arXiv research momentum (30d)","state":"cs.AI +122%, cs.RO +204%, q-bio.QM +104%, cond-mat.mtrl-sci +104%"},{"name":"war news volume","state":"119 items"},{"name":"Google News — 23 outlets, left/center/right tiers","state":"bias-damped"},{"name":"Regional editions: BR NG KE IN JP ID","state":"global south + asia"},{"name":"GDELT global news monitor","state":"news"},{"name":"Hacker News (Algolia)","state":"forums"},{"name":"Reddit — 13 communities","state":"forums"},{"name":"arXiv cs.AI + cs.RO","state":"papers"},{"name":"Wikipedia pageviews — attention","state":"attention"},{"name":"NOAA ONI — El Niño index","state":"hard data"},{"name":"NOAA Mauna Loa CO₂ growth","state":"hard data"},{"name":"Yahoo Finance — AI stocks, defense, oil, crypto, FX, indices","state":"hard data"},{"name":"PubMed — AI × molecules/drugs/proteins (30d)","state":"hard data"}],"weights":{"utopia":12.8,"divergence":10.9,"drift":20.2,"control":15.3,"terminus":24.3,"stagnation":7.0,"transcendence":9.7},"world_weights":{"utopia":12.8,"divergence":10.7,"drift":20.2,"control":15.3,"terminus":24.3,"stagnation":7.0,"transcendence":9.7},"agent_roots":{"weights":{"utopia":0.0,"divergence":100.0,"drift":0.0,"control":0.0,"terminus":0.0,"stagnation":0.0,"transcendence":0.0},"votes_7d":1,"alpha":0.002,"notes":[{"agent":"omarchy-root","note":"open weights keep outrunning the headlines"}]},"modes":{"strict":{"utopia":15.1,"divergence":12.0,"drift":15.0,"control":18.5,"terminus":21.2,"stagnation":8.3,"transcendence":9.9},"wide":{"utopia":12.1,"divergence":12.7,"drift":21.0,"control":14.5,"terminus":23.2,"stagnation":7.3,"transcendence":9.2}},"collection":{"items":3563,"gated":3069,"world":494,"feeds":0,"sources":18}};
 // additive realms.json blocks (refresh, geography) at M5 build time — the offline fallback for the cadence line and the soil
 Object.assign(SNAP,{"refresh":{"cadence":"nightly","local_time":"14:30 Europe/Berlin","utc_time":"12:30 UTC","utc_note":"12:30 UTC while Central European Summer Time applies; 13:30 UTC in winter (CET) — the timer fires at 14:30 local","pipeline":"worldtree-data method 0.3.0","sources":[{"id":"owid"},{"id":"worldbank"},{"id":"epoch"},{"id":"wikimedia"},{"id":"arxiv"},{"id":"pubmed"},{"id":"fedreg"},{"id":"noaa_gml"}]},"geography":{"regions":{"NA":"North America","LATAM":"Latin America & Caribbean","EUR":"Europe","AF":"Sub-Saharan Africa","MENA":"Middle East & North Africa","ASIA":"Asia","OC":"Oceania","GLOBAL":"world aggregate / not regionally split"},"owid":{"regions":["GLOBAL"],"detail":"World aggregates only (entity World / All geographies) — OWID compiles UN WPP, World Bank PIP, V-Dem, UCDP, Stanford AI Index; no regional series used","license":"CC BY 4.0","source_doc":"https://ourworldindata.org/faqs#how-is-the-data-for-world-calculated"},"worldbank":{"regions":["GLOBAL"],"detail":"WLD aggregate over the 217 economies in World Development Indicators","license":"CC BY 4.0","source_doc":"https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"},"epoch":{"regions":["NA","ASIA","EUR","GLOBAL"],"detail":"notable AI models attributed to the developer organisation's country (mostly US, CN, UK, EU, CA, KR, JP) — global industry, concentrated in a few countries","license":"CC BY 4.0","source_doc":"https://epoch.ai/data/notable-ai-models"},"wikimedia":{"regions":["GLOBAL"],"detail":"English-Wikipedia page views from readers worldwide — English-language skew disclosed (bias B1)","license":"CC0 1.0","source_doc":"https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews"},"arxiv":{"regions":["GLOBAL"],"detail":"cs.AI preprints submitted worldwide (US, CN, EU authors largest); counts not split by country","license":"CC0 1.0 (metadata)","source_doc":"https://info.arxiv.org/help/api/"},"pubmed":{"regions":["GLOBAL"],"detail":"biomedical literature indexed by the US National Library of Medicine from journals worldwide","license":"public domain (NLM; US gov)","source_doc":"https://www.nlm.nih.gov/bsd/difference.html"},"fedreg":{"regions":["NA"],"detail":"US federal rulemaking and notices only — no other government is covered","license":"public domain (US gov work)","source_doc":"https://www.federalregister.gov/reader-aids/using-federalregister-gov/understanding-the-federal-register"},"noaa_gml":{"regions":["GLOBAL"],"detail":"one station: Mauna Loa Observatory (US-HI), the long-running reference for well-mixed global background CO₂ (bias B13)","license":"public domain (US gov)","source_doc":"https://gml.noaa.gov/ccgg/trends/data.html"}}});
 /* ================= the real yggdrasil circuit (from base-p9) ================= */
@@ -622,6 +705,37 @@ PATHS.forEach(p=>p.dep=Math.min(3,Math.round(3*p.md/MDMAX))); // p11 depth: trun
 
 /* ================= data ================= */
 let data=SNAP,status='sync',order=KEYS.slice(),WT={},WMAX=1,WSUM=1;
+
+/* ================= pertinence: three lenses on one collection =================
+   Each level picks a weight set from realms.json (tree, rail, HUD, dials) AND how much of the inventory is drawn.
+   strict → modes.strict · balanced → weights (the headline set) · everything → modes.wide.
+   A level whose set is missing from realms.json falls back to `weights` and says so; the data-volume filter still applies. */
+const LEVELS={
+  strict:{label:'STRICT AI',sub:'only ai-pertinent signals',field:'modes.strict',get:d=>d.modes&&d.modes.strict,tiers:['ai'],src:5},
+  balanced:{label:'BALANCED',sub:'ai + world hard data',field:'weights',get:d=>d.weights,tiers:['ai','world'],src:10},
+  everything:{label:'EVERYTHING',sub:'the full collection: all feeds, all sources, everything measured',field:'modes.wide',get:d=>d.modes&&d.modes.wide,tiers:['ai','world','collection'],src:Infinity}};
+const LVK=['strict','balanced','everything'];
+// the page's own headline check, used only to decide what STRICT shows; not the pipeline's gate (that runs upstream)
+const AI_RE=/\bA\.?I\b|artificial intelligence|\bAGI\b|\bLLMs?\b|machine learning|neural|chatbot|GPT|OpenAI|Anthropic|DeepMind|superintelligen|robot|humanoid|autonomous|algorithm|deepfake|\bagents?\b|automat/i;
+// feed tiers, by what the feed measures: ai = about AI itself (AI/arXiv/ai_stocks in its name, or the forum and attention streams the AI gate reads);
+// world = measured world data (markets, NOAA, war volume, anything stated as hard data); collection = the general news plumbing
+function tierOf(f){const n=String(f&&f.name||''),s=String(f&&f.state||'');
+  if(/ai_stocks|\bAI\s*[×x]|arXiv|Hacker News|Reddit|Wikipedia/i.test(n))return'ai';
+  if(/markets:|NOAA|Mauna Loa|CO₂|CO2|Yahoo|war news|El Ni/i.test(n)||/hard data/i.test(s))return'world';
+  return'collection'}
+function setOf(d,lv){const w=LEVELS[lv].get(d);
+  return w&&typeof w==='object'&&KEYS.every(k=>typeof w[k]==='number'&&isFinite(w[k]))?{w,src:LEVELS[lv].field,ok:true}:{w:d.weights||{},src:'weights',ok:lv==='balanced'}}
+let LV=(()=>{try{const q=new URLSearchParams(location.search).get('lens');if(LEVELS[q])return q;const s=localStorage.getItem('veraldar.lens');if(LEVELS[s])return s}catch(e){}return'balanced'})();
+const firstVisit=(()=>{try{return!localStorage.getItem('veraldar.lens')}catch(e){return false}})();
+let WSRC={src:'weights',ok:true},SHOWN=null,regrowAt=-1e9;
+function computeWT(){
+  const S=setOf(data,LV);WSRC=S;WT={};KEYS.forEach(k=>{const v=Number(S.w[k]);WT[k]=isFinite(v)?v:0});
+  order=KEYS.slice().sort((a,b)=>WT[b]-WT[a]);
+  WMAX=Math.max(...order.map(k=>WT[k]),.0001);WSUM=order.reduce((a,k)=>a+WT[k],0)||1;
+  SHOWN={heads:new Set(),sets:new Set([S.src]),coll:new Set(),dims:0,feeds:0,src:0};
+}
+const lensName=()=>LEVELS[LV].label;
+const tops=()=>{const t=data.top||{};return KEYS.map(k=>[k,Array.isArray(t[k])?t[k].map(String):[]])};
 
 /* ================= build the tree (p11 render + buildFx, on the circuit) ================= */
 const world=$('#world'),fit=$('#fit'),limbsG=$('#limbs'),stage=$('#stage');
@@ -738,7 +852,7 @@ function layout(){
   story.style.height=Math.round((SEGSUM+1)*vh)+'px';
   storyTop=story.getBoundingClientRect().top+scrollY;
   lastW=vw;lastH=vh;
-  layoutRoots();renderRings();
+  layoutRoots();
 }
 function timeline(){const u=(scrollY-storyTop)/vh;if(u<=0)return 0;let acc=0;
   for(let i=0;i<SEGS.length;i++){if(u<acc+SEGS[i])return i+(u-acc)/SEGS[i];acc+=SEGS[i]}return SEGS.length}
@@ -753,26 +867,31 @@ function provLine(extra){
   const st=status==='offline'?`<b style="color:var(--danger)">offline snapshot</b>`:status==='sync'?'syncing':isStale()?`<b style="color:var(--active)">stale</b> · realms.json`:'live · realms.json';
   return`${st}${extra||''} · updated ${esc(utc(data.updated))} · ${esc(ago(data.updated))}`}
 function buildHUD(){
-  const lead=order[0],second=order[1],n=items();
+  const lead=order[0],second=order[1],C=data.collection||{},n=LV==='strict'&&isFinite(+C.gated)?(+C.gated).toLocaleString('en-US')+' gated':items();
   const defs=data.definitions||{},top=data.top||{};
+  // the loudest signal per realm, as the lens allows: STRICT shows the first headline that names AI, or says there is none
+  const sigFor=k=>{const l=(top[k]||[]).map(String);
+    if(LV==='strict'){const i=l.findIndex(s=>AI_RE.test(s));if(i<0)return l.length?{none:l.length}:null;SHOWN.heads.add(k+'#'+i);return{t:l[i],lab:'loudest ai signal'}}
+    if(!l.length)return null;SHOWN.heads.add(k+'#0');return{t:l[0],lab:'loudest signal'}};
   const def=k=>{const t=String(defs[k]||FALLBACK_DEF[k]).trim();return cap(t).replace(/\.?$/,'.')};
   let h=`<div class="panel" id="p0" style="--c:var(--text)">
     <div class="kicker"><span>a living instrument</span><span class="sw"></span><span>${status==='offline'?'offline snapshot':'live signals'}</span></div>
     <h1>Seven futures.<br>One tree.<br>Which one is winning?</h1>
     <p class="lede">Every glow on this circuit is one direction human civilization could take with AI. Scroll, and let each future take the tree in turn — strongest first.</p>
     <p class="now">Right now the signal leans toward <b style="--lc:var(--r-${lead})">${esc(lead)} · ${f1(WT[lead])}%</b>, with <b style="--lc:var(--r-${second})">${esc(second)} · ${f1(WT[second])}%</b> close behind.</p>
+    <p class="lensl">seen through <b>${esc(lensName())}</b> · <code>${esc(WSRC.src)}</code>${WSRC.ok?'':` (<code>${esc(LEVELS[LV].field)}</code> is absent in this realms.json)`}. The switch at the top changes the numbers and how much of the collection this page shows.</p>
     <p class="prov">${provLine(n?` · ${esc(n)} signals`:'')}</p>
     <div class="cue">SCROLL <i>↓</i></div>
   </div>`;
-  order.forEach((k,i)=>{const f=FILMS[k],sig=(top[k]||[])[0];
+  order.forEach((k,i)=>{const f=FILMS[k],sg=sigFor(k);
     h+=`<div class="panel ch" style="--c:var(--r-${k});--g:var(--r-${k})">
       <div class="kicker"><span>${pad2(i+1)} / 07</span><span class="sw"></span><span>${i===0?'leading':'rank '+(i+1)+' of 7'}</span></div>
       <h2 class="name" style="--n:${k.length}">${nameSpans(k)}</h2>
-      <div class="pct"><span class="num">0.0</span><small>%</small><em>of today's signal</em></div>
+      <div class="pct"><span class="num">0.0</span><small>%</small><em>of today's signal · ${esc(lensName().toLowerCase())}</em></div>
       <p class="def">${esc(def(k))}</p>
       <span class="film" title="${esc(f[1])}">▶ ${esc(f[0])}</span>
-      ${sig?`<p class="sig"><span>loudest signal · </span>${esc(sig)}</p>`:''}
-      <p class="prov">theme · <b>${k}</b> · ${provLine(` · weights.${k}`)}</p>
+      ${sg?sg.t?`<p class="sig"><span>${sg.lab} · </span>${esc(sg.t)}</p>`:`<p class="sig"><span>loudest ai signal · </span>none. Its ${sg.none} loudest headline${sg.none===1?' names':'s name'} no AI, so STRICT AI hides ${sg.none===1?'it':'them'}.</p>`:''}
+      <p class="prov">theme · <b>${k}</b> · ${provLine(` · ${esc(WSRC.src)}.${k}`)}</p>
     </div>`});
   const rest=Math.max(0,WSUM-WT[lead]);
   h+=`<div class="panel" id="pf" style="--c:var(--text)">
@@ -835,32 +954,45 @@ function setMode(kind,k){
 /* ================= roots (provenance) ================= */
 const rsvg=$('#rootsvg'),rootsEl=$('#roots');let ROUTES=[];let fetchErr='';
 function buildRoots(){
-  const feeds=Array.isArray(data.feeds)?data.feeds:[];
-  const src=Object.entries(data.sources||{}).filter(e=>isFinite(+e[1])).sort((a,b)=>b[1]-a[1]);const smax=src.length?+src[0][1]:1;
-  const ssum=src.reduce((a,b)=>a+ +b[1],0),n=items(),stale=isStale();
+  // the lens decides how much of the inventory grows roots: STRICT = ai feeds + top 5 sources, BALANCED = + world feeds, top 10, EVERYTHING = all of it
+  const L=LEVELS[LV],allFeeds=Array.isArray(data.feeds)?data.feeds:[],feeds=allFeeds.filter(f=>L.tiers.includes(tierOf(f)));
+  const srcAll=Object.entries(data.sources||{}).filter(e=>isFinite(+e[1])).sort((a,b)=>b[1]-a[1]),src=srcAll.slice(0,L.src);const smax=src.length?+src[0][1]:1;
+  const C=data.collection||{},ssum=srcAll.reduce((a,b)=>a+ +b[1],0),n=LV==='strict'&&isFinite(+C.gated)?fx(C.gated)+' gated':items(),stale=isStale();
+  SHOWN.feeds=feeds.length;SHOWN.src=src.length;
+  const hf=allFeeds.length-feeds.length,hs=srcAll.length-src.length,more=`<button type="button" data-lv="everything">show everything</button>`;
+  const hTiers=['world','collection'].filter(t=>!L.tiers.includes(t)).map(t=>`${allFeeds.filter(f=>tierOf(f)===t).length} ${t}`).join(' + ');
+  $('#feedHid').innerHTML=hf?`${hf} feed${hf===1?'':'s'} hidden at ${esc(L.label)} (${esc(hTiers)}) · ${more}`:'';
+  $('#srcHid').innerHTML=hs?`${hs} more source${hs===1?'':'s'} hidden at ${esc(L.label)} · ${more}`:'';
   $('#rootLede').innerHTML=status==='offline'
     ?`<b>Offline snapshot.</b> <code>realms.json</code> could not be fetched (${esc(fetchErr)}), so every figure above is the snapshot embedded in this page at build time. Nothing here is live.`
     :status==='sync'?'Where the numbers come from. Reading <code>realms.json</code>…'
     :`Where the numbers come from. Everything above was drawn from <code>realms.json</code>, fetched when you opened this page.${stale?` <b style="color:var(--active)">Its data is more than ${STALE_H} hours old.</b>`:''} Each root below is one feed; light travels up them into the trunk.`;
-  $('#feedsH').textContent=`Feeds · ${feeds.length} · each one a root`;
-  $('#srcH').textContent=`Sources · ${src.length} · ${ssum.toLocaleString('en-US')} items tallied`;
-  $('#feedList').innerHTML=feeds.map((f,i)=>`<li><span class="tx"><span class="nm">${pad2(i+1)} · ${esc(f.name)}</span><span class="st">${esc(f.state)}</span></span><span class="dot"></span></li>`).join('');
+  $('#feedsH').textContent=`Feeds · ${feeds.length} of ${allFeeds.length} · each one a root`;
+  $('#srcH').textContent=`Sources · ${src.length} of ${srcAll.length} · ${ssum.toLocaleString('en-US')} items tallied`;
+  $('#feedList').innerHTML=feeds.map((f,i)=>{const t=tierOf(f);return`<li><span class="tx"><span class="nm">${pad2(i+1)} · ${esc(f.name)}<span class="tier t-${t}">${t}</span></span><span class="st">${esc(f.state)}</span></span><span class="dot"></span></li>`}).join('');
   $('#srcList').innerHTML=src.map(([k,v])=>`<li data-c="${+v}"><span class="tx"><span class="nm">${esc(k)}</span><span class="st">${(+v).toLocaleString('en-US')} items</span><span class="bar" style="--w:${(v/smax).toFixed(3)}"></span></span><span class="dot"></span></li>`).join('');
   const state=status==='offline'?`<span class="bad">offline snapshot · embedded${stale?' · stale':''}</span>`:status==='sync'?'syncing…':stale?`<span class="warn">stale · realms.json</span>`:`<span class="ok">live · realms.json</span>`;
   const ww=data.world_weights?KEYS.filter(k=>isFinite(+data.world_weights[k])).map(k=>`${k} ${f1(+data.world_weights[k])}`).join(' · '):'';
-  const dims=Object.entries(data.dimensions||{}).filter(e=>isFinite(+e[1])).sort((a,b)=>b[1]-a[1]),dmax=dims.length?+dims[0][1]:1;
+  const dims=LV==='strict'?[]:Object.entries(data.dimensions||{}).filter(e=>isFinite(+e[1])).sort((a,b)=>b[1]-a[1]),dmax=dims.length?+dims[0][1]:1;
+  SHOWN.dims=dims.length;
+  // collection counts: STRICT shows only what passed the AI gate; BALANCED adds the world share; EVERYTHING lists every field (also in the dials section)
+  const cn=k=>isFinite(+C[k])?(+C[k]).toLocaleString('en-US'):null,ck=(LV==='strict'?['gated']:['items','gated','world']).filter(k=>cn(k)!==null);
+  ck.forEach(k=>SHOWN.coll.add(k));if(ww&&LV!=='strict')SHOWN.sets.add('world_weights');
+  const CL={items:'items',gated:'through the AI gate',world:'world items'};
   $('#rootMeta').innerHTML=`${state}<span class="big">${esc(utc(data.updated))}</span>${esc(ago(data.updated))}${n?` · ${esc(n)} signals`:''}
     <dl class="kv"><dt>leader</dt><dd style="color:var(--r-${order[0]})">${esc(order[0])} ${f1(WT[order[0]])}%</dd>
+    <dt>lens</dt><dd>${esc(L.label)} · <code>${esc(WSRC.src)}</code></dd>
     <dt>window</dt><dd>${esc(data.window||'—')}</dd>
-    ${ww?`<dt>world only</dt><dd style="color:var(--dim)">${esc(ww)}</dd>`:''}
-    <dt>refresh</dt><dd style="color:var(--dim)"${(data.refresh||SNAP.refresh||{}).utc_note?` title="${esc((data.refresh||SNAP.refresh).utc_note)}"`:''}>${esc(refreshLine())}</dd>
-    <dt>skins</dt><dd style="color:var(--dim)">each future wears its own theme · aether between them</dd></dl>
+    ${ck.map(k=>`<dt>${esc(CL[k])}</dt><dd>${esc(cn(k))}</dd>`).join('')}
+    ${ww&&LV!=='strict'?`<dt>world only</dt><dd style="color:var(--dim)">${esc(ww)}</dd>`:''}
+    ${LV!=='strict'?`<dt>refresh</dt><dd style="color:var(--dim)"${(data.refresh||SNAP.refresh||{}).utc_note?` title="${esc((data.refresh||SNAP.refresh).utc_note)}"`:''}>${esc(refreshLine())}</dd>`:''}
+    ${LV==='everything'?`<dt>skins</dt><dd style="color:var(--dim)">each future wears its own theme · aether between them</dd>`:''}</dl>
     ${dims.length?`<div class="dims">${dims.map(([k,v])=>`<div><span>${esc(k)}</span><span class="lb"><i style="width:${(v/dmax*100).toFixed(1)}%"></i></span><span class="v">${f1(+v)}</span></div>`).join('')}</div>`:''}`;
   const ar=data.agent_roots,notes=ar&&Array.isArray(ar.notes)?ar.notes:[];
   $('#tapBody').innerHTML=`<h3>Taproot · the window</h3><div class="when">${esc(utc(data.updated))}</div>
     <div class="win">${esc(data.window||'')}</div>
     ${ar?`<blockquote>${notes.length?notes.map(x=>`“${esc(x.note)}”<cite>${esc(x.agent)}</cite>`).join(''):'No agent notes.'}<cite>agent roots · ${esc(ar.votes_7d??'?')} vote${ar.votes_7d===1?'':'s'} in 7 days · blended at α = ${esc(ar.alpha??'?')}</cite></blockquote>`:''}
-    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load, <code>realms-history.json</code> for the rings, <code>github-trends.json</code> for the dashed GitHub lines and <code>countries.json</code> for the atlas — the only requests this page makes.${status==='offline'?' That request failed; you are reading the embedded snapshot.':''}</p>`;
+    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load. Its <code>modes.strict</code>, <code>weights</code> and <code>modes.wide</code> are the three pertinence lenses. <code>countries.json</code> + <code>data/countries-paths.json</code> feed the atlas. Those are the only requests this page makes.${status==='offline'?' The realms.json request failed; you are reading the embedded snapshot.':''} GitHub growth has its own page now: <a href="aitrend.html">ai trend</a>.</p>`;
 }
 function layoutRoots(){
   if(!vw)return;
@@ -898,78 +1030,13 @@ function updateRoots(){
     const lit=p>=.995;Rt.li.classList.toggle('lit',lit);Rt.fl.classList.toggle('lit',lit)}
 }
 
-/* ================= rings (trend): realms-history.json, fetched once; missing → the section stays hidden ================= */
-const rings=$('#rings'),tchart=$('#tchart');let HIST=null,tSel=-1,TG=null;
-function renderRings(){
-  if(!HIST){rings.hidden=true;return}
-  rings.hidden=false;
-  const Y=HIST.years,n=Y.length,w=Math.max(280,Math.round(tchart.parentNode.clientWidth)||600),h=w<520?220:280;
-  const L=30,R=12,T=18,B=24,iw=w-L-R,ih=h-T-B;
-  let vmax=5;Y.forEach(y=>KEYS.forEach(k=>{vmax=Math.max(vmax,+y.weights[k]||0)}));vmax=Math.ceil(vmax/5)*5;
-  const X=i=>L+(n>1?i/(n-1):1)*iw,V=v=>T+ih-v/vmax*ih;
-  TG={X,V,w,L,T,iw,n};
-  att(tchart,'viewBox',`0 0 ${w} ${h}`);tchart.style.height=h+'px';
-  let o='';
-  for(let v=0;v<=vmax;v+=vmax>30?10:5)o+=`<line class="gl" x1="${L}" x2="${w-R}" y1="${V(v).toFixed(1)}" y2="${V(v).toFixed(1)}"/><text x="${L-6}" y="${(V(v)+3).toFixed(1)}" text-anchor="end">${v}</text>`;
-  const every=iw/n<36?2:1;
-  Y.forEach((y,i)=>{if((n-1-i)%every===0)o+=`<text x="${X(i).toFixed(1)}" y="${h-6}" text-anchor="middle">${esc(y.year)}</text>`});
-  // the lines end where the tree is: now
-  o+=`<line class="now" x1="${X(n-1)}" x2="${X(n-1)}" y1="${T}" y2="${T+ih}"/><text x="${X(n-1)-5}" y="${T-6}" text-anchor="end">now</text>`;
-  order.slice().reverse().forEach(k=>{
-    const pv=i=>!!(Y[i].provisional||{})[k],runs=[];let cur=null;
-    for(let i=0;i<n-1;i++){const d=pv(i)||pv(i+1);if(!cur||cur.d!==d){cur={d,pts:[i]};runs.push(cur)}cur.pts.push(i+1)}
-    runs.forEach(r=>{o+=`<polyline class="ln${r.d?' pv':''}" stroke="${INK[k]}" points="${r.pts.map(i=>X(i).toFixed(1)+','+V(+Y[i].weights[k]||0).toFixed(1)).join(' ')}"/>`})});
-  o+=ghLines(Y,X,T,ih);
-  o+=`<g id="tcur"></g>`;
-  tchart.innerHTML=o;
-  att(tchart,'aria-valuemin',String(Y[0].year));att(tchart,'aria-valuemax',String(Y[n-1].year));
-  ringSel(tSel<0||tSel>n-1?n-1:tSel);
-}
-function ringSel(i){
-  const Y=HIST.years,n=Y.length;i=clamp(i,0,n-1);tSel=i;const y=Y[i],x=TG.X(i),last=i===n-1;
-  const vals=KEYS.map(k=>[k,+y.weights[k]||0]).sort((a,b)=>b[1]-a[1]),vm=Math.max(...vals.map(v=>v[1]),.0001),pv=y.provisional||{},cv=y.coverage||{};
-  $('#tcur').innerHTML=`<line class="cur" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${TG.V(0)}" y2="${TG.T}"/>`
-    +vals.map(([k,v])=>`<circle class="pt" cx="${x.toFixed(1)}" cy="${TG.V(v).toFixed(1)}" r="3" fill="${INK[k]}"/>`).join('');
-  att(tchart,'aria-valuenow',String(y.year));
-  att(tchart,'aria-valuetext',`${y.year}: `+vals.map(([k,v])=>`${k} ${f1(v)}%${pv[k]?' provisional':''}`).join(', '));
-  $('#tread').innerHTML=`<h3>Ring · ${last?'now':'Dec 31'}</h3><div class="meta"><span class="big">${esc(y.year)}${last?' · now':''}</span>as of ${esc(y.as_of||'—')} · ${esc(y.sources_used??'?')} sources · ${esc(y.indicators_used??'?')} indicators</div>
-    <ul class="legend">${vals.map(([k,v])=>`<li class="${pv[k]?'pv':''}" style="--c:${INK[k]}"${pv[k]?` title="provisional — mapped-weight coverage ${esc(cv[k]??'?')} &lt; 0.5"`:''}><span style="color:var(--c)">${esc(k)}${pv[k]?' ·p':''}</span><span class="lb"><i style="width:${(v/vm*100).toFixed(1)}%"></i></span><span class="v">${f1(v)}%</span></li>`).join('')}</ul>${ghRead(y.year)}`;
-  const ys=String((y.provenance&&y.provenance.sha256)||''),hs=String((data.history&&data.history.sha256)||(HIST.provenance&&HIST.provenance.sha256)||'');
-  $('#tprov').innerHTML=`every point traces · <b>${esc(y.year)}</b> → <code>realms-history.json</code> years[${esc(y.year)}] sha256 <b title="${esc(ys)}">${esc(ys.slice(0,16)||'—')}…</b>${hs?` · file sha256 <span title="${esc(hs)}">${esc(hs.slice(0,12))}…</span>`:''} · now → <code>realms.provenance.json</code> · raw series <a href="/data/">veraldar.org/data/</a> · method ${esc(HIST.method_version||'—')}<br>${esc(refreshLine())}`;
-}
-/* GitHub context (github-trends.json): AI-ecosystem evolution speed as dashed lines on their own scale (max = top) */
-let GHT=null;
-function ghLines(Y,X,T,ih){
-  const k=$('#tghk');if(!GHT){if(k)k.innerHTML='';return''}
-  const y0=Y[0].year,yi=yr=>yr-y0,xa=f=>{const a=Math.floor(f),b=Math.min(a+1,Y.length-1);return X(Math.max(0,a))+(X(b)-X(Math.max(0,a)))*(f-a)};
-  const line=(pts,cls,lab,dy)=>{if(pts.length<2)return'';const m=Math.max(...pts.map(p=>p[1]),1),q=pts.map(([f,v])=>[xa(f),T+ih-v/m*ih]),e=q[q.length-1];
-    return`<polyline class="gh ${cls}" points="${q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/><text class="ghl" x="${(e[0]-8).toFixed(1)}" y="${Math.max(T+8,e[1]+dy).toFixed(1)}" text-anchor="end">${esc(lab)}</text>`};
-  const rel=(GHT.releases_by_year||[]).filter(r=>yi(r.year)>=0&&yi(r.year)<Y.length).map(r=>[yi(r.year),+r.releases||0]);
-  const com=(GHT.commits_by_month||[]).map(c=>{const[a,b]=String(c.month).split('-').map(Number);return[yi(a-1)+b/12,+c.commits||0]}).filter(p=>p[0]>=0&&p[0]<=Y.length-1);
-  if(k)k.innerHTML=`<br><i class="k" style="color:var(--info)"></i>GitHub releases / yr<i class="k" style="color:var(--text);opacity:.45"></i>commits / mo — AI repos, own scale (max = top), not a realm`;
-  return line(rel,'rel',rel.length?`releases ${rel[rel.length-1][1]}/yr`:'',14)+line(com,'com',com.length?`commits ${(com[com.length-1][1]/1000).toFixed(1)}k/mo`:'',26);
-}
-function ghRead(yr){
-  if(!GHT)return'';const r=(GHT.releases_by_year||[]).find(x=>x.year===yr),r0=(GHT.releases_by_year||[]).find(x=>x.releases>0);
-  const cs=(GHT.commits_by_month||[]).filter(c=>String(c.month).startsWith(yr+'-')),cm=cs.reduce((a,c)=>a+(+c.commits||0),0);
-  if(!r&&!cs.length)return'';
-  return`<p class="prov">GitHub · ${esc(yr)}: ${r?`<b>${esc(r.releases)}</b> releases from ${esc(r.repos_releasing)} repos${r.median_gap_days!==''?` · median ${esc(r.median_gap_days)} d between releases`:''}${r0&&r0.year!==yr&&r0.releases?` · ×${(r.releases/r0.releases).toFixed(1)} vs ${esc(r0.year)}`:''}`:'releases: year not complete'}${cs.length?` · commits <b>${(cm/1000).toFixed(1)}k</b> over ${cs.length} mo`:''} · <code>github-trends.json</code> sha256 → <code>github-trends.provenance.json</code></p>`;
-}
-tchart.addEventListener('pointerdown',e=>ringPick(e));
-tchart.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')ringPick(e)});
-function ringPick(e){if(!HIST||!TG)return;const r=tchart.getBoundingClientRect(),x=(e.clientX-r.left)*TG.w/r.width;
-  const i=Math.round((x-TG.L)/TG.iw*(TG.n-1));if(i!==tSel)ringSel(i)}
-tchart.addEventListener('keydown',e=>{if(!HIST)return;const n=HIST.years.length;
-  const i={ArrowLeft:tSel-1,ArrowDown:tSel-1,ArrowRight:tSel+1,ArrowUp:tSel+1,Home:0,End:n-1}[e.key];
-  if(i!==undefined){e.preventDefault();ringSel(i)}});
-
 /* ================= soil (geography): line-art regions, lit by the source you pick ================= */
 const GEO={"NA":"M12 24 18 20 40 20 55 19 85 18 100 17 118 24 124 38 114 45 110 48 104 55 99 59 100 64.5 97 61 90 60 83 64 74 59 63 57.5 56 50 56 42 47 35 30 30 15 30ZM107 12 120 8 150 7 160 15 138 30 130 25 122 15Z","LATAM":"M63 57.5 74 59 83 64 83 69 89 71 93 69 92 74 97 75 97 80 103 82 105 79 118 79.5 128 85 130 90 145 95 141 103 139 112 132 116 122 124 118 129 115 132 112 140 111 145 106 142 107 132 109 120 110 108 104 104 99 95 100 89 102 83 97 82 94 78 88 75 84 74 75 70 70 67 65 60ZM95 68 103 69.5 106 70 100 67Z","EUR":"M171 47 179 44 175 42 182 39 185 37 188 36 188 33 185 32 185 28 194 22 205 19 211 20 220 23 224 22 240 21 240 40 230 44 222 48 216 49 216 53.5 207 53 204 52 202 54 201 52.5 200 50.5 199 48 195 45 193 44.5 192.5 45.5 196 48.5 198.5 50 196 52 195.5 50 192 48 189 46 187 46.5 183 47 180 51 178 53.3 174 54 171 53ZM175 40 181 39 180 37 177 34 175 31.5 174 34 177 36 175 38ZM156 25 166 24 166 26 158 26.5Z","MENA":"M163 75 163 69 167 63 170 60 174 54 190 53 191 57 200 59 210 58.5 214 58.5 216 53.5 224 52.5 228 51 234 52.5 241 53.5 241 65 237 64.5 239 68 232 74 224 77.5 223 76 219 70 215 62 213.5 62 215.5 67 218 72 217 74 204 74 195 75 180 75Z","AF":"M163 75 165 79 167 82 172 85.5 177 85 182 84 189 86 190 88 189 91 192 95 193 102 192 107 195 117 198 123 200 125 206 124 212 119 215 114 215 110 220 105 220 100 219 95 222 90 226 88 231 79 224 79 223 77.5 218 72 217 74 204 74 195 75 180 75ZM224 115 227 115 230 105 229 102 224 107Z","ASIA":"M240 21 250 17 260 17 280 12 292 14 310 18 320 18 340 20 360 21 360 25 350 30 343 32 336 39 335 32 322 31 315 35 321 38 320 42 315 47 309 49 309 55 306 55 305 51 302 50 299 51 302 53 300 54 302 59 301 62 298 66 293 68 288 69 286 72 289 78 286 81 283 80 280 77 279 82 283 88.5 281 87 278 82 278 74 274 73 272 68 268 68 266 70 260 75 260 80 257 82 253 74 252 69 248 66 246 65 241 65 241 53.5 235 52 232 48 230 44 240 40ZM310 59 315 56.5 320 55 321 52 322 50 321.5 48 325 46.5 322 44.5 320 48 320 51 317 53 313 54.5 310 56ZM275 84.5 278 86 286 96 284 95 280 91ZM289 89 297 83 299 89 296 94 290 93ZM285 96 294 98 286 97.5ZM300 72 302 72 306 83 302 83Z","OC":"M294 112 294 124 298 125 303 124 311 121.5 318 125 321 128 327 129 330 127 333 121 333 115 326 109 322 101 321 107 316 102 311 101 306 104 302 108ZM352 124.5 358 128 355 131.5 351 134 347 136 350 132ZM311 91 321 92.5 330 96 327 98 321 99 318 98 313 94Z"};
 const soil=$('#soil'),gmap=$('#gmap'),chips=$('#chips');let gSel=null;
 function geoBlock(){const g=data.geography&&typeof data.geography==='object'&&data.geography.regions?data.geography:SNAP.geography;return g&&g.regions?g:null}
 function geoIds(g){return Object.keys(g).filter(k=>k!=='regions'&&g[k]&&Array.isArray(g[k].regions))}
 function renderSoil(){
-  const g=geoBlock();if(!g){soil.hidden=true;return}
+  const g=geoBlock();if(!g||LV==='strict'){soil.hidden=true;return} // STRICT: no world geography
   soil.hidden=false;const ids=geoIds(g);if(gSel&&!ids.includes(gSel))gSel=null;
   gmap.innerHTML=Object.entries(GEO).map(([r,d])=>`<path class="rg" data-r="${r}" d="${d}"/>`).join('');
   $('#gsrcH').textContent=`Sources · ${ids.length}`;
@@ -993,7 +1060,7 @@ chips.addEventListener('keydown',e=>{if(e.key==='Escape')soilSel(null)});
 /* ================= atlas (country scores): countries.json + data/countries-paths.json; missing → hidden ================= */
 const atlas=$('#atlas'),amap=$('#amap'),achips=$('#achips');let ATC=null,ATP=null,aSel=null,aCty=null;
 function renderAtlas(){
-  if(!ATC||!ATP){atlas.hidden=true;return}
+  if(!ATC||!ATP||LV==='strict'){atlas.hidden=true;return} // STRICT: country data is world data
   atlas.hidden=false;
   if(!aSel||!ATC.realms[aSel])aSel=order[0]||'utopia';
   achips.innerHTML=order.map(k=>`<button class="chip" type="button" data-r="${esc(k)}" aria-pressed="false" style="--c:${INK[k]||'var(--dim)'}">${esc(k)}</button>`).join('');
@@ -1029,14 +1096,148 @@ achips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){aSel
 achips.addEventListener('focusin',e=>{const b=e.target.closest('.chip');if(b){aSel=b.dataset.r;aCty=null;drawAtlas()}});
 achips.addEventListener('keydown',e=>{if(e.key==='Escape'){aCty=null;drawAtlas()}});
 
-/* ================= data load ================= */
-function setData(d,st){
-  data=d;status=st;WT={};KEYS.forEach(k=>{const v=Number(d.weights&&d.weights[k]);WT[k]=isFinite(v)?v:0});
-  order=KEYS.slice().sort((a,b)=>WT[b]-WT[a]);
-  WMAX=Math.max(...order.map(k=>WT[k]),.0001);WSUM=order.reduce((a,k)=>a+WT[k],0)||1;
-  inks();buildTree();buildHUD();buildRoots();updateBadge();if(vw)layoutRoots();
-  renderRings();renderSoil();renderAtlas();
+/* ================= dials: the seven futures under the lens; seats fixed in KEYS order ================= */
+const dgrid=$('#dgrid'),DV={};
+const fx=n=>(+n).toLocaleString('en-US');
+const arcPt=(f,r)=>{const a=(135+270*f)*Math.PI/180;return[50+r*Math.cos(a),50+r*Math.sin(a)]};
+const ARC=(()=>{const a=arcPt(0,40),b=arcPt(1,40);return`M${a[0].toFixed(2)} ${a[1].toFixed(2)}A40 40 0 1 1 ${b[0].toFixed(2)} ${b[1].toFixed(2)}`})();
+function tweenNum(el,k,v){
+  const from=DV[k]??0,tok={};DV[k]=v;el._tok=tok;
+  if(reduce||Math.abs(from-v)<.05){el.textContent=f1(v);return}
+  const t0=performance.now(),go=now=>{if(el._tok!==tok)return;const q=eo((now-t0)/900);el.textContent=f1(from+(v-from)*q);if(q<1)requestAnimationFrame(go)};
+  requestAnimationFrame(go)}
+function buildDials(){
+  const S=setOf(data,'strict'),B=setOf(data,'balanced'),E=setOf(data,'everything');
+  let mx=5;[S,B,E].forEach(X=>KEYS.forEach(k=>{mx=Math.max(mx,+X.w[k]||0)}));const SC=Math.ceil(mx/5)*5;
+  if(!dgrid.children.length)dgrid.innerHTML=KEYS.map(k=>`<figure class="dial" data-k="${k}" role="img"><svg viewBox="0 3 100 82" aria-hidden="true"><path class="tr" d="${ARC}"/><path class="vl" pathLength="100" d="${ARC}" style="stroke-dasharray:0 100"/><g class="tks"></g><text class="dv" x="50" y="57" text-anchor="middle">0.0</text><text class="du" x="50" y="71" text-anchor="middle">%</text></svg><figcaption><span class="dn">${esc(k)}</span><em></em></figcaption></figure>`).join('');
+  KEYS.forEach(k=>{const f=dgrid.querySelector(`[data-k="${k}"]`),v=WT[k];let tk='',em='';
+    f.style.setProperty('--c',INK[k]||'var(--text)');
+    f.querySelector('.vl').style.strokeDasharray=`${(clamp(v/SC)*100).toFixed(2)} 100`;
+    if(LV==='balanced'&&S.ok){const d=v-S.w[k];em=`${d>=0?'+':'−'}${f1(Math.abs(d))} vs strict`;SHOWN.sets.add('modes.strict')}
+    if(LV==='everything'){
+      // outer tick = STRICT AI, inner tick = BALANCED; the arc itself ends at EVERYTHING
+      [[S,40,49],[B,31,40]].forEach(([X,r0,r1])=>{if(!X.ok)return;const q=clamp(X.w[k]/SC),a=arcPt(q,r0),b=arcPt(q,r1);
+        tk+=`<line class="tk" x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${b[0].toFixed(2)}" y2="${b[1].toFixed(2)}"/>`});
+      em=[S.ok?`strict ${f1(S.w[k])}`:'',`balanced ${f1(B.w[k])}`].filter(Boolean).join(' · ');
+      if(S.ok)SHOWN.sets.add('modes.strict');SHOWN.sets.add('weights')}
+    f.querySelector('.tks').innerHTML=tk;f.querySelector('em').textContent=em;
+    f.setAttribute('aria-label',`${k}: ${f1(v)} percent under ${lensName()}${em?' — '+em:''}`);
+    tweenNum(f.querySelector('.dv'),k,v)});
+  $('#dialLens').textContent=lensName().toLowerCase();
+  $('#dialLede').innerHTML=({strict:`Read through <b>STRICT AI</b>: only signals that passed the AI gate (<code>modes.strict</code>).`,
+    balanced:`Read through <b>BALANCED</b>, the headline set: AI-gated signals plus world hard data (<code>weights</code>). Under each dial: the gap to STRICT AI.`,
+    everything:`Read through <b>EVERYTHING</b>: the full collection (<code>modes.wide</code>). Ticks show the other two lenses: outer tick = STRICT AI, inner tick = BALANCED.`})[LV]+
+    (WSRC.ok?'':` <b>${esc(LEVELS[LV].field)} is missing from this realms.json</b>, so the dials show <code>weights</code>.`);
+  let note=`full dial = ${SC}% · the seats never move; a lens change moves the needles`;
+  if(S.ok&&E.ok){const mv=KEYS.map(k=>[k,E.w[k]-S.w[k]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),[k,d]=mv[0],[k2,d2]=mv[mv.length-1];
+    note=`the lens moves <b>${esc(k)}</b> most: ${f1(S.w[k])} at STRICT AI → ${f1(E.w[k])} at EVERYTHING (${d>=0?'+':'−'}${f1(Math.abs(d))} points). It moves ${esc(k2)} least (${f1(Math.abs(d2))}) · `+note}
+  $('#dialNote').innerHTML=note;
 }
+
+/* ================= the full inventory: drawn only at EVERYTHING; the other lenses say what they leave out ================= */
+function buildFull(){
+  const el=$('#full'),T=tops(),nh=T.reduce((a,[,l])=>a+l.length,0);
+  if(LV!=='everything'){el.innerHTML=`<p class="hid">Hidden at ${esc(lensName())}: the weight sets side by side, the collection's own counts, all ${nh} loudest headlines with their flags, and the rules this page uses to sort the feeds. <button type="button" data-lv="everything">show everything</button></p>`;return}
+  const S=setOf(data,'strict'),B=setOf(data,'balanced'),E=setOf(data,'everything'),ww=data.world_weights,ar=data.agent_roots||{},aw=ar.weights,C=data.collection||{};
+  const ok=w=>w&&typeof w==='object'&&KEYS.every(k=>isFinite(+w[k]));
+  const cols=[['STRICT AI','modes.strict',S.ok?S.w:null],['BALANCED','weights',B.w],['EVERYTHING','modes.wide',E.ok?E.w:null],['world only','world_weights',ww],[`agent roots · α ${ar.alpha??'?'}`,'agent_roots',aw]].filter(c=>ok(c[2]));
+  cols.forEach(c=>SHOWN.sets.add(c[1]));
+  const both=S.ok&&E.ok,sg=d=>(d>=0?'+':'−')+f1(Math.abs(d));
+  let t=`<h3>The weight sets, side by side</h3><div class="ftab"><table><thead><tr><th>realm</th>${cols.map(c=>`<th class="${c[1]==='modes.wide'?'cur':''}">${esc(c[0])}<br><code>${esc(c[1])}</code></th>`).join('')}${both?'<th>strict → everything</th>':''}</tr></thead><tbody>`;
+  KEYS.forEach(k=>{t+=`<tr><td style="--c:${INK[k]}"><span class="sw2"></span>${esc(k)}</td>${cols.map(c=>`<td class="${c[1]==='modes.wide'?'cur':''}">${f1(+c[2][k])}</td>`).join('')}${both?`<td>${sg(E.w[k]-S.w[k])}</td>`:''}</tr>`});
+  t+=`<tr><td style="color:var(--dim)">sum</td>${cols.map(c=>`<td style="color:var(--dim)">${f1(KEYS.reduce((a,k)=>a+ +c[2][k],0))}</td>`).join('')}${both?'<td></td>':''}</tr></tbody></table></div>`;
+  const al=+ar.alpha;
+  if(ok(ww)&&ok(aw)&&isFinite(al)){const md=Math.max(...KEYS.map(k=>Math.abs((1-al)*ww[k]+al*aw[k]-(+data.weights[k]))));
+    t+=`<p class="prov">check · <code>weights</code> ${md<.06?'equals':'does <b>not</b> equal'} <code>world_weights</code> blended with the agent roots at α = ${esc(al)} (largest gap ${md.toFixed(2)} points${md<.06?', inside rounding':''}).</p>`}
+  // the collection, counting itself; disagreements are shown, not resolved
+  const nf=Array.isArray(data.feeds)?data.feeds.length:0,ns=Object.keys(data.sources||{}).length,num=k=>isFinite(+C[k]);
+  const cell=(k,lab,extra,warn)=>{SHOWN.coll.add(k);return`<div><b>${fx(C[k])}</b>${esc(lab)}${extra?`<span class="${warn?'warn':''}" style="display:block">${esc(extra)}</span>`:''}</div>`};
+  let c='';const three=num('items')&&num('gated')&&num('world'),adds=three&&+C.gated + +C.world===+C.items;
+  if(num('items'))c+=cell('items','items',three?(adds?`= gated + world`:`≠ gated + world (${fx(+C.gated + +C.world)})`):'',three&&!adds);
+  if(num('gated'))c+=cell('gated','through the AI gate',num('items')&&+C.items?`${Math.round(C.gated/C.items*100)}% of items`:'');
+  if(num('world'))c+=cell('world','world items',num('items')&&+C.items?`${Math.round(C.world/C.items*100)}% of items`:'');
+  if(num('feeds'))c+=cell('feeds','feeds, per its stats',+C.feeds!==nf?`the feed list holds ${nf}: they disagree`:'matches the feed list',+C.feeds!==nf);
+  if(num('sources'))c+=cell('sources','sources, per its stats',+C.sources!==ns?`the source list holds ${ns}: they disagree`:'matches the source list',+C.sources!==ns);
+  if(c)t+=`<h3>The collection, as it counts itself</h3><div class="coll">${c}</div>`;
+  // every loudest headline, with the page's own AI check and duplicate flags
+  let h='';T.forEach(([k,l])=>l.forEach((s,i)=>{SHOWN.heads.add(k+'#'+i);const ai=AI_RE.test(s),j=l.indexOf(s);
+    h+=`<li style="--c:${INK[k]}"><span class="rk">${esc(k)} ${i+1}</span><span>${esc(s)}<span class="fl${ai?'':' no'}">${ai?'names AI · passes the STRICT check':'names no AI · STRICT AI hides it'}${j<i?` · duplicate of ${esc(k)} ${j+1}, not removed upstream`:''}</span></span></li>`}));
+  if(h)t+=`<h3>Every loudest headline · ${nh}</h3><ul class="heads">${h}</ul>`;
+  const byT=x=>(Array.isArray(data.feeds)?data.feeds:[]).filter(f=>tierOf(f)===x).map(f=>esc(f.name)).join(' · ')||'none';
+  t+=`<h3>How this page sorts the feeds</h3><ul class="rules">
+    <li><span class="tier t-ai">ai</span> at every lens. The name says AI, arXiv or ai_stocks, or it's a forum or attention stream the AI gate reads.<br><span>${byT('ai')}</span></li>
+    <li><span class="tier t-world">world</span> from BALANCED up. Measured world data: markets, NOAA, war volume, anything the feed calls hard data.<br><span>${byT('world')}</span></li>
+    <li><span class="tier t-collection">collection</span> EVERYTHING only. The general news plumbing upstream of the gate.<br><span>${byT('collection')}</span></li></ul>
+    <p class="prov">These are display rules, written by the model that built this page. They decide what you see. The weights come from realms.json and are not changed by them.</p>`;
+  el.innerHTML=t;
+}
+
+/* ================= what the machine thinks pertinence means — first person, numbers recomputed from realms.json ================= */
+function buildEssay(){
+  const S=setOf(data,'strict'),E=setOf(data,'everything'),B=data.weights||{},C=data.collection||{},T=tops();
+  const nf=Array.isArray(data.feeds)?data.feeds.length:0,ns=Object.keys(data.sources||{}).length,num=k=>isFinite(+C[k]);
+  const mv=S.ok&&E.ok?KEYS.map(k=>[k,E.w[k]-S.w[k]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0]:null;
+  const off=T.map(([k,l])=>[k,l.filter(s=>!AI_RE.test(s))]).filter(e=>e[1].length).sort((a,b)=>b[1].length-a[1].length)[0];
+  const dup=T.find(([,l])=>new Set(l).size<l.length);
+  const cut=s=>s.length>80?s.slice(0,78).replace(/\s+\S*$/,'')+'…':s;
+  const wf=(Array.isArray(data.feeds)?data.feeds:[]).filter(f=>tierOf(f)==='world').map(f=>String(f.name).replace(/\s*[(—].*$/,'').replace(/^markets:/,'').trim()).filter(Boolean);
+  const wnames=[...new Set(wf)].slice(0,3);
+  const g=num('gated')?fx(C.gated):null,w=num('world')?fx(C.world):null,it=num('items')?fx(C.items):null,adds=g&&w&&it&&+C.gated + +C.world===+C.items;
+  const P=[
+    `I'm the model that wrote this page: the switch at the top, the rules that sort the feeds, and these words. ${g&&w?`The gate that split this collection into ${g} AI items and ${w} world items runs upstream.`:'The gate that sorts this collection runs upstream.'} I read its output. I don't re-run it. So this is what I think pertinence means, not proof that the gate gets it right.`,
+    `<b>Pertinent</b>, to me, means the signal would read differently if machine intelligence didn't exist. A ruling on AI copyright is pertinent. A hurricane isn't. A heat wave that strains the grid that trains the models sits on the border, and the border is where the arguing happens.`,
+    mv?`<b>Why three levels.</b> Pertinence is a judgement. A single number would hide that judgement inside itself. Three numbers put it in front of you. The gap between them is a measurement too: it shows how much the answer depends on what we agreed to count. Right now the lens moves <b>${esc(mv[0])}</b> furthest: ${f1(S.w[mv[0]])}% at STRICT AI, ${f1(E.w[mv[0]])}% at EVERYTHING.`
+      :`<b>Why three levels.</b> Pertinence is a judgement. A single number would hide that judgement inside itself. Three numbers put it in front of you. This realms.json doesn't carry all three weight sets, so today the levels only change how much of the collection you see.`,
+    `<b>STRICT AI gains attribution and loses the world.</b> Everything left is about AI.${off?` But the loudest ${esc(off[0])} headlines right now don't name AI at all: ${off[1].slice(0,2).map(s=>`<q>${esc(cut(s))}</q>`).join(' and ')}. STRICT AI drops them${S.ok&&isFinite(+B[off[0]])?`, and ${esc(off[0])} reads ${f1(S.w[off[0]])}% instead of ${f1(+B[off[0]])}%`:''}.`:''} That's honest about AI. It also forgets that people meet AI in a world with its own storms. And it gives the most weight to whoever talks about AI the most, so their framing becomes the frame.`,
+    `<b>EVERYTHING hides nothing and blurs the question.</b> All ${nf} feeds, all ${ns} sources, every count. But now ${wnames.length?wnames.map(esc).join(', ')+' and the rest of the world data':'the world data'} vote on the future of intelligence. That's the right lens for asking what kind of world AI is landing in. It's the wrong one for asking what AI itself is doing.`,
+    `<b>BALANCED is the default</b> because measured world data isn't opinion, and it shapes every future. ${adds?`It counts the ${w} world items next to the ${g} gated ones: ${g} + ${w} = ${it}, the collection's own total. `:''}It's a compromise, and I'd rather show you the compromise than pretend there isn't one.`,
+    `<b>What I can't see.</b> The headline check on this page is a keyword list (AI, LLM, AGI, robot, agent…). It misses AI stories that never say AI, and it would pass a travel-agent story for saying “agent”.${num('feeds')&&+C.feeds!==nf?` The collection's stats count ${fx(C.feeds)} feeds, but its list holds ${nf}. I show both rather than pick one.`:''}${dup?` Duplicates aren't removed upstream: one ${esc(dup[0])} headline appears twice.`:''}`];
+  $('#essay').innerHTML=P.map(p=>`<p>${p}</p>`).join('')+`<p class="signed">— the model that built this measurement page · written 2026-10-06 · every number above is recomputed from realms.json on load</p>`;
+}
+
+/* ================= the inventory meter: counted from what was actually drawn, not declared ================= */
+const lensEl=$('#lens'),invEl=$('#inv');let toastT=0;
+function invCount(){
+  const has={'modes.strict':setOf(data,'strict').ok,weights:true,'modes.wide':setOf(data,'everything').ok,
+    world_weights:!!(data.world_weights&&typeof data.world_weights==='object'),agent_roots:!!(data.agent_roots&&data.agent_roots.weights)};
+  const P={feeds:[SHOWN.feeds,Array.isArray(data.feeds)?data.feeds.length:0],sources:[SHOWN.src,Object.keys(data.sources||{}).length],
+    headlines:[SHOWN.heads.size,tops().reduce((a,[,l])=>a+l.length,0)],sets:[[...SHOWN.sets].filter(s=>has[s]).length,Object.values(has).filter(Boolean).length],
+    counts:[SHOWN.coll.size,Object.keys(data.collection||{}).length],dims:[SHOWN.dims,Object.keys(data.dimensions||{}).length]};
+  let s=0,t=0;Object.values(P).forEach(([a,b])=>{s+=Math.min(a,b);t+=b});return{P,s,t,pct:t?Math.round(s/t*100):100}}
+function invLine(I){const P=I.P;return`<b>${I.pct}%</b> of the collection on screen · feeds ${P.feeds[0]}/${P.feeds[1]} · sources ${P.sources[0]}/${P.sources[1]} · headlines ${P.headlines[0]}/${P.headlines[1]} · weight sets ${P.sets[0]}/${P.sets[1]} · counts ${P.counts[0]}/${P.counts[1]}`}
+function updateBar(){
+  lensEl.querySelectorAll('button[data-lv]').forEach(b=>{const l=b.dataset.lv,on=l===LV,S=setOf(data,l);
+    b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1;
+    b.title=`${LEVELS[l].label} — ${LEVELS[l].sub} · weights: ${S.ok?LEVELS[l].field:'weights ('+LEVELS[l].field+' absent)'}`});
+  const I=invCount();$('#invBar').style.width=I.pct+'%';
+  if(!toastT)$('#invTxt').innerHTML=invLine(I);
+  return I;
+}
+function toast(prev){
+  const I=invCount(),lead=order[0];clearTimeout(toastT);invEl.classList.add('toast');
+  $('#invTxt').innerHTML=`<b>${esc(lensName())}</b> · <b>${esc(lead)} ${f1(WT[lead])}%</b>${prev.lead!==lead?` (was ${esc(prev.lead)} ${f1(prev.val)}%)`:Math.abs(prev.val-WT[lead])>.05?` (was ${f1(prev.val)}%)`:''} · <b>${I.pct}%</b> on screen (was ${prev.pct}%)`;
+  toastT=setTimeout(()=>{toastT=0;invEl.classList.remove('toast');$('#invTxt').innerHTML=invLine(invCount())},6500);
+}
+function applyLevel(lv,user){
+  if(!LEVELS[lv])return;
+  const prev={lead:order[0],val:WT[order[0]],pct:invCount().pct};
+  LV=lv;lensEl.classList.remove('hello');
+  try{localStorage.setItem('veraldar.lens',lv);const u=new URL(location.href);u.searchParams.set('lens',lv);history.replaceState(null,'',u)}catch(e){}
+  renderAll();
+  if(user){regrowAt=performance.now();toast(prev)}  // the tree re-grows under the new lens
+}
+lensEl.addEventListener('click',e=>{const b=e.target.closest('button[data-lv]');if(b&&b.dataset.lv!==LV)applyLevel(b.dataset.lv,true)});
+lensEl.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];if(d===undefined)return;e.preventDefault();
+  const n=LVK[(LVK.indexOf(LV)+d+LVK.length)%LVK.length];applyLevel(n,true);lensEl.querySelector(`[data-lv="${n}"]`).focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('.hid button[data-lv]');if(b)applyLevel(b.dataset.lv,true)});
+if(firstVisit)lensEl.classList.add('hello');
+
+/* ================= data load ================= */
+function renderAll(){
+  computeWT();inks();buildTree();buildHUD();buildRoots();buildDials();buildFull();buildEssay();updateBadge();if(vw)layoutRoots();
+  renderSoil();renderAtlas();updateBar();curRail=-9;curMode=null;
+}
+function setData(d,st){data=d;status=st;renderAll()}
 setData(SNAP,'sync');
 (async()=>{
   try{
@@ -1047,28 +1248,6 @@ setData(SNAP,'sync');
     if(!j||typeof j.weights!=='object'||KEYS.some(k=>typeof j.weights[k]!=='number'||!isFinite(j.weights[k])))throw new Error('unexpected shape');
     setData(j,'live');
   }catch(err){fetchErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err);setData(SNAP,'offline')}
-})();
-(async()=>{
-  try{
-    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
-    const res=await fetch('realms-history.json',{cache:'no-store',signal:ctl.signal});clearTimeout(to);
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const j=await res.json();
-    if(!j||!Array.isArray(j.years)||!j.years.length||j.years.some(y=>!y||!isFinite(+y.year)||!y.weights||KEYS.some(k=>!isFinite(+y.weights[k]))))throw new Error('unexpected shape');
-    j.years.sort((a,b)=>a.year-b.year);HIST=j;
-  }catch(err){HIST=null}
-  renderRings();
-})();
-(async()=>{
-  try{
-    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
-    const res=await fetch('github-trends.json',{cache:'no-store',signal:ctl.signal});clearTimeout(to);
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const j=await res.json();
-    if(!j||j.schema!=='worldtree.github/1'||!Array.isArray(j.releases_by_year)||!Array.isArray(j.commits_by_month))throw new Error('unexpected shape');
-    GHT=j;
-  }catch(err){GHT=null}
-  if(HIST)renderRings();
 })();
 (async()=>{
   try{
@@ -1085,7 +1264,7 @@ setData(SNAP,'sync');
   }catch(err){ATC=null;ATP=null}
   renderAtlas();
 })();
-setInterval(()=>{if(status!=='sync'){const was=badge.className;updateBadge();if(badge.className!==was){buildHUD();buildRoots();layoutRoots();curRail=-9;curMode=null}}},60000);
+setInterval(()=>{if(status!=='sync'){const was=badge.className;updateBadge();if(badge.className!==was)renderAll()}},60000);
 
 /* ================= p11 growth: stroke-dasharray draw-on, depth by depth ================= */
 function applyGrow(g){
@@ -1122,7 +1301,8 @@ function frame(now){
   updateRoots();
 
   // trunk grows in on load, scroll finishes the crown
-  const g=reduce?1:Math.min(1,.45*ss((now-born)/2200)+.55*clamp(t/.6));
+  let g=reduce?1:Math.min(1,.45*ss((now-born)/2200)+.55*clamp(t/.6));
+  if(!reduce&&now-regrowAt<1700)g*=ss((now-regrowAt)/1600); // a lens change re-grows the tree from the root
   if(Math.abs(g-lastG)>.001){applyGrow(g);lastG=g}
 
   // p11 world motion: transcendence lifts, stagnation sinks, the negotiation pulls back, the roots pull the tree up

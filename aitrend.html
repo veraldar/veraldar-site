@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Veraldar — AI on GitHub, measured</title>
+<meta name="description" content="How fast is AI growing on GitHub? Public repositories created per year under topic:ai, llm, ai-agents and rag, 2019 → 2026, measured from the GitHub search API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23080810'/%3E%3Cpath d='M2 14h12M3 13C7 13 10 10 13 2' stroke='%233987e5' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<style>
+/* brand: monospace, #080810, hairlines. Topic hues = validated categorical slots 1–4 (dark), checked against #080810:
+   worst adjacent CVD ΔE 8.4 (ai-agents↔rag) → identity always also carried by a direct label or legend text. */
+:root{color-scheme:dark;
+  --bg:#080810;--surface:#0d0d17;--hover:#141421;--text:#e9e9f3;--dim:#8d8da6;--mute:#62627a;
+  --hair:rgba(214,214,255,.11);--hair2:rgba(214,214,255,.2);--grid:rgba(214,214,255,.07);
+  --ok:#72d19a;--warn:#e6b35a;--bad:#ec7c7c;
+  --t-ai:#3987e5;--t-llm:#d95926;--t-agents:#199e70;--t-rag:#c98500;
+  --mono:"CommitMono","Commit Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --hh:48px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;scroll-padding-top:var(--hh)}
+body{font:14px/1.6 var(--mono);-webkit-font-smoothing:antialiased;background:var(--bg);overflow-x:hidden;padding-top:var(--hh)}
+a{color:inherit}
+code{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--hair);padding:0 .3em}
+::selection{background:var(--text);color:var(--bg)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--text);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ───────── header ───────── */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;height:var(--hh);display:flex;align-items:center;gap:14px;padding:0 14px;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--hair);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;min-width:0}
+.brand b{font-size:12px;letter-spacing:.26em;font-weight:600}
+.brand span{font-size:11px;color:var(--dim);white-space:nowrap}
+.top nav{display:flex;gap:16px;margin-left:auto}
+.top nav .x{display:none}
+.top nav a{font-size:11px;color:var(--dim);text-decoration:none}
+.top nav a:hover{color:var(--text)}
+.status{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--hair2);padding:3px 8px;font-size:10px;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.status .long{display:none}
+.status.live{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.status.live i{animation:beat 2.4s ease-out infinite}
+.status.stale{color:var(--warn);border-color:var(--warn)}
+.status.embedded{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 60%,transparent)}
+@keyframes beat{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 70%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+
+/* ───────── shared ───────── */
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.sect{border-top:1px solid var(--hair);padding:56px 0 64px}
+.shead{max-width:62ch}
+.shead h2{margin-top:10px;font-size:30px;line-height:1.05;font-weight:400;letter-spacing:-.02em}
+.shead p{margin-top:12px;color:var(--dim);font-size:13px}
+.shead p b{color:var(--text);font-weight:400}
+.note{margin-top:10px;font-size:10.5px;letter-spacing:.04em;color:var(--dim);line-height:1.7}
+.sw{display:inline-block;width:14px;height:2px;vertical-align:middle;background:var(--c);margin-right:6px}
+.swq{display:inline-block;width:9px;height:9px;vertical-align:-1px;background:var(--c);margin-right:6px}
+.rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ───────── hero ───────── */
+#hero{position:relative;min-height:calc(100svh - var(--hh));display:flex;align-items:center;overflow:hidden;padding:40px 0 56px}
+#heroCurve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#heroCurve .hc{fill:none;stroke:var(--t-ai);stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.32;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.6,0,.2,1)}
+#heroCurve .hw{fill:var(--t-ai);opacity:0;transition:opacity 2s ease 1.6s}
+#heroCurve.on .hc{stroke-dashoffset:0}
+#heroCurve.on .hw{opacity:.05}
+#heroCurve .hg{stroke:var(--grid);stroke-width:1;vector-effect:non-scaling-stroke}
+#hero .wrap{position:relative;width:100%}
+.hq{margin-top:22px;font-size:13px;color:var(--dim);max-width:34ch}
+.big{display:flex;align-items:baseline;margin-top:6px;font-size:clamp(92px,31vw,260px);line-height:.9;letter-spacing:-.06em;font-weight:300}
+.big .x{font-size:.42em;color:var(--dim);margin-right:.08em;letter-spacing:0}
+.hline{margin-top:20px;font-size:15px;line-height:1.55;max-width:46ch}
+.hline b{font-weight:400;color:var(--text);border-bottom:1px solid var(--t-ai)}
+.hline span{color:var(--dim)}
+.tiles{display:grid;grid-template-columns:1fr;gap:1px;margin-top:30px;background:var(--hair);border:1px solid var(--hair);max-width:860px}
+.tile{background:var(--bg);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end}
+.tile .tn{font-size:11px;color:var(--dim);letter-spacing:.06em;grid-column:1/-1}
+.tile .tm{font-size:34px;line-height:1;letter-spacing:-.03em}
+.tile .tm small{font-size:.5em;color:var(--dim)}
+.tile .tf{font-size:11px;color:var(--dim);grid-column:1}
+.tile .tf b{color:var(--text);font-weight:400}
+.tile svg{grid-row:2/4;grid-column:2;width:92px;height:40px;overflow:visible}
+.tile .sp{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.cue{margin-top:30px;font-size:10px;letter-spacing:.3em;color:var(--dim)}
+.cue i{display:inline-block;font-style:normal;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+
+/* ───────── curve ───────── */
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:26px}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:inline-flex;border:1px solid var(--hair2)}
+.seg button,.chip{all:unset;cursor:pointer;font-size:11.5px;padding:7px 11px;line-height:1.2;display:inline-flex;align-items:center;gap:7px;color:var(--dim);transition:color .3s,background-color .3s,border-color .3s}
+.seg button+button{border-left:1px solid var(--hair2)}
+.seg button[aria-pressed=true]{color:var(--text);background:var(--hover)}
+.chip{border:1px solid var(--hair2)}
+.chip[aria-pressed=true]{color:var(--text);border-color:var(--c,var(--text));background:var(--hover)}
+.chip[aria-pressed=false] .sw{opacity:.35}
+.seg button:focus-visible,.chip:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.chart{position:relative;margin-top:16px}
+#chart{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:crosshair}
+#chart text{fill:var(--dim);font:10px var(--mono);letter-spacing:.04em}
+#chart .gl{stroke:var(--grid);stroke-width:1}
+#chart .ax{stroke:var(--hair2);stroke-width:1}
+#chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.5,0,.2,1)}
+#chart .pt{fill:none;stroke-width:2;stroke-dasharray:3 4;opacity:0;transition:opacity .8s ease 1.5s}
+#chart .ed{stroke-width:2;fill:var(--bg);opacity:0;transition:opacity .8s ease 1.6s}
+#chart .ldr{stroke:var(--hair2);stroke-width:1;fill:none;opacity:0;transition:opacity .8s ease 1.6s}
+#chart .lbl{opacity:0;transition:opacity .8s ease 1.6s}
+#chart.drawn .ln{stroke-dashoffset:0}
+#chart.drawn .pt,#chart.drawn .ed,#chart.drawn .ldr,#chart.drawn .lbl{opacity:1}
+#chart .lbl .nm{fill:var(--text)}
+#chart .xh{stroke:var(--text);stroke-opacity:.35;stroke-width:1}
+#chart .xd{stroke:var(--bg);stroke-width:2}
+#chart .yr.sel{fill:var(--text)}
+.tip{position:absolute;top:6px;z-index:2;pointer-events:none;min-width:190px;padding:10px 12px;background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--hair2);font-size:11px;line-height:1.5}
+.tip h4{font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.tip h4 b{color:var(--text);font-weight:400;font-size:13px;letter-spacing:0;margin-right:6px}
+.tip .r{display:grid;grid-template-columns:14px auto 1fr;gap:8px;align-items:center;white-space:nowrap}
+.tip .r i{height:2px;background:var(--c)}
+.tip .r strong{font-weight:400;color:var(--text);font-size:12px;text-align:right}
+.tip .r span{color:var(--dim)}
+details.tbl{margin-top:18px;font-size:11px;color:var(--dim)}
+details.tbl summary{cursor:pointer;letter-spacing:.14em;text-transform:uppercase;font-size:10px;width:max-content}
+.tscroll{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{padding:5px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+th{font-weight:400;color:var(--dim)}
+th:first-child,td:first-child{text-align:left}
+td{color:var(--text)}
+
+/* ───────── field (sticky, scroll-driven) ───────── */
+#field{position:relative;border-top:1px solid var(--hair);height:calc(100svh + var(--steps,8) * 62svh)}
+.fstick{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));display:flex;flex-direction:column;padding:18px 0 14px}
+.fstick .wrap{width:100%;display:flex;flex-direction:column;flex:1;min-height:0}
+.fhead{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:end}
+.fyear{font-size:clamp(54px,17vw,128px);line-height:.86;letter-spacing:-.05em;font-weight:300;grid-row:1/3}
+.fyear small{display:block;font-size:10px;letter-spacing:.2em;color:var(--warn);height:1.4em;line-height:1.4em}
+.fcount{font-size:clamp(20px,5.6vw,34px);line-height:1.05;letter-spacing:-.02em}
+.fsub{font-size:11px;color:var(--dim);line-height:1.45}
+.fsub b{color:var(--text);font-weight:400}
+.fctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fkey{margin-top:8px;font-size:10.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 16px}
+#fbox{position:relative;flex:1;min-height:120px;margin-top:10px}
+#fsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fsvg .base{fill:var(--text)}
+#fsvg .floor{stroke:var(--hair2);stroke-width:1}
+.fhint{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);text-align:center;transition:opacity .6s;white-space:nowrap}
+.fhint.off{opacity:0}
+.fyears{display:flex;gap:1px;margin-top:10px;background:var(--hair);border:1px solid var(--hair)}
+.fyears button{all:unset;cursor:pointer;flex:1;text-align:center;font-size:10.5px;padding:7px 0;background:var(--bg);color:var(--dim);position:relative}
+.fyears button[aria-current=true]{color:var(--text);background:var(--hover)}
+.fyears button[aria-current=true]::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--c,var(--text))}
+.fyears button:focus-visible{outline:1px solid var(--text);outline-offset:-2px}
+
+/* ───────── clock ───────── */
+.clock{display:grid;gap:26px;margin-top:30px}
+.ck h3{font-weight:400;font-size:13px;display:flex;align-items:center;gap:2px}
+.ck h3 em{font-style:normal;margin-left:auto;font-size:10.5px;color:var(--dim)}
+.ck h3 em b{color:var(--text);font-weight:400}
+.rl{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center;margin-top:8px}
+.rl .y{font-size:11px;color:var(--dim)}
+.rl svg{display:block;width:100%;height:22px;clip-path:inset(0 100% 0 0);transition:clip-path 2.6s linear}
+.ck.in .rl svg{clip-path:inset(0 0 0 0)}
+.rl .tk{stroke-width:1;vector-effect:non-scaling-stroke}
+.rl .bx{fill:none;stroke:var(--hair2);stroke-width:1;vector-effect:non-scaling-stroke}
+.rl .cap{grid-column:2;font-size:11px;color:var(--dim);line-height:1.4}
+.rl .cap b{color:var(--text);font-weight:400}
+
+/* ───────── stars ───────── */
+.mass{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:26px;background:var(--hair);border:1px solid var(--hair)}
+.mass button{all:unset;cursor:pointer;background:var(--bg);padding:12px 14px;display:block;position:relative}
+.mass button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c);opacity:.35}
+.mass button[aria-pressed=true]{background:var(--hover)}
+.mass button[aria-pressed=true]::before{opacity:1}
+.mass button:focus-visible{outline:1px solid var(--text);outline-offset:-2px}
+.mass .mn{font-size:11px;color:var(--dim)}
+.mass .mv{display:block;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.mass .ms{display:block;font-size:10.5px;color:var(--dim)}
+.sstats{margin-top:20px;font-size:12px;line-height:1.7;max-width:70ch}
+.sstats b{font-weight:400;color:var(--text);border-bottom:1px solid var(--c)}
+.bars{list-style:none;margin-top:16px;display:grid;gap:12px}
+.bars li{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;align-items:center}
+.bars .rk{font-size:10.5px;color:var(--mute);grid-row:1/3}
+.bars .nm{font-size:12.5px;display:flex;gap:10px;align-items:baseline;min-width:0}
+.bars .nm a{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bars .nm a:hover{text-decoration:underline}
+.bars .yr{font-size:10.5px;color:var(--dim);flex:none}
+.bars .yr.nw{color:var(--text)}
+.bars .yr.nw::before{content:"● ";color:var(--c)}
+.bars .bt{display:flex;align-items:center;gap:8px}
+.bars .b{height:10px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--w) * (100% - 64px));transform-origin:left;transition:transform 1.2s cubic-bezier(.3,0,.2,1)}
+.bars:not(.in) .b{transform:scaleX(0)}
+.bars .v{font-size:11px;color:var(--text);flex:none}
+.overlap{margin-top:22px;font-size:11px;color:var(--dim);line-height:1.7}
+.overlap b{font-weight:400;color:var(--text)}
+
+/* ───────── method + footer ───────── */
+.caveats{list-style:none;margin-top:24px;display:grid;gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.caveats li{background:var(--bg);padding:12px 14px;font-size:12.5px;line-height:1.55}
+.caveats li b{display:block;font-weight:400;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+footer{border-top:1px solid var(--hair);padding:36px 0 60px;font-size:10.5px;line-height:1.8;color:var(--dim)}
+footer b{font-weight:400;color:var(--text)}
+footer .bad{color:var(--warn)}
+footer details{margin-top:12px}
+footer summary{cursor:pointer;letter-spacing:.14em;text-transform:uppercase;font-size:10px;width:max-content}
+footer pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;padding:10px;border:1px solid var(--hair)}
+
+@media (min-width:560px){
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .tile{grid-template-columns:1fr;gap:4px}
+  .tile svg{grid-row:auto;grid-column:auto;width:100%;height:46px;margin-top:6px}
+  .mass{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:820px){
+  :root{--hh:54px}
+  .top{padding:0 28px}
+  .top nav .x{display:inline}
+  .brand b{font-size:13px;letter-spacing:.32em}
+  .status{font-size:11px;padding:4px 11px}
+  .status .long{display:inline}
+  .wrap{padding:0 32px}
+  .sect{padding:84px 0 96px}
+  .shead h2{font-size:44px}
+  .shead p{font-size:14px}
+  .hq{font-size:14px}
+  .hline{font-size:18px}
+  .clock{grid-template-columns:1fr 1fr;gap:34px 48px}
+  .bars li{grid-template-columns:28px minmax(0,300px) 1fr;gap:12px}
+  .bars .rk{grid-row:auto}
+  .caveats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  #heroCurve .hc,#chart .ln{stroke-dashoffset:0}
+  #heroCurve .hw{opacity:.05}
+  #chart .pt,#chart .ed,#chart .ldr,#chart .lbl{opacity:1}
+  .rl svg{clip-path:none}
+  .bars:not(.in) .b{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="world-tree.html"><b>VERALDAR</b><span>ai trend</span></a>
+  <nav aria-label="Pages"><a href="world-tree.html">outcomes</a><a class="x" href="/reports/index.html">reports</a></nav>
+  <div id="status" class="status sync" role="status" aria-live="polite"><i></i><span class="txt">syncing…</span></div>
+</header>
+
+<main>
+  <section id="hero" aria-labelledby="h1">
+    <svg id="heroCurve" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
+    <div class="wrap">
+      <p class="kicker">measurement · ai on github · <span id="hSpan">2019 → 2026</span></p>
+      <h1 id="h1" class="sr">How fast is AI growing on GitHub?</h1>
+      <p class="hq" id="hq">Repositories tagged <code>ai</code> created in one year, against the same count for the first year</p>
+      <div class="big" aria-live="off"><span class="x">×</span><span id="hMul">—</span></div>
+      <p class="hline" id="hLine"></p>
+      <div class="tiles" id="tiles"></div>
+      <p class="cue">SCROLL <i>↓</i></p>
+    </div>
+  </section>
+
+  <section id="curve" class="sect" aria-labelledby="curveH">
+    <div class="wrap">
+      <div class="shead rv">
+        <p class="kicker">01 · the curve</p>
+        <h2 id="curveH">Born per year</h2>
+        <p id="curveLede">New public repositories carrying each topic, counted by the year they were created. <b>Linear</b> shows the shock. <b>Log</b> shows the speed: there, a straight line means steady exponential growth.</p>
+      </div>
+      <div class="ctl">
+        <div class="legend" id="legend" role="group" aria-label="Topics shown"></div>
+        <div class="seg" role="group" aria-label="Scale"><button type="button" data-s="0" aria-pressed="true">linear</button><button type="button" data-s="1" aria-pressed="false">log</button></div>
+      </div>
+      <div class="chart" id="chartWrap">
+        <svg id="chart" tabindex="0" role="img" aria-label="Line chart: repositories created per year by topic"></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <p class="note" id="curveNote"></p>
+      <details class="tbl"><summary>table · every number on this page</summary><div class="tscroll" id="table"></div></details>
+    </div>
+  </section>
+
+  <section id="field" aria-labelledby="fieldH">
+    <div class="fstick">
+      <div class="wrap">
+        <p class="kicker">02 · the flood <span class="sr" id="fieldH">The flood: one square per 25 repositories, year by year</span></p>
+        <div class="fhead">
+          <div class="fyear"><small id="fPartial"></small><span id="fYear">2019</span></div>
+          <div class="fcount" id="fCount" aria-live="polite">—</div>
+          <div class="fsub" id="fSub"></div>
+        </div>
+        <div class="fctl" id="fChips" role="group" aria-label="Topic"></div>
+        <div class="fkey" id="fKey"></div>
+        <div id="fbox"><p class="fhint" id="fHint" aria-hidden="true">keep scrolling · one year at a time ↓</p><svg id="fsvg" aria-hidden="true" focusable="false"><path class="floor"/><path class="base"/><path class="grow"/></svg></div>
+        <div class="fyears" id="fYears" role="group" aria-label="Year"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clock" class="sect" aria-labelledby="clockH">
+    <div class="wrap">
+      <div class="shead rv">
+        <p class="kicker">03 · the clock</p>
+        <h2 id="clockH">One week of births</h2>
+        <p id="clockLede">Each bar below is one ordinary week. Every tick is one new repository, spaced at that year's average rate. The first year is a few scratches. The latest is a solid wall.</p>
+      </div>
+      <div class="clock" id="clocks"></div>
+      <p class="note" id="clockNote"></p>
+    </div>
+  </section>
+
+  <section id="stars" class="sect" aria-labelledby="starsH">
+    <div class="wrap">
+      <div class="shead rv">
+        <p class="kicker">04 · star mass</p>
+        <h2 id="starsH">Where the attention piles up</h2>
+        <p>Stars on the ten most-starred repositories of each topic, as they stood when measured. Stars are attention, not usage. What they show is <b>how young the attention is</b>.</p>
+      </div>
+      <div class="mass" id="mass" role="group" aria-label="Topic"></div>
+      <p class="sstats" id="sstats"></p>
+      <ol class="bars" id="bars"></ol>
+      <p class="overlap" id="overlap"></p>
+    </div>
+  </section>
+
+  <section id="method" class="sect" aria-labelledby="methodH">
+    <div class="wrap">
+      <div class="shead rv">
+        <p class="kicker">05 · what this counts</p>
+        <h2 id="methodH">What this counts, and what it can't</h2>
+        <p>Every number here is a GitHub search count. Here is where those counts are true and where they're not.</p>
+      </div>
+      <ul class="caveats" id="caveats"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="prov"></div>
+</footer>
+<noscript><p style="padding:2rem 1rem;font-family:monospace">This page draws its numbers with JavaScript. Enable it to see the curve.</p></noscript>
+
+<script>
+(()=>{'use strict';
+
+/* ======================================================================================================
+   PLUG-IN POINT · github.json
+   On load this page fetches ./github.json (same directory) once. When it parses and has the shape below,
+   every number, curve, square and bar on the page is drawn from it, and the badge reads LIVE (STALE after
+   STALE_D days). When the fetch fails, the file is empty, or the shape is wrong, the page draws EMBEDDED
+   (below) and the badge and footer say so. Nothing is mixed: it's one or the other, never both.
+
+   Expected shape (schema "veraldar.github-growth/1"):
+   { "measured_at": "2026-10-06T20:22:25Z",        // when the counts were taken (UTC)
+     "window_end":  "2026-10-06",                  // last creation date counted (the current year is partial)
+     "source": "...", "method": "...", "queries": ["..."],
+     "topics": {
+       "ai": { "created": {"2019":1833, … ,"2026":102762},   // repos created that year, tagged with the topic
+               "total": 185783,                              // all repos with the topic, any year
+               "top": [ {"repo":"owner/name","stars":391506,"created":"2025-11-24"}, … ] },   // top 10 by stars
+       "llm": {…}, "ai-agents": {…}, "rag": {…} } }
+   Also accepted: "created_by_year":[{"year":2019,"count":1833},…], and top items using
+   GitHub's own field names (full_name, stargazers_count, created_at).
+   ====================================================================================================== */
+const GITHUB_JSON='github.json';
+const STALE_D=7;
+/* EMBEDDED: a direct measurement, not an estimate. github.json was empty (0 bytes) when this page was built, so the
+   builder ran the queries listed in `queries` against the GitHub search API (authenticated, read-only) and pasted the
+   answers here verbatim. 2026 counts run Jan 1 → Oct 6. */
+const EMBED={"schema":"veraldar.github-growth/1","measured_at":"2026-10-06T20:22:25Z","window_end":"2026-10-06",
+ "source":"api.github.com /search/repositories (total_count; sort=stars for top)",
+ "method":"created-per-year = total_count of q=\"topic:<t> created:<Y>-01-01..<Y>-12-31\" (current year ends at window_end); search excludes forks by default; top = q=\"topic:<t>\" sort=stars order=desc per_page=10",
+ "queries":["topic:{ai,llm,ai-agents,rag} created:{2019..2025}-01-01..{Y}-12-31","topic:{ai,llm,ai-agents,rag} created:2026-01-01..2026-10-06","topic:{ai,llm,ai-agents,rag} sort:stars (top 10)"],
+ "topics":{
+  "ai":{"created":{"2019":1833,"2020":2816,"2021":3198,"2022":3874,"2023":11186,"2024":15703,"2025":40579,"2026":102762},"total":185783,
+   "top":[{"repo":"openclaw/openclaw","stars":391506,"created":"2025-11-24"},{"repo":"obra/superpowers","stars":295976,"created":"2025-10-09"},{"repo":"NousResearch/hermes-agent","stars":251666,"created":"2025-07-22"},{"repo":"n8n-io/n8n","stars":206770,"created":"2019-06-22"},{"repo":"firecrawl/firecrawl","stars":189147,"created":"2024-04-15"},{"repo":"Significant-Gravitas/AutoGPT","stars":187666,"created":"2023-03-16"},{"repo":"f/prompts.chat","stars":172190,"created":"2022-12-05"},{"repo":"AUTOMATIC1111/stable-diffusion-webui","stars":165197,"created":"2022-08-22"},{"repo":"Snailclimb/JavaGuide","stars":159050,"created":"2018-05-07"},{"repo":"langgenius/dify","stars":157961,"created":"2023-04-12"}]},
+  "llm":{"created":{"2019":90,"2020":102,"2021":142,"2022":323,"2023":4684,"2024":9977,"2025":23191,"2026":108595},"total":147228,
+   "top":[{"repo":"affaan-m/ECC","stars":274201,"created":"2026-01-18"},{"repo":"NousResearch/hermes-agent","stars":251666,"created":"2025-07-22"},{"repo":"firecrawl/firecrawl","stars":189147,"created":"2024-04-15"},{"repo":"Significant-Gravitas/AutoGPT","stars":187666,"created":"2023-03-16"},{"repo":"ollama/ollama","stars":182382,"created":"2023-06-26"},{"repo":"f/prompts.chat","stars":172190,"created":"2022-12-05"},{"repo":"huggingface/transformers","stars":166998,"created":"2018-10-29"},{"repo":"langgenius/dify","stars":157961,"created":"2023-04-12"},{"repo":"DietrichGebert/ponytail","stars":156713,"created":"2026-06-12"},{"repo":"open-webui/open-webui","stars":154091,"created":"2023-10-06"}]},
+  "ai-agents":{"created":{"2019":40,"2020":54,"2021":69,"2022":108,"2023":243,"2024":716,"2025":7515,"2026":98754},"total":107592,
+   "top":[{"repo":"affaan-m/ECC","stars":274202,"created":"2026-01-18"},{"repo":"NousResearch/hermes-agent","stars":251666,"created":"2025-07-22"},{"repo":"deepseek-ai/deepseek-harness","stars":244548,"created":"2026-08-13"},{"repo":"firecrawl/firecrawl","stars":189148,"created":"2024-04-15"},{"repo":"DietrichGebert/ponytail","stars":156713,"created":"2026-06-12"},{"repo":"langchain-ai/langchain","stars":147497,"created":"2022-10-17"},{"repo":"Graphify-Labs/graphify","stars":124370,"created":"2026-04-03"},{"repo":"browser-use/browser-use","stars":117270,"created":"2024-10-31"},{"repo":"google-gemini/gemini-cli","stars":107245,"created":"2025-04-17"},{"repo":"thedotmack/claude-mem","stars":97072,"created":"2025-08-31"}]},
+  "rag":{"created":{"2019":22,"2020":25,"2021":31,"2022":56,"2023":629,"2024":3615,"2025":9440,"2026":39145},"total":52991,
+   "top":[{"repo":"open-webui/open-webui","stars":154091,"created":"2023-10-06"},{"repo":"langchain-ai/langchain","stars":147497,"created":"2022-10-17"},{"repo":"Shubhamsaboo/awesome-llm-apps","stars":140862,"created":"2024-04-29"},{"repo":"Graphify-Labs/graphify","stars":124370,"created":"2026-04-03"},{"repo":"thedotmack/claude-mem","stars":97072,"created":"2025-08-31"},{"repo":"infiniflow/ragflow","stars":91735,"created":"2023-12-12"},{"repo":"PaddlePaddle/PaddleOCR","stars":90700,"created":"2020-05-08"},{"repo":"unclecode/crawl4ai","stars":84846,"created":"2024-05-09"},{"repo":"datawhalechina/hello-agents","stars":81787,"created":"2025-09-07"},{"repo":"dair-ai/Prompt-Engineering-Guide","stars":78852,"created":"2022-12-16"}]}}};
+
+/* ================= constants + utils ================= */
+const TOPICS=['ai','llm','ai-agents','rag'];
+const COL={ai:'#3987e5',llm:'#d95926','ai-agents':'#199e70',rag:'#c98500'};
+const $=q=>document.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const mul=m=>m>=100?fmt(m):m.toFixed(1);
+const short=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?1:2).replace(/\.?0+$/,'')+'M':v>=1e3?(v/1e3).toFixed(v>=1e4?0:1).replace(/\.0$/,'')+'k':String(Math.round(v));
+const kstar=v=>v>=1e6?(v/1e6).toFixed(2)+'M':(v/1e3).toFixed(1)+'k';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day=t=>{const d=new Date(t);return MON[d.getUTCMonth()]+' '+d.getUTCDate()};
+const utc=iso=>{const t=Date.parse(iso);return isFinite(t)?new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC':'time unknown'};
+function ago(iso){const d=(Date.now()-Date.parse(iso))/1000;if(!isFinite(d))return'time unknown';if(d<5400)return Math.max(1,Math.round(d/60))+' min ago';
+  if(d<172800)return Math.round(d/3600)+' h ago';return Math.round(d/86400)+' days ago'}
+function dur(sec){
+  if(sec>=172800){const th=Math.round(sec/3600),d=Math.floor(th/24),h=th%24;return`${d} days${h?' '+h+' h':''}`}
+  if(sec>=3600){const tm=Math.round(sec/60),h=Math.floor(tm/60),m=tm%60;return`${h} h${m?' '+m+' min':''}`}
+  if(sec>=60){const ts=Math.round(sec),m=Math.floor(ts/60),s=ts%60;return`${m} min${s?' '+s+' s':''}`}
+  return`${sec.toFixed(1)} s`}
+const daysIn=y=>(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))/864e5;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');let reduce=RM.matches;
+(RM.addEventListener?RM.addEventListener('change',e=>{reduce=e.matches}):RM.addListener(e=>{reduce=e.matches}));
+
+/* ================= data: normalise either github.json or EMBED into one model ================= */
+function normalize(j){
+  if(!j||typeof j!=='object'||!j.topics||typeof j.topics!=='object')throw new Error('unexpected shape');
+  const T={};
+  TOPICS.forEach(k=>{const t=j.topics[k];if(!t||typeof t!=='object')return;
+    let c=t.created||t.created_by_year;
+    if(Array.isArray(c))c=Object.fromEntries(c.map(r=>[r&&r.year,r&&(r.count??r.repos)]));
+    if(!c||typeof c!=='object')return;
+    const cc={};Object.keys(c).forEach(y=>{const v=+c[y];if(/^\d{4}$/.test(y)&&isFinite(v)&&v>=0)cc[+y]=v});
+    if(Object.keys(cc).length<2)return;
+    const top=(Array.isArray(t.top)?t.top:[]).map(r=>({repo:String(r.repo||r.full_name||r.name||'?'),stars:+(r.stars??r.stargazers_count)||0,created:String(r.created||r.created_at||'').slice(0,10)}))
+      .filter(r=>r.stars>0).sort((a,b)=>b.stars-a.stars).slice(0,10);
+    T[k]={c:cc,total:isFinite(+t.total)?+t.total:null,top}});
+  if(!T.ai)throw new Error('no topic:ai series');
+  const yrs=[...new Set(Object.values(T).flatMap(t=>Object.keys(t.c).map(Number)))].sort((a,b)=>a-b);
+  const cut=Date.parse(j.measured_at)||(j.window_end?Date.parse(j.window_end+'T23:59:59Z'):NaN);
+  if(!isFinite(cut))throw new Error('no measured_at');
+  const last=yrs[yrs.length-1],y0=Date.UTC(last,0,1),y1=Date.UTC(last+1,0,1);
+  const partial=cut<y1?{year:last,days:(cut-y0)/864e5,frac:(cut-y0)/(y1-y0),left:Math.round((y1-cut)/864e5),end:j.window_end?Date.parse(j.window_end+'T00:00:00Z'):cut}:null;
+  return{measured:new Date(cut).toISOString(),source:String(j.source||''),method:String(j.method||''),queries:Array.isArray(j.queries)?j.queries.map(String):[],
+    topics:T,years:yrs,partial,first:yrs[0],full:partial?yrs[yrs.length-2]:last,last};
+}
+const on=()=>TOPICS.filter(t=>D.topics[t]);
+const val=(t,y)=>{const v=D.topics[t]&&D.topics[t].c[y];return isFinite(v)?v:null};
+const daysOf=y=>D.partial&&y===D.partial.year?D.partial.days:daysIn(y);
+
+let D=normalize(EMBED),status='sync',why='';
+
+/* ================= badge + provenance ================= */
+function stale(){return(Date.now()-Date.parse(D.measured))/864e5>STALE_D}
+function badge(){
+  const b=$('#status'),st=stale();let cls,txt,title;
+  if(status==='sync'){cls='sync';txt='syncing…';title='fetching github.json'}
+  else if(status==='live'){cls=st?'stale':'live';txt=`${st?'STALE':'LIVE'} · <span class="long">github.json · measured </span>${esc(ago(D.measured))}`;
+    title=`github.json fetched · measured ${utc(D.measured)}${st?` — older than ${STALE_D} days`:''}`}
+  else{cls='embedded';txt=`EMBEDDED${st?' · STALE':''}<span class="long"> · ${esc(why)}</span>`;
+    title=`github.json not used (${why}) — showing the measurement embedded in this page, taken ${utc(D.measured)}`}
+  b.className='status '+cls;b.querySelector('.txt').innerHTML=txt;b.title=title;
+}
+function prov(){
+  const st=stale(),q=D.queries.length?D.queries.map(x=>'· '+x).join('\n'):'';
+  const state=status==='live'?`<b>live · github.json</b>${st?` · <span class="bad">stale: measured more than ${STALE_D} days ago</span>`:''}`
+    :status==='sync'?'syncing…':`<span class="bad">embedded measurement</span> · github.json not used: ${esc(why)}`;
+  $('#prov').innerHTML=`<p>${state} · measured <b>${esc(utc(D.measured))}</b> · ${esc(ago(D.measured))}</p>
+    <p>source · ${esc(D.source||'—')}</p>
+    <p>${D.partial?`${esc(D.partial.year)} is partial: Jan 1 → ${esc(day(D.partial.end))} (${D.partial.days.toFixed(1)} of ${daysIn(D.partial.year)} days). `:''}Topics overlap; nothing on this page adds them together.</p>
+    <p>This page makes one request: <code>${GITHUB_JSON}</code>. No fonts, scripts or images are loaded from anywhere. Veraldar · <a href="world-tree.html">outcomes</a> · <a href="/reports/index.html">reports</a></p>
+    <details><summary>method + queries</summary><pre>${esc(D.method)}${q?'\n\n'+esc(q):''}</pre></details>`;
+}
+
+/* ================= hero ================= */
+let heroT0=0,heroTarget=1,heroRaf=0;
+function hero(){
+  const a=D.first,b=D.full,ca=val('ai',a),cb=val('ai',b),P=D.partial,cp=P?val('ai',P.year):null;
+  const tgt=ca&&cb?cb/ca:1,again=tgt!==heroTarget;heroTarget=tgt;
+  $('#hSpan').textContent=`${a} → ${D.last}`;
+  $('#hq').innerHTML=`Repositories tagged <code>ai</code> created in ${b}, against ${a}`;
+  $('#hLine').innerHTML=`<b>${fmt(ca)}</b> in ${a}. <b>${fmt(cb)}</b> in ${b}.`+
+    (P&&cp!=null?` Then ${P.year} came. <b>${fmt(cp)}</b> by ${esc(day(P.end))}: ×${mul(cp/ca)} the ${a} count, <span>with ${P.left} days still to go.</span>`:'');
+  // tiles: every other topic, same comparison
+  $('#tiles').innerHTML=on().filter(t=>t!=='ai').map(t=>{const x=val(t,a),y=val(t,b),z=P?val(t,P.year):null;
+    return`<div class="tile"><span class="tn"><span class="sw" style="--c:${COL[t]}"></span>topic:${esc(t)} · ${b} vs ${a}</span>
+      <span class="tm"><small>×</small>${x?mul(y/x):'—'}</span>
+      <span class="tf">${fmt(x)} → <b>${fmt(y)}</b>${z!=null&&x?` · ${P.year} so far ×${mul(z/x)}`:''}</span>${spark(t)}</div>`}).join('');
+  // the faint curve behind the number: topic:ai, linear, every year
+  const Y=D.years,hc=$('#heroCurve'),vm=Math.max(...Y.map(y=>val('ai',y)||0),1),W=1000,H=600;
+  const pts=Y.map((y,i)=>[(i/(Y.length-1))*W,H-((val('ai',y)||0)/vm)*H*.86]);
+  const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+  hc.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  hc.innerHTML=Y.map((_,i)=>`<line class="hg" x1="${(i/(Y.length-1)*W).toFixed(1)}" x2="${(i/(Y.length-1)*W).toFixed(1)}" y1="0" y2="${H}"/>`).join('')+
+    `<path class="hw" d="${d}L${W} ${H}L0 ${H}Z"/><path class="hc" pathLength="1" d="${d}"/>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>hc.classList.add('on')));
+  // ×1 → ×N, counted geometrically so the number grows the way the data did
+  if(!again)return;cancelAnimationFrame(heroRaf);heroT0=performance.now();
+  const el=$('#hMul'),tick=now=>{const k=reduce?1:eo((now-heroT0)/2400),v=Math.pow(heroTarget,k);el.textContent=mul(v);if(k<1)heroRaf=requestAnimationFrame(tick)};
+  heroRaf=requestAnimationFrame(tick);
+}
+function spark(t){
+  const Y=D.years,vs=Y.map(y=>val(t,y)),ok=vs.filter(v=>v>0);if(ok.length<2)return'';
+  const lo=Math.log10(Math.min(...ok)),hi=Math.log10(Math.max(...ok)),W=100,H=40;
+  const P=(v,i)=>[(i/(Y.length-1))*W,H-((Math.log10(Math.max(v,1))-lo)/((hi-lo)||1))*H];
+  const full=vs.map((v,i)=>[v,i]).filter(([v,i])=>v>0&&!(D.partial&&Y[i]===D.partial.year)).map(([v,i])=>P(v,i));
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="sp" stroke="${COL[t]}" vector-effect="non-scaling-stroke" d="M${full.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}"/>`;
+  if(D.partial){const i=Y.length-1,v=vs[i];if(v>0){const p=P(v,i),q=full[full.length-1];s+=`<path class="sp" stroke="${COL[t]}" stroke-dasharray="2 3" vector-effect="non-scaling-stroke" d="M${q[0].toFixed(1)} ${q[1].toFixed(1)}L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`}}
+  return s+'</svg>';
+}
+
+/* ================= curve: one axis, linear ↔ log morph, crosshair + tooltip, table ================= */
+const chart=$('#chart'),tip=$('#tip'),wrapC=$('#chartWrap');
+let mix=0,mixTo=0,mixRaf=0,sel=-1,hidden=new Set(),G=null;
+function niceStep(r,n){const raw=r/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+function drawChart(){
+  const w=Math.max(300,wrapC.clientWidth),narrow=w<600,h=narrow?320:420;
+  const L=narrow?40:54,R=narrow?84:150,T=14,B=36,iw=w-L-R,ih=h-T-B,Y=D.years,n=Y.length;
+  let vis=on().filter(t=>!hidden.has(t));if(!vis.length)vis=on();
+  let vmax=1,vmin=Infinity;vis.forEach(t=>Y.forEach(y=>{const v=val(t,y);if(v>0){vmax=Math.max(vmax,v);vmin=Math.min(vmin,v)}}));
+  const st=niceStep(vmax,5),lmax=Math.ceil(vmax/st)*st;
+  const lo=Math.pow(10,Math.floor(Math.log10(vmin))),hi=vmax*1.12,llo=Math.log10(lo),lhi=Math.log10(hi);
+  const X=i=>L+(n>1?i/(n-1):1)*iw,Yl=v=>T+ih-v/lmax*ih,Yg=v=>T+ih-(Math.log10(Math.max(v,lo))-llo)/(lhi-llo)*ih;
+  const Ym=v=>Yl(v)*(1-mix)+Yg(v)*mix;
+  G={w,h,L,R,T,B,iw,ih,X,Ym,n,vis,narrow};
+  chart.setAttribute('viewBox',`0 0 ${w} ${h}`);chart.style.height=h+'px';
+  let o='';
+  for(let v=0;v<=lmax+1e-9;v+=st){const y=Yl(v);if(mix<.999)o+=`<g opacity="${(1-mix).toFixed(3)}"><line class="gl" x1="${L}" x2="${L+iw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${L-8}" y="${(y+3).toFixed(1)}" text-anchor="end">${short(v)}</text></g>`}
+  for(let e=Math.ceil(llo);e<=Math.floor(lhi);e++){const v=Math.pow(10,e),y=Yg(v);if(mix>.001)o+=`<g opacity="${mix.toFixed(3)}"><line class="gl" x1="${L}" x2="${L+iw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${L-8}" y="${(y+3).toFixed(1)}" text-anchor="end">${short(v)}</text></g>`}
+  o+=`<line class="ax" x1="${L}" x2="${L+iw}" y1="${T+ih}" y2="${T+ih}"/>`;
+  Y.forEach((y,i)=>{const p=D.partial&&y===D.partial.year;
+    o+=`<text class="yr" data-i="${i}" x="${X(i).toFixed(1)}" y="${h-B+16}" text-anchor="middle">${narrow&&!p&&i%2&&i!==n-1?"'"+String(y).slice(2):y}</text>`;
+    if(p)o+=`<text x="${X(i).toFixed(1)}" y="${h-B+29}" text-anchor="middle">to ${esc(day(D.partial.end).toLowerCase())}</text>`});
+  const ends=[];
+  vis.slice().reverse().forEach(t=>{
+    const pts=Y.map((y,i)=>[i,val(t,y)]).filter(p=>p[1]>0),full=pts.filter(([i])=>!(D.partial&&Y[i]===D.partial.year));
+    const xy=([i,v])=>X(i).toFixed(1)+' '+Ym(v).toFixed(1);
+    if(full.length>1)o+=`<path class="ln" pathLength="1" stroke="${COL[t]}" d="M${full.map(xy).join('L')}"/>`;
+    const lastP=pts[pts.length-1];
+    if(D.partial&&lastP&&Y[lastP[0]]===D.partial.year&&full.length)o+=`<path class="pt" stroke="${COL[t]}" d="M${xy(full[full.length-1])}L${xy(lastP)}"/>`;
+    if(lastP){o+=`<circle class="ed" stroke="${COL[t]}" cx="${X(lastP[0]).toFixed(1)}" cy="${Ym(lastP[1]).toFixed(1)}" r="4.5"/>`;ends.push({t,y0:Ym(lastP[1]),v:lastP[1],x:X(lastP[0])})}});
+  // direct end labels; when they converge, leader lines instead of stacking them on top of each other
+  ends.sort((a,b)=>a.y0-b.y0);const gap=14;ends.forEach((e,i)=>{e.y=Math.max(e.y0,i?ends[i-1].y+gap:T+4)});
+  for(let i=ends.length-1;i>=0;i--){const lim=i===ends.length-1?T+ih:ends[i+1].y-gap;if(ends[i].y>lim)ends[i].y=lim}
+  ends.forEach(e=>{const x=e.x+8;
+    o+=`<path class="ldr" d="M${x.toFixed(1)} ${e.y0.toFixed(1)}L${(x+8).toFixed(1)} ${e.y.toFixed(1)}H${(x+14).toFixed(1)}"/>`;
+    o+=`<g class="lbl"><line x1="${(x+16).toFixed(1)}" x2="${(x+26).toFixed(1)}" y1="${e.y.toFixed(1)}" y2="${e.y.toFixed(1)}" stroke="${COL[e.t]}" stroke-width="2"/><text x="${(x+30).toFixed(1)}" y="${(e.y+3.5).toFixed(1)}"><tspan class="nm">${esc(e.t)}</tspan>${narrow?'':` ${fmt(e.v)}`}</text></g>`});
+  o+=`<g id="xh"></g>`;
+  chart.innerHTML=o;
+  if(sel>=0)pick(sel,true);
+}
+function pick(i,keep){
+  if(!G)return;i=clamp(i,0,G.n-1);sel=i;const Y=D.years,y=Y[i],x=G.X(i),p=D.partial&&y===D.partial.year;
+  const rows=G.vis.map(t=>[t,val(t,y)]).filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1]);
+  $('#xh').innerHTML=`<line class="xh" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${G.T}" y2="${G.T+G.ih}"/>`+
+    rows.filter(r=>r[1]>0).map(([t,v])=>`<circle class="xd" cx="${x.toFixed(1)}" cy="${G.Ym(v).toFixed(1)}" r="4.5" fill="${COL[t]}"/>`).join('');
+  chart.querySelectorAll('.yr').forEach(el=>el.classList.toggle('sel',+el.dataset.i===i));
+  tip.innerHTML=`<h4><b>${y}</b>${p?`Jan 1 → ${esc(day(D.partial.end))} · partial`:'full year'}</h4>`+
+    rows.map(([t,v])=>{const a=val(t,D.first);return`<div class="r" style="--c:${COL[t]}"><i></i><strong>${fmt(v)}</strong><span>${esc(t)}${a&&y!==D.first?` · ×${mul(v/a)} vs ${D.first}`:''}</span></div>`}).join('');
+  tip.hidden=false;
+  const sx=wrapC.clientWidth/G.w,tw=tip.offsetWidth,px=x*sx;
+  tip.style.left=Math.round(px+14+tw>wrapC.clientWidth?Math.max(0,px-14-tw):px+14)+'px';
+  chart.setAttribute('aria-label',`Repositories created in ${y}${p?' (partial year)':''}: `+rows.map(([t,v])=>`${t} ${fmt(v)}`).join(', ')+'. Use arrow keys to move between years.');
+}
+function unpick(){sel=-1;tip.hidden=true;const xh=$('#xh');if(xh)xh.innerHTML='';chart.querySelectorAll('.yr.sel').forEach(e=>e.classList.remove('sel'))}
+function at(e){const r=chart.getBoundingClientRect(),x=(e.clientX-r.left)*G.w/r.width;return Math.round((x-G.L)/G.iw*(G.n-1))}
+chart.addEventListener('pointermove',e=>{if(G)pick(at(e))});
+chart.addEventListener('pointerdown',e=>{if(G)pick(at(e))});
+chart.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')unpick()});
+chart.addEventListener('focus',()=>pick(sel<0?G.n-1:sel));
+chart.addEventListener('blur',unpick);
+chart.addEventListener('keydown',e=>{const i={ArrowLeft:sel-1,ArrowDown:sel-1,ArrowRight:sel+1,ArrowUp:sel+1,Home:0,End:G.n-1}[e.key];
+  if(i!==undefined){e.preventDefault();pick(i)}else if(e.key==='Escape')unpick()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  mixTo=+b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  cancelAnimationFrame(mixRaf);const from=mix,t0=performance.now();
+  const go=now=>{const k=reduce?1:eio((now-t0)/850);mix=from+(mixTo-from)*k;drawChart();if(k<1)mixRaf=requestAnimationFrame(go)};
+  mixRaf=requestAnimationFrame(go)}));
+function legend(){
+  $('#legend').innerHTML=on().map(t=>`<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${!hidden.has(t)}" style="--c:${COL[t]}"><span class="sw"></span>${esc(t)}</button>`).join('');
+}
+$('#legend').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;
+  if(hidden.has(t))hidden.delete(t);else if(on().length-hidden.size>1)hidden.add(t);legend();drawChart()});
+function curveNote(){
+  // which curves still steepen on the log scale: mean log-growth of the later full years vs the earlier ones
+  const F=D.years.filter(y=>y<=D.full),h=Math.floor(F.length/2);
+  const steep=on().filter(t=>{const g=[];for(let i=1;i<F.length;i++){const a=val(t,F[i-1]),b=val(t,F[i]);if(a>0&&b>0)g.push(Math.log(b/a))}
+    if(g.length<4)return false;const m=a=>a.reduce((s,x)=>s+x,0)/a.length;return m(g.slice(h))>2*m(g.slice(0,h))});
+  $('#curveNote').innerHTML=`${D.partial?`dashed + hollow = ${D.partial.year}, counted to ${esc(day(D.partial.end))} (${Math.round(D.partial.frac*100)}% of the year). Not projected, never annualised. `:''}`+
+    (steep.length?`On log, ${steep.map(t=>'<code>'+esc(t)+'</code>').join(', ')} grew more than twice as fast in ${F[h]}–${D.full} as in ${F[0]}–${F[h]}: the curve is still getting steeper. `:'')+
+    `Tap or hover for exact counts. Tap a topic to hide it; the axis rescales.`;
+}
+function table(){
+  const T=on(),Y=D.years;
+  let s=`<table><thead><tr><th>created in</th>${T.map(t=>`<th>${esc(t)}</th>`).join('')}</tr></thead><tbody>`;
+  Y.forEach(y=>{s+=`<tr><td>${y}${D.partial&&y===D.partial.year?` (to ${esc(day(D.partial.end))})`:''}</td>${T.map(t=>`<td>${val(t,y)==null?'—':fmt(val(t,y))}</td>`).join('')}</tr>`});
+  s+=`<tr><td>×, ${D.full} vs ${D.first}</td>${T.map(t=>{const a=val(t,D.first),b=val(t,D.full);return`<td>${a&&b?'×'+mul(b/a):'—'}</td>`}).join('')}</tr>`;
+  s+=`<tr><td>all years, any date</td>${T.map(t=>`<td>${D.topics[t].total==null?'—':fmt(D.topics[t].total)}</td>`).join('')}</tr>`;
+  s+=`<tr><td>top-10 star mass</td>${T.map(t=>`<td>${fmt(D.topics[t].top.reduce((a,r)=>a+r.stars,0))}</td>`).join('')}</tr></tbody></table>`;
+  $('#table').innerHTML=s;
+}
+
+/* ================= the flood: sticky, scroll steps through the years; 1 square = UNIT repos ================= */
+const field=$('#field'),fsvg=$('#fsvg'),fbox=$('#fbox');
+const F={topic:'ai-agents',idx:-1,shown:0,from:0,to:0,t0:0,raf:0,unit:25,geo:null};
+function unit(){const mx=Math.max(...on().flatMap(t=>D.years.map(y=>val(t,y)||0)),1);
+  return[1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000].find(u=>mx/u<=4600)||Math.ceil(mx/4600)}
+const cells=v=>v>0?Math.max(1,Math.round(v/F.unit)):0;
+function fGeo(){
+  const W=fbox.clientWidth,H=fbox.clientHeight,N=Math.max(...on().flatMap(t=>D.years.map(y=>cells(val(t,y)||0))),1);
+  let p=26;for(;p>2;p-=.25){const cols=Math.floor(W/p),rows=Math.ceil(N/cols);if(cols>0&&rows*p<=H)break}
+  const cols=Math.max(1,Math.floor(W/p)),g=Math.max(.8,p*.2),c=p-g;
+  F.geo={W,H,p,cols,c,ox:(W-cols*p+g)/2};
+  fsvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  fsvg.querySelector('.floor').setAttribute('d',`M0 ${H-.5}H${W}`);
+}
+function fPath(a,b){const{p,cols,c,ox,H}=F.geo,cs=c.toFixed(2);let s='';
+  for(let i=a;i<b;i++){const r=Math.floor(i/cols),k=i%cols;s+=`M${(ox+k*p).toFixed(1)} ${(H-(r+1)*p).toFixed(1)}h${cs}v${cs}h-${cs}z`}return s}
+function fDraw(n){
+  if(!F.geo)return;const base=Math.min(n,cells(val(F.topic,D.first)||0));
+  fsvg.querySelector('.base').setAttribute('d',fPath(0,base));
+  const g=fsvg.querySelector('.grow');g.setAttribute('d',fPath(base,n));g.setAttribute('fill',COL[F.topic]);
+}
+function fSet(i,instant){
+  const Y=D.years;i=clamp(i,0,Y.length-1);const y=Y[i],v=val(F.topic,y)||0,a=val(F.topic,D.first)||0,P=D.partial&&y===D.partial.year;
+  F.idx=i;$('#fYear').textContent=y;$('#fHint').classList.toggle('off',i>0);$('#fPartial').textContent=P?`TO ${day(D.partial.end).toUpperCase()}`:'';
+  $('#fCount').textContent=`${fmt(v)} repos`;
+  $('#fSub').innerHTML=`tagged <b>${esc(F.topic)}</b>, created in ${y}${P?' so far':''}<br>`+(i&&a?`<b>×${mul(v/a)}</b> the ${D.first} count`:`the starting line`);
+  document.querySelectorAll('#fYears button').forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));
+  cancelAnimationFrame(F.raf);F.from=F.shown;F.to=cells(v);F.t0=performance.now();
+  if(instant||reduce){F.shown=F.to;fDraw(F.to);return}
+  const go=now=>{const k=eo((now-F.t0)/1100);F.shown=F.from+(F.to-F.from)*k;fDraw(Math.round(F.shown));if(k<1)F.raf=requestAnimationFrame(go)};
+  F.raf=requestAnimationFrame(go);
+}
+function fBuild(anim){
+  F.unit=unit();if(!D.topics[F.topic])F.topic=on()[0];
+  field.style.setProperty('--steps',D.years.length);
+  $('#fChips').innerHTML=on().map(t=>`<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===F.topic}" style="--c:${COL[t]}"><span class="sw"></span>${esc(t)}</button>`).join('');
+  $('#fYears').innerHTML=D.years.map((y,i)=>`<button type="button" data-i="${i}" style="--c:${COL[F.topic]}" aria-label="${y}">${i&&i<D.years.length-1&&fbox.clientWidth<420?"'"+String(y).slice(2):y}</button>`).join('');
+  const a=cells(val(F.topic,D.first)||0);
+  $('#fKey').innerHTML=`<span><span class="swq" style="--c:var(--text)"></span>white: all of ${D.first} (${fmt(a)} square${a===1?'':'s'})</span><span><span class="swq" style="--c:${COL[F.topic]}"></span>1 square = ${fmt(F.unit)} repositories</span>`;
+  fGeo();F.shown=0;const i=Math.max(0,F.idx);F.idx=-1;fSet(i,!anim);if(!anim)fScroll(true);
+}
+function fScroll(instant){
+  const hh=$('.top').offsetHeight,r=field.getBoundingClientRect(),span=field.offsetHeight-$('.fstick').offsetHeight,p=span>0?clamp((hh-r.top)/span):0;
+  const i=Math.min(D.years.length-1,Math.floor(p*D.years.length));
+  if(i!==F.idx)fSet(i,instant);
+}
+$('#fChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.dataset.t===F.topic)return;F.topic=b.dataset.t;
+  fBuild(true)});
+$('#fYears').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,n=D.years.length;
+  const top=field.getBoundingClientRect().top+scrollY-$('.top').offsetHeight,span=field.offsetHeight-$('.fstick').offsetHeight;
+  scrollTo({top:top+span*(i+.5)/n,behavior:reduce?'auto':'smooth'});fSet(i)});
+
+/* ================= the clock: one week of births at each year's average rate ================= */
+let clockT0=Date.now();
+function clocks(){
+  const a=D.first,z=D.partial?D.partial.year:D.full;
+  $('#clocks').innerHTML=on().map(t=>{const rows=[a,z].map(y=>{const v=val(t,y)||0,days=daysOf(y),wk=v/days*7,iv=v>0?days*86400/v:Infinity;
+      const n=Math.floor(wk),ticks=[];for(let k=0;k<n&&k<6000;k++)ticks.push(((k+.5)/wk*1000).toFixed(1));
+      return`<div class="rl"><span class="y">${y}</span><svg viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true"><rect class="bx" x=".5" y=".5" width="999" height="21"/>${ticks.length?`<path class="tk" stroke="${COL[t]}" d="${ticks.map(x=>`M${x} 3V19`).join('')}"/>`:''}</svg>
+        <span class="cap"><b>${wk>=10?fmt(wk):wk.toFixed(1)}</b> per week · one every <b>${isFinite(iv)?dur(iv):'—'}</b>${D.partial&&y===D.partial.year?` · ${y} average to ${esc(day(D.partial.end))}`:''}</span></div>`});
+    return`<div class="ck" data-t="${esc(t)}"><h3><span class="sw" style="--c:${COL[t]}"></span>${esc(t)}<em>since you opened this page ≈ <b class="live" data-t="${esc(t)}">0.0</b></em></h3>${rows.join('')}</div>`}).join('');
+  $('#clockNote').textContent=`“Since you opened this page” is an estimate: the ${z} average rate × the seconds you've been here. It isn't a live feed. Ticks are evenly spaced at the yearly average; real births come in bursts. A ${a} week with fewer than one birth shows an empty bar.`;
+  clockTick();observe(document.querySelectorAll('.ck'));
+}
+function clockTick(){
+  const z=D.partial?D.partial.year:D.full,s=(Date.now()-clockT0)/1000;
+  document.querySelectorAll('#clocks .live').forEach(el=>{const t=el.dataset.t,r=(val(t,z)||0)/(daysOf(z)*86400);el.textContent=(r*s).toFixed(1)});
+}
+setInterval(clockTick,1000);
+
+/* ================= star mass ================= */
+let sTopic='ai';
+function stars(){
+  if(!D.topics[sTopic])sTopic=on()[0];
+  const mass=t=>D.topics[t].top.reduce((a,r)=>a+r.stars,0);
+  $('#mass').innerHTML=on().map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===sTopic}" style="--c:${COL[t]}"><span class="mn">${esc(t)} · top ${D.topics[t].top.length}</span><span class="mv">${kstar(mass(t))}</span><span class="ms">stars</span></button>`).join('');
+  const top=D.topics[sTopic].top,mx=top.length?top[0].stars:1,cut=D.full,young=top.filter(r=>+r.created.slice(0,4)>=cut).length;
+  const old=top.slice().sort((a,b)=>a.created.localeCompare(b.created))[0];
+  $('#sstats').style.setProperty('--c',COL[sTopic]);
+  $('#sstats').innerHTML=top.length?`<b>${young} of ${top.length}</b> of the most-starred <code>${esc(sTopic)}</code> repositories were created in ${cut} or later. Together the top ${top.length} hold <b>${fmt(mass(sTopic))}</b> stars. The oldest is ${esc(old.repo)}, from ${esc(old.created.slice(0,4))}.`:'No star data for this topic.';
+  const bl=$('#bars');bl.classList.remove('in');
+  bl.innerHTML=top.map((r,i)=>{const y=r.created.slice(0,4),nw=+y>=cut,ok=/^[\w.-]+\/[\w.-]+$/.test(r.repo);
+    return`<li style="--c:${COL[sTopic]};--w:${(r.stars/mx).toFixed(4)}"><span class="rk">${String(i+1).padStart(2,'0')}</span>
+      <span class="nm">${ok?`<a href="https://github.com/${esc(r.repo)}" rel="noopener">${esc(r.repo)}</a>`:esc(r.repo)}<span class="yr${nw?' nw':''}">${esc(y||'—')}</span></span>
+      <span class="bt"><span class="b"></span><span class="v">${kstar(r.stars)}</span></span></li>`}).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(bl._seen||reduce)bl.classList.add('in')}));
+  // overlap: why the four topics are never summed
+  const seen={};on().forEach(t=>D.topics[t].top.forEach(r=>{(seen[r.repo]=seen[r.repo]||[]).push(t)}));
+  const multi=Object.entries(seen).filter(e=>e[1].length>1).sort((a,b)=>b[1].length-a[1].length);
+  $('#overlap').innerHTML=multi.length?`<b>${multi.length} repositories</b> appear in more than one top ${top.length}. ${multi.slice(0,4).map(([r,ts])=>`${esc(r)} (${ts.map(esc).join(', ')})`).join(' · ')}${multi.length>4?' · …':''}. A repository can carry all four tags, so this page never adds the topics together.`:'';
+}
+$('#mass').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t!==sTopic){sTopic=b.dataset.t;$('#bars')._seen=true;stars()}});
+
+/* ================= caveats ================= */
+function caveats(){
+  const P=D.partial,r=on().map(t=>[t,val(t,D.first)]).sort((a,b)=>a[1]-b[1])[0];
+  const C=[
+    ['what is counted','Public repositories that carry the topic tag <i>today</i>, by the date they were created. Search leaves forks out by default.'],
+    ['tags are added late',`Owners tag their own repos, and they can do it years later. A ${D.first} project tagged <code>llm</code> in 2024 counts as ${D.first}. So the early years of a new word are probably mostly retro-tags; this page can't tell them apart.`],
+    ['the dead are invisible','Deleted and private repositories are gone from search. Older years undercount, because more of them have had time to disappear.'],
+    ['partial year',P?`${P.year} is counted Jan 1 → ${esc(day(P.end))}: ${P.days.toFixed(1)} of ${daysIn(P.year)} days. It's drawn as dashed and hollow, never annualised or projected.`:'Every year shown is complete.'],
+    ['small bases are loud',r&&r[1]!=null?`<code>${esc(r[0])}</code> had ${fmt(r[1])} repos in ${D.first}. Multipliers on a base that small say more about the base than the growth. Read them next to the raw counts.`:'Multipliers on small bases exaggerate. Read them next to the raw counts.'],
+    ['topics overlap','One repository can carry ai, llm, ai-agents and rag at once. The page never sums topics, and the four curves are not four separate crowds.'],
+    ['stars are a snapshot','Stars are each repo\'s running total at measurement time, not stars earned per year. They measure attention, not use, and attention can be bought.'],
+    ['a tag is not a product','Tutorials, awesome-lists, homework and abandoned weekend projects all count. This measures how many people reached for the word, not how much working software exists.']];
+  $('#caveats').innerHTML=C.map(([h,b])=>`<li><b>${h}</b>${b}</li>`).join('');
+}
+
+/* ================= reveal on scroll (skipped entirely under reduced motion) ================= */
+let IO=null;
+function observe(els){
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('in'));return}
+  if(!IO)IO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
+    if(el===chart){chart.classList.add('drawn')}else if(el.id==='bars'){el._seen=true;el.classList.add('in')}else el.classList.add('in');IO.unobserve(el)}),{threshold:.25});
+  els.forEach(el=>IO.observe(el));
+}
+
+/* ================= render all ================= */
+function render(){
+  badge();prov();hero();legend();drawChart();curveNote();table();fBuild();clocks();stars();caveats();
+  if(reduce)chart.classList.add('drawn');
+}
+render();
+observe([chart,$('#bars'),...document.querySelectorAll('.rv')]);
+
+/* ================= load github.json (the plug-in point above) ================= */
+(async()=>{
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+    const res=await fetch(GITHUB_JSON,{cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    if(!res.ok)throw new Error('github.json HTTP '+res.status);
+    const txt=await res.text();if(!txt.trim())throw new Error('github.json is empty');
+    let j;try{j=JSON.parse(txt)}catch(e){throw new Error('github.json is not JSON')}
+    D=normalize(j);status='live';
+  }catch(err){why=String(err&&err.name==='AbortError'?'github.json timed out':(err&&err.message)||err);if(/fetch|network|load/i.test(why))why='github.json unreachable';status='embedded';D=normalize(EMBED)}
+  render();
+})();
+
+/* ================= resize + scroll ================= */
+let lastW=innerWidth,rq=0;
+addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2&&F.geo&&Math.abs(fbox.clientHeight-F.geo.H)<40)return;lastW=innerWidth;drawChart();fGeo();fDraw(Math.round(F.shown))});
+addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;fScroll(false)})},{passive:true});
+setInterval(()=>{if(status!=='sync')badge()},60000);
+})();
+</script>
+</body>
+</html>
