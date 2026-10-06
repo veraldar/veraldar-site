@@ -255,7 +255,7 @@ def wiki_signals():
     return bonuses
 
 
-def score(items, bonus_groups=None):
+def score(items, bonus_groups=None, gate=True):
     raw = {r: 0.0 for r in REALMS}
     dim_matrix = {d: {r: 0.0 for r in REALMS} for d in DIMENSIONS}
     dims = {d: 0.0 for d in DIMENSIONS}
@@ -267,7 +267,7 @@ def score(items, bonus_groups=None):
     gate_passes = []
     for it in items:
         text = it["title"].lower()
-        if it.get("gate", True) and not any(
+        if gate and it.get("gate", True) and not any(
             re.search(rf"\b{re.escape(t)}\b", text) for t in AI_CONTEXT
         ):
             continue
@@ -388,7 +388,7 @@ def load_previous():
         return None
 
 
-def publish(scored, source_count, source_counts):
+def publish(scored, source_count, source_counts, collection, modes):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     doc = {
         "updated": now,
@@ -405,6 +405,8 @@ def publish(scored, source_count, source_counts):
         "weights": scored["weights"],
         "world_weights": scored.get("world_weights"),
         "agent_roots": scored.get("agent_roots"),
+        "modes": modes or {},
+        "collection": collection or {},
     }
     os.makedirs(os.path.dirname(REALMS_JSON), exist_ok=True)
     tmp = REALMS_JSON + ".tmp"
@@ -502,6 +504,12 @@ def main():
     if scored is None:
         print("no signal; keeping last snapshot", file=sys.stderr)
         return 1
+    tech_groups = [(b, d) for b, d in bonus_groups if d == "tech"]
+    modes = {}
+    m_strict = score([i for i in items if i.get("gate", True)], bonus_groups=tech_groups, gate=True)
+    if m_strict: modes["strict"] = m_strict["weights"]
+    m_wide = score(items, bonus_groups=bonus_groups, gate=False)
+    if m_wide: modes["wide"] = m_wide["weights"]
     roots = agent_roots()
     if roots:
         scored["world_weights"] = dict(scored["weights"])
@@ -519,7 +527,10 @@ def main():
         family = it["outlet"].split(":")[0] if it["outlet"].startswith("youtube:") else it["outlet"]
         counts[family] = counts.get(family, 0) + 1
     top_sources = dict(sorted(counts.items(), key=lambda kv: -kv[1])[:18])
-    publish(scored, len(items), top_sources)
+    gated = sum(1 for i in items if i.get("gate", True))
+    collection = {"items": len(items), "gated": gated, "world": len(items) - gated,
+                  "feeds": len(scored.get("feeds", [])), "sources": len(top_sources)}
+    publish(scored, len(items), top_sources, collection, modes)
     print(json.dumps(scored["weights"]))
     return 0
 
