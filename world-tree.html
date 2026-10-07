@@ -669,6 +669,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
  </div>
 
  <div class="tabp pad" id="tp-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+  <div class="swrap tnull" hidden><p class="hid" id="srcNull"></p></div>
   <section id="soil" class="sect" aria-label="The soil: where each source's data comes from" hidden>
     <div class="swrap">
       <div class="rhead">
@@ -1282,7 +1283,17 @@ chips.addEventListener('focusin',e=>{const b=e.target.closest('.chip');if(b)soil
 chips.addEventListener('keydown',e=>{if(e.key==='Escape')soilSel(null)});
 
 /* ================= atlas (country scores): countries.json + data/countries-paths.json; missing → hidden ================= */
-const atlas=$('#atlas'),amap=$('#amap'),achips=$('#achips');let ATC=null,ATP=null,aSel=null,aCty=null;
+const atlas=$('#atlas'),amap=$('#amap'),achips=$('#achips');let ATC=null,ATP=null,aSel=null,aCty=null,aErr='',aState='sync';
+// SOURCES MAP says what it can't show: STRICT AI hides world data; a failed fetch leaves its map out, and nothing stands in
+function srcNote(){
+  const el=$('#srcNull'),miss=[];
+  if(LV==='strict')el.innerHTML=`STRICT AI hides the soil and the atlas: both map world data, not AI signals. <button type="button" data-lv="balanced">show balanced</button>`;
+  else{
+    if(!geoBlock())miss.push('the soil — no geography block in realms.json or in the embedded snapshot');
+    if(!ATC)miss.push(aState==='sync'?'the atlas — reading <code>countries.json</code>…':`the atlas — <code>countries.json</code> + <code>data/countries-paths.json</code> could not be fetched (${esc(aErr)})`);
+    el.innerHTML=miss.length?`Not drawn: ${miss.join(' · ')}.`:''}
+  el.parentNode.hidden=!el.innerHTML;
+}
 function renderAtlas(){
   if(!ATC||!ATP||LV==='strict'){atlas.hidden=true;return} // STRICT: country data is world data
   atlas.hidden=false;
@@ -1459,7 +1470,7 @@ if(firstVisit)lensEl.classList.add('hello');
 /* ================= data load ================= */
 function renderAll(){
   computeWT();inks();buildTree();buildHUD();buildRoots();buildDials();buildFull();buildEssay();updateBadge();if(vw)layoutRoots();
-  renderRings();renderSoil();renderAtlas();updateBar();curRail=-9;curMode=null;
+  renderRings();renderSoil();renderAtlas();srcNote();updateBar();curRail=-9;curMode=null;
 }
 function setData(d,st){data=d;status=st;renderAll()}
 setData(SNAP,'sync');
@@ -1508,9 +1519,9 @@ setData(SNAP,'sync');
     const cj=await rc.json(),pj=await pc.json();
     if(!cj||cj.schema!=='worldtree.countries/1'||!cj.realms||!cj.names)throw new Error('unexpected shape');
     if(!pj||pj.schema!=='worldtree.map/1'||!pj.paths)throw new Error('unexpected map shape');
-    ATC=cj;ATP=pj;
-  }catch(err){ATC=null;ATP=null}
-  renderAtlas();
+    ATC=cj;ATP=pj;aState='live';
+  }catch(err){ATC=null;ATP=null;aState='offline';aErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err)}
+  renderAtlas();srcNote();
 })();
 setInterval(()=>{if(status!=='sync'){const was=badge.className;updateBadge();if(badge.className!==was)renderAll()}},60000);
 
