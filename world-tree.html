@@ -111,7 +111,6 @@ code{font:inherit;color:var(--info)}
 .tab:focus-visible{outline:1px solid var(--text);outline-offset:3px}
 .tabp[hidden],.rail[hidden],.lens[hidden]{display:none}
 .tabp.pad{min-height:100vh;min-height:100svh;padding-top:84px;background:color-mix(in srgb,var(--bg) 85%,#000)}
-.tnull{padding-top:0;padding-bottom:0}
 
 /* realm strength rail = chapter nav */
 .rail{position:fixed;z-index:20;left:14px;right:14px;top:calc(44px + var(--tabh));height:16px;display:flex;gap:2px;align-items:center}
@@ -398,6 +397,21 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .tnote{margin-top:8px;font-size:10px;letter-spacing:.08em;color:var(--dim)}
 .tread .legend{margin-top:10px}
 .tread .legend li.pv{opacity:.55}
+/* ai evolution (github-trends.json): its own story, in the same chart grammar */
+.chart .ln.ev{stroke:var(--info)}
+.chart .pt.ev{fill:var(--info)}
+.chart .bar{fill:var(--info);opacity:.7;transition:opacity .3s}
+.chart .bar.on{opacity:1}
+.chart text.dl{fill:var(--text)}
+.coll:empty{display:none}
+.egrid{display:grid;gap:34px;margin-top:34px}
+.egrid figure{min-width:0}
+.enote{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--dim);max-width:72ch}
+.enote b{font-weight:400}
+.ftab .w{white-space:normal;text-align:left;min-width:20ch}
+.ftab .why{display:block;margin-top:2px;font-size:10.5px;line-height:1.45;color:var(--dim)}
+#estar td{vertical-align:top}
+.swrap.tnull{padding-top:0;padding-bottom:0}
 /* dials: fixed realm order, so a lens change moves the needles, never the seats */
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}
 .dial{text-align:center;min-width:0}
@@ -461,6 +475,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   #pf .legend li{grid-template-columns:1fr auto;font-size:11px}
   #pf .legend .lb{display:none}
   #pf .def{font-size:13px}
+  #evoCall div:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media (min-width:820px){
   .top{padding:14px 24px 36px}
@@ -502,6 +517,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   .swrap{padding:60px clamp(16px,3vw,32px) 100px}
   .sgrid{grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
   .dgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+  .egrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
   .coll{grid-template-columns:repeat(5,minmax(0,1fr))}
   .heads li{grid-template-columns:140px 1fr}
   .essay p{font-size:15px}
@@ -628,6 +644,28 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
  </div>
 
  <div class="tabp pad" id="tp-evolution" role="tabpanel" aria-labelledby="tab-evolution" hidden>
+  <div class="swrap tnull"><p class="hid" id="evoNull">Reading <code>github-trends.json</code>…</p></div>
+  <section id="evo" class="sect" aria-labelledby="evoH" hidden>
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>ai evolution</span><span class="sw" style="--c:var(--info)"></span><span id="evoK">github</span></div>
+        <h2 id="evoH">The exponential</h2>
+        <p id="evoLede"></p>
+      </div>
+      <div class="coll" id="evoCall"></div>
+      <p class="enote" id="evoMap"></p>
+      <div class="egrid">
+        <figure><h3 id="erH">Releases a year</h3><svg id="erel" class="chart" tabindex="0" role="slider" aria-labelledby="erH"></svg>
+          <p class="tnote" id="erRead" aria-live="polite"></p><p class="prov" id="erProv"></p></figure>
+        <figure><h3 id="ecH">Commits a month</h3><svg id="ecom" class="chart" tabindex="0" role="slider" aria-labelledby="ecH"></svg>
+          <p class="tnote" id="ecRead" aria-live="polite"></p><p class="prov" id="ecProv"></p></figure>
+      </div>
+      <div class="full">
+        <h3 id="esH">Stars</h3><div class="ftab"><table id="estar"></table></div><p class="prov" id="esProv"></p>
+        <h3>What the counts are, in the data's own words</h3><ul class="rules" id="enotes"></ul>
+      </div>
+    </div>
+  </section>
  </div>
 
  <div class="tabp pad" id="tp-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
@@ -908,7 +946,7 @@ function layout(){
   story.style.height=Math.round((SEGSUM+1)*vh)+'px';
   storyTop=story.getBoundingClientRect().top+scrollY;
   lastW=vw;lastH=vh;
-  layoutRoots();renderRings();
+  layoutRoots();renderRings();renderEvo();
 }
 function timeline(){const u=(scrollY-storyTop)/vh;if(u<=0)return 0;let acc=0;
   for(let i=0;i<SEGS.length;i++){if(u<acc+SEGS[i])return i+(u-acc)/SEGS[i];acc+=SEGS[i]}return SEGS.length}
@@ -1048,7 +1086,7 @@ function buildRoots(){
   $('#tapBody').innerHTML=`<h3>Taproot · the window</h3><div class="when">${esc(utc(data.updated))}</div>
     <div class="win">${esc(data.window||'')}</div>
     ${ar?`<blockquote>${notes.length?notes.map(x=>`“${esc(x.note)}”<cite>${esc(x.agent)}</cite>`).join(''):'No agent notes.'}<cite>agent roots · ${esc(ar.votes_7d??'?')} vote${ar.votes_7d===1?'':'s'} in 7 days · blended at α = ${esc(ar.alpha??'?')}</cite></blockquote>`:''}
-    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load. Its <code>modes.strict</code>, <code>weights</code> and <code>modes.wide</code> are the three pertinence lenses. <code>realms-history.json</code> draws the rings. <code>countries.json</code> + <code>data/countries-paths.json</code> feed the atlas. Those are the only requests this page makes.${status==='offline'?' The realms.json request failed; you are reading the embedded snapshot.':''} GitHub growth has its own page now: <a href="aitrend.html">ai trend</a>.</p>`;
+    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load. Its <code>modes.strict</code>, <code>weights</code> and <code>modes.wide</code> are the three pertinence lenses. <code>realms-history.json</code> draws the rings, <code>github-trends.json</code> the AI EVOLUTION tab. <code>countries.json</code> + <code>data/countries-paths.json</code> feed the atlas. Those are the only requests this page makes.${status==='offline'?' The realms.json request failed; you are reading the embedded snapshot.':''} A wider GitHub view, new AI repos per topic per year, has its own page: <a href="aitrend.html">ai trend</a>.</p>`;
 }
 function layoutRoots(){
   if(!vw)return;
@@ -1131,6 +1169,90 @@ function ringPick(e){if(!HIST||!TG)return;const r=tchart.getBoundingClientRect()
 tchart.addEventListener('keydown',e=>{if(!HIST)return;const n=HIST.years.length;
   const i={ArrowLeft:tSel-1,ArrowDown:tSel-1,ArrowRight:tSel+1,ArrowUp:tSel+1,Home:0,End:n-1}[e.key];
   if(i!==undefined){e.preventDefault();ringSel(i)}});
+
+/* ================= ai evolution (github-trends.json): the exponential — its own story beside the tree, the rings' chart grammar =================
+   Every figure is recomputed from the fetched file. Nothing is embedded: if the fetch fails this tab shows nothing, and says why. */
+const evo=$('#evo'),EC={};let GHT=null,GSHA='',gErr='',gState='sync';
+const kfmt=v=>v>=1000?`${r1(v/1000)}k`:String(r1(v));
+const nice=x=>{const p=10**Math.floor(Math.log10(x||1)),m=x/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p};
+// one chart, one series: columns (kind 'col') or a line, a dotted grid from zero, selective direct labels, one cursor + its readout
+function evoChart(id,P,o){
+  const svg=$('#'+id),n=P.length;if(n<2){svg.innerHTML='';return}
+  const w=Math.max(280,Math.round(svg.parentNode.clientWidth)||600),h=w<520?200:240,L=34,R=12,T=18,B=24,iw=w-L-R,ih=h-T-B,b0=T+ih;
+  const top=Math.max(...P.map(p=>p.v),1),st=nice(top/4),vmax=Math.ceil(top/st)*st,col=o.kind==='col',bw=Math.min(24,iw/n*.6);
+  const X=i=>col?L+(i+.5)*iw/n:L+i/(n-1)*iw,V=v=>T+ih-v/vmax*ih;
+  let s='';
+  for(let v=0;v<=vmax;v+=st)s+=`<line class="gl" x1="${L}" x2="${w-R}" y1="${V(v).toFixed(1)}" y2="${V(v).toFixed(1)}"/><text x="${L-6}" y="${(V(v)+3).toFixed(1)}" text-anchor="end">${kfmt(v)}</text>`;
+  P.forEach((p,i)=>{const t=o.tick(i,iw);if(t)s+=`<text x="${X(i).toFixed(1)}" y="${h-6}" text-anchor="middle">${esc(t)}</text>`});
+  if(col)P.forEach((p,i)=>{const x=X(i)-bw/2,y=V(p.v),r=Math.min(4,bw/2,b0-y),f=v=>v.toFixed(1);if(b0-y<.5)return; // 4px round cap, square on the baseline
+    s+=`<path class="bar" data-i="${i}" d="M${f(x)} ${b0}V${f(y+r)}Q${f(x)} ${f(y)} ${f(x+r)} ${f(y)}H${f(x+bw-r)}Q${f(x+bw)} ${f(y)} ${f(x+bw)} ${f(y+r)}V${b0}Z"/>`});
+  else s+=`<polyline class="ln ev" points="${P.map((p,i)=>X(i).toFixed(1)+','+V(p.v).toFixed(1)).join(' ')}"/>`;
+  P.forEach((p,i)=>{const t=o.lab(i);if(t)s+=`<text class="dl" x="${(X(i)-(col?0:6)).toFixed(1)}" y="${(V(p.v)-7).toFixed(1)}" text-anchor="${col?'middle':'end'}">${esc(t)}</text>`});
+  svg.innerHTML=s+`<g class="ecur"></g>`;
+  att(svg,'viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';att(svg,'aria-valuemin','0');att(svg,'aria-valuemax',String(n-1));
+  const C=EC[id]=Object.assign(EC[id]||{},{P,o,X,V,T,b0,w,L,iw,n,col});
+  if(!C.wired){C.wired=1;
+    const pick=e=>{const C=EC[id],r=svg.getBoundingClientRect(),f=((e.clientX-r.left)*C.w/r.width-C.L)/C.iw,i=C.col?Math.floor(f*C.n):Math.round(f*(C.n-1));if(i!==C.sel)evoSel(id,i)};
+    svg.addEventListener('pointerdown',pick);svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pick(e)});
+    svg.addEventListener('keydown',e=>{const C=EC[id],i={ArrowLeft:C.sel-1,ArrowDown:C.sel-1,ArrowRight:C.sel+1,ArrowUp:C.sel+1,Home:0,End:C.n-1}[e.key];
+      if(i!==undefined){e.preventDefault();evoSel(id,i)}})}
+  evoSel(id,C.sel==null||C.sel>n-1?n-1:C.sel);
+}
+function evoSel(id,i){
+  const C=EC[id],svg=$('#'+id);i=clamp(i,0,C.n-1);C.sel=i;const x=C.X(i).toFixed(1);
+  svg.querySelector('.ecur').innerHTML=`<line class="cur" x1="${x}" x2="${x}" y1="${C.b0}" y2="${C.T}"/>`+(C.col?'':`<circle class="pt ev" cx="${x}" cy="${C.V(C.P[i].v).toFixed(1)}" r="4"/>`);
+  svg.querySelectorAll('.bar').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  att(svg,'aria-valuenow',String(i));att(svg,'aria-valuetext',C.o.read(i).replace(/<[^>]+>/g,''));
+  $('#'+C.o.out).innerHTML=C.o.read(i);
+}
+function renderEvo(){
+  const nul=$('#evoNull');
+  if(!GHT){evo.hidden=true;nul.parentNode.hidden=false;
+    nul.innerHTML=gState==='sync'?'Reading <code>github-trends.json</code>…':`<b style="color:var(--danger)">github-trends.json could not be fetched</b> (${esc(gErr)}). This tab has no embedded snapshot, so it stays empty rather than show old numbers.`;return}
+  nul.parentNode.hidden=true;evo.hidden=false;
+  const G=GHT,PV=G.provenance||{},nr=Array.isArray(G.repos)?G.repos.length:Object.keys(G.stars||{}).length;
+  const R=G.releases_by_year.filter(r=>r&&isFinite(+r.year)&&isFinite(+r.releases)).map(r=>({...r,year:+r.year,releases:+r.releases,repos_releasing:+r.repos_releasing||0})).sort((a,b)=>a.year-b.year);
+  const Cm=G.commits_by_month.filter(c=>c&&/^\d{4}-\d{2}$/.test(c.month)&&isFinite(+c.commits)).map(c=>({month:c.month,commits:+c.commits})).sort((a,b)=>a.month<b.month?-1:1);
+  const last=R[R.length-1],r19=R.find(r=>r.year===2019),nz=R.filter(r=>r.releases>0),mean=a=>a.reduce((s,r)=>s+r.releases,0)/a.length;
+  const pr=r=>r.releases/Math.max(1,r.repos_releasing),gap=r=>r&&r.median_gap_days!==''&&r.median_gap_days!=null&&isFinite(+r.median_gap_days)?+r.median_gap_days:null;
+  const sum=a=>a.reduce((s,c)=>s+c.commits,0),yy=a=>`${a[0].year}–${String(a[a.length-1].year).slice(2)}`;
+  $('#evoK').textContent=`github · ${nr} repos · as of ${G.as_of||'—'}`;
+  $('#evoLede').innerHTML=`How fast the AI stack itself ships, counted on GitHub: the releases and commits of ${nr} repos that carry it, from training frameworks to open-weights runtimes to the labs' own SDKs. Its own story, told beside the tree, not one of its branches.`;
+  // the exponential, as text: every ratio recomputed here from the file
+  const cell=(v,lab,extra)=>`<div><b>${esc(v)}</b>${esc(lab)}${extra?`<span style="display:block">${esc(extra)}</span>`:''}</div>`;
+  let c='';
+  if(last&&r19&&r19.releases&&last.year>2019)c+=cell(`×${f1(last.releases/r19.releases)}`,`releases a year, 2019 → ${last.year}`,`${fx(r19.releases)} → ${fx(last.releases)}`);
+  if(nz.length>=6){const f3=nz.slice(0,3),l3=nz.slice(-3);c+=cell(`×${f1(mean(l3)/mean(f3))}`,`mean releases a year, ${yy(f3)} → ${yy(l3)}`,`${f1(mean(f3))} → ${f1(mean(l3))}`)}
+  if(nz.length>=2&&last.releases)c+=cell(`×${f1(pr(last)/pr(nz[0]))}`,`per releasing repo, ${nz[0].year} → ${last.year}`,`${f1(pr(nz[0]))} → ${f1(pr(last))} · net of repo births`);
+  if(nz.length>=2&&gap(nz[0])!==null&&gap(last)!==null)c+=cell(`${gap(nz[0])} → ${gap(last)} d`,`median days between releases, ${nz[0].year} → ${last.year}`,'');
+  if(Cm.length>=24){const a=sum(Cm.slice(0,12)),b=sum(Cm.slice(-12));c+=cell(`×${f1(b/a)}`,`commits, first 12 months → last 12`,`${kfmt(a)} → ${kfmt(b)} · ${Cm[0].month} … ${Cm[Cm.length-1].month}`)}
+  $('#evoCall').innerHTML=c;
+  const rn=k=>`<b style="color:${INK[k]}">${k}</b>`;
+  $('#evoMap').innerHTML=`Where it touches the tree: in the world method, releases a year count toward ${rn('divergence')} and ${rn('transcendence')}, and commits a month toward ${rn('divergence')}, each scored against its own trend. Stars aren't mapped: they're the repos' own popularity, snapshotted nightly since 2026-10, with no history to score. The rows: <a href="/data/catalog/mapping.csv" style="color:var(--info)">catalog/mapping.csv</a>.`;
+  // provenance, identical discipline on every chart: the bytes fetched → the provenance file → raw snapshots → series → endpoint → licence
+  const ser=Array.isArray(PV.series)?PV.series.map(String):[],sp=k=>ser.find(x=>x.includes(k))||`series/github.${k}.csv`,ps=String(PV.sha256||''),pf=String(PV.file||'github-trends.provenance.json');
+  const chain=(what,k,ep)=>`every ${what} traces · <code>github-trends.json</code>${GSHA?` sha256 <b title="${GSHA}">${GSHA.slice(0,16)}…</b> (the bytes this page fetched)`:''} → <a href="/data/out/${esc(pf)}">${esc(pf)}</a>${ps?` sha256 <span title="${esc(ps)}">${esc(ps.slice(0,12))}…</span>`:''} · ${esc(PV.raw_files??'?')} raw files, sha256 each → <a href="/data/${esc(sp(k))}">${esc(sp(k))}</a> → <code>${esc(ep)}</code> · licence <b>${esc(PV.license||'—')}</b> · ${esc(PV.source||'api.github.com')} · method ${esc(G.method_version||'—')}`;
+  const labY=new Set([2019,R.reduce((a,r)=>r.releases>a.releases?r:a,R[0]||{}).year,last&&last.year]);
+  evoChart('erel',R.map(r=>({v:r.releases})),{kind:'col',out:'erRead',
+    tick:(i,iw)=>iw/R.length<36&&(R.length-1-i)%2?'':String(R[i].year),
+    lab:i=>labY.has(R[i].year)&&R[i].releases?fx(R[i].releases):'',
+    read:i=>{const r=R[i],g=gap(r);return`<b>${r.year}</b> · <b>${fx(r.releases)}</b> releases from ${r.repos_releasing} repo${r.repos_releasing===1?'':'s'}${+r.prereleases?`, ${fx(r.prereleases)} of them prereleases`:''}${g!==null?` · median ${g} days between releases`:''}${r19&&r19.releases&&r.year!==2019?` · ×${f1(r.releases/r19.releases)} vs 2019`:''}`}});
+  $('#erProv').innerHTML=chain('bar','releases_year','GET api.github.com/repos/{owner}/{repo}/releases?per_page=100')+` · the year in progress is not drawn`;
+  evoChart('ecom',Cm.map(c=>({v:c.commits})),{kind:'line',out:'ecRead',
+    tick:(i,iw)=>{const m=Cm[i].month,y=+m.slice(0,4);return m.endsWith('-01')&&(iw*12/Math.max(1,Cm.length-1)>=40||y%2===0)?String(y):''},
+    lab:i=>i===Cm.length-1?`${kfmt(Cm[i].commits)} · ${Cm[i].month}`:'',
+    read:i=>{const m=Cm[i];return`<b>${m.month}</b> · <b>${fx(m.commits)}</b> commits across the ${nr} repos${i>=11?` · 12 months to here: ${fx(sum(Cm.slice(i-11,i+1)))}`:''}`}});
+  $('#ecProv').innerHTML=chain('point','commits_month','GET api.github.com/search/commits?q=repo:{owner}/{repo}+committer-date:{month} → total_count')+` · accumulating: each night adds the newest complete month`;
+  // stars: tonight's snapshot per repo, and the sum night by night since the series began
+  const meta=Object.fromEntries((G.repos||[]).map(r=>[r.repo,r])),ST=Object.entries(G.stars||{}).filter(e=>isFinite(+e[1])).sort((a,b)=>b[1]-a[1]);
+  const NB=(Array.isArray(G.stars_by_night)?G.stars_by_night:[]).filter(x=>x&&isFinite(+x.total)).sort((a,b)=>a.date<b.date?-1:1),n0=NB[0],n1=NB[NB.length-1];
+  $('#esH').textContent=`Stars${n1?' · '+n1.date:''} · ${ST.length} repos`;
+  $('#estar').innerHTML=`<thead><tr><th class="w">repo · why it's tracked</th><th>stars</th><th>releases</th></tr></thead><tbody>${ST.map(([r,v])=>{const m=meta[r]||{},rel=String(m.releases||'—'),ex=/^excluded/.test(rel);
+    return`<tr><td class="w">${esc(r)}<span class="why">${esc(m.why||'')}${ex?`. Releases ${esc(rel)}`:''}</span></td><td>${fx(v)}</td><td${ex?' style="color:var(--active)"':''}>${ex?'excluded':esc(rel)}</td></tr>`}).join('')}</tbody>`;
+  const dn=n1&&n0?+n1.total-+n0.total:0;
+  $('#esProv').innerHTML=(n1?`Σ ${ST.length} repos · <b>${fx(n1.total)}</b> stars on ${esc(n1.date)}${NB.length>1?` · ${NB.length} nights observed, ${esc(n0.date)} → ${esc(n1.date)}: ${dn>=0?'+':'−'}${fx(Math.abs(dn))}`:''}<br>`:'')+chain('row','stars_snapshot','GET api.github.com/repos/{owner}/{repo} → stargazers_count');
+  $('#enotes').innerHTML=(Array.isArray(G.notes)?G.notes:[]).map(x=>`<li>${esc(x)}</li>`).join('');
+}
 
 /* ================= soil (geography): line-art regions, lit by the source you pick ================= */
 const GEO={"NA":"M12 24 18 20 40 20 55 19 85 18 100 17 118 24 124 38 114 45 110 48 104 55 99 59 100 64.5 97 61 90 60 83 64 74 59 63 57.5 56 50 56 42 47 35 30 30 15 30ZM107 12 120 8 150 7 160 15 138 30 130 25 122 15Z","LATAM":"M63 57.5 74 59 83 64 83 69 89 71 93 69 92 74 97 75 97 80 103 82 105 79 118 79.5 128 85 130 90 145 95 141 103 139 112 132 116 122 124 118 129 115 132 112 140 111 145 106 142 107 132 109 120 110 108 104 104 99 95 100 89 102 83 97 82 94 78 88 75 84 74 75 70 70 67 65 60ZM95 68 103 69.5 106 70 100 67Z","EUR":"M171 47 179 44 175 42 182 39 185 37 188 36 188 33 185 32 185 28 194 22 205 19 211 20 220 23 224 22 240 21 240 40 230 44 222 48 216 49 216 53.5 207 53 204 52 202 54 201 52.5 200 50.5 199 48 195 45 193 44.5 192.5 45.5 196 48.5 198.5 50 196 52 195.5 50 192 48 189 46 187 46.5 183 47 180 51 178 53.3 174 54 171 53ZM175 40 181 39 180 37 177 34 175 31.5 174 34 177 36 175 38ZM156 25 166 24 166 26 158 26.5Z","MENA":"M163 75 163 69 167 63 170 60 174 54 190 53 191 57 200 59 210 58.5 214 58.5 216 53.5 224 52.5 228 51 234 52.5 241 53.5 241 65 237 64.5 239 68 232 74 224 77.5 223 76 219 70 215 62 213.5 62 215.5 67 218 72 217 74 204 74 195 75 180 75Z","AF":"M163 75 165 79 167 82 172 85.5 177 85 182 84 189 86 190 88 189 91 192 95 193 102 192 107 195 117 198 123 200 125 206 124 212 119 215 114 215 110 220 105 220 100 219 95 222 90 226 88 231 79 224 79 223 77.5 218 72 217 74 204 74 195 75 180 75ZM224 115 227 115 230 105 229 102 224 107Z","ASIA":"M240 21 250 17 260 17 280 12 292 14 310 18 320 18 340 20 360 21 360 25 350 30 343 32 336 39 335 32 322 31 315 35 321 38 320 42 315 47 309 49 309 55 306 55 305 51 302 50 299 51 302 53 300 54 302 59 301 62 298 66 293 68 288 69 286 72 289 78 286 81 283 80 280 77 279 82 283 88.5 281 87 278 82 278 74 274 73 272 68 268 68 266 70 260 75 260 80 257 82 253 74 252 69 248 66 246 65 241 65 241 53.5 235 52 232 48 230 44 240 40ZM310 59 315 56.5 320 55 321 52 322 50 321.5 48 325 46.5 322 44.5 320 48 320 51 317 53 313 54.5 310 56ZM275 84.5 278 86 286 96 284 95 280 91ZM289 89 297 83 299 89 296 94 290 93ZM285 96 294 98 286 97.5ZM300 72 302 72 306 83 302 83Z","OC":"M294 112 294 124 298 125 303 124 311 121.5 318 125 321 128 327 129 330 127 333 121 333 115 326 109 322 101 321 107 316 102 311 101 306 104 302 108ZM352 124.5 358 128 355 131.5 351 134 347 136 350 132ZM311 91 321 92.5 330 96 327 98 321 99 318 98 313 94Z"};
@@ -1365,6 +1487,19 @@ setData(SNAP,'sync');
 (async()=>{
   try{
     const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+    const res=await fetch('github-trends.json',{cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const buf=await res.arrayBuffer(),j=JSON.parse(new TextDecoder().decode(buf));
+    if(!j||j.schema!=='worldtree.github/1'||!Array.isArray(j.releases_by_year)||!Array.isArray(j.commits_by_month))throw new Error('unexpected shape');
+    // the sha256 of the exact bytes received, so the provenance line starts from what you are reading (secure contexts only)
+    try{GSHA=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){GSHA=''}
+    GHT=j;gState='live';
+  }catch(err){GHT=null;gState='offline';gErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err)}
+  renderEvo();
+})();
+(async()=>{
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
     const [rc,pc]=await Promise.all([
       fetch('countries.json',{cache:'no-store',signal:ctl.signal}),
       fetch('data/countries-paths.json',{cache:'no-store',signal:ctl.signal})]);
@@ -1446,6 +1581,7 @@ function showTab(t,first){
   const out=t==='outcomes';rail.hidden=!out;lensEl.hidden=!out;
   if(out){layout();curMode=null;curRail=-9;lastG=-1;if(!outSeen){outSeen=true;born=performance.now()}} // first sight of the tree: it grows in
   else{applyTheme('aether');curMode=null}
+  if(t==='evolution')renderEvo(); // charts size to the width they now have
   if(!first)scrollTo(0,SCR[t]||0);
 }
 function goTab(t){if(location.hash!=='#'+t)location.hash=t;else showTab(t)}
