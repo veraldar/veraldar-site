@@ -410,7 +410,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .enote b{font-weight:400}
 .ftab .w{white-space:normal;text-align:left;min-width:20ch}
 .ftab .why{display:block;margin-top:2px;font-size:10.5px;line-height:1.45;color:var(--dim)}
-#estar td{vertical-align:top}
+#estar td,#etstar td{vertical-align:top}
 .swrap.tnull{padding-top:0;padding-bottom:0}
 /* dials: fixed realm order, so a lens change moves the needles, never the seats */
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}
@@ -475,7 +475,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   #pf .legend li{grid-template-columns:1fr auto;font-size:11px}
   #pf .legend .lb{display:none}
   #pf .def{font-size:13px}
-  #evoCall div:last-child:nth-child(odd){grid-column:1/-1}
+  #evoCall div:last-child:nth-child(odd),#etCall div:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media (min-width:820px){
   .top{padding:14px 24px 36px}
@@ -519,6 +519,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   .dgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
   .egrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
   .coll{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #etCall{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)} /* one row, as many cells as the data gives */
   .heads li{grid-template-columns:140px 1fr}
   .essay p{font-size:15px}
 }
@@ -663,6 +664,29 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
       <div class="full">
         <h3 id="esH">Stars</h3><div class="ftab"><table id="estar"></table></div><p class="prov" id="esProv"></p>
         <h3>What the counts are, in the data's own words</h3><ul class="rules" id="enotes"></ul>
+      </div>
+    </div>
+  </section>
+  <section id="etools" class="sect" aria-labelledby="etH" hidden>
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>ai evolution</span><span class="sw" style="--c:var(--info)"></span><span id="etK">the tools</span></div>
+        <h2 id="etH">The tools are evolving too</h2>
+        <p id="etLede"></p>
+      </div>
+      <div class="coll" id="etCall"></div>
+      <p class="enote" id="etMap"></p>
+      <figure class="full"><h3 id="etrH">New AI-tool repos a month</h3><svg id="etrep" class="chart" tabindex="0" role="slider" aria-labelledby="etrH"></svg>
+        <p class="tnote" id="etrRead" aria-live="polite"></p><p class="prov" id="etrProv"></p></figure>
+      <div class="egrid">
+        <figure><h3 id="elH">New Lean projects a month</h3><svg id="elean" class="chart" tabindex="0" role="slider" aria-labelledby="elH"></svg>
+          <p class="tnote" id="elRead" aria-live="polite"></p><p class="prov" id="elProv"></p></figure>
+        <figure><h3 id="emH">mathlib commits a month</h3><svg id="emath" class="chart" tabindex="0" role="slider" aria-labelledby="emH"></svg>
+          <p class="tnote" id="emRead" aria-live="polite"></p><p class="prov" id="emProv"></p></figure>
+      </div>
+      <div class="full">
+        <h3 id="etsH">The tool layer · stars</h3><div class="ftab"><table id="etstar"></table></div><p class="prov" id="etsProv"></p>
+        <h3>Why the tools share this tab, and what their counts are</h3><ul class="rules" id="etnotes"></ul>
       </div>
     </div>
   </section>
@@ -1208,7 +1232,7 @@ function evoSel(id,i){
 }
 function renderEvo(){
   const nul=$('#evoNull');
-  if(!GHT){evo.hidden=true;nul.parentNode.hidden=false;
+  if(!GHT){evo.hidden=true;$('#etools').hidden=true;nul.parentNode.hidden=false;
     nul.innerHTML=gState==='sync'?'Reading <code>github-trends.json</code>…':`<b style="color:var(--danger)">github-trends.json could not be fetched</b> (${esc(gErr)}). This tab has no embedded snapshot, so it stays empty rather than show old numbers.`;return}
   nul.parentNode.hidden=true;evo.hidden=false;
   const G=GHT,PV=G.provenance||{},nr=Array.isArray(G.repos)?G.repos.length:Object.keys(G.stars||{}).length;
@@ -1253,6 +1277,51 @@ function renderEvo(){
   const dn=n1&&n0?+n1.total-+n0.total:0;
   $('#esProv').innerHTML=(n1?`Σ ${ST.length} repos · <b>${fx(n1.total)}</b> stars on ${esc(n1.date)}${NB.length>1?` · ${NB.length} nights observed, ${esc(n0.date)} → ${esc(n1.date)}: ${dn>=0?'+':'−'}${fx(Math.abs(dn))}`:''}<br>`:'')+chain('row','stars_snapshot','GET api.github.com/repos/{owner}/{repo} → stargazers_count');
   $('#enotes').innerHTML=(Array.isArray(G.notes)?G.notes:[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  renderTools(G,chain,Cm.map(c=>({month:c.month,v:c.commits})),rn);
+}
+/* the tools (github-trends.json `tools`, method 0.5.0): the other half of the co-evolution, same grammar, same provenance chain.
+   Windows are matched by month, never by position, so a month still backfilling can't shift a ratio. */
+function renderTools(G,chain,CM,rn){
+  const T=G.tools&&typeof G.tools==='object'?G.tools:null,et=$('#etools');
+  const mser=a=>(Array.isArray(a)?a:[]).filter(r=>r&&/^\d{4}-\d{2}$/.test(r.month)&&isFinite(+(r.repos??r.commits))).map(r=>({month:r.month,v:+(r.repos??r.commits),by:r.by_topic&&typeof r.by_topic==='object'?r.by_topic:{}})).sort((a,b)=>a.month<b.month?-1:1);
+  const TR=mser(T&&T.tool_repos_by_month);
+  et.hidden=TR.length<2;if(et.hidden)return;
+  const LN=mser(T.lean_repos_by_month),MC=mser(T.mathlib_commits_by_month).filter((r,i,a)=>r.v>0||a.slice(0,i).some(x=>x.v>0)); // mathlib4 begins 2021-05
+  const mi=m=>+m.slice(0,4)*12+ +m.slice(5,7)-1,last=TR[TR.length-1],hi=mi(last.month);
+  const win=(A,h,n)=>{const r=A.filter(x=>mi(x.month)>h-n&&mi(x.month)<=h);return r.length===n?r.reduce((s,x)=>s+x.v,0):null};
+  const g12=(A,h)=>{const b=win(A,h,12),a=win(A,h-12,12);return a&&b!==null?{a,b,x:b/a}:null};
+  const topics=(Array.isArray(T.topics)?T.topics:[]).map(t=>String(t.topic)).filter(Boolean);
+  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],cell=(v,lab,extra)=>`<div><b>${esc(v)}</b>${esc(lab)}${extra?`<span style="display:block">${esc(extra)}</span>`:''}</div>`;
+  $('#etK').textContent=`the tools · github · ${topics.length} topics + Lean + mathlib · as of ${G.as_of||'—'}`;
+  $('#etLede').innerHTML=`The models are half of it. What a model can do is bounded by the tools it can reach, and those tools are now built by anyone, as fast as the models ship. Counted on GitHub: every new repository a month tagged for AI tools, every new formal-math project in Lean, and the pace of mathlib, the library AI provers are checked against.`;
+  // the co-evolution, as text: tools against tools' own past, and against the model stack over the same 12 months
+  const tg=g12(TR,hi),mg=g12(CM,hi),lg=LN.length?g12(LN,mi(LN[LN.length-1].month)):null,Y=+last.month.slice(0,4),ytd=TR.filter(r=>+r.month.slice(0,4)===Y),py=win(TR,(Y-1)*12+11,12);
+  let c='';
+  if(tg)c+=cell(`×${f1(tg.x)}`,`new AI-tool repos, last 12 months vs the 12 before`,`${kfmt(tg.a)} → ${kfmt(tg.b)} · to ${last.month}`);
+  if(py&&ytd.length<12){const s=ytd.reduce((s,r)=>s+r.v,0);c+=cell(`×${f1(s/py)}`,`${Y} to ${MON[ytd.length-1]} against all of ${Y-1}`,`${kfmt(py)} → ${kfmt(s)} new AI-tool repos`)}
+  if(tg&&mg)c+=cell(`×${f1(tg.x)} vs ×${f1(mg.x)}`,`the tools against the model stack, same 12 months`,`new AI-tool repos vs commits to the ${(G.repos||[]).length||12} model-stack repos`);
+  if(lg)c+=cell(`×${f1(lg.x)}`,`new Lean projects, last 12 months vs the 12 before`,`${fx(lg.a)} → ${fx(lg.b)} · formal math`);
+  $('#etCall').innerHTML=c;
+  const fd=k=>(Array.isArray(data.feeds)?data.feeds:[]).find(f=>String(f&&f.name).startsWith(k)),st=f=>f?` (today ${esc(f.state)})`:'';
+  $('#etMap').innerHTML=`Where the tools touch the tree: new AI-tool repos a month count toward ${rn('divergence')}, weight 2, anyone building, and ${rn('transcendence')}, the unlock${st(fd('AI-tool repos'))}; new Lean projects a month toward ${rn('utopia')}, hard problems attacked${st(fd('Lean'))}. Each is its 12-month growth ranked against its own last five years. mathlib commits and tool stars are drawn, not mapped: the 2023 port dominates mathlib's own trend, and stars have no history yet. The rows: <a href="/data/catalog/mapping.csv" style="color:var(--info)">catalog/mapping.csv</a>.`;
+  const tick=A=>(i,iw)=>{const m=A[i].month,y=+m.slice(0,4);return m.endsWith('-01')&&(iw*12/Math.max(1,A.length-1)>=40||y%2===0)?String(y):''};
+  const yoy=(A,i)=>{const j=A.findIndex(x=>mi(x.month)===mi(A[i].month)-12);return j>=0&&A[j].v?` · ×${f1(A[i].v/A[j].v)} vs ${A[j].month}`:''};
+  const line=(id,A,out,what)=>evoChart(id,A,{kind:'line',out,tick:tick(A),lab:i=>i===A.length-1?`${kfmt(A[i].v)} · ${A[i].month}`:'',
+    read:i=>`<b>${A[i].month}</b> · <b>${fx(A[i].v)}</b> ${what}${id==='etrep'&&topics.length?' · '+topics.map(t=>`${esc(t)} ${fx(+A[i].by[t]||0)}`).join(' · '):''}${yoy(A,i)}`});
+  line('etrep',TR,'etrRead','new AI-tool repos');
+  $('#etrProv').innerHTML=chain('point','tool_repos_month','GET api.github.com/search/repositories?q=topic:{topic}+created:{month} → total_count')+` · one request per topic-month; a repo carrying two of the topics counts twice`;
+  line('elean',LN,'elRead','new Lean projects');
+  $('#elProv').innerHTML=chain('point','lean_repos_month','GET api.github.com/search/repositories?q=language:Lean+created:{month} → total_count');
+  line('emath',MC,'emRead','commits to mathlib4');
+  $('#emProv').innerHTML=chain('point','mathlib_commits_month','GET api.github.com/search/commits?q=repo:leanprover-community/mathlib4+committer-date:{month} → total_count')+` · from the repo's first month, 2021-05`;
+  const why=Object.fromEntries((Array.isArray(T.repos)?T.repos:[]).map(r=>[r.repo,r.why])),TS=Object.entries(T.stars||{}).filter(e=>isFinite(+e[1])).sort((a,b)=>b[1]-a[1]);
+  const TN=(Array.isArray(T.stars_by_night)?T.stars_by_night:[]).filter(x=>x&&isFinite(+x.total)).sort((a,b)=>a.date<b.date?-1:1),t0=TN[0],t1=TN[TN.length-1],dn=t1&&t0?+t1.total-+t0.total:0;
+  $('#etsH').textContent=`The tool layer · stars${t1?' · '+t1.date:' · first night pending'} · ${TS.length||Object.keys(why).length} repos`;
+  $('#etstar').innerHTML=TS.length?`<thead><tr><th class="w">repo · why it's tracked</th><th>stars</th></tr></thead><tbody>${TS.map(([r,v])=>`<tr><td class="w">${esc(r)}<span class="why">${esc(why[r]||'')}</span></td><td>${fx(v)}</td></tr>`).join('')}</tbody>`:'';
+  $('#etsProv').innerHTML=(t1?`Σ ${TS.length} repos · <b>${fx(t1.total)}</b> stars on ${esc(t1.date)}${TN.length>1?` · ${TN.length} nights observed, ${esc(t0.date)} → ${esc(t1.date)}: ${dn>=0?'+':'−'}${fx(Math.abs(dn))}`:''}<br>`:'')+chain('row','tool_stars_snapshot','GET api.github.com/repos/{owner}/{repo} → stargazers_count');
+  // the thesis, one sentence, its numbers recomputed from the file like every other figure on this tab
+  const th=`The thesis this tab draws: a model is bounded by the tools it can reach, and the tools now evolve with the models, so the tools curve sits beside the model curves${tg&&mg?` — over the same 12 months to ${last.month}, new AI-tool repos grew ×${f1(tg.x)} while the model stack's commits grew ×${f1(mg.x)}`:''}; every indicator is open data at <a href="/data/" style="color:var(--info)">/data/</a> (<a href="/data/catalog/series.csv" style="color:var(--info)">catalog/series.csv</a> lists them, <a href="/data/catalog/mapping.csv" style="color:var(--info)">catalog/mapping.csv</a> holds their realm rows).`;
+  $('#etnotes').innerHTML=`<li>${th}</li>`+(Array.isArray(T.notes)?T.notes:[]).map(x=>`<li>${esc(x)}</li>`).join('');
 }
 
 /* ================= soil (geography): line-art regions, lit by the source you pick ================= */
@@ -1472,7 +1541,7 @@ function renderAll(){
   computeWT();inks();buildTree();buildHUD();buildRoots();buildDials();buildFull();buildEssay();updateBadge();if(vw)layoutRoots();
   renderRings();renderSoil();renderAtlas();srcNote();updateBar();curRail=-9;curMode=null;
 }
-function setData(d,st){data=d;status=st;renderAll()}
+function setData(d,st){data=d;status=st;renderAll();if(GHT)renderEvo()} // the tools note quotes today's feed states
 setData(SNAP,'sync');
 (async()=>{
   try{
