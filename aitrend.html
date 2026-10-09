@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Veraldar — AI on GitHub, measured</title>
-<meta name="description" content="How fast is AI growing on GitHub? Public repositories created per year under topic:ai, llm, ai-agents and rag, 2019 → 2026, measured from the GitHub search API.">
+<title>The Toolbox — how fast language models are gaining tools · Veraldar</title>
+<meta name="description" content="The Toolbox: how fast language models are gaining tools. New public repositories per year under topic:llm (brains), ai-agents (hands), rag (memory) and ai, 2019 → 2026, from the GitHub search API.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23080810'/%3E%3Cpath d='M2 14h12M3 13C7 13 10 10 13 2' stroke='%233987e5' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
 <style>
 /* brand: monospace, #080810, hairlines. Topic hues = validated categorical slots 1–4 (dark), checked against #080810:
@@ -33,6 +33,7 @@ button{font:inherit;color:inherit}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;min-width:0}
 .brand b{font-size:12px;letter-spacing:.26em;font-weight:600}
 .brand span{font-size:11px;color:var(--dim);white-space:nowrap}
+@media (max-width:359px){.brand span{display:none}}
 .top nav{display:flex;gap:16px;margin-left:auto}
 .top nav .x{display:none}
 .top nav a{font-size:11px;color:var(--dim);text-decoration:none}
@@ -63,26 +64,32 @@ button{font:inherit;color:inherit}
 /* ───────── hero ───────── */
 #hero{position:relative;min-height:calc(100svh - var(--hh));display:flex;align-items:center;overflow:hidden;padding:40px 0 56px}
 #heroCurve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#heroCurve .hc{fill:none;stroke:var(--t-ai);stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.32;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.6,0,.2,1)}
-#heroCurve .hw{fill:var(--t-ai);opacity:0;transition:opacity 2s ease 1.6s}
+#hero{--hc:var(--t-agents)}
+#heroCurve .hc{fill:none;stroke:var(--hc);stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.32;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.6,0,.2,1)}
+#heroCurve .hw{fill:var(--hc);opacity:0;transition:opacity 2s ease 1.6s}
 #heroCurve.on .hc{stroke-dashoffset:0}
 #heroCurve.on .hw{opacity:.05}
 #heroCurve .hg{stroke:var(--grid);stroke-width:1;vector-effect:non-scaling-stroke}
 #hero .wrap{position:relative;width:100%}
-.hq{margin-top:22px;font-size:13px;color:var(--dim);max-width:34ch}
-.big{display:flex;align-items:baseline;margin-top:6px;font-size:clamp(92px,31vw,260px);line-height:.9;letter-spacing:-.06em;font-weight:300}
+.hs{margin-top:16px;font-size:clamp(22px,6.2vw,40px);line-height:1.14;letter-spacing:-.02em;font-weight:400;max-width:27ch}
+.hq{margin-top:22px;font-size:13px;color:var(--dim);max-width:46ch}
+.hq b{color:var(--text);font-weight:400}
+/* --w ≈ the final number's width in em (set by hero()), so ×2,470 fits a 320px phone the way ×56.1 did */
+.big{display:flex;align-items:baseline;margin-top:6px;font-size:clamp(56px,min(31vw,(100vw - 40px) / var(--w,2.4)),260px);line-height:.9;letter-spacing:-.06em;font-weight:300}
 .big .x{font-size:.42em;color:var(--dim);margin-right:.08em;letter-spacing:0}
 .hline{margin-top:20px;font-size:15px;line-height:1.55;max-width:46ch}
-.hline b{font-weight:400;color:var(--text);border-bottom:1px solid var(--t-ai)}
+.hline b{font-weight:400;color:var(--text);border-bottom:1px solid var(--hc)}
 .hline span{color:var(--dim)}
 .tiles{display:grid;grid-template-columns:1fr;gap:1px;margin-top:30px;background:var(--hair);border:1px solid var(--hair);max-width:860px}
 .tile{background:var(--bg);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end}
 .tile .tn{font-size:11px;color:var(--dim);letter-spacing:.06em;grid-column:1/-1}
+.tile .tn b{color:var(--text);font-weight:400}
+.tile .tc{font-size:11.5px;line-height:1.45;grid-column:1/-1;margin:2px 0 8px}
 .tile .tm{font-size:34px;line-height:1;letter-spacing:-.03em}
 .tile .tm small{font-size:.5em;color:var(--dim)}
 .tile .tf{font-size:11px;color:var(--dim);grid-column:1}
 .tile .tf b{color:var(--text);font-weight:400}
-.tile svg{grid-row:2/4;grid-column:2;width:92px;height:40px;overflow:visible}
+.tile svg{grid-row:3/5;grid-column:2;width:92px;height:40px;overflow:visible}
 .tile .sp{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .cue{margin-top:30px;font-size:10px;letter-spacing:.3em;color:var(--dim)}
 .cue i{display:inline-block;font-style:normal;animation:nudge 1.8s ease-in-out infinite}
@@ -131,6 +138,37 @@ th{font-weight:400;color:var(--dim)}
 th:first-child,td:first-child{text-align:left}
 td{color:var(--text)}
 
+/* ───────── trend over time ───────── */
+.tkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;color:var(--dim)}
+.tkey b{color:var(--text);font-weight:400}
+.tseg{display:inline-flex;border:1px solid var(--hair2)}
+.tseg button{all:unset;cursor:pointer;font-size:11.5px;padding:7px 11px;line-height:1.2;color:var(--dim);transition:color .3s,background-color .3s}
+.tseg button+button{border-left:1px solid var(--hair2)}
+.tseg button[aria-pressed=true]{color:var(--text);background:var(--hover)}
+.tseg button:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+#tsvg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+#tsvg text{fill:var(--dim);font:10px var(--mono);letter-spacing:.04em}
+#tsvg .gl{stroke:var(--grid);stroke-width:1}
+#tsvg .ax{stroke:var(--hair2);stroke-width:1}
+#tsvg .tl{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.5,0,.2,1)}
+#tsvg .fx{opacity:0;transition:opacity .8s ease 1.4s}
+#tsvg.in .tl{stroke-dashoffset:0}
+#tsvg.in .fx{opacity:1}
+#tsvg .band{stroke-width:8;stroke-linecap:round;stroke-opacity:.3}
+#tsvg .ed{fill:var(--bg);stroke-width:2}
+#tsvg .ldr{stroke:var(--hair2);stroke-width:1;fill:none}
+#tsvg .an .ldr{stroke:var(--mute)}
+#tsvg .an text{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#tsvg .an .av{fill:var(--text);font-size:11px}
+#tsvg .nv{fill:var(--text)}
+#tsvg .xh{stroke:var(--text);stroke-opacity:.35;stroke-width:1}
+#tsvg .xd{stroke:var(--bg);stroke-width:2}
+#tsvg .yr.sel{fill:var(--text)}
+#tsvg.morphed .an{animation:tfade .4s ease}
+@keyframes tfade{from{opacity:0}}
+#tNote .bad{color:var(--warn)}
+@media (prefers-reduced-motion:reduce){#tsvg .tl{stroke-dashoffset:0}#tsvg .fx{opacity:1}}
+
 /* ───────── field (sticky, scroll-driven) ───────── */
 #field{position:relative;border-top:1px solid var(--hair);height:calc(100svh + var(--steps,8) * 62svh)}
 .fstick{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));display:flex;flex-direction:column;padding:18px 0 14px}
@@ -158,6 +196,7 @@ td{color:var(--text)}
 /* ───────── clock ───────── */
 .clock{display:grid;gap:26px;margin-top:30px}
 .ck h3{font-weight:400;font-size:13px;display:flex;align-items:center;gap:2px}
+.ck h3 i{font-style:normal;color:var(--dim);margin-left:6px}
 .ck h3 em{font-style:normal;margin-left:auto;font-size:10.5px;color:var(--dim)}
 .ck h3 em b{color:var(--text);font-weight:400}
 .rl{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center;margin-top:8px}
@@ -245,7 +284,7 @@ footer pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="world-tree.html"><b>VERALDAR</b><span>ai trend</span></a>
+  <a class="brand" href="world-tree.html"><b>VERALDAR</b><span>the toolbox</span></a>
   <nav aria-label="Pages"><a href="world-tree.html">outcomes</a><a class="x" href="/reports/index.html">reports</a></nav>
   <div id="status" class="status sync" role="status" aria-live="polite"><i></i><span class="txt">syncing…</span></div>
 </header>
@@ -254,9 +293,9 @@ footer pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8
   <section id="hero" aria-labelledby="h1">
     <svg id="heroCurve" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
     <div class="wrap">
-      <p class="kicker">measurement · ai on github · <span id="hSpan">2019 → 2026</span></p>
-      <h1 id="h1" class="sr">How fast is AI growing on GitHub?</h1>
-      <p class="hq" id="hq">Repositories tagged <code>ai</code> created in one year, against the same count for the first year</p>
+      <p class="kicker">the toolbox · measured on github · <span id="hSpan">2019 → 2026</span></p>
+      <h1 id="h1" class="hs">Language models are gaining the tools to build anything, <span id="hFaster">faster every year</span>.</h1>
+      <p class="hq" id="hq"><b>Hands + autonomy.</b> New <code>ai-agents</code> repositories this year, against all of the first year</p>
       <div class="big" aria-live="off"><span class="x">×</span><span id="hMul">—</span></div>
       <p class="hline" id="hLine"></p>
       <div class="tiles" id="tiles"></div>
@@ -264,19 +303,39 @@ footer pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8
     </div>
   </section>
 
+  <section id="trend" class="sect" aria-labelledby="trendH">
+    <div class="wrap">
+      <div class="shead rv">
+        <p class="kicker">00 · trend over time</p>
+        <h2 id="trendH">The capability expansion curve</h2>
+        <p id="tLede">New tools per year, one line per drawer of the toolbox, read from github.json.</p>
+      </div>
+      <div class="ctl">
+        <div class="tkey" id="tKey"></div>
+        <div class="tseg" id="tSeg" role="group" aria-label="Scale"><button type="button" data-s="1" aria-pressed="true">log</button><button type="button" data-s="0" aria-pressed="false">linear</button></div>
+      </div>
+      <div class="chart" id="tWrap">
+        <svg id="tsvg" tabindex="0" role="img" aria-label="Line chart, the capability expansion curve: repositories created per year by topic"></svg>
+        <div class="tip" id="ttip" hidden></div>
+      </div>
+      <p class="note" id="tNote"></p>
+      <details class="tbl"><summary>table · the numbers in this chart</summary><div class="tscroll" id="tTable"></div></details>
+    </div>
+  </section>
+
   <section id="curve" class="sect" aria-labelledby="curveH">
     <div class="wrap">
       <div class="shead rv">
-        <p class="kicker">01 · the curve</p>
-        <h2 id="curveH">Born per year</h2>
-        <p id="curveLede">New public repositories carrying each topic, counted by the year they were created. <b>Linear</b> shows the shock. <b>Log</b> shows the speed: there, a straight line means steady exponential growth.</p>
+        <p class="kicker">01 · the shock</p>
+        <h2 id="curveH">Tools added per year</h2>
+        <p id="curveLede">The same count in colour, one line per drawer: every new public repository carrying the topic, by the year it was created. Hide a drawer to see the others up close. <b>Linear</b> shows the shock. <b>Log</b> shows the speed: there, a straight line means steady exponential growth.</p>
       </div>
       <div class="ctl">
         <div class="legend" id="legend" role="group" aria-label="Topics shown"></div>
         <div class="seg" role="group" aria-label="Scale"><button type="button" data-s="0" aria-pressed="true">linear</button><button type="button" data-s="1" aria-pressed="false">log</button></div>
       </div>
       <div class="chart" id="chartWrap">
-        <svg id="chart" tabindex="0" role="img" aria-label="Line chart: repositories created per year by topic"></svg>
+        <svg id="chart" tabindex="0" role="img" aria-label="Line chart: new tools (repositories) created per year by topic"></svg>
         <div class="tip" id="tip" hidden></div>
       </div>
       <p class="note" id="curveNote"></p>
@@ -287,7 +346,7 @@ footer pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8
   <section id="field" aria-labelledby="fieldH">
     <div class="fstick">
       <div class="wrap">
-        <p class="kicker">02 · the flood <span class="sr" id="fieldH">The flood: one square per 25 repositories, year by year</span></p>
+        <p class="kicker">02 · filling the box <span class="sr" id="fieldH">Filling the box: one square per 25 repositories, year by year</span></p>
         <div class="fhead">
           <div class="fyear"><small id="fPartial"></small><span id="fYear">2019</span></div>
           <div class="fcount" id="fCount" aria-live="polite">—</div>
@@ -305,8 +364,8 @@ footer pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8
     <div class="wrap">
       <div class="shead rv">
         <p class="kicker">03 · the clock</p>
-        <h2 id="clockH">One week of births</h2>
-        <p id="clockLede">Each bar below is one ordinary week. Every tick is one new repository, spaced at that year's average rate. The first year is a few scratches. The latest is a solid wall.</p>
+        <h2 id="clockH">One week of new tools</h2>
+        <p id="clockLede">Each bar below is one ordinary week. Every tick is one new repository, one more tool on offer to a model, spaced at that year's average rate. The first year is a few scratches. The latest is a solid wall.</p>
       </div>
       <div class="clock" id="clocks"></div>
       <p class="note" id="clockNote"></p>
@@ -317,8 +376,8 @@ footer pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8
     <div class="wrap">
       <div class="shead rv">
         <p class="kicker">04 · star mass</p>
-        <h2 id="starsH">Where the attention piles up</h2>
-        <p>Stars on the ten most-starred repositories of each topic, as they stood when measured. Stars are attention, not usage. What they show is <b>how young the attention is</b>.</p>
+        <h2 id="starsH">The tools everyone is watching</h2>
+        <p>Stars on the ten most-starred repositories in each drawer, as they stood when measured. Stars are attention, not usage. What they show is <b>how new the most-watched tools are</b>.</p>
       </div>
       <div class="mass" id="mass" role="group" aria-label="Topic"></div>
       <p class="sstats" id="sstats"></p>
@@ -331,8 +390,8 @@ footer pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8
     <div class="wrap">
       <div class="shead rv">
         <p class="kicker">05 · what this counts</p>
-        <h2 id="methodH">What this counts, and what it can't</h2>
-        <p>Every number here is a GitHub search count. Here is where those counts are true and where they're not.</p>
+        <h2 id="methodH">What the count can see, and what it can't</h2>
+        <p>Every number here is a GitHub search count, and the unit is a repository. Reading each one as a tool for language models is this page's interpretation. Here is where the counts are true and where they're not.</p>
       </div>
       <ul class="caveats" id="caveats"></ul>
     </div>
@@ -388,6 +447,13 @@ const EMBED={"schema":"veraldar.github-growth/1","measured_at":"2026-10-06T20:22
 /* ================= constants + utils ================= */
 const TOPICS=['ai','llm','ai-agents','rag'];
 const COL={ai:'#3987e5',llm:'#d95926','ai-agents':'#199e70',rag:'#c98500'};
+/* the toolbox: what each topic hands a language model. This is the page's reading of the tag, not something GitHub measures. */
+const CAP={
+  llm:{name:'brains',title:'Raw brains',does:'The infrastructure models think on: inference engines, local runners, fine-tuning, evals.'},
+  'ai-agents':{name:'hands',title:'Hands + autonomy',does:'Tools that let a model act on its own: browse, run code, call APIs, keep going until the job is done.'},
+  rag:{name:'memory',title:'Memory',does:'Knowledge access: indexes, crawlers, parsers and vector stores that let a model look things up instead of guessing.'},
+  ai:{name:'workshop',title:'The whole workshop',does:'The broad shelf: models, apps, image tools, anything labelled AI. The other three drawers are the specialist kit.'}};
+const H_TOPIC='ai-agents',ORDER=['ai-agents','llm','rag','ai'];
 const $=q=>document.querySelector(q);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
@@ -454,30 +520,36 @@ function prov(){
   const st=stale(),q=D.queries.length?D.queries.map(x=>'· '+x).join('\n'):'';
   const state=status==='live'?`<b>live · github.json</b>${st?` · <span class="bad">stale: measured more than ${STALE_D} days ago</span>`:''}`
     :status==='sync'?'syncing…':`<span class="bad">embedded measurement</span> · github.json not used: ${esc(why)}`;
-  $('#prov').innerHTML=`<p>${state} · measured <b>${esc(utc(D.measured))}</b> · ${esc(ago(D.measured))}</p>
+  $('#prov').innerHTML=`<p>hero + capability curve · ${trLive?'<b>live · github.json</b>':status==='sync'?'syncing…':'<span class="bad">embedded copy of github.json</span>'} · topics.*.repos_per_year · updated <b>${esc(TR.updated?utc(TR.updated):'—')}</b></p>
+    <p>sections 01–04 · ${state} · measured <b>${esc(utc(D.measured))}</b> · ${esc(ago(D.measured))}</p>
     <p>source · ${esc(D.source||'—')}</p>
     <p>${D.partial?`${esc(D.partial.year)} is partial: Jan 1 → ${esc(day(D.partial.end))} (${D.partial.days.toFixed(1)} of ${daysIn(D.partial.year)} days). `:''}Topics overlap; nothing on this page adds them together.</p>
     <p>This page makes one request: <code>${GITHUB_JSON}</code>. No fonts, scripts or images are loaded from anywhere. Veraldar · <a href="world-tree.html">outcomes</a> · <a href="/reports/index.html">reports</a></p>
     <details><summary>method + queries</summary><pre>${esc(D.method)}${q?'\n\n'+esc(q):''}</pre></details>`;
 }
 
-/* ================= hero ================= */
+/* ================= hero: the toolbox, read from github.json's own topics.*.repos_per_year (TR, below) ================= */
 let heroT0=0,heroTarget=1,heroRaf=0;
+const rising=t=>TR.years.every((y,i)=>!i||!(TR.s[t][TR.years[i-1]]>TR.s[t][y]));
 function hero(){
-  const a=D.first,b=D.full,ca=val('ai',a),cb=val('ai',b),P=D.partial,cp=P?val('ai',P.year):null;
-  const tgt=ca&&cb?cb/ca:1,again=tgt!==heroTarget;heroTarget=tgt;
-  $('#hSpan').textContent=`${a} → ${D.last}`;
-  $('#hq').innerHTML=`Repositories tagged <code>ai</code> created in ${b}, against ${a}`;
-  $('#hLine').innerHTML=`<b>${fmt(ca)}</b> in ${a}. <b>${fmt(cb)}</b> in ${b}.`+
-    (P&&cp!=null?` Then ${P.year} came. <b>${fmt(cp)}</b> by ${esc(day(P.end))}: ×${mul(cp/ca)} the ${a} count, <span>with ${P.left} days still to go.</span>`:'');
-  // tiles: every other topic, same comparison
-  $('#tiles').innerHTML=on().filter(t=>t!=='ai').map(t=>{const x=val(t,a),y=val(t,b),z=P?val(t,P.year):null;
-    return`<div class="tile"><span class="tn"><span class="sw" style="--c:${COL[t]}"></span>topic:${esc(t)} · ${b} vs ${a}</span>
-      <span class="tm"><small>×</small>${x?mul(y/x):'—'}</span>
-      <span class="tf">${fmt(x)} → <b>${fmt(y)}</b>${z!=null&&x?` · ${P.year} so far ×${mul(z/x)}`:''}</span>${spark(t)}</div>`}).join('');
-  // the faint curve behind the number: topic:ai, linear, every year
-  const Y=D.years,hc=$('#heroCurve'),vm=Math.max(...Y.map(y=>val('ai',y)||0),1),W=1000,H=600;
-  const pts=Y.map((y,i)=>[(i/(Y.length-1))*W,H-((val('ai',y)||0)/vm)*H*.86]);
+  const Y=TR.years,a=Y[0],z=Y[Y.length-1],S=TR.s,P=TR.partial,end=P?esc(day(P)):'',left=P?Math.round((Date.UTC(z+1,0,1)-P)/864e5):0;
+  const x=t=>S[t]&&S[t][a]>0&&S[t][z]>0?S[t][z]/S[t][a]:null,ht=S[H_TOPIC]?H_TOPIC:TR.ts[0],c=CAP[ht];
+  const tgt=x(ht)||1,again=tgt!==heroTarget;heroTarget=tgt;
+  $('.big').style.setProperty('--w',(.56*mul(tgt).length+.4).toFixed(2));
+  $('#hero').style.setProperty('--hc',COL[ht]);
+  $('#hSpan').textContent=`${a} → ${z}`;
+  $('#hFaster').textContent=TR.ts.every(rising)?'faster every year':'faster than ever';
+  $('#hq').innerHTML=`<b>${c.title}.</b> ${c.does} New <code>${esc(ht)}</code> repositories in ${z}${P?` through ${end}`:''}, against all of ${a}:`;
+  $('#hLine').innerHTML=`<b>${fmt(S[ht][a])}</b> in all of ${a}. <b>${fmt(S[ht][z])}</b> in ${z}${P?` by ${end}, <span>with ${left} days still to go.</span>`:'.'}`;
+  // tiles: the other drawers, same comparison, each with what it hands a model
+  $('#tiles').innerHTML=ORDER.filter(t=>t!==ht&&S[t]).map(t=>{const m=x(t);
+    return`<div class="tile"><span class="tn"><span class="sw" style="--c:${COL[t]}"></span><b>${CAP[t].title}</b> · topic:${esc(t)}</span>
+      <span class="tc">${CAP[t].does}</span>
+      <span class="tm"><small>×</small>${m?mul(m):'—'}</span>
+      <span class="tf">${S[t][a]==null?'—':fmt(S[t][a])} in ${a} → <b>${S[t][z]==null?'—':fmt(S[t][z])}</b> in ${z}${P?' so far':''}</span>${spark(t)}</div>`}).join('');
+  // the faint curve behind the number: the hero topic, linear, every year
+  const hc=$('#heroCurve'),hv=y=>S[ht][y]||0,vm=Math.max(...Y.map(hv),1),W=1000,H=600;
+  const pts=Y.map((y,i)=>[(i/(Y.length-1))*W,H-(hv(y)/vm)*H*.86]);
   const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
   hc.setAttribute('viewBox',`0 0 ${W} ${H}`);
   hc.innerHTML=Y.map((_,i)=>`<line class="hg" x1="${(i/(Y.length-1)*W).toFixed(1)}" x2="${(i/(Y.length-1)*W).toFixed(1)}" y1="0" y2="${H}"/>`).join('')+
@@ -489,13 +561,149 @@ function hero(){
   heroRaf=requestAnimationFrame(tick);
 }
 function spark(t){
-  const Y=D.years,vs=Y.map(y=>val(t,y)),ok=vs.filter(v=>v>0);if(ok.length<2)return'';
+  const Y=TR.years,vs=Y.map(y=>TR.s[t][y]),ok=vs.filter(v=>v>0);if(ok.length<2)return'';
   const lo=Math.log10(Math.min(...ok)),hi=Math.log10(Math.max(...ok)),W=100,H=40;
   const P=(v,i)=>[(i/(Y.length-1))*W,H-((Math.log10(Math.max(v,1))-lo)/((hi-lo)||1))*H];
-  const full=vs.map((v,i)=>[v,i]).filter(([v,i])=>v>0&&!(D.partial&&Y[i]===D.partial.year)).map(([v,i])=>P(v,i));
+  const full=vs.map((v,i)=>[v,i]).filter(([v,i])=>v>0&&!(TR.partial&&i===Y.length-1)).map(([v,i])=>P(v,i));
   let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="sp" stroke="${COL[t]}" vector-effect="non-scaling-stroke" d="M${full.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}"/>`;
-  if(D.partial){const i=Y.length-1,v=vs[i];if(v>0){const p=P(v,i),q=full[full.length-1];s+=`<path class="sp" stroke="${COL[t]}" stroke-dasharray="2 3" vector-effect="non-scaling-stroke" d="M${q[0].toFixed(1)} ${q[1].toFixed(1)}L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`}}
+  if(TR.partial){const i=Y.length-1,v=vs[i];if(v>0){const p=P(v,i),q=full[full.length-1];s+=`<path class="sp" stroke="${COL[t]}" stroke-dasharray="2 3" vector-effect="non-scaling-stroke" d="M${q[0].toFixed(1)} ${q[1].toFixed(1)}L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`}}
   return s+'</svg>';
+}
+
+/* ================= trend over time: github.json's own topics.*.repos_per_year, one polyline per topic, log ↔ linear ================= */
+/* TREND_EMBED: a verbatim copy of github.json's `updated` + topics.*.repos_per_year. Drawn only when the fetch fails or the
+   file has no repos_per_year; the note under the chart says which one is showing. */
+const TREND_EMBED={"updated":"2026-10-06T21:01:36Z","topics":{
+ "ai":{"repos_per_year":{"2019":1833,"2020":2816,"2021":3198,"2022":3874,"2023":11186,"2024":15703,"2025":40578,"2026":102766}},
+ "llm":{"repos_per_year":{"2019":90,"2020":102,"2021":142,"2022":323,"2023":4684,"2024":9977,"2025":23190,"2026":108613}},
+ "ai-agents":{"repos_per_year":{"2019":40,"2020":55,"2021":69,"2022":108,"2023":243,"2024":716,"2025":7516,"2026":98781}},
+ "rag":{"repos_per_year":{"2019":22,"2020":25,"2021":31,"2022":56,"2023":629,"2024":3616,"2025":9441,"2026":39152}}}};
+/* greys + one accent (ai-agents keeps its page hue). Checked against #080810: every pair ΔE ≥ 15, all ≥ 3:1; accent ↔ mid grey
+   is CVD ΔE 6.4, so the accent is also the thickest line and every line is direct-labelled. */
+const T_ACC='ai-agents',T_COL={ai:'#bbbbca',llm:'#8b8ba1','ai-agents':COL['ai-agents'],rag:'#5e5e74'};
+const yy=y=>"'"+String(y).slice(2);
+function trendData(j){
+  if(!j||!j.topics||typeof j.topics!=='object')throw new Error('no topics');
+  const s={};
+  TOPICS.forEach(t=>{const r=j.topics[t]&&j.topics[t].repos_per_year;if(!r||typeof r!=='object')return;
+    const c={};Object.keys(r).forEach(y=>{const v=+r[y];if(/^\d{4}$/.test(y)&&isFinite(v)&&v>=0)c[+y]=v});
+    if(Object.keys(c).length>1)s[t]=c});
+  const ts=TOPICS.filter(t=>s[t]);if(!ts.length)throw new Error('no topics.*.repos_per_year');
+  const years=[...new Set(ts.flatMap(t=>Object.keys(s[t]).map(Number)))].sort((a,b)=>a-b),up=Date.parse(j.updated);
+  // biggest single-year jump = the largest year-over-year multiple, i.e. the steepest step on log
+  const jump={};ts.forEach(t=>years.forEach((y,i)=>{const a=i?s[t][years[i-1]]:0,b=s[t][y];if(a>0&&b>0&&(!jump[t]||b/a>jump[t].r))jump[t]={i,a,b,r:b/a}}));
+  return{s,ts,years,jump,updated:isFinite(up)?new Date(up).toISOString():null,partial:isFinite(up)&&new Date(up).getUTCFullYear()===years[years.length-1]?up:null};
+}
+let TR=trendData(TREND_EMBED),trLive=false,trWhy='';
+function trendFrom(j){try{TR=trendData(j);trLive=true}catch(e){trWhy='github.json has no topics.*.repos_per_year'}}
+
+const tsvg=$('#tsvg'),ttip=$('#ttip'),tWrap=$('#tWrap');
+let tMix=1,tTo=1,tRaf=0,tSel=-1,tW=0,TG=null,tSeen=false;
+function tDraw(){
+  const w=Math.max(300,tWrap.clientWidth),narrow=w<600,Y=TR.years,n=Y.length,ts=TR.ts,settled=tMix===tTo;tW=tWrap.clientWidth;
+  const ends=ts.map(t=>{let i=n-1;while(i>0&&!(TR.s[t][Y[i]]>0))i--;return{t,i,v:TR.s[t][Y[i]]||0}});
+  const nmW=Math.max(...ts.map(t=>t.length)),ctW=Math.max(...ends.map(e=>fmt(e.v).length));
+  const L=narrow?38:48,R=Math.ceil(narrow?30+Math.max(nmW,ctW)*6.5:38+(nmW+1+ctW)*6.5),T=14,B=36,h=narrow?320:400,iw=w-L-R,ih=h-T-B;
+  let vmax=1,vmin=Infinity;ts.forEach(t=>Y.forEach(y=>{const v=TR.s[t][y];if(v>0){vmax=Math.max(vmax,v);vmin=Math.min(vmin,v)}}));
+  const st=niceStep(vmax,5),lmax=Math.ceil(vmax/st)*st,llo=Math.floor(Math.log10(isFinite(vmin)?vmin:1)),lhi=Math.log10(vmax*1.2);
+  const X=i=>L+(n>1?i/(n-1):1)*iw,Yl=v=>T+ih-v/lmax*ih,Yg=v=>T+ih-(Math.log10(Math.max(v,Math.pow(10,llo)))-llo)/(lhi-llo)*ih;
+  const Ym=v=>Yl(v)*(1-tMix)+Yg(v)*tMix,f1=v=>v.toFixed(1);
+  TG={w,h,L,T,iw,ih,n,X,Ym};
+  let o='';
+  if(tMix<.999)for(let v=0;v<=lmax+1e-9;v+=st){const y=Yl(v);o+=`<g opacity="${(1-tMix).toFixed(3)}"><line class="gl" x1="${L}" x2="${L+iw}" y1="${f1(y)}" y2="${f1(y)}"/><text x="${L-8}" y="${f1(y+3.5)}" text-anchor="end">${short(v)}</text></g>`}
+  if(tMix>.001)for(let e=Math.ceil(llo);e<=Math.floor(lhi);e++){const v=Math.pow(10,e),y=Yg(v);o+=`<g opacity="${tMix.toFixed(3)}"><line class="gl" x1="${L}" x2="${L+iw}" y1="${f1(y)}" y2="${f1(y)}"/><text x="${L-8}" y="${f1(y+3.5)}" text-anchor="end">${short(v)}</text></g>`}
+  o+=`<line class="ax" x1="${L}" x2="${L+iw}" y1="${T+ih}" y2="${T+ih}"/>`;
+  const ab=iw/(n-1)<34;
+  Y.forEach((y,i)=>{o+=`<text class="yr" data-i="${i}" x="${f1(X(i))}" y="${T+ih+16}" text-anchor="middle">${ab&&i&&i<n-1?yy(y):y}</text>`});
+  if(TR.partial)o+=`<text x="${f1(X(n-1))}" y="${T+ih+29}" text-anchor="middle">to ${esc(day(TR.partial).toLowerCase())}</text>`;
+  // each topic's biggest jump: a wide translucent band under that one segment
+  const J=ts.filter(t=>TR.jump[t]).map(t=>{const j=TR.jump[t],p=[X(j.i-1),Ym(j.a)],q=[X(j.i),Ym(j.b)];return{t,...j,p,q,m:[(p[0]+q[0])/2,(p[1]+q[1])/2]}});
+  J.forEach(j=>{o+=`<line class="band fx" stroke="${T_COL[j.t]}" x1="${f1(j.p[0])}" y1="${f1(j.p[1])}" x2="${f1(j.q[0])}" y2="${f1(j.q[1])}"/>`});
+  const segs=[];
+  ts.filter(t=>t!==T_ACC).concat(ts.filter(t=>t===T_ACC)).forEach(t=>{
+    const pts=Y.map((y,i)=>TR.s[t][y]>0?[X(i),Ym(TR.s[t][y])]:null).filter(Boolean);
+    pts.forEach((p,k)=>{if(k)segs.push([pts[k-1][0],pts[k-1][1],p[0],p[1]])});
+    o+=`<polyline class="tl" pathLength="1" data-t="${esc(t)}" stroke="${T_COL[t]}" stroke-width="${t===T_ACC?2.75:1.75}" points="${pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}"/>`});
+  // line ends: hollow marker on the last count, then labels de-collided down the right margin with leaders
+  ends.forEach(e=>{e.x=X(e.i);e.y0=Ym(e.v);o+=`<circle class="ed fx" stroke="${T_COL[e.t]}" cx="${f1(e.x)}" cy="${f1(e.y0)}" r="4"/>`});
+  const gap=narrow?25:14,le=ends.slice().sort((a,b)=>a.y0-b.y0);
+  le.forEach((e,i)=>{e.y=Math.max(e.y0,i?le[i-1].y+gap:T+4)});
+  for(let i=le.length-1;i>=0;i--){const lim=i===le.length-1?T+ih-(narrow?12:0):le[i+1].y-gap;if(le[i].y>lim)le[i].y=lim}
+  le.forEach(e=>{const x=L+iw,ty=f1(e.y+3.5);
+    o+=`<g class="fx" data-end="${esc(e.t)}"><path class="ldr" d="M${f1(x+6)} ${f1(e.y0)}L${f1(x+12)} ${f1(e.y)}H${f1(x+16)}"/><line x1="${f1(x+17)}" x2="${f1(x+25)}" y1="${f1(e.y)}" y2="${f1(e.y)}" stroke="${T_COL[e.t]}" stroke-width="${e.t===T_ACC?3:2}"/>`+
+      (narrow?`<text x="${f1(x+29)}" y="${ty}">${esc(e.t)}<tspan class="nv" x="${f1(x+29)}" dy="12">${fmt(e.v)}</tspan></text>`
+        :`<text x="${f1(x+29)}" y="${ty}">${esc(e.t)}</text><text class="nv" x="${w-2}" y="${ty}" text-anchor="end">${fmt(e.v)}</text>`)+`</g>`});
+  // jump labels: only once the scale has settled; each takes the free spot nearest its band that crosses the fewest lines
+  if(settled){
+    const placed=[],ov=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+4&&b.y<a.y+a.h+4;
+    const hits=b=>{let c=0;for(const[x1,y1,x2,y2]of segs){const k=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/3));
+      for(let j=0;j<=k;j++){const x=x1+(x2-x1)*j/k,y=y1+(y2-y1)*j/k;if(x>b.x-3&&x<b.x+b.w+3&&y>b.y-3&&y<b.y+b.h+3)c++}}return c};
+    const dirs=[[-1,-1],[-1,0],[0,-1],[1,1],[1,0],[0,1],[-1,1],[1,-1]].map(([x,y])=>{const l=Math.hypot(x,y);return[x/l,y/l]});
+    J.slice().sort((a,b)=>b.r-a.r).forEach(j=>{
+      const l1='×'+mul(j.r),l2=(narrow?'':j.t+' ')+yy(Y[j.i-1])+'→'+yy(Y[j.i]),bw=Math.max(l1.length*7.1,l2.length*6.5)+2,bh=26;let best=null;
+      [6,14,24,36,50,66,84,104,128].forEach(r=>dirs.forEach(([ux,uy],di)=>{
+        const cx=j.m[0]+ux*(r+Math.abs(ux)*bw/2),cy=j.m[1]+uy*(r+Math.abs(uy)*bh/2),b={x:cx-bw/2,y:cy-bh/2,w:bw,h:bh};
+        if(b.x<L+2||b.x+b.w>L+iw-8||b.y<T||b.y+b.h>T+ih-3||placed.some(p=>ov(p,b)))return;
+        const sc=hits(b)*25+r+di*.5;if(!best||sc<best.sc)best={sc,b,ux}}));
+      if(!best)return;   // no free spot: the note under the chart still lists it
+      const b=best.b,px=clamp(j.m[0],b.x,b.x+b.w),py=clamp(j.m[1],b.y,b.y+b.h),rt=best.ux>=0,tx=f1(rt?b.x+1:b.x+b.w-1);placed.push(b);
+      o+=`<g class="an fx" data-t="${esc(j.t)}">${Math.hypot(px-j.m[0],py-j.m[1])>3?`<path class="ldr" d="M${f1(j.m[0])} ${f1(j.m[1])}L${f1(px)} ${f1(py)}"/>`:''}`+
+        `<text x="${tx}" y="${f1(b.y+10)}" text-anchor="${rt?'start':'end'}"><tspan class="av">${l1}</tspan><tspan x="${tx}" dy="13">${esc(l2)}</tspan></text></g>`});
+  }
+  o+=`<g id="txh"></g>`;
+  tsvg.setAttribute('viewBox',`0 0 ${w} ${h}`);tsvg.style.height=h+'px';tsvg.innerHTML=o;
+  tsvg.setAttribute('aria-label',`Line chart, ${tTo?'log':'linear'} scale, the capability expansion curve: repositories created per year, ${Y[0]} to ${Y[n-1]}${TR.partial?' (last year partial)':''}. `+
+    ends.map(e=>`${e.t}: ${fmt(TR.s[e.t][Y[0]]||0)} in ${Y[0]}, ${fmt(e.v)} in ${Y[e.i]}`).join('; ')+'. Use arrow keys to read each year.');
+  if(tSel>=0)tPick(tSel);
+}
+function tPick(i){
+  if(!TG)return;i=clamp(i,0,TG.n-1);tSel=i;const Y=TR.years,y=Y[i],x=TG.X(i).toFixed(1),P=TR.partial&&i===TG.n-1;
+  const rows=TR.ts.map(t=>[t,TR.s[t][y]]).filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1]);
+  $('#txh').innerHTML=`<line class="xh" x1="${x}" x2="${x}" y1="${TG.T}" y2="${TG.T+TG.ih}"/>`+
+    rows.filter(r=>r[1]>0).map(([t,v])=>`<circle class="xd" cx="${x}" cy="${TG.Ym(v).toFixed(1)}" r="4.5" fill="${T_COL[t]}"/>`).join('');
+  tsvg.querySelectorAll('.yr').forEach(el=>el.classList.toggle('sel',+el.dataset.i===i));
+  ttip.innerHTML=`<h4><b>${y}</b>${P?`Jan 1 → ${esc(day(TR.partial))} · partial`:'full year'}</h4>`+
+    rows.map(([t,v])=>{const a=i?TR.s[t][Y[i-1]]:0;return`<div class="r" style="--c:${T_COL[t]}"><i></i><strong>${fmt(v)}</strong><span>${esc(t)}${a>0?` · ×${mul(v/a)} vs ${yy(Y[i-1])}`:''}</span></div>`}).join('');
+  ttip.hidden=false;
+  const W=tWrap.clientWidth,tw=ttip.offsetWidth,px=+x*W/TG.w;
+  ttip.style.left=Math.round(px+14+tw>W?Math.max(0,px-14-tw):px+14)+'px';
+}
+function tUnpick(){tSel=-1;ttip.hidden=true;const g=$('#txh');if(g)g.innerHTML='';tsvg.querySelectorAll('.yr.sel').forEach(e=>e.classList.remove('sel'))}
+const tAt=e=>{const r=tsvg.getBoundingClientRect();return Math.round(((e.clientX-r.left)*TG.w/r.width-TG.L)/TG.iw*(TG.n-1))};
+tsvg.addEventListener('pointermove',e=>{if(TG)tPick(tAt(e))});
+tsvg.addEventListener('pointerdown',e=>{if(TG)tPick(tAt(e))});
+tsvg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tUnpick()});
+tsvg.addEventListener('focus',()=>{if(TG)tPick(tSel<0?TG.n-1:tSel)});
+tsvg.addEventListener('blur',tUnpick);
+tsvg.addEventListener('keydown',e=>{if(!TG)return;const i={ArrowLeft:tSel-1,ArrowDown:tSel-1,ArrowRight:tSel+1,ArrowUp:tSel+1,Home:0,End:TG.n-1}[e.key];
+  if(i!==undefined){e.preventDefault();tPick(i)}else if(e.key==='Escape')tUnpick()});
+$('#tSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||+b.dataset.s===tTo)return;
+  const to=tTo=+b.dataset.s,from=tMix,t0=performance.now();tsvg.classList.add('morphed');
+  $('#tSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  cancelAnimationFrame(tRaf);
+  const go=now=>{const k=reduce?1:eio((now-t0)/850);tMix=k>=1?to:from+(to-from)*k;tDraw();if(k<1)tRaf=requestAnimationFrame(go)};
+  tRaf=requestAnimationFrame(go)});
+addEventListener('resize',()=>{if(tWrap.clientWidth!==tW)tDraw()});
+function trend(){
+  const Y=TR.years,f=Y[0],l=Y[Y.length-1],all=TR.ts.flatMap(t=>Y.map(y=>TR.s[t][y]).filter(v=>v>0)),a=TR.s[T_ACC],end=TR.partial?esc(day(TR.partial)):'';
+  $('#tLede').innerHTML=`How fast language models are being handed tools. One line per drawer of the toolbox: brains (<code>llm</code>), hands (<code>ai-agents</code>), memory (<code>rag</code>) and the whole workshop (<code>ai</code>). Each point is the number of public repositories created that year, ${f} → ${l}${end?` (${l} up to ${end})`:''}, straight from <code>github.json</code>.`+
+    (TR.ts.every(rising)?` <b>Not one line has a down year.</b>`:'')+
+    ` <b>Log</b> fits a ${fmt(Math.min(...all))}-repo year and a ${fmt(Math.max(...all))}-repo year in one frame, where a straight line means steady exponential growth. <b>Linear</b> shows the raw size.`+
+    (a&&a[f]&&a[l]?` The colored line is <b>${CAP[T_ACC]?CAP[T_ACC].name:esc(T_ACC)}</b> (${esc(T_ACC)}): ${fmt(a[f])} → ${fmt(a[l])}.`:'');
+  $('#tKey').innerHTML=TR.ts.map(t=>`<span><span class="sw" style="--c:${T_COL[t]}${t===T_ACC?';height:3px':''}"></span><b>${esc(t)}</b>&nbsp;· ${CAP[t].name}</span>`).join('');
+  tDraw();
+  const J=TR.ts.filter(t=>TR.jump[t]).map(t=>[t,TR.jump[t]]).sort((p,q)=>q[1].r-p[1].r);
+  const src=trLive?`<code>github.json</code> · topics.*.repos_per_year · updated ${esc(utc(TR.updated))}`
+    :status==='sync'?`syncing <code>github.json</code>… drawn meanwhile from its embedded copy`
+    :`<span class="bad">embedded copy of github.json</span> (updated ${esc(utc(TR.updated))}) · ${esc(trWhy||why)}`;
+  $('#tNote').innerHTML=`Banded and labelled: each drawer's biggest one-year jump, as a multiple of the year before (the steepest step on log). `+
+    J.map(([t,j])=>`<code>${esc(t)}</code> ×${mul(j.r)} (${fmt(j.a)} → ${fmt(j.b)}, ${Y[j.i-1]}→${Y[j.i]})`).join(' · ')+'. '+
+    (end?`Hollow end = ${l} so far, Jan 1 → ${end}: counted, never annualised. `:'')+`Source: ${src}. Tap or hover for exact counts.`;
+  $('#tTable').innerHTML=`<table><thead><tr><th>created in</th>${TR.ts.map(t=>`<th>${esc(t)}</th>`).join('')}</tr></thead><tbody>`+
+    Y.map(y=>`<tr><td>${y}${end&&y===l?` (to ${end})`:''}</td>${TR.ts.map(t=>`<td>${TR.s[t][y]==null?'—':fmt(TR.s[t][y])}</td>`).join('')}</tr>`).join('')+
+    `<tr><td>biggest 1-yr jump</td>${TR.ts.map(t=>{const j=TR.jump[t];return`<td>${j?`×${mul(j.r)} · ${yy(Y[j.i-1])}→${yy(Y[j.i])}`:'—'}</td>`}).join('')}</tr>`+
+    `<tr><td>×, ${l} vs ${f}</td>${TR.ts.map(t=>{const p=TR.s[t][f],q=TR.s[t][l];return`<td>${p&&q?'×'+mul(q/p):'—'}</td>`}).join('')}</tr></tbody></table>`;
+  if(!tSeen){tSeen=true;observe([tsvg])}
 }
 
 /* ================= curve: one axis, linear ↔ log morph, crosshair + tooltip, table ================= */
@@ -576,8 +784,8 @@ function curveNote(){
   const steep=on().filter(t=>{const g=[];for(let i=1;i<F.length;i++){const a=val(t,F[i-1]),b=val(t,F[i]);if(a>0&&b>0)g.push(Math.log(b/a))}
     if(g.length<4)return false;const m=a=>a.reduce((s,x)=>s+x,0)/a.length;return m(g.slice(h))>2*m(g.slice(0,h))});
   $('#curveNote').innerHTML=`${D.partial?`dashed + hollow = ${D.partial.year}, counted to ${esc(day(D.partial.end))} (${Math.round(D.partial.frac*100)}% of the year). Not projected, never annualised. `:''}`+
-    (steep.length?`On log, ${steep.map(t=>'<code>'+esc(t)+'</code>').join(', ')} grew more than twice as fast in ${F[h]}–${D.full} as in ${F[0]}–${F[h]}: the curve is still getting steeper. `:'')+
-    `Tap or hover for exact counts. Tap a topic to hide it; the axis rescales.`;
+    (steep.length?`On log, ${steep.map(t=>'<code>'+esc(t)+'</code>').join(', ')} grew more than twice as fast in ${F[h]}–${D.full} as in ${F[0]}–${F[h]}: the toolbox isn't just filling, it's filling faster. `:'')+
+    `Tap or hover for exact counts. Tap a drawer to hide it; the axis rescales.`;
 }
 function table(){
   const T=on(),Y=D.years;
@@ -614,7 +822,7 @@ function fSet(i,instant){
   const Y=D.years;i=clamp(i,0,Y.length-1);const y=Y[i],v=val(F.topic,y)||0,a=val(F.topic,D.first)||0,P=D.partial&&y===D.partial.year;
   F.idx=i;$('#fYear').textContent=y;$('#fHint').classList.toggle('off',i>0);$('#fPartial').textContent=P?`TO ${day(D.partial.end).toUpperCase()}`:'';
   $('#fCount').textContent=`${fmt(v)} repos`;
-  $('#fSub').innerHTML=`tagged <b>${esc(F.topic)}</b>, created in ${y}${P?' so far':''}<br>`+(i&&a?`<b>×${mul(v/a)}</b> the ${D.first} count`:`the starting line`);
+  $('#fSub').innerHTML=`new <b>${CAP[F.topic].name}</b> for models · <code>${esc(F.topic)}</code>, created in ${y}${P?' so far':''}<br>`+(i&&a?`<b>×${mul(v/a)}</b> the ${D.first} count`:`the starting line`);
   document.querySelectorAll('#fYears button').forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));
   cancelAnimationFrame(F.raf);F.from=F.shown;F.to=cells(v);F.t0=performance.now();
   if(instant||reduce){F.shown=F.to;fDraw(F.to);return}
@@ -649,7 +857,7 @@ function clocks(){
       const n=Math.floor(wk),ticks=[];for(let k=0;k<n&&k<6000;k++)ticks.push(((k+.5)/wk*1000).toFixed(1));
       return`<div class="rl"><span class="y">${y}</span><svg viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true"><rect class="bx" x=".5" y=".5" width="999" height="21"/>${ticks.length?`<path class="tk" stroke="${COL[t]}" d="${ticks.map(x=>`M${x} 3V19`).join('')}"/>`:''}</svg>
         <span class="cap"><b>${wk>=10?fmt(wk):wk.toFixed(1)}</b> per week · one every <b>${isFinite(iv)?dur(iv):'—'}</b>${D.partial&&y===D.partial.year?` · ${y} average to ${esc(day(D.partial.end))}`:''}</span></div>`});
-    return`<div class="ck" data-t="${esc(t)}"><h3><span class="sw" style="--c:${COL[t]}"></span>${esc(t)}<em>since you opened this page ≈ <b class="live" data-t="${esc(t)}">0.0</b></em></h3>${rows.join('')}</div>`}).join('');
+    return`<div class="ck" data-t="${esc(t)}"><h3><span class="sw" style="--c:${COL[t]}"></span>${esc(t)}<i>· ${CAP[t].name}</i><em>since you opened this page ≈ <b class="live" data-t="${esc(t)}">0.0</b></em></h3>${rows.join('')}</div>`}).join('');
   $('#clockNote').textContent=`“Since you opened this page” is an estimate: the ${z} average rate × the seconds you've been here. It isn't a live feed. Ticks are evenly spaced at the yearly average; real births come in bursts. A ${a} week with fewer than one birth shows an empty bar.`;
   clockTick();observe(document.querySelectorAll('.ck'));
 }
@@ -660,15 +868,15 @@ function clockTick(){
 setInterval(clockTick,1000);
 
 /* ================= star mass ================= */
-let sTopic='ai';
+let sTopic=H_TOPIC;
 function stars(){
   if(!D.topics[sTopic])sTopic=on()[0];
   const mass=t=>D.topics[t].top.reduce((a,r)=>a+r.stars,0);
-  $('#mass').innerHTML=on().map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===sTopic}" style="--c:${COL[t]}"><span class="mn">${esc(t)} · top ${D.topics[t].top.length}</span><span class="mv">${kstar(mass(t))}</span><span class="ms">stars</span></button>`).join('');
+  $('#mass').innerHTML=on().map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===sTopic}" style="--c:${COL[t]}"><span class="mn">${CAP[t].name} · ${esc(t)}</span><span class="mv">${kstar(mass(t))}</span><span class="ms">stars</span></button>`).join('');
   const top=D.topics[sTopic].top,mx=top.length?top[0].stars:1,cut=D.full,young=top.filter(r=>+r.created.slice(0,4)>=cut).length;
   const old=top.slice().sort((a,b)=>a.created.localeCompare(b.created))[0];
   $('#sstats').style.setProperty('--c',COL[sTopic]);
-  $('#sstats').innerHTML=top.length?`<b>${young} of ${top.length}</b> of the most-starred <code>${esc(sTopic)}</code> repositories were created in ${cut} or later. Together the top ${top.length} hold <b>${fmt(mass(sTopic))}</b> stars. The oldest is ${esc(old.repo)}, from ${esc(old.created.slice(0,4))}.`:'No star data for this topic.';
+  $('#sstats').innerHTML=top.length?`<b>${young} of ${top.length}</b> of the most-starred tools in the ${CAP[sTopic].name} drawer (<code>${esc(sTopic)}</code>) were created in ${cut} or later. Together the top ${top.length} hold <b>${fmt(mass(sTopic))}</b> stars. The oldest is ${esc(old.repo)}, from ${esc(old.created.slice(0,4))}.`:'No star data for this topic.';
   const bl=$('#bars');bl.classList.remove('in');
   bl.innerHTML=top.map((r,i)=>{const y=r.created.slice(0,4),nw=+y>=cut,ok=/^[\w.-]+\/[\w.-]+$/.test(r.repo);
     return`<li style="--c:${COL[sTopic]};--w:${(r.stars/mx).toFixed(4)}"><span class="rk">${String(i+1).padStart(2,'0')}</span>
@@ -689,11 +897,13 @@ function caveats(){
     ['what is counted','Public repositories that carry the topic tag <i>today</i>, by the date they were created. Search leaves forks out by default.'],
     ['tags are added late',`Owners tag their own repos, and they can do it years later. A ${D.first} project tagged <code>llm</code> in 2024 counts as ${D.first}. So the early years of a new word are probably mostly retro-tags; this page can't tell them apart.`],
     ['the dead are invisible','Deleted and private repositories are gone from search. Older years undercount, because more of them have had time to disappear.'],
-    ['partial year',P?`${P.year} is counted Jan 1 → ${esc(day(P.end))}: ${P.days.toFixed(1)} of ${daysIn(P.year)} days. It's drawn as dashed and hollow, never annualised or projected.`:'Every year shown is complete.'],
+    ['partial year',P?`${P.year} is counted Jan 1 → ${esc(day(P.end))}: ${P.days.toFixed(1)} of ${daysIn(P.year)} days. It's drawn as dashed and hollow, never annualised or projected. The headline multipliers set ${P.year} so far against all of ${D.first}, so they understate the full-year jump.`:'Every year shown is complete.'],
     ['small bases are loud',r&&r[1]!=null?`<code>${esc(r[0])}</code> had ${fmt(r[1])} repos in ${D.first}. Multipliers on a base that small say more about the base than the growth. Read them next to the raw counts.`:'Multipliers on small bases exaggerate. Read them next to the raw counts.'],
     ['topics overlap','One repository can carry ai, llm, ai-agents and rag at once. The page never sums topics, and the four curves are not four separate crowds.'],
     ['stars are a snapshot','Stars are each repo\'s running total at measurement time, not stars earned per year. They measure attention, not use, and attention can be bought.'],
-    ['a tag is not a product','Tutorials, awesome-lists, homework and abandoned weekend projects all count. This measures how many people reached for the word, not how much working software exists.']];
+    ['not every repo is a working tool','Tutorials, awesome-lists, homework and abandoned weekend projects all count. This measures how many people are building for language models, not how much working software exists.'],
+    ['a tool on the shelf is not a skill','A repository existing doesn\'t mean any model uses it. The curve tracks tools being made for language models, not what any one model can do today.'],
+    ['the drawers are a reading','"Brains", "hands", "memory" and "workshop" are this page\'s names for what each topic tag mostly contains. GitHub only records the tag.']];
   $('#caveats').innerHTML=C.map(([h,b])=>`<li><b>${h}</b>${b}</li>`).join('');
 }
 
@@ -708,7 +918,7 @@ function observe(els){
 
 /* ================= render all ================= */
 function render(){
-  badge();prov();hero();legend();drawChart();curveNote();table();fBuild();clocks();stars();caveats();
+  badge();prov();hero();trend();legend();drawChart();curveNote();table();fBuild();clocks();stars();caveats();
   if(reduce)chart.classList.add('drawn');
 }
 render();
@@ -722,6 +932,7 @@ observe([chart,$('#bars'),...document.querySelectorAll('.rv')]);
     if(!res.ok)throw new Error('github.json HTTP '+res.status);
     const txt=await res.text();if(!txt.trim())throw new Error('github.json is empty');
     let j;try{j=JSON.parse(txt)}catch(e){throw new Error('github.json is not JSON')}
+    trendFrom(j);   // the trend section reads github.json's own repos_per_year, whatever normalize() makes of the rest
     D=normalize(j);status='live';
   }catch(err){why=String(err&&err.name==='AbortError'?'github.json timed out':(err&&err.message)||err);if(/fetch|network|load/i.test(why))why='github.json unreachable';status='embedded';D=normalize(EMBED)}
   render();
