@@ -15,6 +15,7 @@
   .os{color:#62626e;font-size:10px;letter-spacing:.18em;margin-bottom:6px}
   p{color:#8888aa;font-size:12px}
   a{color:#d8d8e8}
+  code{color:#4ade80}
   .foot{margin-top:36px;font-size:10px;color:#3d3d47;letter-spacing:.18em}
 </style>
 </head>
@@ -22,13 +23,14 @@
 <div class="wrap">
   <h1>START</h1>
   <p class="sub">bifrost — one line, your box</p>
-  <p>you scanned the door. one line, user-level — no root, no docker. it installs the bifrost brain as a systemd user service on your linux box (omarchy, arch, debian).</p>
-  <h2>LINUX — DIRECT (recommended)</h2>
-  <div class="cmd">git clone https://github.com/veraldar/bifrost &amp;&amp; cd bifrost/deploy &amp;&amp; docker compose up -d</div>
-  <h2>ANY OTHER SYSTEM — DOCKER FALLBACK</h2>
-  <div class="cmd">git clone https://github.com/veraldar/bifrost &amp;&amp; cd bifrost/deploy &amp;&amp; docker compose up -d</div>
+  <p>you scanned the door. two parts, both on your linux box (omarchy, arch, debian — any systemd distro), tailscale on the box and the phone.</p>
+  <h2>1 · THE BRAIN — ONE LINE</h2>
+  <div class="cmd">git clone https://github.com/veraldar/bifrost &amp;&amp; cd bifrost/lab/yggdrasil/install &amp;&amp; ./install.sh --now</div>
+  <p>yggdrasil as a systemd user service — no root, no docker. its key + model live in <code>~/.config/yggdrasil/yggdrasil.env</code> (the door's .env block).</p>
+  <h2>2 · THE APP + VOICE</h2>
+  <p>the readme's self-host steps: livekit + speech (<code>deploy/ · docker compose up -d</code>), the voice agent, the app (<code>pwa/ · npm run build &amp;&amp; npm start</code>, :8080) — <a href="https://github.com/veraldar/bifrost#one-click-install-self-host">github.com/veraldar/bifrost</a>. or let an agent do it: <em>"follow skills/install/SKILL.md and set it up"</em>.</p>
   <h2>THEN</h2>
-  <p>the phone is the remote — <a href="https://veraldar.org">veraldar.org</a> · the box is the trunk · nothing leaves your network unless you chose a cloud brain.</p>
+  <p>open the app's tailnet address on your phone — the same tree answers there. on <a href="https://veraldar.org">veraldar.org</a>, the door's last step ("open bifrost") hands it your answers.</p>
   <p class="foot">VERALDAR · THE VOICE COLLECTS · THE TERMINAL INSTALLS</p>
 </div>
 </body>
