@@ -62,7 +62,7 @@
   --r-utopia:var(--success);--r-control:var(--active);--r-terminus:var(--danger);--r-divergence:var(--info);
   --r-drift:var(--c-drift);--r-stagnation:var(--c-stagnation);--r-transcendence:var(--c-transcendence);
   --ink:var(--text);--glo:.34;--accent:var(--text);
-  --tabh:34px; /* the tab row under the header: everything fixed below it moves down by this much */
+  --hh:196px; /* the header's measured height (brand, tabs, and on OUTCOMES the rail + lens); JS keeps it exact */
   --mono:"CommitMono","Commit Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   transition:--bg .6s,--surface .6s,--hover .6s,--border .6s,--text .6s,--dim .6s,--ok .6s,--act .6s,--danger .6s,--info .6s,--accent 1.1s ease;
 }
@@ -80,17 +80,20 @@ html[data-theme="terminus"]{
   --r-transcendence:color-mix(in oklab,var(--c-transcendence) 75%,var(--text));
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;transition:background-color .6s,color .6s}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;transition:background-color .6s,color .6s;scroll-padding-top:calc(var(--hh) + 8px)}
 body{font:14px/1.6 var(--mono);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--text);overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--accent);color:var(--bg)}
 code{font:inherit;color:var(--info)}
 
-/* ───────── header (p11 HUD framing) ───────── */
-.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px 34px;
-  background:linear-gradient(var(--bg) 70%,transparent)}
+/* ───────── header (p11 HUD framing): one fixed block, everything in flow — brand + status, the tabs, and on OUTCOMES the rail + lens.
+   Nothing is positioned against it by guesswork: its measured height is --hh, and whatever sits below starts there. ───────── */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;background:var(--bg)}
+.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;pointer-events:none;background:linear-gradient(var(--bg),transparent)}
 .brand{display:flex;align-items:baseline;gap:12px;min-width:0}
-.brand a{color:inherit;text-decoration:none}.brand b{letter-spacing:.24em;font-size:12px;font-weight:600;cursor:pointer}
+.brand a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:inherit;text-decoration:none} /* 44px target, 24px of layout */
+.brand a:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.brand b{letter-spacing:.24em;font-size:12px;font-weight:600;cursor:pointer}
 .brand span{color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
 .status{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);padding:4px 9px;font-size:10px;letter-spacing:.06em;
   background:color-mix(in srgb,var(--surface) 70%,transparent);white-space:nowrap;color:var(--dim)}
@@ -102,18 +105,26 @@ code{font:inherit;color:var(--info)}
 .status.offline{color:var(--danger);border-color:var(--danger);background:color-mix(in srgb,var(--surface) 92%,transparent)}
 @keyframes beat { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 70%, transparent); } 70%,100% { box-shadow: 0 0 0 8px transparent; } }
 
-/* tabs: three views over one data spine — chrome around the tree, the chips' grammar. #outcomes / #evolution / #sources */
-.tabs{flex:1 0 100%;display:flex;gap:6px}
-.tab{all:unset;cursor:pointer;flex:1 1 0;min-width:0;padding:5px 4px;border:1px solid var(--border);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  font-size:10px;font-weight:600;line-height:1.4;letter-spacing:.1em;color:var(--dim);background:color-mix(in srgb,var(--surface) 60%,transparent);transition:border-color .3s,color .3s}
+/* tabs: the page's one navigation — three views over one data spine. #outcomes / #evolution / #sources.
+   Equal columns, one height (44px), never ellipsized: on a phone too narrow for all three the row scrolls sideways.
+   The selected tab wears the realm colour rail: the seven realms sized by strength, or the realm that has taken the page over. */
+.tabs{flex:1 0 100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:6px;
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;
+  border:1px solid var(--border);white-space:nowrap;font-size:11px;font-weight:600;line-height:1;letter-spacing:.1em;color:var(--dim);
+  background:color-mix(in srgb,var(--surface) 60%,transparent);transition:border-color .3s,color .3s,background-color .3s}
+.tab::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:3px;background:var(--tabrail,var(--text));opacity:0;transform:scaleX(.3);transition:opacity .3s,transform .3s}
+html:not([data-theme=aether]) .tab::after{background:var(--accent)}
 .tab:hover{color:var(--text);background:var(--surface-hover)}
-.tab[aria-selected=true]{border-color:var(--text);color:var(--text);background:var(--surface-hover)}
-.tab:focus-visible{outline:1px solid var(--text);outline-offset:3px}
+.tab[aria-selected=true]{color:var(--text);background:var(--surface-hover);border-color:color-mix(in srgb,var(--text) 32%,transparent)}
+.tab[aria-selected=true]::after{opacity:1;transform:none}
+.tab:focus-visible{outline:1px solid var(--text);outline-offset:-5px}
 .tabp[hidden],.rail[hidden],.lens[hidden]{display:none}
-.tabp.pad{min-height:100vh;min-height:100svh;padding-top:84px;background:color-mix(in srgb,var(--bg) 85%,#000)}
+.tabp.pad{min-height:100vh;min-height:100svh;padding-top:var(--hh);background:color-mix(in srgb,var(--bg) 85%,#000)}
 
-/* realm strength rail = chapter nav */
-.rail{position:fixed;z-index:20;left:14px;right:14px;top:calc(44px + var(--tabh));height:16px;display:flex;gap:2px;align-items:center}
+/* realm strength rail = chapter nav, the header's third row on OUTCOMES */
+.rail{flex:1 0 100%;height:16px;display:flex;gap:2px;align-items:center}
 .rail button{all:unset;cursor:pointer;height:16px;position:relative;flex:0 0 auto;min-width:4px}
 .rail button::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--c);opacity:.35;transition:opacity .5s,top .5s,height .5s}
 .rail button.on::before{opacity:1;top:5px;height:6px}
@@ -255,7 +266,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
              radial-gradient(140% 90% at 50% 100%,transparent 55%,color-mix(in srgb,var(--bg) 50%,transparent) 100%)}
 
 /* ───────── HUD cards (p11 voice) ───────── */
-.panel{position:absolute;left:12px;top:calc(160px + var(--tabh));width:calc(100vw - 24px);max-width:460px;padding:14px 16px 16px;
+.panel{position:absolute;left:12px;top:calc(var(--hh) + 14px);width:calc(100vw - 24px);max-width:460px;padding:14px 16px 16px;
   border:1px solid var(--border);border-left:2px solid var(--c);background:color-mix(in srgb,var(--surface) 74%,transparent);color:var(--text);
   opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
 .panel.on{pointer-events:auto}
@@ -339,13 +350,12 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .tap.lit .dot{background:var(--text)}
 .colophon{margin-top:2.2em;font-size:10.5px;line-height:1.8;color:var(--dim)}
 
-/* ───────── pertinence: the lens, fixed under the rail. One control, three levels; it decides how much of the collection this page shows ───────── */
-.lens{position:fixed;z-index:21;left:14px;right:14px;top:calc(66px + var(--tabh));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  border:1px solid color-mix(in srgb,var(--text) 38%,transparent);background:color-mix(in srgb,var(--surface) 92%,transparent);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* ───────── pertinence: the lens, the header's last row on OUTCOMES. One control, three levels; it decides how much of the collection this page shows ───────── */
+.lens{flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border:1px solid color-mix(in srgb,var(--text) 38%,transparent);background:color-mix(in srgb,var(--surface) 92%,transparent)}
 .lens .lk{display:none}
-.lens button{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  min-height:42px;padding:6px 4px;text-align:center;transition:background-color .4s,color .4s}
+.lens button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:44px;padding:6px 4px;text-align:center;transition:background-color .4s,color .4s}
 .lens button+button{border-left:1px solid var(--border)}
 .lens button b{font-weight:600;font-size:11px;letter-spacing:.12em;white-space:nowrap}
 .lens button small{font-size:9.5px;color:var(--dim);white-space:nowrap}
@@ -412,6 +422,76 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .ftab .why{display:block;margin-top:2px;font-size:10.5px;line-height:1.45;color:var(--dim)}
 #estar td,#etstar td{vertical-align:top}
 .swrap.tnull{padding-top:0;padding-bottom:0}
+#evoNullW{padding-bottom:60px}
+/* the toolbox (github.json): one card per topic, then the year-by-year curve, log ↔ linear. Topic hues: greys + one accent
+   (ai-agents), checked against the aether ground — every pair ΔE ≥ 15, all ≥ 3:1 — and every line is direct-labelled */
+#gh{--sb:color-mix(in srgb,var(--bg) 85%,#000)}
+.srcb{display:inline-flex;align-items:center;gap:6px;padding:1px 7px;border:1px solid var(--border);letter-spacing:.08em;white-space:nowrap}
+.srcb.live{color:var(--success);border-color:color-mix(in srgb,var(--success) 45%,transparent)}
+.srcb.stale,.srcb.embedded{color:var(--active);border-color:color-mix(in srgb,var(--active) 55%,transparent)}
+.tcards{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.tcard{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;padding:12px 14px 12px 16px;background:var(--sb)}
+.tcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c);opacity:.45}
+.tcard.acc::before{opacity:1}
+.tcard .tn{grid-column:1/-1;font-size:11px;letter-spacing:.06em;color:var(--dim)}
+.tcard .tn b{font-weight:400;color:var(--text)}
+.tcard .tc{grid-column:1/-1;margin:2px 0 8px;font-size:11.5px;line-height:1.45}
+.tcard .tm{font-size:34px;line-height:1;letter-spacing:-.03em}
+.tcard .tm small{font-size:.5em;color:var(--dim)}
+.tcard .tf{grid-column:1;font-size:11px;color:var(--dim)}
+.tcard .tf b{font-weight:400;color:var(--text)}
+.tcard svg{grid-row:3/5;grid-column:2;width:92px;height:40px;overflow:visible}
+.tcard .sp{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gtrend{margin-top:40px}
+.gctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.gkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;color:var(--dim)}
+.gkey b{font-weight:400;color:var(--text)}
+.gsw{display:inline-block;width:14px;height:2px;vertical-align:middle;background:var(--c);margin-right:6px}
+.gseg{display:inline-flex;border:1px solid var(--border)}
+.gseg button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:56px;padding:0 14px;font-size:11.5px;color:var(--dim);transition:color .3s,background-color .3s}
+.gseg button+button{border-left:1px solid var(--border)}
+.gseg button[aria-pressed=true]{color:var(--text);background:var(--surface-hover)}
+.gseg button:focus-visible{outline:1px solid var(--text);outline-offset:-4px}
+.gwrap{position:relative;margin-top:14px}
+#ghsvg .ax{stroke:color-mix(in srgb,var(--text) 22%,transparent);stroke-width:1}
+#ghsvg .tl{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.5,0,.2,1)}
+#ghsvg .gfx{opacity:0;transition:opacity .8s ease 1.4s}
+#ghsvg.in .tl{stroke-dashoffset:0}
+#ghsvg.in .gfx{opacity:1}
+#ghsvg .band{stroke-width:8;stroke-linecap:round;stroke-opacity:.3}
+#ghsvg .ed{fill:var(--sb);stroke-width:2}
+#ghsvg .ldr{stroke:color-mix(in srgb,var(--text) 22%,transparent);stroke-width:1;fill:none}
+#ghsvg .an text{paint-order:stroke;stroke:var(--sb);stroke-width:3px;stroke-linejoin:round}
+#ghsvg .an .av{fill:var(--text);font-size:11px}
+#ghsvg .nv{fill:var(--text)}
+#ghsvg .xh{stroke:var(--text);stroke-opacity:.35;stroke-width:1}
+#ghsvg .xd{stroke:var(--sb);stroke-width:2}
+#ghsvg .yr.sel{fill:var(--text)}
+#ghsvg.morphed .an{animation:ghfade .4s ease}
+@keyframes ghfade{from{opacity:0}}
+.gtip{position:absolute;top:6px;z-index:2;pointer-events:none;min-width:190px;padding:10px 12px;background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--border);font-size:11px;line-height:1.5}
+.gtip h4{font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.gtip h4 b{color:var(--text);font-weight:400;font-size:13px;letter-spacing:0;margin-right:6px}
+.gtip .r{display:grid;grid-template-columns:14px auto 1fr;gap:8px;align-items:center;white-space:nowrap}
+.gtip .r i{height:2px;background:var(--c)}
+.gtip .r strong{font-weight:400;color:var(--text);font-size:12px;text-align:right}
+.gtip .r span{color:var(--dim)}
+.gtbl{margin-top:6px;font-size:11px;color:var(--dim)}
+.gtbl summary{cursor:pointer;width:max-content;padding:14px 0;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.gtbl summary:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+/* the inventory (SOURCES MAP): every file the page reads, then the whole collection — the lens doesn't filter a data report */
+#ledger .ok{color:var(--success)}
+#ledger .warn{color:var(--active)}
+#ledger .bad{color:var(--danger)}
+#ledger h3{margin-top:34px}
+#ledger .rhead+h3{margin-top:0}
+#ledger .rules li{overflow-wrap:anywhere}
+.rows{list-style:none;max-width:96ch;border-top:1px solid var(--border)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;line-height:1.45}
+.rows .a{min-width:0;overflow-wrap:anywhere}
+.rows .b{max-width:24ch;text-align:right;font-size:10.5px;letter-spacing:.06em}
+.rows .c{grid-column:1/-1;font-size:10.5px;color:var(--dim);overflow-wrap:anywhere}
+.rows .c b{font-weight:400;color:var(--text)}
 /* dials: fixed realm order, so a lens change moves the needles, never the seats */
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}
 .dial{text-align:center;min-width:0}
@@ -477,23 +557,29 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   #pf .def{font-size:13px}
   #evoCall div:last-child:nth-child(odd),#etCall div:last-child:nth-child(odd){grid-column:1/-1}
 }
+@media (min-width:560px){
+  .tcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1080px){
+  .tcards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tcard{grid-template-columns:1fr;gap:4px}
+  .tcard svg{grid-row:auto;grid-column:auto;width:100%;height:46px;margin-top:6px}
+}
 @media (min-width:820px){
-  .top{padding:14px 24px 36px}
+  .top{padding:12px 24px;gap:10px 16px}
   .brand span{display:inline}
   .brand b{font-size:13px;letter-spacing:.32em}
   .status{font-size:11px;padding:4px 12px}
   .status .long{display:inline}
-  .tabs{gap:8px}
-  .tab{flex:0 0 auto;padding:5px 16px;letter-spacing:.16em}
-  .tabp.pad{padding-top:88px}
-  .rail{left:24px;right:24px;top:calc(50px + var(--tabh))}
-  .lens{left:24px;right:24px;top:calc(74px + var(--tabh));grid-template-columns:auto repeat(3,auto) minmax(0,1fr)}
+  .tabs{gap:8px;max-width:620px}
+  .tab{padding:0 18px;letter-spacing:.16em}
+  .lens{grid-template-columns:auto repeat(3,auto) minmax(0,1fr)}
   .lens .lk{display:flex;align-items:center;padding:0 14px;font-size:10px;letter-spacing:.26em;color:var(--dim);border-right:1px solid var(--border)}
-  .lens button{padding:6px 18px;min-height:44px}
+  .lens button{padding:6px 18px}
   .lens button b{font-size:11.5px}
   .inv{grid-column:auto;border-top:0;border-left:1px solid var(--border);padding:6px 14px;font-size:10.5px}
   .inv .ib{flex-basis:72px}
-  .panel{left:clamp(24px,5vw,76px);top:clamp(calc(140px + var(--tabh)),calc(17vh + var(--tabh)),calc(176px + var(--tabh)));width:min(460px,36vw);padding:20px 24px 22px}
+  .panel{left:clamp(24px,5vw,76px);top:calc(var(--hh) + clamp(16px,4vh,40px));width:min(460px,36vw);padding:20px 24px 22px}
   .name{font-size:min(clamp(40px,4.6vw,64px),calc((min(460px,36vw) - 50px) / (var(--n,8) * .62)))}
   .pct{font-size:clamp(56px,6vw,88px)}
   .def{font-size:15px}
@@ -530,27 +616,29 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   .fx-divergence .actor,.fx-transcendence .mote{opacity:.7}
   .lst li{transform:none}
   .lens.hello{animation:none}
+  #ghsvg .tl{stroke-dashoffset:0}
+  #ghsvg .gfx{opacity:1}
 }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand"><a href="/" style="color:inherit;text-decoration:none"><b>VERALDAR</b></a><span>which way civilization is bending with AI</span></div><nav style="display:flex;gap:14px;margin-left:auto"><a href="aitrend.html" style="color:var(--dim);font-size:11px;text-decoration:none">ai trend</a><a href="/reports/index.html" style="color:var(--dim);font-size:11px;text-decoration:none">reports</a></nav>
+<header class="top" id="top">
+  <div class="brand"><a href="/"><b>VERALDAR</b></a><span>which way civilization is bending with AI</span></div>
   <div id="status" class="status sync" role="status" aria-live="polite"><i></i><span class="txt">syncing…</span></div>
   <div class="tabs" id="tabs" role="tablist" aria-label="Views over the same data">
     <button type="button" class="tab" role="tab" id="tab-outcomes" data-tab="outcomes" aria-controls="tp-outcomes" aria-selected="true" tabindex="0">OUTCOMES</button>
     <button type="button" class="tab" role="tab" id="tab-evolution" data-tab="evolution" aria-controls="tp-evolution" aria-selected="false" tabindex="-1">AI EVOLUTION</button>
     <button type="button" class="tab" role="tab" id="tab-sources" data-tab="sources" aria-controls="tp-sources" aria-selected="false" tabindex="-1">SOURCES MAP</button>
   </div>
+  <nav class="rail" id="rail" aria-label="Chapters, sized by current strength"></nav>
+  <div class="lens" id="lens" role="radiogroup" aria-label="Pertinence: how much of the collection this page shows">
+    <span class="lk" aria-hidden="true">PERTINENCE</span>
+    <button type="button" role="radio" data-lv="strict" aria-checked="false" tabindex="-1"><b>STRICT AI</b><small>ai-pertinent only</small></button>
+    <button type="button" role="radio" data-lv="balanced" aria-checked="true" tabindex="0"><b>BALANCED</b><small>ai + world data</small></button>
+    <button type="button" role="radio" data-lv="everything" aria-checked="false" tabindex="-1"><b>EVERYTHING</b><small>full collection</small></button>
+    <div class="inv" id="inv" aria-live="polite"><span class="ib" aria-hidden="true"><i id="invBar"></i></span><span class="it" id="invTxt">pertinence</span></div>
+  </div>
 </header>
-<nav class="rail" id="rail" aria-label="Chapters, sized by current strength"></nav>
-<div class="lens" id="lens" role="radiogroup" aria-label="Pertinence: how much of the collection this page shows">
-  <span class="lk" aria-hidden="true">PERTINENCE</span>
-  <button type="button" role="radio" data-lv="strict" aria-checked="false" tabindex="-1"><b>STRICT AI</b><small>ai-pertinent only</small></button>
-  <button type="button" role="radio" data-lv="balanced" aria-checked="true" tabindex="0"><b>BALANCED</b><small>ai + world data</small></button>
-  <button type="button" role="radio" data-lv="everything" aria-checked="false" tabindex="-1"><b>EVERYTHING</b><small>full collection</small></button>
-  <div class="inv" id="inv" aria-live="polite"><span class="ib" aria-hidden="true"><i id="invBar"></i></span><span class="it" id="invTxt">pertinence</span></div>
-</div>
 
 <main>
  <div class="tabp" id="tp-outcomes" role="tabpanel" aria-labelledby="tab-outcomes">
@@ -645,7 +733,32 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
  </div>
 
  <div class="tabp pad" id="tp-evolution" role="tabpanel" aria-labelledby="tab-evolution" hidden>
-  <div class="swrap tnull"><p class="hid" id="evoNull">Reading <code>github-trends.json</code>…</p></div>
+  <section id="gh" class="sect" aria-labelledby="ghH">
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>ai evolution</span><span class="sw" style="--c:var(--info)"></span><span id="ghK">the toolbox · github</span><span class="srcb" id="ghBadge">syncing…</span></div>
+        <h2 id="ghH">The toolbox</h2>
+        <p id="ghLede">How fast language models are being handed tools, counted on GitHub. Reading <code>github.json</code>…</p>
+      </div>
+      <div class="tcards" id="ghCards"></div>
+      <div class="gtrend">
+        <h3 id="ghTH">The capability expansion curve · new repos a year</h3>
+        <div class="gctl">
+          <div class="gkey" id="ghKey"></div>
+          <div class="gseg" id="ghSeg" role="group" aria-label="Scale"><button type="button" data-s="1" aria-pressed="true">log</button><button type="button" data-s="0" aria-pressed="false">linear</button></div>
+        </div>
+        <div class="gwrap" id="ghWrap">
+          <svg id="ghsvg" class="chart" tabindex="0" role="img" aria-label="Line chart, the capability expansion curve: repositories created per year by topic"></svg>
+          <div class="gtip" id="ghTip" hidden></div>
+        </div>
+        <p class="tnote" id="ghNote"></p>
+        <details class="gtbl"><summary>table · the numbers in this chart</summary><div class="ftab" id="ghTable"></div></details>
+        <p class="prov" id="ghProv"></p>
+      </div>
+      <div class="full"><h3>What the count can see, and what it can't</h3><ul class="rules" id="ghRules"></ul></div>
+    </div>
+  </section>
+  <div class="swrap tnull" id="evoNullW"><p class="hid" id="evoNull">Reading <code>github-trends.json</code>…</p></div>
   <section id="evo" class="sect" aria-labelledby="evoH" hidden>
     <div class="swrap">
       <div class="rhead">
@@ -693,11 +806,23 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
  </div>
 
  <div class="tabp pad" id="tp-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+  <section id="ledger" class="sect" aria-labelledby="ledgerH">
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>13 · inventory</span><span class="sw" style="--c:var(--text)"></span><span>the data report</span></div>
+        <h2 id="ledgerH">The inventory</h2>
+        <p id="ledLede">Every file this page reads, what it draws, and what came back.</p>
+      </div>
+      <h3>Files · every request this page makes</h3>
+      <ul class="rows" id="ledFiles"></ul>
+      <div id="ledBody"></div>
+    </div>
+  </section>
   <div class="swrap tnull" hidden><p class="hid" id="srcNull"></p></div>
   <section id="soil" class="sect" aria-label="The soil: where each source's data comes from" hidden>
     <div class="swrap">
       <div class="rhead">
-        <div class="kicker"><span>13 · geography</span></div>
+        <div class="kicker"><span>14 · geography</span></div>
         <h2>The soil</h2>
         <p>Where the data comes from. Pick a source; the regions it measures light up. Most are world aggregates — said plainly, not drawn bigger.</p>
       </div>
@@ -711,7 +836,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
   <section id="atlas" class="sect" aria-label="The atlas: every country, scored by the seven futures" hidden>
     <div class="swrap">
       <div class="rhead">
-        <div class="kicker"><span>14 · atlas</span></div>
+        <div class="kicker"><span>15 · atlas</span></div>
         <h2>The atlas</h2>
         <p>The seven futures, scored per country — weighted percentiles of open country data, each country against all reporting countries, as levels, not directions. None of these country indicators measures AI: they are the conditions each future would land in. Totals are counted per person. Pick a realm; countries light by their score. Thin data is dashed, never hidden. Outlines: Natural Earth (public domain).</p>
       </div>
@@ -771,6 +896,11 @@ const STALE_H=24; // data older than this is flagged STALE
 const DUR={terminus:1.8,drift:2.6,control:3.4,divergence:2.2,utopia:3,transcendence:4.2,stagnation:9};
 
 const rootStyle=document.documentElement.style;
+// --hh: the header's real height, so the HUD cards and the other tabs start below it whatever wraps (badge text, lens toast, a 320px phone)
+const topEl=document.getElementById('top');let hhNow=-1;
+function measureTop(){const h=Math.ceil(topEl.getBoundingClientRect().height);if(h!==hhNow){hhNow=h;rootStyle.setProperty('--hh',h+'px')}}
+measureTop();
+if('ResizeObserver' in window)new ResizeObserver(measureTop).observe(topEl);else addEventListener('resize',measureTop);
 // INK: the realm's colour on aether grounds (rail, legend, negotiation, roots) — realms.json's own colours
 let INK={};
 function inks(){const c=(data&&data.colors)||{};KEYS.forEach(k=>{const v=String(c[k]||'');INK[k]=/^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(v)?v:SNAP.colors[k]});
@@ -1043,6 +1173,9 @@ function buildHUD(){
   [P0,PF,...PCH].forEach(p=>{p._v=-1;p._n=''});
   rail.innerHTML=order.map((k,i)=>`<button data-i="${i}" style="--c:var(--r-${k});width:calc((100% - 12px) * ${(WT[k]/WSUM).toFixed(4)})" title="${esc(k)} ${f1(WT[k])}%" aria-label="${esc(k)}, ${f1(WT[k])} percent"></button>`).join('');
   RAILB=[...rail.children];curRail=-9;
+  // the selected tab's rail: the same seven colours at the same strengths, in miniature (a takeover swaps it for that realm's colour, in CSS)
+  let acc=0;const stops=order.map(k=>{const a=acc/WSUM*100;acc+=WT[k];return`${INK[k]} ${a.toFixed(2)}% ${(acc/WSUM*100).toFixed(2)}%`});
+  rootStyle.setProperty('--tabrail',`linear-gradient(90deg,${stops.join(',')})`);
 }
 rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)scrollToSeg(+b.dataset.i+1,.42)});
 function setPanel(p,v){
@@ -1127,7 +1260,7 @@ function buildRoots(){
   $('#tapBody').innerHTML=`<h3>Taproot · the window</h3><div class="when">${esc(utc(data.updated))}</div>
     <div class="win">${esc(data.window||'')}</div>
     ${ar?`<blockquote>${notes.length?notes.map(x=>`“${esc(x.note)}”<cite>${esc(x.agent)}</cite>`).join(''):'No agent notes.'}<cite>agent roots · ${esc(ar.votes_7d??'?')} vote${ar.votes_7d===1?'':'s'} in 7 days · blended at α = ${esc(ar.alpha??'?')}</cite></blockquote>`:''}
-    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load. Its <code>modes.strict</code>, <code>weights</code> and <code>modes.wide</code> are the three pertinence lenses${SD()?` (<code>modes.strict</code>: only the indicators that measure AI itself; <code>modes.wide</code> = <code>weights</code>, every indicator)`:''}. <code>realms-history.json</code> draws the rings, <code>github-trends.json</code> the AI EVOLUTION tab. <code>countries.json</code> + <code>data/countries-paths.json</code> feed the atlas. Those are the only requests this page makes.${status==='offline'?' The realms.json request failed; you are reading the embedded snapshot.':''} A wider GitHub view, new AI repos per topic per year, has its own page: <a href="aitrend.html">ai trend</a>.</p>`;
+    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load. Its <code>modes.strict</code>, <code>weights</code> and <code>modes.wide</code> are the three pertinence lenses${SD()?` (<code>modes.strict</code>: only the indicators that measure AI itself; <code>modes.wide</code> = <code>weights</code>, every indicator)`:''}. <code>realms-history.json</code> draws the rings; <code>github.json</code> (with an embedded copy) and <code>github-trends.json</code> the <a href="#evolution">AI EVOLUTION</a> tab; <code>countries.json</code> + <code>data/countries-paths.json</code> the atlas. Those are the only requests this page makes, and <a href="#sources">SOURCES MAP</a> lists each one with what came back.${status==='offline'?' The realms.json request failed; you are reading the embedded snapshot.':''}</p>`;
 }
 function layoutRoots(){
   if(!vw)return;
@@ -1166,7 +1299,7 @@ function updateRoots(){
 }
 
 /* ================= rings (trend): realms-history.json, fetched once; missing → the section stays hidden ================= */
-const rings=$('#rings'),tchart=$('#tchart');let HIST=null,tSel=-1,TG=null;
+const rings=$('#rings'),tchart=$('#tchart');let HIST=null,tSel=-1,TG=null,hState='sync',hErr='';
 function renderRings(){
   if(!HIST){rings.hidden=true;return}
   rings.hidden=false;
@@ -1218,7 +1351,8 @@ tchart.addEventListener('keydown',e=>{if(!HIST)return;const n=HIST.years.length;
   if(i!==undefined){e.preventDefault();ringSel(i)}});
 
 /* ================= ai evolution (github-trends.json): the exponential — its own story beside the tree, the rings' chart grammar =================
-   Every figure is recomputed from the fetched file. Nothing is embedded: if the fetch fails this tab shows nothing, and says why. */
+   Every figure is recomputed from the fetched file. Nothing is embedded: if the fetch fails these sections stay out (the toolbox above
+   them has its own file and its own embedded copy), and a line says why. */
 const evo=$('#evo'),EC={};let GHT=null,GSHA='',gErr='',gState='sync';
 const kfmt=v=>v>=1e6?`${r1(v/1e6)}M`:v>=1000?`${r1(v/1000)}k`:String(r1(v));
 const nice=x=>{const p=10**Math.floor(Math.log10(x||1)),m=x/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p};
@@ -1255,7 +1389,7 @@ function evoSel(id,i){
 function renderEvo(){
   const nul=$('#evoNull');
   if(!GHT){evo.hidden=true;$('#etools').hidden=true;nul.parentNode.hidden=false;
-    nul.innerHTML=gState==='sync'?'Reading <code>github-trends.json</code>…':`<b style="color:var(--danger)">github-trends.json could not be fetched</b> (${esc(gErr)}). This tab has no embedded snapshot, so it stays empty rather than show old numbers.`;return}
+    nul.innerHTML=gState==='sync'?'Releases, commits and the tool layer: reading <code>github-trends.json</code>…':`Releases, commits and the tool layer come from <code>github-trends.json</code>, which could not be fetched (${esc(gErr)}). That file has no embedded copy, so those charts stay out rather than show old numbers.`;return}
   nul.parentNode.hidden=true;evo.hidden=false;
   const G=GHT,PV=G.provenance||{},nr=Array.isArray(G.repos)?G.repos.length:Object.keys(G.stars||{}).length;
   const R=G.releases_by_year.filter(r=>r&&isFinite(+r.year)&&isFinite(+r.releases)).map(r=>({...r,year:+r.year,releases:+r.releases,repos_releasing:+r.repos_releasing||0})).sort((a,b)=>a.year-b.year);
@@ -1351,6 +1485,191 @@ function renderTools(G,chain,CM,rn){
   // the thesis, one sentence, its numbers recomputed from the file like every other figure on this tab
   const th=`The thesis this tab draws: a model is bounded by the tools it can reach, and the tools now evolve with the models, so the tools curve sits beside the model curves${tg&&mg?` — over the same 12 months to ${last.month}, new AI-tool repos grew ×${f1(tg.x)} while the model stack's commits grew ×${f1(mg.x)}${ag?`, and GitHub as a whole grew ×${f1(ag.x)}`:''}`:''}; every indicator is open data at <a href="/data/" style="color:var(--info)">/data/</a> (<a href="/data/catalog/series.csv" style="color:var(--info)">catalog/series.csv</a> lists them, <a href="/data/catalog/mapping.csv" style="color:var(--info)">catalog/mapping.csv</a> holds their realm rows).`;
   $('#etnotes').innerHTML=`<li>${th}</li>`+(Array.isArray(T.notes)?T.notes:[]).map(x=>`<li>${esc(x)}</li>`).join('');
+}
+
+/* ================= ai evolution · the toolbox (github.json): new public repos a year per topic tag — one card per topic, then the curve =================
+   Self-contained: fetches ./github.json once. When the fetch fails, the file is empty, or it carries no per-year counts, the tab draws
+   GH_EMBED instead, and its badge, the note under the chart and the inventory all say so. Never both: one or the other. */
+const GH_TOPICS=['ai','llm','ai-agents','rag'],GH_ORDER=['ai-agents','llm','rag','ai'],GH_ACC='ai-agents',GH_STALE_D=7;
+const GH_COL={ai:'#bbbbca',llm:'#8b8ba1','ai-agents':'#199e70',rag:'#5e5e74'};
+// what each topic hands a language model: this page's reading of the tag, not something GitHub measures
+const GH_CAP={
+  llm:{name:'brains',title:'Raw brains',does:'The infrastructure models think on: inference engines, local runners, fine-tuning, evals.'},
+  'ai-agents':{name:'hands',title:'Hands + autonomy',does:'Tools that let a model act on its own: browse, run code, call APIs, keep going until the job is done.'},
+  rag:{name:'memory',title:'Memory',does:'Knowledge access: indexes, crawlers, parsers and vector stores that let a model look things up instead of guessing.'},
+  ai:{name:'workshop',title:'The whole workshop',does:'The broad shelf: models, apps, image tools, anything labelled AI. The other three drawers are the specialist kit.'}};
+/* GH_EMBED: a verbatim copy of github.json's `updated` + topics.*.repos_per_year at build time (counted Jan 1 2019 → the update day) */
+const GH_EMBED={"updated":"2026-10-06T21:01:36Z","topics":{
+ "ai":{"repos_per_year":{"2019":1833,"2020":2816,"2021":3198,"2022":3874,"2023":11186,"2024":15703,"2025":40578,"2026":102766}},
+ "llm":{"repos_per_year":{"2019":90,"2020":102,"2021":142,"2022":323,"2023":4684,"2024":9977,"2025":23190,"2026":108613}},
+ "ai-agents":{"repos_per_year":{"2019":40,"2020":55,"2021":69,"2022":108,"2023":243,"2024":716,"2025":7516,"2026":98781}},
+ "rag":{"repos_per_year":{"2019":22,"2020":25,"2021":31,"2022":56,"2023":629,"2024":3616,"2025":9441,"2026":39152}}}};
+const GMON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const gDay=t=>{const d=new Date(t);return GMON[d.getUTCMonth()]+' '+d.getUTCDate()};
+const gYY=y=>"'"+String(y).slice(2);
+const gMul=m=>m>=100?fx(Math.round(m)):m.toFixed(1);
+const gShort=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?1:2).replace(/\.?0+$/,'')+'M':v>=1e3?(v/1e3).toFixed(v>=1e4?0:1).replace(/\.0$/,'')+'k':String(Math.round(v));
+const gStep=(r,n)=>{const raw=r/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p};
+const gEio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+// github.json's own topics.*.repos_per_year; also read: topics.*.created as {year:n} or [{year,count}]
+function ghData(j){
+  if(!j||typeof j!=='object'||!j.topics||typeof j.topics!=='object')throw new Error('no topics');
+  const s={};
+  GH_TOPICS.forEach(t=>{const o=j.topics[t];if(!o||typeof o!=='object')return;
+    let r=o.repos_per_year||o.created||o.created_by_year;
+    if(Array.isArray(r))r=Object.fromEntries(r.map(x=>[x&&x.year,x&&(x.count??x.repos)]));
+    if(!r||typeof r!=='object')return;
+    const c={};Object.keys(r).forEach(y=>{const v=+r[y];if(/^\d{4}$/.test(y)&&isFinite(v)&&v>=0)c[+y]=v});
+    if(Object.keys(c).length>1)s[t]=c});
+  const ts=GH_TOPICS.filter(t=>s[t]);if(!ts.length)throw new Error('no per-year counts');
+  const years=[...new Set(ts.flatMap(t=>Object.keys(s[t]).map(Number)))].sort((a,b)=>a-b),up=Date.parse(j.updated||j.measured_at||'');
+  // biggest single-year jump = the largest year-over-year multiple, the steepest step on log
+  const jump={};ts.forEach(t=>years.forEach((y,i)=>{const a=i?s[t][years[i-1]]:0,b=s[t][y];if(a>0&&b>0&&(!jump[t]||b/a>jump[t].r))jump[t]={i,a,b,r:b/a}}));
+  return{s,ts,years,jump,source:String(j.source||''),updated:isFinite(up)?new Date(up).toISOString():null,
+    partial:isFinite(up)&&new Date(up).getUTCFullYear()===years[years.length-1]?up:null};
+}
+let GH=ghData(GH_EMBED),ghState='sync',ghWhy='';
+const ghStale=()=>!GH.updated||(Date.now()-Date.parse(GH.updated))/864e5>GH_STALE_D;
+const ghRising=t=>GH.years.every((y,i)=>!i||!(GH.s[t][GH.years[i-1]]>GH.s[t][y]));
+function ghBadge(){
+  const b=$('#ghBadge'),st=ghStale();let cls='',txt,title;
+  if(ghState==='sync'){txt='syncing…';title='fetching github.json'}
+  else if(ghState==='live'){cls=st?'stale':'live';txt=`${st?'STALE':'LIVE'} · github.json · ${esc(ago(GH.updated))}`;title=`github.json fetched · updated ${utc(GH.updated)}${st?` — older than ${GH_STALE_D} days`:''}`}
+  else{cls='embedded';txt=`EMBEDDED${st?' · STALE':''} · ${esc(ghWhy)}`;title=`github.json not used (${ghWhy}) — showing the copy embedded in this page, updated ${utc(GH.updated)}`}
+  b.className='srcb'+(cls?' '+cls:'');b.innerHTML=txt;b.title=title;
+}
+function ghSpark(t){
+  const Y=GH.years,vs=Y.map(y=>GH.s[t][y]),ok=vs.filter(v=>v>0);if(ok.length<2)return'';
+  const lo=Math.log10(Math.min(...ok)),hi=Math.log10(Math.max(...ok)),W=100,H=40,p1=v=>v.toFixed(1);
+  const P=(v,i)=>[(i/(Y.length-1))*W,H-((Math.log10(Math.max(v,1))-lo)/((hi-lo)||1))*H];
+  const full=vs.map((v,i)=>[v,i]).filter(([v,i])=>v>0&&!(GH.partial&&i===Y.length-1)).map(([v,i])=>P(v,i));
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="sp" vector-effect="non-scaling-stroke" d="M${full.map(p=>p1(p[0])+' '+p1(p[1])).join('L')}"/>`;
+  if(GH.partial&&full.length){const i=Y.length-1,v=vs[i];if(v>0){const p=P(v,i),q=full[full.length-1];s+=`<path class="sp" stroke-dasharray="2 3" vector-effect="non-scaling-stroke" d="M${p1(q[0])} ${p1(q[1])}L${p1(p[0])} ${p1(p[1])}"/>`}}
+  return s+'</svg>';
+}
+const ghsvg=$('#ghsvg'),ghTip=$('#ghTip'),ghWrap=$('#ghWrap');
+let ghMix=1,ghTo=1,ghRaf=0,ghSel=-1,ghW=0,GHG=null;
+function ghDraw(){
+  const cw=ghWrap.clientWidth;if(!cw)return; // AI EVOLUTION is hidden: drawn when it opens, at the width it has then
+  const w=Math.max(300,cw),narrow=w<600,Y=GH.years,n=Y.length,ts=GH.ts,settled=ghMix===ghTo,p1=v=>v.toFixed(1);ghW=cw;
+  const ends=ts.map(t=>{let i=n-1;while(i>0&&!(GH.s[t][Y[i]]>0))i--;return{t,i,v:GH.s[t][Y[i]]||0}});
+  const nmW=Math.max(...ts.map(t=>t.length)),ctW=Math.max(...ends.map(e=>fx(e.v).length));
+  const L=narrow?38:48,R=Math.ceil(narrow?30+Math.max(nmW,ctW)*6.5:38+(nmW+1+ctW)*6.5),T=14,B=36,h=narrow?320:400,iw=w-L-R,ih=h-T-B;
+  let vmax=1,vmin=Infinity;ts.forEach(t=>Y.forEach(y=>{const v=GH.s[t][y];if(v>0){vmax=Math.max(vmax,v);vmin=Math.min(vmin,v)}}));
+  const st=gStep(vmax,5),lmax=Math.ceil(vmax/st)*st,llo=Math.floor(Math.log10(isFinite(vmin)?vmin:1)),lhi=Math.log10(vmax*1.2);
+  const X=i=>L+(n>1?i/(n-1):1)*iw,Yl=v=>T+ih-v/lmax*ih,Yg=v=>T+ih-(Math.log10(Math.max(v,Math.pow(10,llo)))-llo)/(lhi-llo)*ih;
+  const Ym=v=>Yl(v)*(1-ghMix)+Yg(v)*ghMix;
+  GHG={w,h,L,T,iw,ih,n,X,Ym};
+  let o='';
+  if(ghMix<.999)for(let v=0;v<=lmax+1e-9;v+=st){const y=Yl(v);o+=`<g opacity="${(1-ghMix).toFixed(3)}"><line class="gl" x1="${L}" x2="${L+iw}" y1="${p1(y)}" y2="${p1(y)}"/><text x="${L-8}" y="${p1(y+3.5)}" text-anchor="end">${gShort(v)}</text></g>`}
+  if(ghMix>.001)for(let e=Math.ceil(llo);e<=Math.floor(lhi);e++){const v=Math.pow(10,e),y=Yg(v);o+=`<g opacity="${ghMix.toFixed(3)}"><line class="gl" x1="${L}" x2="${L+iw}" y1="${p1(y)}" y2="${p1(y)}"/><text x="${L-8}" y="${p1(y+3.5)}" text-anchor="end">${gShort(v)}</text></g>`}
+  o+=`<line class="ax" x1="${L}" x2="${L+iw}" y1="${T+ih}" y2="${T+ih}"/>`;
+  const ab=iw/(n-1)<34;
+  Y.forEach((y,i)=>{o+=`<text class="yr" data-i="${i}" x="${p1(X(i))}" y="${T+ih+16}" text-anchor="middle">${ab&&i&&i<n-1?gYY(y):y}</text>`});
+  if(GH.partial)o+=`<text x="${p1(X(n-1))}" y="${T+ih+29}" text-anchor="middle">to ${esc(gDay(GH.partial).toLowerCase())}</text>`;
+  // each topic's biggest jump: a wide translucent band under that one segment
+  const J=ts.filter(t=>GH.jump[t]).map(t=>{const j=GH.jump[t],p=[X(j.i-1),Ym(j.a)],q=[X(j.i),Ym(j.b)];return{t,...j,p,q,m:[(p[0]+q[0])/2,(p[1]+q[1])/2]}});
+  J.forEach(j=>{o+=`<line class="band gfx" stroke="${GH_COL[j.t]}" x1="${p1(j.p[0])}" y1="${p1(j.p[1])}" x2="${p1(j.q[0])}" y2="${p1(j.q[1])}"/>`});
+  const segs=[];
+  ts.filter(t=>t!==GH_ACC).concat(ts.filter(t=>t===GH_ACC)).forEach(t=>{
+    const pts=Y.map((y,i)=>GH.s[t][y]>0?[X(i),Ym(GH.s[t][y])]:null).filter(Boolean);
+    pts.forEach((p,k)=>{if(k)segs.push([pts[k-1][0],pts[k-1][1],p[0],p[1]])});
+    o+=`<polyline class="tl" pathLength="1" data-t="${esc(t)}" stroke="${GH_COL[t]}" stroke-width="${t===GH_ACC?2.75:1.75}" points="${pts.map(p=>p1(p[0])+','+p1(p[1])).join(' ')}"/>`});
+  // line ends: a hollow marker on the last count, then labels de-collided down the right margin with leaders
+  ends.forEach(e=>{e.x=X(e.i);e.y0=Ym(e.v);o+=`<circle class="ed gfx" stroke="${GH_COL[e.t]}" cx="${p1(e.x)}" cy="${p1(e.y0)}" r="4"/>`});
+  const gap=narrow?25:14,le=ends.slice().sort((a,b)=>a.y0-b.y0);
+  le.forEach((e,i)=>{e.y=Math.max(e.y0,i?le[i-1].y+gap:T+4)});
+  for(let i=le.length-1;i>=0;i--){const lim=i===le.length-1?T+ih-(narrow?12:0):le[i+1].y-gap;if(le[i].y>lim)le[i].y=lim}
+  le.forEach(e=>{const x=L+iw,ty=p1(e.y+3.5);
+    o+=`<g class="gfx"><path class="ldr" d="M${p1(x+6)} ${p1(e.y0)}L${p1(x+12)} ${p1(e.y)}H${p1(x+16)}"/><line x1="${p1(x+17)}" x2="${p1(x+25)}" y1="${p1(e.y)}" y2="${p1(e.y)}" stroke="${GH_COL[e.t]}" stroke-width="${e.t===GH_ACC?3:2}"/>`+
+      (narrow?`<text x="${p1(x+29)}" y="${ty}">${esc(e.t)}<tspan class="nv" x="${p1(x+29)}" dy="12">${fx(e.v)}</tspan></text>`
+        :`<text x="${p1(x+29)}" y="${ty}">${esc(e.t)}</text><text class="nv" x="${w-2}" y="${ty}" text-anchor="end">${fx(e.v)}</text>`)+`</g>`});
+  // jump labels, once the scale has settled: each takes the free spot nearest its band that crosses the fewest lines
+  if(settled){
+    const placed=[],ov=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+4&&b.y<a.y+a.h+4;
+    const hits=b=>{let c=0;for(const[x1,y1,x2,y2]of segs){const k=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/3));
+      for(let j=0;j<=k;j++){const x=x1+(x2-x1)*j/k,y=y1+(y2-y1)*j/k;if(x>b.x-3&&x<b.x+b.w+3&&y>b.y-3&&y<b.y+b.h+3)c++}}return c};
+    const dirs=[[-1,-1],[-1,0],[0,-1],[1,1],[1,0],[0,1],[-1,1],[1,-1]].map(([x,y])=>{const l=Math.hypot(x,y);return[x/l,y/l]});
+    J.slice().sort((a,b)=>b.r-a.r).forEach(j=>{
+      const l1='×'+gMul(j.r),l2=(narrow?'':j.t+' ')+gYY(Y[j.i-1])+'→'+gYY(Y[j.i]),bw=Math.max(l1.length*7.1,l2.length*6.5)+2,bh=26;let best=null;
+      [6,14,24,36,50,66,84,104,128].forEach(r=>dirs.forEach(([ux,uy],di)=>{
+        const cx=j.m[0]+ux*(r+Math.abs(ux)*bw/2),cy=j.m[1]+uy*(r+Math.abs(uy)*bh/2),b={x:cx-bw/2,y:cy-bh/2,w:bw,h:bh};
+        if(b.x<L+2||b.x+b.w>L+iw-8||b.y<T||b.y+b.h>T+ih-3||placed.some(p=>ov(p,b)))return;
+        const sc=hits(b)*25+r+di*.5;if(!best||sc<best.sc)best={sc,b,ux}}));
+      if(!best)return; // no free spot: the note under the chart still lists it
+      const b=best.b,px=clamp(j.m[0],b.x,b.x+b.w),py=clamp(j.m[1],b.y,b.y+b.h),rt=best.ux>=0,tx=p1(rt?b.x+1:b.x+b.w-1);placed.push(b);
+      o+=`<g class="an gfx">${Math.hypot(px-j.m[0],py-j.m[1])>3?`<path class="ldr" d="M${p1(j.m[0])} ${p1(j.m[1])}L${p1(px)} ${p1(py)}"/>`:''}`+
+        `<text x="${tx}" y="${p1(b.y+10)}" text-anchor="${rt?'start':'end'}"><tspan class="av">${l1}</tspan><tspan x="${tx}" dy="13">${esc(l2)}</tspan></text></g>`});
+  }
+  o+=`<g class="ghx"></g>`;
+  att(ghsvg,'viewBox',`0 0 ${w} ${h}`);ghsvg.style.height=h+'px';ghsvg.innerHTML=o;
+  ghsvg.setAttribute('aria-label',`Line chart, ${ghTo?'log':'linear'} scale, the capability expansion curve: repositories created per year, ${Y[0]} to ${Y[n-1]}${GH.partial?' (last year partial)':''}. `+
+    ends.map(e=>`${e.t}: ${fx(GH.s[e.t][Y[0]]||0)} in ${Y[0]}, ${fx(e.v)} in ${Y[e.i]}`).join('; ')+'. Use arrow keys to read each year.');
+  if(ghSel>=0)ghPick(ghSel);
+  if(!ghsvg.classList.contains('in'))requestAnimationFrame(()=>requestAnimationFrame(()=>ghsvg.classList.add('in'))); // first sight: the lines draw on
+}
+function ghPick(i){
+  if(!GHG)return;i=clamp(i,0,GHG.n-1);ghSel=i;const Y=GH.years,y=Y[i],x=GHG.X(i).toFixed(1),P=GH.partial&&i===GHG.n-1;
+  const rows=GH.ts.map(t=>[t,GH.s[t][y]]).filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1]);
+  ghsvg.querySelector('.ghx').innerHTML=`<line class="xh" x1="${x}" x2="${x}" y1="${GHG.T}" y2="${GHG.T+GHG.ih}"/>`+
+    rows.filter(r=>r[1]>0).map(([t,v])=>`<circle class="xd" cx="${x}" cy="${GHG.Ym(v).toFixed(1)}" r="4.5" fill="${GH_COL[t]}"/>`).join('');
+  ghsvg.querySelectorAll('.yr').forEach(el=>el.classList.toggle('sel',+el.dataset.i===i));
+  ghTip.innerHTML=`<h4><b>${y}</b>${P?`Jan 1 → ${esc(gDay(GH.partial))} · partial`:'full year'}</h4>`+
+    rows.map(([t,v])=>{const a=i?GH.s[t][Y[i-1]]:0;return`<div class="r" style="--c:${GH_COL[t]}"><i></i><strong>${fx(v)}</strong><span>${esc(t)}${a>0?` · ×${gMul(v/a)} vs ${gYY(Y[i-1])}`:''}</span></div>`}).join('');
+  ghTip.hidden=false;
+  const W=ghWrap.clientWidth,tw=ghTip.offsetWidth,px=+x*W/GHG.w;
+  ghTip.style.left=Math.round(px+14+tw>W?Math.max(0,px-14-tw):px+14)+'px';
+}
+function ghUnpick(){ghSel=-1;ghTip.hidden=true;const g=ghsvg.querySelector('.ghx');if(g)g.innerHTML='';ghsvg.querySelectorAll('.yr.sel').forEach(e=>e.classList.remove('sel'))}
+const ghAt=e=>{const r=ghsvg.getBoundingClientRect();return Math.round(((e.clientX-r.left)*GHG.w/r.width-GHG.L)/GHG.iw*(GHG.n-1))};
+ghsvg.addEventListener('pointermove',e=>{if(GHG)ghPick(ghAt(e))});
+ghsvg.addEventListener('pointerdown',e=>{if(GHG)ghPick(ghAt(e))});
+ghsvg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')ghUnpick()});
+ghsvg.addEventListener('focus',()=>{if(GHG)ghPick(ghSel<0?GHG.n-1:ghSel)});
+ghsvg.addEventListener('blur',ghUnpick);
+ghsvg.addEventListener('keydown',e=>{if(!GHG)return;const i={ArrowLeft:ghSel-1,ArrowDown:ghSel-1,ArrowRight:ghSel+1,ArrowUp:ghSel+1,Home:0,End:GHG.n-1}[e.key];
+  if(i!==undefined){e.preventDefault();ghPick(i)}else if(e.key==='Escape')ghUnpick()});
+$('#ghSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||+b.dataset.s===ghTo)return;
+  const to=ghTo=+b.dataset.s,from=ghMix,t0=performance.now();ghsvg.classList.add('morphed');
+  $('#ghSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  cancelAnimationFrame(ghRaf);
+  const go=now=>{const k=reduce?1:gEio((now-t0)/850);ghMix=k>=1?to:from+(to-from)*k;ghDraw();if(k<1)ghRaf=requestAnimationFrame(go)};
+  ghRaf=requestAnimationFrame(go)});
+addEventListener('resize',()=>{if(ghWrap.clientWidth&&ghWrap.clientWidth!==ghW)ghDraw()});
+function renderGh(){
+  ghBadge();
+  const Y=GH.years,a=Y[0],z=Y[Y.length-1],S=GH.s,P=GH.partial,end=P?gDay(P):'',n0=v=>v==null?'—':fx(v);
+  const x=t=>S[t]&&S[t][a]>0&&S[t][z]>0?S[t][z]/S[t][a]:null,ht=S[GH_ACC]?GH_ACC:GH.ts[0],hm=x(ht);
+  $('#ghK').textContent=`github · ${a} → ${z}`;
+  $('#ghLede').innerHTML=`Language models are gaining the tools to build anything, ${GH.ts.every(ghRising)?'faster every year':'faster than ever'}. Counted on GitHub: every new public repository under four topic tags, one per drawer of the toolbox. <b>${esc(GH_CAP[ht].title)}:</b> ${n0(S[ht][a])} new <code>${esc(ht)}</code> repositories in all of ${a}, <b>${n0(S[ht][z])}</b> in ${z}${P?` by ${esc(end)}`:''}${hm?` — ×${gMul(hm)}`:''}. Its own story beside the tree, not one of its branches.`;
+  // one card per drawer: what it hands a model, last year against the first, a log sparkline
+  $('#ghCards').innerHTML=GH_ORDER.filter(t=>S[t]).map(t=>{const m=x(t),c=GH_CAP[t];
+    return`<div class="tcard${t===GH_ACC?' acc':''}" style="--c:${GH_COL[t]}"><span class="tn"><span class="gsw"></span><b>${esc(c.title)}</b> · topic:${esc(t)}</span>
+      <span class="tc">${esc(c.does)}</span>
+      <span class="tm"><small>×</small>${m?gMul(m):'—'}</span>
+      <span class="tf">${n0(S[t][a])} in ${a} → <b>${n0(S[t][z])}</b> in ${z}${P?' so far':''}</span>${ghSpark(t)}</div>`}).join('');
+  $('#ghKey').innerHTML=GH.ts.map(t=>`<span><span class="gsw" style="--c:${GH_COL[t]}${t===GH_ACC?';height:3px':''}"></span><b>${esc(t)}</b>&nbsp;· ${GH_CAP[t].name}</span>`).join('');
+  ghDraw();
+  const J=GH.ts.filter(t=>GH.jump[t]).map(t=>[t,GH.jump[t]]).sort((p,q)=>q[1].r-p[1].r);
+  const src=ghState==='live'?`<code>github.json</code> · topics.*.repos_per_year · updated ${esc(utc(GH.updated))}`
+    :ghState==='sync'?`syncing <code>github.json</code>… drawn meanwhile from its embedded copy`
+    :`<b style="color:var(--active)">embedded copy of github.json</b> (updated ${esc(utc(GH.updated))}) · ${esc(ghWhy)}`;
+  $('#ghNote').innerHTML=`Banded and labelled: each drawer's biggest one-year jump, as a multiple of the year before (the steepest step on log). `+
+    J.map(([t,j])=>`<code>${esc(t)}</code> ×${gMul(j.r)} (${fx(j.a)} → ${fx(j.b)}, ${Y[j.i-1]}→${Y[j.i]})`).join(' · ')+'. '+
+    (end?`Hollow end = ${z} so far, Jan 1 → ${esc(end)}: counted, never annualised. `:'')+`Source: ${src}. Tap or hover for exact counts.`;
+  $('#ghTable').innerHTML=`<table><thead><tr><th>created in</th>${GH.ts.map(t=>`<th>${esc(t)}</th>`).join('')}</tr></thead><tbody>`+
+    Y.map(y=>`<tr><td>${y}${end&&y===z?` (to ${esc(end)})`:''}</td>${GH.ts.map(t=>`<td>${n0(S[t][y])}</td>`).join('')}</tr>`).join('')+
+    `<tr><td>biggest 1-yr jump</td>${GH.ts.map(t=>{const j=GH.jump[t];return`<td>${j?`×${gMul(j.r)} · ${gYY(Y[j.i-1])}→${gYY(Y[j.i])}`:'—'}</td>`}).join('')}</tr>`+
+    `<tr><td>×, ${z} vs ${a}</td>${GH.ts.map(t=>`<td>${x(t)?'×'+gMul(x(t)):'—'}</td>`).join('')}</tr></tbody></table>`;
+  $('#ghProv').innerHTML=`every point traces · <code>github.json</code> → topics.{topic}.repos_per_year → ${esc(GH.source||'api.github.com /search/repositories · total_count of topic:{t} created:{Y}-01-01..{Y}-12-31')} · ${ghState==='live'?'fetched when you opened this page':ghState==='sync'?'syncing…':'<b style="color:var(--active)">the embedded copy</b>'} · updated ${esc(utc(GH.updated))} · ${esc(ago(GH.updated))}`;
+  $('#ghRules').innerHTML=[
+    ['what is counted','Public repositories that carry the topic tag today, by the date they were created. Search leaves forks out by default.'],
+    ['tags are added late',`Owners tag their own repos, sometimes years later: a ${a} project tagged <code>llm</code> in 2024 counts as ${a}. The early years of a new word are probably mostly retro-tags.`],
+    ['the dead are invisible','Deleted and private repositories are gone from search, so older years undercount.'],
+    ['partial year',P?`${z} is counted Jan 1 → ${esc(end)}. It's drawn hollow, never annualised or projected, so the × against ${a} understates the full-year jump.`:'Every year shown is complete.'],
+    ['topics overlap','One repository can carry ai, llm, ai-agents and rag at once. Nothing here adds the four together.'],
+    ['the drawers are a reading','"Brains", "hands", "memory" and "workshop" are this page\'s names for what each tag mostly contains. GitHub only records the tag, and a repository on the shelf is not a skill any model has.']]
+    .map(([h,t])=>`<li><span>${h} ·</span> ${t}</li>`).join('');
 }
 
 /* ================= soil (geography): line-art regions, lit by the source you pick ================= */
@@ -1592,10 +1911,51 @@ lensEl.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowUp:-1,ArrowRigh
 document.addEventListener('click',e=>{const b=e.target.closest('.hid button[data-lv]');if(b)applyLevel(b.dataset.lv,true)});
 if(firstVisit)lensEl.classList.add('hello');
 
+/* ================= the inventory (SOURCES MAP): every request this page makes and what came back, then the whole collection.
+   A data report, so the pertinence lens doesn't filter it: all of it, whatever the lens ================= */
+function renderReport(){
+  const ok=t=>`<span class="ok">${t}</span>`,warn=t=>`<span class="warn">${t}</span>`,bad=t=>`<span class="bad">${t}</span>`,syn='syncing…';
+  const H=HIST&&HIST.years,hl=H?H[H.length-1]:null,G=GHT,nr=G?(Array.isArray(G.repos)?G.repos.length:Object.keys(G.stars||{}).length):0;
+  const F=[
+    ['realms.json','the tree, HUD, rail, dials, roots, essay · OUTCOMES',
+      status==='sync'?syn:status==='offline'?bad('failed · embedded snapshot shown'):isStale()?warn(`stale · older than ${STALE_H} h`):ok('live'),
+      utc(data.updated),status==='offline'?fetchErr:data.window],
+    ['realms-history.json','the rings · OUTCOMES',hState==='sync'?syn:H?ok('live'):bad('not drawn'),
+      hl?String(hl.as_of||hl.year):'—',H?`${H.length} years · method ${HIST.method_version||'—'}`:hErr],
+    ['github.json','the toolbox · AI EVOLUTION',ghState==='sync'?syn:ghState==='live'?(ghStale()?warn(`stale · older than ${GH_STALE_D} days`):ok('live')):warn('failed · embedded copy shown'),
+      utc(GH.updated),ghState==='live'?`${GH.ts.length} topics · ${GH.years[0]}–${GH.years[GH.years.length-1]}`:ghWhy],
+    ['github-trends.json','releases, commits, the tool layer · AI EVOLUTION',gState==='sync'?syn:G?ok('live'):bad('not drawn · no embedded copy'),
+      G?String(G.as_of||'—'):'—',G?`${nr} repos · method ${G.method_version||'—'}`:gErr],
+    ['countries.json + data/countries-paths.json','the atlas · SOURCES MAP',aState==='sync'?syn:ATC?ok('live'):bad('not drawn · no embedded copy'),
+      ATC?String(ATC.as_of||'—'):'—',ATC?`${Object.keys(ATC.names||{}).length} countries · method ${ATC.method_version||'—'}`:aErr]];
+  $('#ledFiles').innerHTML=F.map(([f,d,s,a,x])=>`<li><span class="a"><code>${esc(f)}</code></span><span class="b">${s}</span><span class="c">draws <b>${esc(d)}</b> · as of ${esc(a)}${x?` · ${esc(x)}`:''}</span></li>`).join('');
+  const fd=Array.isArray(data.feeds)?data.feeds:[],srcs=Object.entries(data.sources||{}).filter(e=>isFinite(+e[1])).sort((a,b)=>b[1]-a[1]),ssum=srcs.reduce((a,e)=>a+ +e[1],0);
+  const unit=SD()?'series':'items';
+  $('#ledLede').innerHTML=`Every file this page reads, what it draws, and what came back; then everything <code>realms.json</code> says it is made of: ${fd.length} ${SD()?'indicators':'feeds'} and ${srcs.length} sources. A data report, so the pertinence lens doesn't filter it.${status==='offline'?` <b style="color:var(--danger)">realms.json could not be fetched: the lists below are the snapshot embedded in this page.</b>`:''}`;
+  let b=`<h3>${SD()?'Indicators':'Feeds'} · ${fd.length}</h3>`;
+  b+=fd.length?`<ul class="rows">${fd.map((f,i)=>{const t=tierOf(f);return`<li><span class="a">${pad2(i+1)} · ${esc(f.name)}</span><span class="b"><span class="tier t-${t}">${t}</span></span>${f.state?`<span class="c">${esc(f.state)}</span>`:''}</li>`}).join('')}</ul>`
+    :`<p class="hid">This <code>realms.json</code> carries no ${SD()?'indicator':'feed'} list.</p>`;
+  b+=`<h3>Sources · ${srcs.length}${ssum?` · ${fx(ssum)} ${unit}`:''}</h3>`;
+  b+=srcs.length?`<ul class="rows">${srcs.map(([k,v])=>`<li><span class="a">${esc(k)}</span><span class="b">${fx(v)} ${unit}</span></li>`).join('')}</ul>`
+    :`<p class="hid">This <code>realms.json</code> carries no source tally.</p>`;
+  const R=data.refresh&&typeof data.refresh==='object'?data.refresh:SNAP.refresh,rs=R&&Array.isArray(R.sources)?R.sources:[];
+  if(R){b+=`<h3>Refresh · how the data gets here${R===data.refresh?'':' · from the embedded snapshot'}</h3><p class="prov">${esc(refreshLine())}${R.timer?` · timer <code>${esc(R.timer)}</code>`:''}${R.utc_note?` · ${esc(R.utc_note)}`:''}</p>`;
+    if(rs.length)b+=`<ul class="rules" style="margin-top:12px">${rs.map(s=>`<li>${esc(s.id||'?')} <span>· ${esc(s.updated_from||'')}</span></li>`).join('')}</ul>`}
+  const has={'modes.strict':setOf(data,'strict').ok,weights:!!data.weights,'modes.wide':setOf(data,'everything').ok,
+    world_weights:!!(data.world_weights&&typeof data.world_weights==='object'),agent_roots:!!(data.agent_roots&&data.agent_roots.weights)};
+  const pv=typeof data.provenance==='string'?data.provenance:(data.provenance&&data.provenance.file)||'',hs=data.history&&data.history.sha256?String(data.history.sha256):'';
+  b+=`<h3>Provenance</h3><dl class="kv"><dt>method</dt><dd>${esc(data.method_version||'—')}</dd><dt>window</dt><dd>${esc(data.window||'—')}</dd>
+    ${pv?`<dt>trail</dt><dd><code>${esc(pv)}</code></dd>`:''}
+    ${hs?`<dt>history</dt><dd><code>${esc(data.history.file||'realms-history.json')}</code> sha256 <span title="${esc(hs)}">${esc(hs.slice(0,16))}…</span></dd>`:''}
+    <dt>weight sets</dt><dd>${Object.entries(has).map(([k,v])=>v?`<code>${esc(k)}</code>`:`<span style="color:var(--dim)">${esc(k)} absent</span>`).join(' · ')}</dd>
+    <dt>raw series</dt><dd><a href="/data/" style="color:var(--info)">veraldar.org/data/</a></dd></dl>`;
+  $('#ledBody').innerHTML=b;
+}
+
 /* ================= data load ================= */
 function renderAll(){
   computeWT();inks();buildTree();buildHUD();buildRoots();buildDials();buildFull();buildEssay();updateBadge();if(vw)layoutRoots();
-  renderRings();renderSoil();renderAtlas();srcNote();updateBar();curRail=-9;curMode=null;
+  renderRings();renderSoil();renderAtlas();srcNote();renderReport();updateBar();curRail=-9;curMode=null;
 }
 function setData(d,st){data=d;status=st;renderAll();if(GHT)renderEvo()} // the tools note quotes today's feed states
 setData(SNAP,'sync');
@@ -1616,9 +1976,21 @@ setData(SNAP,'sync');
     if(!res.ok)throw new Error('HTTP '+res.status);
     const j=await res.json();
     if(!j||!Array.isArray(j.years)||!j.years.length||j.years.some(y=>!y||!isFinite(+y.year)||!y.weights||KEYS.some(k=>!isFinite(+y.weights[k]))))throw new Error('unexpected shape');
-    j.years.sort((a,b)=>a.year-b.year);HIST=j;
-  }catch(err){HIST=null}
-  renderRings();
+    j.years.sort((a,b)=>a.year-b.year);HIST=j;hState='live';
+  }catch(err){HIST=null;hState='offline';hErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err)}
+  renderRings();renderReport();
+})();
+(async()=>{
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+    const res=await fetch('github.json',{cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const txt=await res.text();if(!txt.trim())throw new Error('empty file');
+    let j;try{j=JSON.parse(txt)}catch(e){throw new Error('not JSON')}
+    GH=ghData(j);ghState='live';
+  }catch(err){ghWhy='github.json: '+String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err);if(/fetch|network|load/i.test(ghWhy))ghWhy='github.json unreachable';
+    GH=ghData(GH_EMBED);ghState='embedded'}
+  renderGh();renderReport();
 })();
 (async()=>{
   try{
@@ -1631,7 +2003,7 @@ setData(SNAP,'sync');
     try{GSHA=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){GSHA=''}
     GHT=j;gState='live';
   }catch(err){GHT=null;gState='offline';gErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err)}
-  renderEvo();
+  renderEvo();renderReport();
 })();
 (async()=>{
   try{
@@ -1646,9 +2018,9 @@ setData(SNAP,'sync');
     if(!pj||pj.schema!=='worldtree.map/1'||!pj.paths)throw new Error('unexpected map shape');
     ATC=cj;ATP=pj;aState='live';
   }catch(err){ATC=null;ATP=null;aState='offline';aErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err)}
-  renderAtlas();srcNote();
+  renderAtlas();srcNote();renderReport();
 })();
-setInterval(()=>{if(status!=='sync'){const was=badge.className;updateBadge();if(badge.className!==was)renderAll()}},60000);
+setInterval(()=>{if(status!=='sync'){const was=badge.className;updateBadge();if(badge.className!==was)renderAll()}if(ghState!=='sync')ghBadge()},60000);
 
 /* ================= p11 growth: stroke-dasharray draw-on, depth by depth ================= */
 function applyGrow(g){
@@ -1712,12 +2084,13 @@ function showTab(t,first){
   if(!first&&t===TAB)return;
   if(!first)SCR[TAB]=scrollY;
   TAB=t;
-  tabsEl.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
+  tabsEl.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;
+    if(on&&tabsEl.scrollWidth>tabsEl.clientWidth)tabsEl.scrollLeft=b.offsetLeft-tabsEl.offsetLeft-(tabsEl.clientWidth-b.offsetWidth)/2}); // a scrolled tab row keeps the selected tab in view
   TABS.forEach(k=>{$('#tp-'+k).hidden=k!==t});
-  const out=t==='outcomes';rail.hidden=!out;lensEl.hidden=!out;
+  const out=t==='outcomes';rail.hidden=!out;lensEl.hidden=!out;measureTop(); // the header loses or regains its rail + lens rows
   if(out){layout();curMode=null;curRail=-9;lastG=-1;if(!outSeen){outSeen=true;born=performance.now()}} // first sight of the tree: it grows in
   else{applyTheme('aether');curMode=null}
-  if(t==='evolution')renderEvo(); // charts size to the width they now have
+  if(t==='evolution'){renderEvo();ghDraw()} // charts size to the width they now have
   if(!first)scrollTo(0,SCR[t]||0);
 }
 function goTab(t){if(location.hash!=='#'+t)location.hash=t;else showTab(t)}
@@ -1728,6 +2101,7 @@ tabsEl.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key]
 addEventListener('hashchange',()=>showTab(tabOf(location.hash)));
 
 /* ================= boot ================= */
+renderGh(); // the toolbox draws from its embedded copy until github.json answers
 showTab(tabOf(location.hash),true);
 layout();
 addEventListener('resize',()=>{const w=document.documentElement.clientWidth,h=stage.clientHeight;if(w!==lastW||Math.abs(h-lastH)>2)layout()});
