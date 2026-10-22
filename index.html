@@ -109,7 +109,39 @@ pre .a{color:var(--oz-active)}
 .hear{display:flex;gap:8px;margin-top:10px}
 .hear button{flex:1;min-height:40px;border:1px solid var(--oz-border);background:var(--oz-surface);color:var(--oz-text);font:inherit;font-size:12px;cursor:pointer}
 .hear button:active,.hear button[aria-pressed=true]{border-color:var(--oz-active);color:var(--oz-active)}
-/* the tree film — the same artifact as the app's door, in a sandboxed frame */
+/* the film — the far vision (onboarding/far-vision.html): staged right under
+   the hero. The poster is a still from its third chapter, drawn in this
+   page's world: every computer its own tree, its root (the brain) green, the
+   private line sky, the app's arcs from one phone. Still unless true: on
+   first sight one pulse runs the private line, desk → tv, once (the move). */
+.vision .poster{display:grid;width:100%;margin:0;padding:0;border:1px solid var(--oz-border);background:var(--oz-surface);cursor:pointer;text-align:left;color:var(--oz-text)}
+.vision .poster:hover,.vision .poster:focus-visible{border-color:var(--oz-text)}
+.vision .poster .pt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:12px 14px 0}
+.vision .poster .pt b{font-size:16px;font-weight:400}
+.vision .poster .pt i{font-style:normal;font-size:11px;color:var(--oz-dim)}
+.vision .poster svg{display:block;width:100%;height:auto;max-height:280px;margin:0 auto}
+.vision .poster .u-cr{color:var(--oz-text);opacity:.85}
+.vision .poster .u-rt{color:var(--oz-success)}
+.vision .poster .pl{fill:none;stroke:var(--oz-info);stroke-width:2}
+.vision .poster .arc{fill:none;stroke:var(--oz-text);stroke-width:1.5;stroke-dasharray:3 5;opacity:.5}
+.vision .poster .ph{fill:none;stroke:var(--oz-text);stroke-width:2}
+.vision .poster .pk{fill:var(--oz-success);opacity:0}
+.vision .poster text{font:12px "Commit Mono",ui-monospace,monospace;fill:var(--oz-dim)}
+.vision .poster .ts{fill:var(--oz-info)}
+.vision .poster .tg{fill:var(--oz-success)}
+.vision.wake .poster .pk{animation:move 2.6s cubic-bezier(.45,0,.25,1) .3s both}
+@keyframes move{0%{opacity:0;transform:translateX(0)}12%,85%{opacity:1}100%{opacity:0;transform:translateX(150px)}}
+.vision .play{display:block;padding:10px 14px;font-size:12px;letter-spacing:.06em;background:var(--oz-text);color:var(--oz-bg)}
+.vision .lead{margin:14px 0 0;font-size:14px;line-height:1.6}
+.vision .lead + p{margin-top:8px;font-size:12px;color:var(--oz-dim)}
+.vision ol{list-style:none;margin-top:16px;display:grid;gap:1px;background:var(--oz-border);border:1px solid var(--oz-border);counter-reset:ch}
+.vision ol button{display:grid;grid-template-columns:2.2em 9em 1fr;gap:8px;align-items:baseline;width:100%;padding:10px 14px;text-align:left;font-size:12px;background:var(--oz-bg);color:var(--oz-text)}
+.vision ol button:hover,.vision ol button:focus-visible{background:var(--oz-surface-hover)}
+.vision ol button span:first-child{color:var(--oz-dim)}
+.vision ol button i{font-style:normal;color:var(--oz-dim)}
+.vision ol button b{font-weight:400;color:var(--oz-success)}
+@media (max-width:520px){.vision ol button{grid-template-columns:2.2em 1fr}.vision ol button i{grid-column:2}}
+/* the films — the far vision, and the app's tree film — in a sandboxed frame */
 #film{position:fixed;inset:0;z-index:80;background:var(--oz-bg)}
 #film[hidden]{display:none}
 #film iframe{position:relative;display:block;width:100%;height:100%;border:0;opacity:0}
@@ -290,6 +322,43 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
   <p>No accounts. No cloud in the middle. Source on the table.</p>
 </div>
 
+<section id="vision" class="vision" aria-labelledby="vision-h">
+  <h2 id="vision-h">the film</h2>
+  <button type="button" class="poster" id="vision-play" data-testid="vision-play" aria-label="watch the far vision — about 1 min 45, sound on">
+    <span class="pt" aria-hidden="true"><b>the far vision</b><i>many trees · one phone</i></span>
+    <svg viewBox="0 0 480 236" aria-hidden="true">
+      <defs>
+        <g id="pv-cr" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M56 120V62M60 122V18M64 120V62M56 92H36V72H22M56 80H42V52H30M60 40H48V28M60 30H72V18M64 80H78V52H90M64 92H84V72H98"/><circle cx="19" cy="72" r="3"/><circle cx="27" cy="52" r="3"/><circle cx="60" cy="15" r="3"/><circle cx="48" cy="25" r="3"/><circle cx="72" cy="15" r="3"/><circle cx="93" cy="52" r="3"/><circle cx="101" cy="72" r="3"/></g>
+        <g id="pv-rt" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M56 120V128H32V134M60 122V136M64 120V128H88V134M56 124H46V136M64 124H74V136"/><circle cx="32" cy="136" r="2"/><circle cx="46" cy="138" r="2"/><circle cx="60" cy="138" r="2"/><circle cx="74" cy="138" r="2"/><circle cx="88" cy="136" r="2"/></g>
+      </defs>
+      <rect class="ph" x="232" y="6" width="16" height="26" rx="3"/>
+      <path class="arc" d="M232 26C190 34 128 46 98 70M240 32V60M248 26C290 34 352 46 382 70"/>
+      <g transform="translate(36 52) scale(.9)"><use href="#pv-cr" class="u-cr"/><use href="#pv-rt" class="u-rt"/></g>
+      <g transform="translate(186 52) scale(.9)"><use href="#pv-cr" class="u-cr"/><use href="#pv-rt" class="u-rt"/></g>
+      <g transform="translate(336 52) scale(.9)"><use href="#pv-cr" class="u-cr"/><use href="#pv-rt" class="u-rt"/></g>
+      <path class="pl" d="M90 178V196H390V178M240 178V196"/>
+      <circle class="pk" cx="90" cy="196" r="4.5"/>
+      <text x="90" y="214" text-anchor="middle">desk</text>
+      <text x="240" y="214" text-anchor="middle">tv</text>
+      <text x="390" y="214" text-anchor="middle">workshop</text>
+      <text class="tg" x="474" y="20" text-anchor="end">each root: its own brain</text>
+      <text class="ts" x="240" y="232" text-anchor="middle">the private line · only your devices</text>
+    </svg>
+    <span class="play" aria-hidden="true">▸ watch · 1 min 45 · sound on</span>
+  </button>
+  <p class="lead">One phone, many computers. Each grows its own tree, with its own brain. The desk builds, the tv shows, the work moves down a private line — and nothing goes public.</p>
+  <p>A short film, in the door's own voice. The replies are written ahead; what is still being built is marked growing.</p>
+  <ol id="vision-ch" aria-label="chapters">
+    <li><button type="button" data-ch="1"><span>1</span><span>the way in</span><i>a phone in the pocket, hands busy</i></button></li>
+    <li><button type="button" data-ch="2"><span>2</span><span>the work</span><i>you talk, the desk computer builds</i></button></li>
+    <li><button type="button" data-ch="3"><span>3</span><span>the trees</span><i>every computer its own tree and brain</i></button></li>
+    <li><button type="button" data-ch="4"><span>4</span><span>the move</span><i>the work goes to the tv, privately <b>· growing</b></i></button></li>
+    <li><button type="button" data-ch="5"><span>5</span><span>the edge</span><i>nothing goes public; the one limit</i></button></li>
+    <li><button type="button" data-ch="6"><span>6</span><span>the world</span><i>trees host, the line carries</i></button></li>
+    <li><button type="button" data-ch="7"><span>7</span><span>your tree</span><i>hold it — the door opens</i></button></li>
+  </ol>
+</section>
+
 <section id="lore">
   <h2>three names</h2>
   <ul class="names">
@@ -389,9 +458,9 @@ veraldar/              <span class="c"># the world: everything lives inside it</
   </div>
 </div>
 
-<div id="film" hidden role="dialog" aria-modal="true" aria-label="your tree — the film">
+<div id="film" hidden role="dialog" aria-modal="true" aria-label="the film">
   <p class="wait" id="film-wait" role="status"><i class="rail" data-s="working" aria-hidden="true"></i><span>the film is on its way…</span></p>
-  <iframe title="your tree — the film" sandbox="allow-scripts" allow="autoplay" src="about:blank"></iframe>
+  <iframe title="the film" sandbox="allow-scripts" allow="autoplay" src="about:blank"></iframe>
   <button class="skip" type="button">skip ✕</button>
 </div>
 
@@ -661,7 +730,7 @@ function namesPanel(){
   const btn = wrap.querySelector('.why'), body = wrap.querySelector('div');
   btn.onclick = () => { const o = body.hidden; body.hidden = !o; btn.setAttribute('aria-expanded', String(o)); if (o) warm([...NAMES, 'name_try', 'name_done']); }; // the film's lines too: it plays from this memory
   wrap.querySelector('[data-k=hear]').onclick = () => say(NAMES);
-  wrap.querySelector('[data-k=film]').onclick = openFilm;
+  wrap.querySelector('[data-k=film]').onclick = () => openFilm('tree');
   return wrap;
 }
 /** the brain step's second half: which cloud (any — presets + other) or which local server */
@@ -739,7 +808,12 @@ const ask = id => { if (!QUIET) say(id); };
 
 /* history: one entry per step (#door-step=N, depth = steps since the door opened) */
 const stepOf = h => { const m = /#door-step=(\d+)/.exec(h); return m ? Math.min(+m[1], STEP_N - 1) : -1; };
-const filmIn = h => /(?:^#|&)film\b/.test(h);
+/** which film the address names: &film[=chapter] = the far vision, &tree = the tree film */
+function filmIn(h){
+  const m = /(?:^#|&)(film|tree)(?:=(\d))?(?=&|$)/.exec(h);
+  return m ? { kind: m[1], ch: m[2] ? +m[2] : 0 } : null;
+}
+const FILM_RE = /&(?:film(?:=\d)?|tree)(?=&|$)/;
 function push(n){
   try {
     const st = history.state;
@@ -773,7 +847,7 @@ window.addEventListener('popstate', () => {
 });
 dskip.addEventListener('click',()=>{ DSTEP=STEP_N-1; push(DSTEP); renderStep(DSTEP); });
 door.addEventListener('click',e=>{ if(e.target===door) closeDoor(false); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&doorOpen&&film.hidden) closeDoor(false); });
+document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(!film.hidden) closeFilm(); else if(doorOpen) closeDoor(false); });
 let touchX=null;
 door.addEventListener('touchstart',e=>{ touchX=e.touches[0].clientX; },{passive:true});
 door.addEventListener('touchend',e=>{
@@ -784,33 +858,62 @@ door.addEventListener('touchend',e=>{
 dnext.addEventListener('click', next);
 function openDoor(){ doorOpen=true; door.hidden=false; DSTEP=-1; next(); }
 
-/* the tree film — the app's own artifact (onboarding/tree.html), lazy: the
-   frame gets its page only when asked; one more history entry (back closes it) */
-const film = $('#film'), filmF = $('#film iframe');
-function showFilm(on){
-  if (on === !film.hidden) return;
-  film.hidden = !on;
+/* the films, lazy: the frame gets its page only when asked; one more history
+   entry (back closes it). The far vision (#&film, onboarding/far-vision.html)
+   and the app's tree film (#&tree, onboarding/tree.html — the door's "why
+   these names?") */
+const film = $('#film');
+let filmF = $('#film iframe'), filmNow = '';
+/** a fresh frame per film: a frame's first page adds no history entry, a
+ *  second one would (back would walk the hidden frame, not the page) */
+function frameFor(src){
+  const n = document.createElement('iframe');
+  n.title = film.getAttribute('aria-label');
+  n.setAttribute('sandbox', 'allow-scripts');
+  n.setAttribute('allow', 'autoplay');
+  n.src = src;
+  // its first paint covers the wait (an older film never says so: its load does)
+  n.addEventListener('load', () => { if (n === filmF && src !== 'about:blank') film.dataset.up = ''; });
+  filmF.replaceWith(n);
+  filmF = n;
+}
+function showFilm(f){
+  const want = f ? f.kind + ':' + f.ch : '';
+  if (want === filmNow) return;
+  filmNow = want;
+  film.hidden = !f;
   delete film.dataset.up;
-  if (on) {
+  if (f) {
     chainN++; vo.pause(); voiceIs('idle');
     $('#film-wait span').textContent = T().fwait;
-    filmF.src = PACK + 'tree.html?lang=' + DSTATE.lang;
+    const vision = f.kind === 'film';
+    film.setAttribute('aria-label', vision ? 'the far vision — the film' : 'your tree — the film');
+    frameFor(PACK + (vision ? 'far-vision.html?lang=' + DSTATE.lang + (f.ch ? '&ch=' + f.ch : '') : 'tree.html?lang=' + DSTATE.lang));
   }
-  else filmF.src = 'about:blank';
+  else frameFor('about:blank');
 }
-// its first paint covers the wait (an older film never says so: its load does)
-filmF.addEventListener('load', () => { if (!film.hidden && filmF.src !== 'about:blank') film.dataset.up = ''; });
-function openFilm(){
-  try { history.pushState(Object.assign({}, history.state, { film: 1 }), '', (location.hash || '#') + '&film'); } catch(_) {}
-  showFilm(true);
+
+function openFilm(kind, ch){
+  const f = { kind: kind === 'film' ? 'film' : 'tree', ch: ch || 0 };
+  const key = '&' + f.kind + (f.ch ? '=' + f.ch : '');
+  try { history.pushState(Object.assign({}, history.state, { film: 1 }), '', (location.hash || '#').replace(FILM_RE, '') + key); } catch(_) {}
+  showFilm(f);
 }
-function closeFilm(){ if (filmIn(location.hash)) history.back(); else showFilm(false); }
+function closeFilm(){ if (filmIn(location.hash)) history.back(); else showFilm(null); }
+/** the far vision ends on your tree: held and let go, the door opens — the
+ *  film's entry gives way to the door's (back from the door: the page) */
+function filmToDoor(){
+  try { history.replaceState(null, '', (location.hash.replace(FILM_RE, '').replace(/^#$/, '')) || location.pathname + location.search); } catch(_) {}
+  showFilm(null);
+  if (!doorOpen) openDoor();
+}
 $('#film .skip').addEventListener('click', closeFilm);
 window.addEventListener('message', e => {
   const d = e.data, win = filmF.contentWindow;
   if (!win || e.source !== win || !d) return;
   if (d.tree === 'up') film.dataset.up = '';
-  if (d.tree === 'done') closeFilm();
+  if (d.tree === 'done' || d.film === 'skip') closeFilm();
+  if (d.film === 'door') filmToDoor();
   // the film asks for its lines: handed over from this page's memory (only
   // the pack's own line ids — never an address)
   if (d.voice === 'need' && Array.isArray(d.ids)) {
@@ -821,16 +924,29 @@ window.addEventListener('message', e => {
   }
 });
 $('#lore-hear').addEventListener('click', () => say(NAMES));
-$('#lore-film').addEventListener('click', openFilm);
+$('#lore-film').addEventListener('click', () => openFilm('tree'));
+$('#vision-play').addEventListener('click', () => openFilm('film'));
+$$('#vision-ch [data-ch]').forEach(b => b.addEventListener('click', () => openFilm('film', +b.dataset.ch)));
 
 // back from the app (a fresh load at #door-step=N): the door stands at that
-// step, quiet until a tap (no gesture yet — nothing may play)
+// step, quiet until a tap (no gesture yet — nothing may play). A link to the
+// film (veraldar.org/#&film) opens it over the page, with back to the page
+// (no gesture yet: the film asks for one tap before it speaks)
 (() => {
   let h = location.hash;
-  if (filmIn(h)) { h = h.replace(/&film\b/, ''); history.replaceState(history.state, '', h || location.pathname); }
+  const f = filmIn(h);
+  if (f) { h = h.replace(FILM_RE, ''); history.replaceState(history.state, '', (h === '#' ? '' : h) || location.pathname); }
   const n = stepOf(h);
   if (n >= 0) { doorOpen = true; door.hidden = false; DSTEP = n; renderStep(n, true); }
+  if (f) openFilm(f.kind, f.ch);
 })();
+
+/* the film's poster: on first sight, one pulse runs the private line, once */
+if ('IntersectionObserver' in window) {
+  const vis = $('#vision');
+  const vio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && en.intersectionRatio > .5) { vio.disconnect(); if (!RM.matches) vis.classList.add('wake'); } }), { threshold: [.5, .6] });
+  vio.observe(vis.querySelector('.poster'));
+}
 // the greeting is in cache before the hold: the release plays it at once
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => warm(['site_greet']));
 
