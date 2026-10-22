@@ -1,4 +1,4 @@
-const CACHE = 'veraldar-v9';
+const CACHE = 'veraldar-v10'; // v10 (FILM-NAMING 10-22): 3 voice lines re-rendered under their old names
 const CORE = ['/', '/start.html', '/world-tree.html', '/icon.svg', '/tokens.css', '/theme.json', '/onboarding/manifest.json', '/onboarding/brain-presets.json', '/onboarding/en/site_greet.mp3'];
 self.addEventListener('install', e => {
   // a new door replaces the old one on the next visit, not after every tab closes
