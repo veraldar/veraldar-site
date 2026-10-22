@@ -1,14 +1,26 @@
-const CACHE = 'veraldar-v8';
-const CORE = ['/', '/world-tree.html', '/icon.svg', '/tokens.css', '/theme.json', '/onboarding/manifest.json', '/onboarding/en/site_greet.mp3'];
+const CACHE = 'veraldar-v9';
+const CORE = ['/', '/start.html', '/world-tree.html', '/icon.svg', '/tokens.css', '/theme.json', '/onboarding/manifest.json', '/onboarding/brain-presets.json', '/onboarding/en/site_greet.mp3'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
+  // a new door replaces the old one on the next visit, not after every tab closes
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+const fresh = (req) => fetch(req).then(r => {
+  const copy = r.clone();
+  caches.open(CACHE).then(c => c.put(req, copy));
+  return r;
+}).catch(() => caches.match(req));
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // pages + the door's small files: network first (offline: the last copy) —
+  // cache-first kept a phone on an old door after a deploy
+  if (e.request.mode === 'navigate' || /\.html$|onboarding\/[^/]+\.json$/.test(url.pathname)) {
+    e.respondWith(fresh(e.request));
+    return;
+  }
   if (/realms\.json|feed\.xml|history\.json|trends\.json|countries\.json/.test(url.pathname)) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;

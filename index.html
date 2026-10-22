@@ -105,6 +105,14 @@ header{display:flex;justify-content:space-between;align-items:center;height:56px
 pre{font:inherit;font-size:12px;line-height:1.5;overflow-x:auto;background:var(--oz-surface);border:1px solid var(--oz-border);padding:16px;margin-top:20px}
 pre .c{color:var(--oz-dim)}
 pre .a{color:var(--oz-active)}
+.hear{display:flex;gap:8px;margin-top:10px}
+.hear button{flex:1;min-height:40px;border:1px solid var(--oz-border);background:var(--oz-surface);color:var(--oz-text);font:inherit;font-size:12px;cursor:pointer}
+.hear button:active,.hear button[aria-pressed=true]{border-color:var(--oz-active);color:var(--oz-active)}
+/* the tree film — the same artifact as the app's door, in a sandboxed frame */
+#film{position:fixed;inset:0;z-index:80;background:var(--oz-bg)}
+#film[hidden]{display:none}
+#film iframe{display:block;width:100%;height:100%;border:0}
+#film .skip{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;min-height:36px;padding:0 12px;font:inherit;font-size:11px;letter-spacing:.12em;color:var(--oz-dim);border:1px solid var(--oz-border);background:var(--oz-bg);cursor:pointer}
 
 .card{position:relative;border:1px solid var(--oz-border);background:var(--oz-surface)}
 .card > *{padding:16px}
@@ -199,7 +207,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 .door .next{border:1px solid var(--oz-border);background:var(--oz-text);color:var(--oz-bg);padding:9px 18px;font-size:11px;letter-spacing:.18em;cursor:pointer;font-family:inherit}
 .door .next[disabled]{opacity:.35;cursor:not-allowed}
 .door .skip{background:none;border:none;color:var(--oz-dim);font-size:10px;letter-spacing:.14em;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
-.door .cmd{background:#0b0b14;border:1px solid var(--oz-border);padding:10px 12px;font-size:11px;word-break:break-all;color:var(--oz-success);margin:8px 0}
+.door .cmd{background:#0b0b14;border:1px solid var(--oz-border);padding:10px 12px;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;color:var(--oz-success);margin:8px 0}
 .door .qr{display:block;margin:14px auto 4px;width:150px;height:150px;image-rendering:pixelated;border:1px solid var(--oz-border);background:#fff}
 .door .prog{display:flex;gap:6px;margin-bottom:16px}
 .door .prog i{width:14px;height:3px;background:var(--oz-border)}
@@ -210,6 +218,19 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 .door a.open{display:block;text-decoration:none;color:var(--oz-bg);background:var(--oz-text);border-color:var(--oz-text);letter-spacing:.08em}
 .door a.open[aria-disabled]{opacity:.35}
 .door .note{font-size:10.5px;color:var(--oz-dim);margin:6px 0 0;line-height:1.6}
+.door .gloss{font-size:10.5px;color:var(--oz-dim);margin:-12px 0 16px;line-height:1.6}
+.door .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.door .chip{border:1px solid var(--oz-border);background:var(--oz-surface);color:var(--oz-text);font:inherit;font-size:11.5px;padding:8px 11px;min-height:38px;cursor:pointer}
+.door .chip[aria-pressed=true]{border-color:var(--oz-active);color:var(--oz-active)}
+.door label.f{display:block;font-size:10px;letter-spacing:.14em;color:var(--oz-dim);margin:8px 0 4px}
+.door .why{background:none;border:none;color:var(--oz-dim);font:inherit;font-size:11px;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.door .why[aria-expanded=true]{color:var(--oz-text)}
+/* the names tree: name | what it does — rows that wrap on a phone */
+.door .nt{display:grid;gap:3px;margin-top:6px;padding:10px 12px;font-size:11px;line-height:1.55;background:var(--oz-surface);border:1px solid var(--oz-border)}
+.door .nt div{display:grid;grid-template-columns:10ch 1fr;column-gap:8px}
+.door .nt .hd{grid-template-columns:1fr;color:var(--oz-dim)}
+.door .nt span{white-space:pre}
+.door .nt i{font-style:normal;color:var(--oz-dim)}
 
 </style>
 </head>
@@ -256,21 +277,22 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
   <h2>three names</h2>
   <ul class="names">
     <li><span class="n">veraldar<small>the world</small></span><span class="m">The org. Everything lives inside it.</span><span class="r">this page</span></li>
-    <li><span class="n">yggdrasil<small>the world tree</small></span><span class="m">Your box. The trunk everything runs on.</span><span class="r">one linux machine, yours</span></li>
-    <li><span class="n">bifrost<small>the bridge</small></span><span class="m">Midgard to Asgard in the myth. Phone to box here.</span><span class="r">the first product</span></li>
+    <li><span class="n">yggdrasil<small>the world tree</small></span><span class="m">Your own computer, and everything running on it: the whole tree.</span><span class="r">one linux machine, yours</span></li>
+    <li><span class="n">bifrost<small>the bridge</small></span><span class="m">Midgard to Asgard in the myth. Here: from you to your computer — the app in your hand.</span><span class="r">the first product</span></li>
   </ul>
-<pre><span class="c">$ tree veraldar</span>
-veraldar/                <span class="c"># the world</span>
-└── yggdrasil/           <span class="c"># your box — hosts</span>
-    ├── llm key          <span class="c"># yours, bring it</span>
-    ├── speech models    <span class="c"># local, on your LAN</span>
-    └── bifrost ─────┐   <span class="c"># connects</span>
-                     │
-          tailnet    │   <span class="c"># private, never public</span>
-                     │
-                  <span class="a">phone</span>  <span class="c"># you talk; it listens</span>
+<pre aria-label="the tree, in words: yggdrasil is the tree, your computer. the root is the brain, it thinks and remembers. the trunk is a private line, it carries your words. the branch is bifrost, the app in your hand, the bridge to your tree."><span class="c">$ tree veraldar</span>
+veraldar/              <span class="c"># the world: everything lives inside it</span>
+└── yggdrasil/         <span class="c"># the tree: your computer, all of it</span>
+    ├── root           <span class="c"># the brain: thinks, remembers</span>
+    │                  <span class="c">#   your ai key, or a model at home</span>
+    ├── trunk          <span class="c"># the private line: carries your words</span>
+    │                  <span class="c">#   never public</span>
+    └── branch ───┐    <span class="c"># bifrost, the app: the bridge to you</span>
+                  │
+               <span class="a">phone</span>   <span class="c"># you talk; it listens</span>
 </pre>
-  <p class="next">The tree hosts. The bridge connects. Products take Old Norse names whose meaning says what the thing is.</p>
+  <p class="hear"><button type="button" id="lore-hear">▸ hear it</button><button type="button" id="lore-film">▸ watch it · 15 s</button></p>
+  <p class="next">The tree hosts. The trunk carries. The branch is where you are. Products take Old Norse names whose meaning says what the thing is.</p>
 </section>
 
 <section id="products">
@@ -290,7 +312,7 @@ veraldar/                <span class="c"># the world</span>
       <li><span>road</span><span>v0.7 its own brain (yggdrasil) · v0.8 a direct bridge + an android app · v0.9 no tailnet needed. one change per version; the last one stays one command away.</span></li>
       <li><span>license</span><span>AGPL-3.0</span></li>
     </ul>
-    <p class="limits"><b>limits</b> &nbsp;one Linux box. Docker. Node 24+. Your own LLM key. Not a hosted service; nobody runs it for you.</p>
+    <p class="limits"><b>limits</b> &nbsp;one Linux computer that stays on. Docker. Node 24+. Your own LLM key. Not a hosted service; nobody runs it for you.</p>
     <p class="links"><a href="https://github.com/veraldar/bifrost">source</a><a href="https://github.com/veraldar/bifrost#readme">readme</a><a href="https://github.com/veraldar/bifrost/blob/main/docs/open-questions.md">open questions</a></p>
   </article>
   <p class="quote">They sell you the model.<br>Bifrost gives you the remote.</p>
@@ -339,6 +361,7 @@ veraldar/                <span class="c"># the world</span>
     <p class="dk">BIFROST — FIRST CONTACT</p>
     <div class="prog" id="dprog"></div>
     <p class="say" id="dsay"></p>
+    <p class="gloss" id="dgloss" hidden></p>
     <div class="opts" id="dopts"></div>
     <div id="dextra"></div>
     <div class="go">
@@ -346,6 +369,11 @@ veraldar/                <span class="c"># the world</span>
       <button class="next" id="dnext" disabled>continue</button>
     </div>
   </div>
+</div>
+
+<div id="film" hidden role="dialog" aria-modal="true" aria-label="your tree — the film">
+  <iframe title="your tree — the film" sandbox="allow-scripts" allow="autoplay" src="about:blank"></iframe>
+  <button class="skip" type="button">skip ✕</button>
 </div>
 
 <footer>
@@ -400,28 +428,37 @@ t.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* ─── the door: first-contact onboarding — re-runnable, EN/FR ───
    ONE story with the app: the same script, the same pre-recorded voice
-   (af_heart / Elise — the app's own, onboarding/ is a copy of the app's pack),
-   the same steps (language · style · brain), and the end hands over to the
-   app on your box: its door opens with these answers (#door=v1.<lang>.<style>
-   in the link — a fragment, never sent to any server) and goes on from there.
+   (af_heart / Elise — onboarding/ is a copy of the app's pack, synced by
+   bifrost's scripts/onboard-voice-site.sh), the same steps (language · style ·
+   brain), and the end hands over to the app on your computer: its door opens
+   with these answers (#door=v1.<lang>.<style> in the link — a fragment, never
+   sent to any server) and goes on from there.
+   v3 (10-22): words a first-timer knows ("your computer", never "box"), each
+   name glossed where it first appears; the brain is ANY provider yggdrasil can
+   reach — presets from onboarding/brain-presets.json (the app's own file),
+   the settings block written to match; every step is a history entry
+   (#door-step=N), so the phone's back button walks back through the steps and
+   out, and coming back from the app lands on the last step.
    speechSynthesis speaks only when a file is missing. */
-const DSTATE = Object.assign({ lang:'en', style:'short', brain:'plan', box:'' }, (()=>{try{return JSON.parse(localStorage.getItem('bifrost-onboarding')||'{}')}catch(_){return {}}})());
+const DSTATE = Object.assign({ lang:'en', style:'short', brain:'cloud', prov:'zai', base:'', model:'', fmt:'', box:'' }, (()=>{try{return JSON.parse(localStorage.getItem('bifrost-onboarding')||'{}')}catch(_){return {}}})());
 if (DSTATE.style === 'terse') DSTATE.style = 'short';   // v1 answers (pre-10-19)
 if (DSTATE.style === 'warm') DSTATE.style = 'detail';
+if (DSTATE.brain === 'plan') { DSTATE.brain = 'cloud'; DSTATE.prov = 'zai'; }   // v2 answers (pre-10-22)
+if (DSTATE.brain === 'openrouter') { DSTATE.brain = 'cloud'; DSTATE.prov = 'openrouter'; }
+if (DSTATE.brain === 'local') DSTATE.prov = 'local';
 delete DSTATE.vgender; delete DSTATE.voice; delete DSTATE.vlabel;
 const OS = /win/i.test(navigator.userAgent) ? 'windows' : /mac/i.test(navigator.userAgent) ? 'mac' : /android|iphone|ipad/i.test(navigator.userAgent) ? 'mobile' : 'linux';
-const CMDS = {
-  linux:'git clone https://github.com/veraldar/bifrost && cd bifrost/lab/yggdrasil/install && ./install.sh --now',
-  mac:'git clone https://github.com/veraldar/bifrost && cd bifrost/lab/yggdrasil/install && ./install.sh --now',
-  windows:'docker compose path — see veraldar.org/start (bifrost targets a linux box; wsl2 works)',
-  mobile:'open https://veraldar.org/start on the box that will run bifrost'
-};
+const CLONE = 'git clone https://github.com/veraldar/bifrost && cd bifrost/lab/yggdrasil/install && ./install.sh';
 const isFr = () => DSTATE.lang === 'fr';
 
 /* the voice */
 const PACK = 'onboarding/';
 let MAN = null;
 fetch(PACK + 'manifest.json').then(r => r.json()).then(m => { MAN = m; }).catch(() => {});
+/* who can think for the tree — the app's own presets file, copied with the pack */
+let PRESETS = [];
+fetch(PACK + 'brain-presets.json').then(r => r.json()).then(d => { PRESETS = d.presets || []; }).catch(() => {});
+const preset = id => PRESETS.find(p => p.id === id) || null;
 const vo = new Audio(); vo.preload = 'auto';
 const lineText = id => { const l = MAN && MAN.lines[id]; return (l && l[DSTATE.lang] && l[DSTATE.lang].text) || ''; };
 const src = id => `${PACK}${DSTATE.lang}/${id}.mp3`;
@@ -450,59 +487,100 @@ async function say(ids){
     if (!ok) { synth(lineText(id)); return; }
   }
 }
+const NAMES = ['name_tree', 'name_root', 'name_trunk', 'name_branch'];
 
 const T = () => isFr() ? {
-  ready:'prêt ?', cont:'continuer', thatOne:'celle-là — continuer', skip:'passer — montrez l’installation + le .env',
-  finish:'entrer dans l’arbre ↘',
-  welcome: a => a ? 'content de vous revoir. vos réponses sont pré-remplies — refaites tout, changez tout, ou regardez. prêt ?'
-    : 'c’est bifrost : une télécommande auto-hébergée. l’appli sur votre téléphone parle ; un agent de code sur votre ordinateur — votre box — exécute. la box, le code, les données : chez vous. le cerveau est votre choix — cloud ou local, changeable. il faut : une box linux avec git (omarchy, arch, debian — toute distro systemd), un compte tailscale gratuit — installé sur la box ET le téléphone, même tailnet. prêt ?',
+  ready:'prêt', cont:'continuer', thatOne:'celle-là — continuer', skip:'passer — montrez comment l’installer',
+  finish:'terminé ↘',
+  welcome: a => a ? 'content de vous revoir. vos réponses sont déjà là. changez ce que vous voulez, ou regardez. prêt ?'
+    : 'bifrost vous permet de parler à votre propre ordinateur depuis votre téléphone. l’ordinateur fait le travail ; vos mots, votre code et vos données restent chez vous. il faut deux choses : un ordinateur qui reste allumé (linux), et tailscale — une appli gratuite qui relie votre téléphone et votre ordinateur, en privé. prêt ?',
+  glossBifrost:'bifrost — le pont entre vous et votre ordinateur',
+  glossRoot:'la racine — le cerveau de votre arbre : elle réfléchit et se souvient. il tourne sur votre ordinateur, ou chez un service en ligne.',
+  glossTrunk:'le tronc — la ligne privée entre votre téléphone et votre ordinateur (tailscale, aujourd’hui)',
+  why:'pourquoi ces noms ?', hear:'▸ écouter', watch:'▸ voir · 15 s',
+  tree:[['$ tree yggdrasil',''],['yggdrasil','l’arbre : votre ordinateur, en entier'],['├─ racine','le cerveau : réfléchit, se souvient'],['├─ tronc','la ligne privée : porte vos mots'],['└─ branche','bifrost, l’appli : le pont vers vous']],
   lang:'anglais ou français ?',
-  style:'réponses courtes, ou plus de détail ?', styleT:'court — juste le signal.', styleW:'plus de détail — des phrases complètes.',
-  brain:'qui réfléchit ? trois cerveaux. les faits diffèrent.',
-  brainOpts: [
-    ['plan','forfait de code','abonnement z.ai — prix sur leur site. la clé va dans yggdrasil.env sur la box. prompts et code passent par le modèle cloud du forfait. le plus simple.'],
-    ['openrouter','openrouter','votre clé api — dans yggdrasil.env sur la box. payez au token, des centaines de modèles. prompts et code vont au modèle choisi.'],
-    ['local','modèle local','le modèle tourne sur votre gpu (24go+ de vram, confortable). rien ne quitte votre réseau.'],
-  ],
-  end:'votre box tourne déjà ? ouvrez-la — sa porte reprend ici, avec vos réponses. sinon : votre ligne.',
-  openTitle:'BOX LANCÉE — OUVRIR BIFROST', openPh:'adresse de la box — ex. mabox.tailnet.ts.net', openGo:'ouvrir bifrost — vos réponses suivent ↗',
-  openNote:'l’adresse reste sur cet appareil. les réponses voyagent dans le lien (#door=…), jamais vers un serveur.',
-  installTitle:'PAS ENCORE DE BOX — VOTRE LIGNE', installNote:'cette ligne installe le cerveau (yggdrasil) comme service utilisateur. l’appli et la voix : veraldar.org/start.',
-  envTitle: 'VOTRE yggdrasil.env', copyEnv: 'copier votre .env', copied: 'copié ✓',
+  style:'réponses courtes, ou plus de détail ?', styleT:'court — juste l’essentiel.', styleW:'plus de détail — des phrases complètes.',
+  brain:'qui réfléchit ? un service en ligne de votre choix, ou votre propre ordinateur.',
+  cloudL:'un service en ligne', cloudS:'une entreprise fait tourner le cerveau. le plus simple pour commencer. elle voit ce que vous lui dites.',
+  localL:'votre propre ordinateur', localS:'le cerveau tourne chez vous — il faut une bonne carte graphique (24 go et plus). rien ne sort de chez vous.',
+  which:'QUEL SERVICE', other:'autre',
+  provSub:{ zai:'forfait de code — prix mensuel fixe', openrouter:'à l’usage — des centaines de modèles', anthropic:'à l’usage — claude', openai:'à l’usage — gpt', other:'tout service au format openai ou anthropic' },
+  fBase:'ADRESSE', fModel:'MODÈLE', fFmt:'FORMAT — la plupart : openai',
+  basePh:'https://… (l’adresse api du service)', modelPh:'le nom du modèle, sur la liste du service',
+  keyAt: n => 'créer une clé chez ' + n + ' ↗',
+  keyNote:'votre clé ne va jamais dans une page web. vous la collez sur votre ordinateur, dans le fichier ci-dessous.',
+  localNote:'ollama, llama.cpp, lm studio — tout serveur local au format openai. pas de clé.',
+  end:'déjà installé ? ouvrez-le — sa porte reprend ici, avec vos réponses. pas encore : voici comment.',
+  openTitle:'DÉJÀ INSTALLÉ — OUVRIR BIFROST', openPh:'l’adresse de votre ordinateur — ex. monordi.tail1234.ts.net', openGo:'ouvrir bifrost — vos réponses suivent ↗',
+  openNote:'tailscale donne cette adresse à votre ordinateur. elle reste sur cet appareil ; les réponses voyagent dans le lien (#door=…), jamais vers un serveur.',
+  installTitle:'PAS ENCORE — TROIS ÉTAPES, SUR VOTRE ORDINATEUR',
+  s1:'1 · collez ceci dans un terminal. ça installe le cerveau (yggdrasil) et crée son fichier de réglages.',
+  s2:'2 · ouvrez <code>~/.config/yggdrasil/yggdrasil.env</code> et ajoutez ces lignes à la fin — avec votre clé à la place de PASTE_YOUR_KEY_HERE.',
+  s3:'3 · démarrez-le. l’appli et la voix : <a href="start.html">veraldar.org/start</a>.',
+  notLinux:'bifrost tourne sur un ordinateur linux qui reste allumé (sous windows : wsl2). faites ces étapes sur cet ordinateur — <a href="start.html">veraldar.org/start</a>.',
+  copyEnv: 'copier les réglages', copied: 'copié ✓',
 } : {
-  ready:'ready', cont:'continue', thatOne:'that one — continue', skip:'skip — show the install + .env',
-  finish:'enter the tree ↘',
-  welcome: a => a ? 'welcome back. your answers are pre-filled — redo anything, change anything, or just look. ready?'
-    : 'this is bifrost: a self-hosted remote. the app on your phone talks; a coding agent on your own computer — your box — does the work. the box, the code, the data: yours. the brain is your choice — cloud or local, switchable. you need: a linux box with git (omarchy, arch, debian — any systemd distro), a free tailscale account — installed on the box AND your phone, same tailnet. ready?',
+  ready:'ready', cont:'continue', thatOne:'that one — continue', skip:'skip — show how to set it up',
+  finish:'done ↘',
+  welcome: a => a ? 'welcome back. your answers are already here. change anything, or just look. ready?'
+    : 'bifrost lets you talk to your own computer from your phone. the computer does the work; your words, code and data stay with you. you need two things: a computer that stays on (linux), and tailscale — a free app that links your phone and your computer, privately. ready?',
+  glossBifrost:'bifrost — the bridge between you and your computer',
+  glossRoot:'the root — your tree’s brain: it thinks and remembers. it runs on your computer, or at a cloud service.',
+  glossTrunk:'the trunk — the private line between your phone and your computer (tailscale, today)',
+  why:'why these names?', hear:'▸ hear it', watch:'▸ watch it · 15 s',
+  tree:[['$ tree yggdrasil',''],['yggdrasil','the tree: your computer, all of it'],['├─ root','the brain: thinks, remembers'],['├─ trunk','the private line: carries your words'],['└─ branch','bifrost, the app: the bridge to you']],
   lang:'english or french?',
-  style:'short answers, or more detail?', styleT:'short — signal only.', styleW:'more detail — full sentences.',
-  brain:'who does the thinking? three brains. the data facts differ.',
-  brainOpts: [
-    ['plan','coding plan','a flat subscription on the z.ai platform — pricing on their site. the key goes into <code>yggdrasil.env</code> on the box. prompts and code travel to the plan cloud model. easiest start.'],
-    ['openrouter','openrouter','your own api key — in <code>yggdrasil.env</code> on the box. pay per token, route to hundreds of models. prompts and code travel to the model you pick.'],
-    ['local','local model','the model runs on your own gpu (24gb+ vram is comfortable). nothing leaves your network.'],
-  ],
-  end:'your box already runs? open it — its door picks up here, with your answers. no box yet: your line.',
-  openTitle:'BOX RUNNING — OPEN BIFROST', openPh:'box address — e.g. mybox.tailnet.ts.net', openGo:'open bifrost — your answers come along ↗',
-  openNote:'the address stays on this device. the answers ride in the link (#door=…), never to a server.',
-  installTitle:'NO BOX YET — YOUR LINE', installNote:'this line installs the brain (yggdrasil) as a user service. the app and voice: veraldar.org/start.',
-  envTitle: 'YOUR yggdrasil.env', copyEnv: 'copy your .env', copied: 'copied ✓',
+  style:'short answers, or more detail?', styleT:'short — just the point.', styleW:'more detail — full sentences.',
+  brain:'who does the thinking? a cloud service you pick, or your own computer.',
+  cloudL:'a cloud service', cloudS:'a company runs the brain. the easiest start. it sees what you say to it.',
+  localL:'your own computer', localS:'the brain runs at home — needs a strong graphics card (24 gb or more). nothing leaves your home.',
+  which:'WHICH SERVICE', other:'other',
+  provSub:{ zai:'coding plan — a flat monthly price', openrouter:'pay per use — hundreds of models', anthropic:'pay per use — claude', openai:'pay per use — gpt', other:'any service in the openai or anthropic format' },
+  fBase:'ADDRESS', fModel:'MODEL', fFmt:'FORMAT — most services: openai',
+  basePh:'https://… (the service’s api address)', modelPh:'the model’s name, from the service’s list',
+  keyAt: n => 'get a key at ' + n + ' ↗',
+  keyNote:'your key never goes in a web page. you paste it on your computer, in the file below.',
+  localNote:'ollama, llama.cpp, lm studio — any server at home in the openai format. no key.',
+  end:'already set up? open it — its door picks up here, with your answers. not yet: here is how.',
+  openTitle:'ALREADY SET UP — OPEN BIFROST', openPh:'your computer’s address — e.g. mycomputer.tail1234.ts.net', openGo:'open bifrost — your answers come along ↗',
+  openNote:'tailscale gives your computer this address. it stays on this device; the answers ride in the link (#door=…), never to a server.',
+  installTitle:'NOT YET — THREE STEPS, ON YOUR COMPUTER',
+  s1:'1 · paste this in a terminal. it installs the brain (yggdrasil) and makes its settings file.',
+  s2:'2 · open <code>~/.config/yggdrasil/yggdrasil.env</code> and add these lines at the end — your key where it says PASTE_YOUR_KEY_HERE.',
+  s3:'3 · start it. the app and the voice: <a href="start.html">veraldar.org/start</a>.',
+  notLinux:'bifrost runs on a linux computer that stays on (on windows: wsl2). do these steps on that computer — <a href="start.html">veraldar.org/start</a>.',
+  copyEnv: 'copy the settings', copied: 'copied ✓',
 };
+/** pick a service: its address, model and format fill in (all still editable) */
+function choose(id){
+  const p = preset(id);
+  DSTATE.prov = id;
+  if (p) { DSTATE.base = p.base; DSTATE.model = p.model; DSTATE.fmt = p.style; }
+  save();
+}
+/** the settings block — ANY provider: the lines yggdrasil reads, nothing else */
 function envBlock(){
-  const base = DSTATE.brain === 'plan' ? 'https://api.z.ai/api/paas/v4'
-             : DSTATE.brain === 'openrouter' ? 'https://openrouter.ai/api/v1'
-             : 'http://127.0.0.1:11434/v1';
-  const model = DSTATE.brain === 'plan' ? 'glm-4.6' : DSTATE.brain === 'openrouter' ? 'openrouter/auto' : 'llama3.1';
+  const local = DSTATE.brain === 'local';
+  const p = preset(local ? 'local' : DSTATE.prov);
+  // a skip past the brain step still gets the chosen service's own values
+  const base = String(DSTATE.base || (p && p.base) || '').trim() || 'PASTE_THE_ADDRESS_HERE';
+  const model = String(DSTATE.model || (p && p.model) || '').trim() || 'PASTE_THE_MODEL_NAME_HERE';
+  const fmt = (DSTATE.fmt || (p && p.style)) === 'anthropic' ? 'anthropic' : 'openai';
+  const who = local ? 'your own computer — nothing leaves your home'
+    : (p && p.id !== 'other' ? p.name : 'a cloud service') + ' — it sees what you send';
   return [
-    '# bifrost brain — generated by the tree door (' + new Date().toISOString().slice(0,10) + ')',
-    '# the brain reads only the YGG_ lines; language + style travel to the app in the "open bifrost" link',
+    '# bifrost brain — written by the door on veraldar.org (' + new Date().toISOString().slice(0,10) + ')',
+    '# who thinks: ' + who,
+    '# later lines win: these replace the empty ones above them',
     'YGG_UPSTREAM_BASE_URL=' + base,
-    'YGG_UPSTREAM_API_KEY=PASTE_YOUR_KEY_HERE',
+    'YGG_UPSTREAM_STYLE=' + fmt,
+    local ? '# a server at home needs no key' : '# your key — paste it here, on your computer' + (p && p.keys ? ' (make one: ' + p.keys + ')' : ''),
+    'YGG_UPSTREAM_API_KEY=' + (local ? '' : 'PASTE_YOUR_KEY_HERE'),
     'YGG_UPSTREAM_MODEL=' + model,
-    'YGG_LISTEN=127.0.0.1:4100',
   ].join('\n');
 }
-/** the box's own door, with the answers: https://<box>/#door=v1.<lang>.<style> */
+/** the computer's own door, with the answers: https://<computer>/#door=v1.<lang>.<style> */
 function boxLink(){
   let a = String(DSTATE.box || '').trim();
   if (!a) return '';
@@ -510,9 +588,11 @@ function boxLink(){
   try { const u = new URL(a); return u.origin + '/#door=v1.' + DSTATE.lang + '.' + DSTATE.style; } catch(_) { return ''; }
 }
 const save = () => { try{ localStorage.setItem('bifrost-onboarding', JSON.stringify(DSTATE)); }catch(_){} };
-const door=$('#door'), dsay=$('#dsay'), dopts=$('#dopts'), dnext=$('#dnext'), dprog=$('#dprog'), dskip=$('#dskip');
+const door=$('#door'), dsay=$('#dsay'), dgloss=$('#dgloss'), dopts=$('#dopts'), dnext=$('#dnext'), dprog=$('#dprog'), dskip=$('#dskip');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 let doorOpen=false, DSTEP=-1;
 const STEP_N = 5;
+function gloss(t){ dgloss.textContent = t || ''; dgloss.hidden = !t; }
 function opts(list, onpick, sel){
   dopts.textContent = '';
   list.forEach(o => {
@@ -523,31 +603,69 @@ function opts(list, onpick, sel){
     dopts.append(b);
   });
 }
+/** "why these names?" — simple first; the $ tree, its spoken version and the film for the curious */
+function namesPanel(){
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<button type="button" class="why" aria-expanded="false" data-testid="door-why">${T().why}</button>
+    <div hidden><div class="nt">${T().tree.map(([k, v]) => v ? `<div><span>${k}</span><i>${v}</i></div>` : `<div class="hd">${k}</div>`).join('')}</div><p class="hear"><button type="button" data-k="hear">${T().hear}</button><button type="button" data-k="film">${T().watch}</button></p></div>`;
+  const btn = wrap.querySelector('.why'), body = wrap.querySelector('div');
+  btn.onclick = () => { const o = body.hidden; body.hidden = !o; btn.setAttribute('aria-expanded', String(o)); if (o) warm(NAMES); };
+  wrap.querySelector('[data-k=hear]').onclick = () => say(NAMES);
+  wrap.querySelector('[data-k=film]').onclick = openFilm;
+  return wrap;
+}
+/** the brain step's second half: which cloud (any — presets + other) or which local server */
+function provPanel(){
+  const local = DSTATE.brain === 'local';
+  if (local && DSTATE.prov !== 'local') choose('local');
+  if (!local && (!DSTATE.prov || DSTATE.prov === 'local')) choose('zai');
+  if (!DSTATE.base && !DSTATE.model && preset(DSTATE.prov)) choose(DSTATE.prov);
+  const p = preset(DSTATE.prov);
+  const chips = local ? '' : `<label class="f">${T().which}</label><div class="chips">` +
+    (PRESETS.length ? PRESETS : [{ id:'other', name:'other' }]).filter(x => !x.local).map(x =>
+      `<button type="button" class="chip" data-prov="${x.id}" aria-pressed="${DSTATE.prov === x.id}">${esc(x.id === 'other' ? T().other : x.name)}</button>`).join('') + '</div>' +
+    `<p class="note" data-testid="door-prov-sub">${esc(T().provSub[DSTATE.prov] || '')}</p>`;
+  const fmt = !local && DSTATE.prov === 'other' ? `<label class="f">${T().fFmt}</label><div class="chips">` +
+    ['openai','anthropic'].map(f => `<button type="button" class="chip" data-fmt="${f}" aria-pressed="${(DSTATE.fmt || 'openai') === f}">${f}</button>`).join('') + '</div>' : '';
+  dextra.innerHTML = chips +
+    `<label class="f" for="dbase">${T().fBase}</label><input class="box" id="dbase" data-testid="door-base" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${esc(T().basePh)}" value="${esc(DSTATE.base || '')}">` +
+    `<label class="f" for="dmodel">${T().fModel}</label><input class="box" id="dmodel" data-testid="door-model" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(T().modelPh)}" value="${esc(DSTATE.model || '')}">` +
+    fmt +
+    (local ? `<p class="note">${T().localNote}</p>`
+      : (p && p.keys ? `<p class="note"><a href="${esc(p.keys)}" target="_blank" rel="noopener" data-testid="door-key-link">${esc(T().keyAt(p.name))}</a></p>` : '') + `<p class="note">${T().keyNote}</p>`);
+  dextra.querySelectorAll('[data-prov]').forEach(b => b.onclick = () => { choose(b.dataset.prov); provPanel(); });
+  dextra.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => { DSTATE.fmt = b.dataset.fmt; save(); provPanel(); });
+  $('#dbase').addEventListener('input', e => { DSTATE.base = e.target.value; save(); });
+  $('#dmodel').addEventListener('input', e => { DSTATE.model = e.target.value; save(); });
+}
 const STEPS = {
-  0(){ dprog.innerHTML=''; dsay.textContent = T().welcome(onboarded()); dopts.textContent=''; dextra.innerHTML='';
+  0(){ dprog.innerHTML=''; dsay.textContent = T().welcome(onboarded()); gloss(T().glossBifrost); dopts.textContent=''; dextra.innerHTML='';
+       dextra.append(namesPanel());
        ask('site_greet'); warm(['lang','lang_set','style']);
        dskip.textContent = T().skip; dskip.hidden = false; dnext.disabled = false; dnext.textContent = T().ready; },
-  1(){ prog(n=>n); dsay.textContent = T().lang; dextra.innerHTML=''; ask('lang');
+  1(){ prog(n=>n); dsay.textContent = T().lang; gloss(''); dextra.innerHTML=''; ask('lang');
        opts([{v:'en',l:'english'},{v:'fr',l:'français'}], v=>{ DSTATE.lang=v; save(); say('lang_set'); warm(['style','style_short','style_detail','site_brain']); }, DSTATE.lang);
-       dnext.disabled = false; dnext.textContent = T().cont; },
-  2(){ prog(n=>n); dsay.textContent = T().style; dextra.innerHTML=''; ask('style');
+       dskip.hidden = false; dnext.disabled = false; dnext.textContent = T().cont; },
+  2(){ prog(n=>n); dsay.textContent = T().style; gloss(''); dextra.innerHTML=''; ask('style');
        opts([{v:'short', l:T().styleT, speak:'style_short'},{v:'detail', l:T().styleW, speak:'style_detail'}], v=>{DSTATE.style=v; save();}, DSTATE.style);
-       dnext.disabled = false; dnext.textContent = T().thatOne; },
-  3(){ prog(n=>n); dsay.textContent = T().brain; dextra.innerHTML=''; ask('site_brain'); warm(['brain_plan','brain_router','brain_local','site_install']);
-       opts(T().brainOpts.map(([v,l,s]) => ({v, l, s, speak: 'brain_' + (v === 'openrouter' ? 'router' : v)})), v=>{DSTATE.brain=v; save();}, DSTATE.brain);
-       dnext.disabled = false; dnext.textContent = T().thatOne; },
-  4(){ prog(n=>n); dsay.textContent = T().end; ask('site_install');
+       dskip.hidden = false; dnext.disabled = false; dnext.textContent = T().thatOne; },
+  3(){ prog(n=>n); dsay.textContent = T().brain; gloss(T().glossRoot); ask('site_brain'); warm(['brain_cloud','brain_local','site_install']);
+       opts([{v:'cloud', l:T().cloudL, s:T().cloudS, speak:'brain_cloud'}, {v:'local', l:T().localL, s:T().localS, speak:'brain_local'}], v=>{ DSTATE.brain=v; save(); }, DSTATE.brain);
+       provPanel();
+       dskip.hidden = false; dnext.disabled = false; dnext.textContent = T().thatOne; },
+  4(){ prog(n=>n); dsay.textContent = T().end; gloss(T().glossTrunk); ask('site_install');
        const env = envBlock();
-       const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+       const away = OS === 'windows' || OS === 'mobile';
        dopts.innerHTML = `<p class="dk" style="margin:4px 0 8px">${T().openTitle}</p>
-         <input class="box" id="dbox" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${T().openPh}" value="${esc(DSTATE.box||'')}">
+         <input class="box" id="dbox" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${esc(T().openPh)}" value="${esc(DSTATE.box||'')}">
          <a class="opt open" id="dopen" data-testid="door-open">${T().openGo}</a>
          <p class="note">${T().openNote}</p>
          <p class="dk" style="margin:18px 0 8px">${T().installTitle}</p>
-         <div class="cmd"><code>${CMDS[OS] || CMDS.linux}</code></div>
-         <p class="note">${T().installNote}</p>
-         <p class="dk" style="margin:12px 0 6px">${T().envTitle}</p>
-         <div class="cmd" style="color:var(--oz-text)"><code>${esc(env).replace(/\n/g,'<br>')}</code></div>`;
+         ${away ? `<p class="note" style="margin-bottom:8px">${T().notLinux}</p>` : ''}
+         <p class="note">${T().s1}</p>
+         <div class="cmd"><code>${esc(CLONE)}</code></div>
+         <p class="note">${T().s2}</p>
+         <div class="cmd" style="color:var(--oz-text)" data-testid="door-env"><code>${esc(env).replace(/\n/g,'<br>')}</code></div>`;
        const box = $('#dbox'), open = $('#dopen');
        const sync = () => { const l = boxLink(); open.toggleAttribute('aria-disabled', !l); if (l) open.href = l; else open.removeAttribute('href'); };
        box.addEventListener('input', () => { DSTATE.box = box.value; save(); sync(); });
@@ -556,26 +674,56 @@ const STEPS = {
        const cp = document.createElement('button'); cp.className = 'opt'; cp.textContent = T().copyEnv;
        cp.onclick = () => { if(navigator.clipboard) navigator.clipboard.writeText(env); cp.textContent = T().copied; };
        dopts.append(cp);
+       const s3 = document.createElement('div');
+       s3.innerHTML = `<p class="note" style="margin-top:12px">${T().s3}</p><div class="cmd"><code>./install.sh --now</code></div>`;
+       dopts.append(s3);
        dextra.innerHTML = `<img class="qr" src="qr-start.png" alt="QR — veraldar.org/start">`;
        dnext.disabled = false; dnext.textContent = T().finish; dskip.hidden = true; },
 };
 function prog(cur){ dprog.innerHTML=''; for(let i=0;i<STEP_N;i++){ const b=document.createElement('i'); if(i<cur) b.className='on'; dprog.append(b);} }
-/** quiet = a re-render after a pick: the confirmation is speaking, never cut it with the question */
+/** quiet = a re-render after a pick (the confirmation is speaking, never cut
+ *  it with the question) or a restore without a gesture */
 let QUIET = false;
 function renderStep(n, quiet){ QUIET = !!quiet; (STEPS[n]||STEPS[0])(); QUIET = false; }
 const ask = id => { if (!QUIET) say(id); };
-function next(){ DSTEP++; if(DSTEP>=STEP_N){ closeDoor(true); return; } renderStep(DSTEP); }
-function prev(){ if(DSTEP>0){ DSTEP--; renderStep(DSTEP); } }
-function closeDoor(done){
+
+/* history: one entry per step (#door-step=N, depth = steps since the door opened) */
+const stepOf = h => { const m = /#door-step=(\d+)/.exec(h); return m ? Math.min(+m[1], STEP_N - 1) : -1; };
+const filmIn = h => /(?:^#|&)film\b/.test(h);
+function push(n){
+  try {
+    const st = history.state;
+    const depth = st && st.doorStep != null ? st.depth + 1 : 0;
+    history.pushState({ doorStep: n, depth }, '', '#door-step=' + n);
+  } catch(_) {}
+}
+/** out of the door, out of its history: back to the entry before it */
+function leaveHistory(){
+  const st = history.state;
+  if (st && st.doorStep != null) history.go(-(st.depth + 1));
+  else if (stepOf(location.hash) >= 0) history.replaceState(null, '', location.pathname + location.search);
+}
+function next(){ DSTEP++; if(DSTEP>=STEP_N){ closeDoor(true); return; } push(DSTEP); renderStep(DSTEP); }
+function prev(){ if (history.state && history.state.doorStep > 0) history.back(); }
+function hideDoor(done){
   doorOpen=false; door.hidden=true; chainN++; vo.pause();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   save(); try{ if(done) localStorage.setItem('bifrost-onboarded','1'); }catch(_){}
   cap.textContent = done ? 'hold to talk' : capIdle();
   if(done){ t.classList.add('heard'); setTimeout(()=>t.classList.remove('heard'),2400); }
 }
-dskip.addEventListener('click',()=>{ DSTEP=STEP_N-1; renderStep(DSTEP); });
+function closeDoor(done){ hideDoor(done); leaveHistory(); }
+window.addEventListener('popstate', () => {
+  const h = location.hash, n = stepOf(h);
+  showFilm(filmIn(h));
+  if (n >= 0) {
+    if (!doorOpen) { doorOpen = true; door.hidden = false; }
+    if (n !== DSTEP) { DSTEP = n; renderStep(n); }
+  } else if (doorOpen) hideDoor(false);
+});
+dskip.addEventListener('click',()=>{ DSTEP=STEP_N-1; push(DSTEP); renderStep(DSTEP); });
 door.addEventListener('click',e=>{ if(e.target===door) closeDoor(false); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&doorOpen) closeDoor(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&doorOpen&&film.hidden) closeDoor(false); });
 let touchX=null;
 door.addEventListener('touchstart',e=>{ touchX=e.touches[0].clientX; },{passive:true});
 door.addEventListener('touchend',e=>{
@@ -585,6 +733,34 @@ door.addEventListener('touchend',e=>{
 },{passive:true});
 dnext.addEventListener('click', next);
 function openDoor(){ doorOpen=true; door.hidden=false; DSTEP=-1; next(); }
+
+/* the tree film — the app's own artifact (onboarding/tree.html), lazy: the
+   frame gets its page only when asked; one more history entry (back closes it) */
+const film = $('#film'), filmF = $('#film iframe');
+function showFilm(on){
+  if (on === !film.hidden) return;
+  film.hidden = !on;
+  if (on) { chainN++; vo.pause(); filmF.src = PACK + 'tree.html?lang=' + DSTATE.lang; }
+  else filmF.src = 'about:blank';
+}
+function openFilm(){
+  try { history.pushState(Object.assign({}, history.state, { film: 1 }), '', (location.hash || '#') + '&film'); } catch(_) {}
+  showFilm(true);
+}
+function closeFilm(){ if (filmIn(location.hash)) history.back(); else showFilm(false); }
+$('#film .skip').addEventListener('click', closeFilm);
+window.addEventListener('message', e => { if (e.source === filmF.contentWindow && e.data && e.data.tree === 'done') closeFilm(); });
+$('#lore-hear').addEventListener('click', () => say(NAMES));
+$('#lore-film').addEventListener('click', openFilm);
+
+// back from the app (a fresh load at #door-step=N): the door stands at that
+// step, quiet until a tap (no gesture yet — nothing may play)
+(() => {
+  let h = location.hash;
+  if (filmIn(h)) { h = h.replace(/&film\b/, ''); history.replaceState(history.state, '', h || location.pathname); }
+  const n = stepOf(h);
+  if (n >= 0) { doorOpen = true; door.hidden = false; DSTEP = n; renderStep(n, true); }
+})();
 // the greeting is in cache before the hold: the release plays it at once
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => warm(['site_greet']));
 
