@@ -26,10 +26,10 @@
   <p>you scanned the door. here is the whole setup, in plain steps. it happens on your computer — a linux one that stays on (omarchy, arch, debian: any systemd distro) — plus one free app on the computer and the phone.</p>
   <h2>0 · THE PRIVATE LINE — TAILSCALE</h2>
   <p>a free app that links your phone and your computer, privately. nothing is public. install it on both and sign in with the same account: <a href="https://tailscale.com/download">tailscale.com/download</a>.</p>
-  <h2>1 · THE BRAIN — YGGDRASIL</h2>
-  <p>paste this in a terminal on the computer. it installs the brain (no root, no docker) and makes its settings file:</p>
+  <h2>1 · THE TREE — YGGDRASIL</h2>
+  <p>paste this in a terminal on the computer. it installs your tree: the agent that does the work (no sudo, no docker), and its settings file:</p>
   <div class="cmd">git clone https://github.com/veraldar/bifrost &amp;&amp; cd bifrost/lab/yggdrasil/install &amp;&amp; ./install.sh</div>
-  <p>open <code>~/.config/yggdrasil/yggdrasil.env</code> and add the lines the door on <a href="https://veraldar.org">veraldar.org</a> wrote for you: who thinks (z.ai, openrouter, anthropic, openai, any other service, or a model at home), its address, the model. your key goes in that file, on your computer — never in a web page. then start it:</p>
+  <p>open <code>~/.config/yggdrasil/yggdrasil.env</code> and add the lines the door on <a href="https://veraldar.org">veraldar.org</a> wrote for you: the brain, the tree's root — who thinks (z.ai, openrouter, anthropic, openai, any other service, or a model at home), its address, the model. your key goes in that file, on your computer — never in a web page. then start it:</p>
   <div class="cmd">./install.sh --now</div>
   <h2>2 · THE APP + THE VOICE</h2>
   <p>the readme's self-host steps: livekit + speech (<code>deploy/ · docker compose up -d</code>), the voice agent, the app (<code>pwa/ · npm run build &amp;&amp; npm start</code>, :8080) — <a href="https://github.com/veraldar/bifrost#one-click-install-self-host">github.com/veraldar/bifrost</a>. or let a coding agent do it: <em>"follow skills/install/SKILL.md and set it up"</em>.</p>
