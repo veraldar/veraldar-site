@@ -52,11 +52,37 @@ h2::before{content:"";content:none}
 @keyframes vin{from{opacity:0}to{opacity:1}}
 
 /* ── header ── */
-header{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:12px}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;height:56px;font-size:12px}
 .mark{font-weight:600;letter-spacing:.02em}
-.themes{display:flex;gap:2px;border:1px solid var(--oz-border)}
-.themes button{font-size:11px;color:var(--oz-dim);padding:4px 8px}
-.themes button[aria-pressed=true]{background:var(--oz-surface-hover);color:var(--oz-text)}
+/* two small doors, each a popup: the root (what an install puts on your
+   computer — explained before any command) and the theme menu */
+.hdr{display:flex;gap:6px}
+.hb{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 10px;border:1px solid var(--oz-border);font-size:11px;color:var(--oz-dim)}
+.hb:hover,.hb[aria-expanded=true]{color:var(--oz-text);border-color:var(--oz-text)}
+.hb[aria-expanded=true]{background:var(--oz-surface-hover)}
+.sw{display:inline-flex;gap:3px}
+.sw i{width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1px var(--oz-border)}
+.pop{position:absolute;right:0;top:48px;z-index:50;max-width:100%;border:1px solid var(--oz-border);background:var(--oz-bg);box-shadow:0 14px 40px rgba(0,0,0,.4);animation:vin .14s ease-out}
+.pop[hidden]{display:none}
+.pop:focus{outline:none}
+.pop-h{padding:12px 12px 8px;font-size:10px;letter-spacing:.28em;color:var(--oz-dim)}
+#theme-pop{min-width:15em;padding-bottom:4px}
+#theme-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 12px;text-align:left;color:var(--oz-dim)}
+#theme-menu button::before{content:"";width:1ch}
+#theme-menu button[aria-checked=true]{color:var(--oz-text)}
+#theme-menu button[aria-checked=true]::before{content:"▸";color:var(--oz-active)}
+#theme-menu button:hover,#theme-menu button:focus-visible{background:var(--oz-surface-hover);color:var(--oz-text);outline:none}
+#root-pop{width:min(380px,100%);font-size:12px;line-height:1.6}
+#root-pop .rp-x{padding:0 12px 10px}
+#root-pop dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 12px 10px;padding:10px 12px;background:var(--oz-surface);border:1px solid var(--oz-border);font-size:11.5px}
+#root-pop dd{color:var(--oz-dim)}
+#root-pop code{color:var(--oz-success)}
+#root-pop .rp-i{border-top:1px var(--rule) var(--oz-border);padding:10px 12px 12px}
+#root-pop .rp-i p{font-size:10.5px;color:var(--oz-dim);margin-bottom:6px}
+#root-pop .rp-c{display:flex;border:1px solid var(--oz-border);background:var(--oz-surface)}
+#root-pop .rp-c code{flex:1;min-width:0;padding:8px 10px;font-size:10.5px;line-height:1.55;white-space:pre-wrap;word-break:break-all}
+#root-pop .rp-c button{flex:none;padding:0 12px;border-left:1px solid var(--oz-border);font-size:10.5px;color:var(--oz-dim)}
+#root-pop .rp-c button:hover{color:var(--oz-text)}
 
 /* world-tree lead — everything else lives on its own page */
 .wtline{margin:0 0 4px;font-size:12px}
@@ -190,9 +216,9 @@ details.why .next{margin-top:12px}
 .next{margin-top:24px;font-size:12px;color:var(--oz-dim)}
 
 /* terminus ornament: corner ticks on framed things */
-.card::before,.card::after,.phone::before,.phone::after{content:"";position:absolute;width:7px;height:7px;opacity:var(--tick);pointer-events:none;padding:0}
-.card::before,.phone::before{top:-4px;left:-4px;border-top:1px solid var(--oz-text);border-left:1px solid var(--oz-text)}
-.card::after,.phone::after{bottom:-4px;right:-4px;border-bottom:1px solid var(--oz-text);border-right:1px solid var(--oz-text)}
+.card::before,.card::after,.phone::before,.phone::after,.pop::before,.pop::after{content:"";position:absolute;width:7px;height:7px;opacity:var(--tick);pointer-events:none;padding:0}
+.card::before,.phone::before,.pop::before{top:-4px;left:-4px;border-top:1px solid var(--oz-text);border-left:1px solid var(--oz-text)}
+.card::after,.phone::after,.pop::after{bottom:-4px;right:-4px;border-bottom:1px solid var(--oz-text);border-right:1px solid var(--oz-text)}
 
 /* ── bifrost, wearing the brand — a working miniature of the app ── */
 .wear p.lead{color:var(--oz-dim);font-size:12px;margin:-8px 0 20px}
@@ -305,11 +331,31 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 
 <header>
   <span class="mark">veraldar<span class="cur" style="width:.5em" aria-hidden="true"></span></span>
-  <div class="themes" role="group" aria-label="world">
-    <button data-t="aether" aria-pressed="true">aether</button>
-    <button data-t="terminus" aria-pressed="false">terminus</button>
-    <button data-t="drift" aria-pressed="false">drift</button>
-    <button id="install" hidden>install</button>
+  <div class="hdr">
+    <button class="hb" type="button" id="root-btn" data-pop="root-pop" aria-haspopup="dialog" aria-expanded="false" aria-controls="root-pop">the root</button>
+    <button class="hb" type="button" id="theme-btn" data-pop="theme-pop" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-pop" aria-label="theme">theme<span class="sw" aria-hidden="true"><i style="background:var(--oz-bg)"></i><i style="background:var(--oz-active)"></i><i style="background:var(--oz-info)"></i></span></button>
+  </div>
+  <div class="pop" id="root-pop" role="dialog" aria-labelledby="root-h" tabindex="-1" hidden>
+    <p class="pop-h" id="root-h">THE ROOT — WHAT WOULD BE INSTALLED</p>
+    <p class="rp-x">the bifrost brain, on your computer. three things:</p>
+    <dl>
+      <dt>one binary</dt><dd>the brain itself</dd>
+      <dt>your keys</dt><dd>in <code>~/.config</code>, mode 600 — readable by you alone</dd>
+      <dt>a service</dt><dd>a systemd user service — it runs as you</dd>
+    </dl>
+    <p class="rp-x">what everything else runs on.</p>
+    <div class="rp-i">
+      <p>to put it there — on that computer, in a terminal:</p>
+      <div class="rp-c"><code id="root-cmd"></code><button type="button" id="root-copy">copy</button></div>
+    </div>
+  </div>
+  <div class="pop" id="theme-pop" hidden>
+    <p class="pop-h" aria-hidden="true">THEME</p>
+    <div role="menu" id="theme-menu" aria-label="theme">
+      <button type="button" role="menuitemradio" aria-checked="true" data-t="aether"><span class="sw" aria-hidden="true"><i style="background:#080810"></i><i style="background:#fbbf24"></i><i style="background:#38bdf8"></i></span>aether</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-t="terminus"><span class="sw" aria-hidden="true"><i style="background:#100c14"></i><i style="background:#ffb24a"></i><i style="background:#a82840"></i></span>terminus</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-t="drift"><span class="sw" aria-hidden="true"><i style="background:#ece8f8"></i><i style="background:#b9862e"></i><i style="background:#4aa8a0"></i></span>drift</button>
+    </div>
   </div>
 </header>
 <p class="wtline"><a href="world-tree.html" id="wt">the world-tree <b id="wt-realm">terminus</b> leads · <span id="wt-pct">30.7%</span><span class="arr">→</span></a></p>
@@ -510,15 +556,55 @@ function setTheme(t,save){
   root.classList.add('swap');
   root.dataset.theme=t;
   $('meta[name=theme-color]').setAttribute('content',BG[t]);
-  $$('.themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+  $$('#theme-menu [data-t]').forEach(b=>b.setAttribute('aria-checked',b.dataset.t===t));
+  $('#theme-btn').setAttribute('aria-label','theme: '+t);
   requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('swap')));
   if(save)try{localStorage.setItem('veraldar-theme',t)}catch(e){}
 }
-$$('.themes button').forEach(b=>b.addEventListener('click',()=>{setTheme(b.dataset.t,true);wake(t)}));
-let installEvt=null;
-const installBtn=document.getElementById('install');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;installBtn.hidden=false});
-installBtn&&installBtn.addEventListener('click',async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;installBtn.hidden=true});
+
+/* header popups — one open at a time; escape, a click outside or focus
+   leaving closes it */
+let popNow=null;
+function popClose(refocus){
+  if(!popNow)return;
+  const[b,p]=popNow;popNow=null;
+  p.hidden=true;b.setAttribute('aria-expanded','false');
+  if(refocus)b.focus();
+}
+function popOpen(b){
+  popClose();
+  const p=document.getElementById(b.dataset.pop);
+  p.hidden=false;b.setAttribute('aria-expanded','true');popNow=[b,p];
+  (p.querySelector('[aria-checked=true]')||p).focus();
+}
+$$('[data-pop]').forEach(b=>{
+  b.addEventListener('click',()=>popNow&&popNow[0]===b?popClose():popOpen(b));
+  document.getElementById(b.dataset.pop).addEventListener('focusout',e=>{
+    const p=e.currentTarget,to=e.relatedTarget;
+    if(popNow&&popNow[1]===p&&to&&!p.contains(to)&&to!==b)popClose();
+  });
+});
+document.addEventListener('pointerdown',e=>{if(popNow&&!popNow[0].contains(e.target)&&!popNow[1].contains(e.target))popClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popNow){e.stopImmediatePropagation();popClose(true)}});
+
+/* the theme menu: pick one = switch + keep; arrows walk the list */
+const themeItems=$$('#theme-menu [data-t]');
+themeItems.forEach(b=>b.addEventListener('click',()=>{setTheme(b.dataset.t,true);popClose(true);wake(t)}));
+$('#theme-menu').addEventListener('keydown',e=>{
+  const i=themeItems.indexOf(document.activeElement),n=themeItems.length;
+  const j=e.key==='ArrowDown'?(i+1)%n:e.key==='ArrowUp'?(i-1+n)%n:e.key==='Home'?0:e.key==='End'?n-1:-1;
+  if(j<0)return;e.preventDefault();themeItems[j].focus();
+});
+
+/* the root: what an install puts there comes first; the line is second.
+   the page never asks to install itself */
+window.addEventListener('beforeinstallprompt',e=>e.preventDefault());
+const rootCopy=$('#root-copy');
+rootCopy.addEventListener('click',()=>{
+  const code=$('#root-cmd'),done=ok=>{rootCopy.textContent=ok?'copied ✓':'selected';clearTimeout(rootCopy._t);rootCopy._t=setTimeout(()=>rootCopy.textContent='copy',1800)};
+  const pick=()=>{const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);done(false)};
+  if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(()=>done(true),pick);else pick();
+});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 setTheme(root.dataset.theme||'aether',false);
 
@@ -549,15 +635,20 @@ t.addEventListener('contextmenu',e=>e.preventDefault());
    (#door-step=N), so the phone's back button walks back through the steps and
    out, and coming back from the app lands on the last step.
    speechSynthesis speaks only when a file is missing. */
-const DSTATE = Object.assign({ lang:'en', style:'short', brain:'cloud', prov:'zai', base:'', model:'', fmt:'', box:'' }, (()=>{try{return JSON.parse(localStorage.getItem('bifrost-onboarding')||'{}')}catch(_){return {}}})());
+const DSTATE = Object.assign({ lang:'en', style:'short', brain:'cloud', prov:'plan', base:'', model:'', fmt:'', box:'' }, (()=>{try{return JSON.parse(localStorage.getItem('bifrost-onboarding')||'{}')}catch(_){return {}}})());
 if (DSTATE.style === 'terse') DSTATE.style = 'short';   // v1 answers (pre-10-19)
 if (DSTATE.style === 'warm') DSTATE.style = 'detail';
-if (DSTATE.brain === 'plan') { DSTATE.brain = 'cloud'; DSTATE.prov = 'zai'; }   // v2 answers (pre-10-22)
+if (DSTATE.brain === 'plan') { DSTATE.brain = 'cloud'; DSTATE.prov = 'plan'; }   // v2 answers (pre-10-22)
+if (DSTATE.prov === 'zai') {   // v3 answers (pre-10-24): the plan was z.ai's — its prefill goes, anything typed stays
+  DSTATE.prov = 'plan';
+  if (DSTATE.base === 'https://api.z.ai/api/anthropic') { DSTATE.base = ''; DSTATE.model = ''; DSTATE.fmt = ''; }
+}
 if (DSTATE.brain === 'openrouter') { DSTATE.brain = 'cloud'; DSTATE.prov = 'openrouter'; }
 if (DSTATE.brain === 'local') DSTATE.prov = 'local';
 delete DSTATE.vgender; delete DSTATE.voice; delete DSTATE.vlabel;
 const OS = /win/i.test(navigator.userAgent) ? 'windows' : /mac/i.test(navigator.userAgent) ? 'mac' : /android|iphone|ipad/i.test(navigator.userAgent) ? 'mobile' : 'linux';
 const CLONE = 'git clone https://github.com/veraldar/bifrost && cd bifrost/lab/yggdrasil/install && ./install.sh';
+$('#root-cmd').textContent = CLONE + ' --now';   // the header's root: the same line, in one go
 const isFr = () => DSTATE.lang === 'fr';
 
 /* the voice */
@@ -566,8 +657,11 @@ let MAN = null;
 fetch(PACK + 'manifest.json').then(r => r.json()).then(m => { MAN = m; }).catch(() => {});
 /* who can think for the tree — the app's own presets file, copied with the pack */
 let PRESETS = [];
-fetch(PACK + 'brain-presets.json').then(r => r.json()).then(d => { PRESETS = d.presets || []; }).catch(() => {});
-const preset = id => PRESETS.find(p => p.id === id) || null;
+/* a coding plan is any plan, not one company's: the file's plan presets
+   (z.ai) fold into this one — no address, no model, the env says what goes where */
+const PLAN = { id:'plan', name:'coding plan', plan:true, style:'openai', base:'', model:'', keys:'', hosts:[] };
+fetch(PACK + 'brain-presets.json').then(r => r.json()).then(d => { PRESETS = [PLAN, ...(d.presets || []).filter(p => !p.plan)]; }).catch(() => {});
+const preset = id => id === 'plan' ? PLAN : PRESETS.find(p => p.id === id) || null;
 const vo = new Audio(); vo.preload = 'auto'; vo.setAttribute('playsinline', '');
 const lineText = id => { const l = MAN && MAN.lines[id]; return (l && l[DSTATE.lang] && l[DSTATE.lang].text) || ''; };
 const src = (id, lang = DSTATE.lang) => `${PACK}${lang}/${id}.mp3`;
@@ -641,10 +735,10 @@ const T = () => isFr() ? {
   brain:'qui réfléchit ? un service en ligne de votre choix, ou votre propre ordinateur.',
   cloudL:'un service en ligne', cloudS:'une entreprise fait tourner le cerveau. le plus simple pour commencer. elle voit ce que vous lui dites.',
   localL:'votre propre ordinateur', localS:'le cerveau tourne chez vous — il faut une bonne carte graphique (24 go et plus). rien ne sort de chez vous.',
-  which:'QUEL SERVICE', other:'autre',
-  provSub:{ zai:'forfait de code — prix mensuel fixe', openrouter:'à l’usage — des centaines de modèles', anthropic:'à l’usage — claude', openai:'à l’usage — gpt', other:'tout service au format openai ou anthropic' },
+  which:'QUEL SERVICE', other:'autre', plan:'forfait de code',
+  provSub:{ plan:'n’importe quel forfait de code — prix mensuel fixe. z.ai, ou tout forfait compatible openai : vous vous abonnez, puis collez l’adresse (base url) du forfait et sa clé dans le .env de votre ordinateur — bifrost indique où au premier lancement.', openrouter:'à l’usage — des centaines de modèles', anthropic:'à l’usage — claude', openai:'à l’usage — gpt', other:'tout service au format openai ou anthropic' },
   fBase:'ADRESSE', fModel:'MODÈLE', fFmt:'FORMAT — la plupart : openai',
-  basePh:'https://… (l’adresse api du service)', modelPh:'le nom du modèle, sur la liste du service',
+  basePh:'https://… (l’adresse api du service)', planBasePh:'https://… (l’adresse de votre forfait — ex. celle de z.ai)', modelPh:'le nom du modèle, sur la liste du service',
   keyAt: n => 'créer une clé chez ' + n + ' ↗',
   keyNote:'votre clé ne va jamais dans une page web. vous la collez sur votre ordinateur, dans le fichier ci-dessous.',
   localNote:'ollama, llama.cpp, lm studio — tout serveur local au format openai. pas de clé.',
@@ -673,10 +767,10 @@ const T = () => isFr() ? {
   brain:'who does the thinking? a cloud service you pick, or your own computer.',
   cloudL:'a cloud service', cloudS:'a company runs the brain. the easiest start. it sees what you say to it.',
   localL:'your own computer', localS:'the brain runs at home — needs a strong graphics card (24 gb or more). nothing leaves your home.',
-  which:'WHICH SERVICE', other:'other',
-  provSub:{ zai:'coding plan — a flat monthly price', openrouter:'pay per use — hundreds of models', anthropic:'pay per use — claude', openai:'pay per use — gpt', other:'any service in the openai or anthropic format' },
+  which:'WHICH SERVICE', other:'other', plan:'coding plan',
+  provSub:{ plan:'any coding plan — a flat monthly price. z.ai, or any openai-compatible plan: you subscribe, then paste the plan’s base url and key into the .env on your computer — bifrost prints where on first run.', openrouter:'pay per use — hundreds of models', anthropic:'pay per use — claude', openai:'pay per use — gpt', other:'any service in the openai or anthropic format' },
   fBase:'ADDRESS', fModel:'MODEL', fFmt:'FORMAT — most services: openai',
-  basePh:'https://… (the service’s api address)', modelPh:'the model’s name, from the service’s list',
+  basePh:'https://… (the service’s api address)', planBasePh:'https://… (your plan’s base url — e.g. z.ai’s)', modelPh:'the model’s name, from the service’s list',
   keyAt: n => 'get a key at ' + n + ' ↗',
   keyNote:'your key never goes in a web page. you paste it on your computer, in the file below.',
   localNote:'ollama, llama.cpp, lm studio — any server at home in the openai format. no key.',
@@ -702,22 +796,26 @@ function choose(id){
 function envBlock(){
   const local = DSTATE.brain === 'local';
   const p = preset(local ? 'local' : DSTATE.prov);
-  // a skip past the brain step still gets the chosen service's own values
-  const base = String(DSTATE.base || (p && p.base) || '').trim() || 'PASTE_THE_ADDRESS_HERE';
+  const plan = !local && DSTATE.prov === 'plan';
+  // a skip past the brain step still gets the chosen service's own values;
+  // a plan's address is the plan's own — left for you to paste
+  const base = String(DSTATE.base || (p && p.base) || '').trim() || (plan ? '' : 'PASTE_THE_ADDRESS_HERE');
   const model = String(DSTATE.model || (p && p.model) || '').trim() || 'PASTE_THE_MODEL_NAME_HERE';
   const fmt = (DSTATE.fmt || (p && p.style)) === 'anthropic' ? 'anthropic' : 'openai';
   const who = local ? 'your own computer — nothing leaves your home'
-    : (p && p.id !== 'other' ? p.name : 'a cloud service') + ' — it sees what you send';
+    : (plan ? 'your coding plan' : p && p.id !== 'other' ? p.name : 'a cloud service') + ' — it sees what you send';
   return [
     '# bifrost brain — written by the door on veraldar.org (' + new Date().toISOString().slice(0,10) + ')',
     '# who thinks: ' + who,
     '# later lines win: these replace the empty ones above them',
+    plan && '# your plan base url — e.g. z.ai',
     'YGG_UPSTREAM_BASE_URL=' + base,
     'YGG_UPSTREAM_STYLE=' + fmt,
     local ? '# a server at home needs no key' : '# your key — paste it here, on your computer' + (p && p.keys ? ' (make one: ' + p.keys + ')' : ''),
     'YGG_UPSTREAM_API_KEY=' + (local ? '' : 'PASTE_YOUR_KEY_HERE'),
+    plan && '# a model your plan includes — from its model list',
     'YGG_UPSTREAM_MODEL=' + model,
-  ].join('\n');
+  ].filter(l => l !== false).join('\n');
 }
 /** the computer's own door, with the answers: https://<computer>/#door=v1.<lang>.<style> */
 function boxLink(){
@@ -758,17 +856,17 @@ function namesPanel(){
 function provPanel(){
   const local = DSTATE.brain === 'local';
   if (local && DSTATE.prov !== 'local') choose('local');
-  if (!local && (!DSTATE.prov || DSTATE.prov === 'local')) choose('zai');
+  if (!local && (!DSTATE.prov || DSTATE.prov === 'local')) choose('plan');
   if (!DSTATE.base && !DSTATE.model && preset(DSTATE.prov)) choose(DSTATE.prov);
   const p = preset(DSTATE.prov);
   const chips = local ? '' : `<label class="f">${T().which}</label><div class="chips">` +
-    (PRESETS.length ? PRESETS : [{ id:'other', name:'other' }]).filter(x => !x.local).map(x =>
-      `<button type="button" class="chip" data-prov="${x.id}" aria-pressed="${DSTATE.prov === x.id}">${esc(x.id === 'other' ? T().other : x.name)}</button>`).join('') + '</div>' +
+    (PRESETS.length ? PRESETS : [PLAN, { id:'other', name:'other' }]).filter(x => !x.local).map(x =>
+      `<button type="button" class="chip" data-prov="${x.id}" aria-pressed="${DSTATE.prov === x.id}">${esc(x.id === 'other' ? T().other : x.id === 'plan' ? T().plan : x.name)}</button>`).join('') + '</div>' +
     `<p class="note" data-testid="door-prov-sub">${esc(T().provSub[DSTATE.prov] || '')}</p>`;
   const fmt = !local && DSTATE.prov === 'other' ? `<label class="f">${T().fFmt}</label><div class="chips">` +
     ['openai','anthropic'].map(f => `<button type="button" class="chip" data-fmt="${f}" aria-pressed="${(DSTATE.fmt || 'openai') === f}">${f}</button>`).join('') + '</div>' : '';
   dextra.innerHTML = chips +
-    `<label class="f" for="dbase">${T().fBase}</label><input class="box" id="dbase" data-testid="door-base" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${esc(T().basePh)}" value="${esc(DSTATE.base || '')}">` +
+    `<label class="f" for="dbase">${T().fBase}</label><input class="box" id="dbase" data-testid="door-base" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${esc(!local && DSTATE.prov === 'plan' ? T().planBasePh : T().basePh)}" value="${esc(DSTATE.base || '')}">` +
     `<label class="f" for="dmodel">${T().fModel}</label><input class="box" id="dmodel" data-testid="door-model" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(T().modelPh)}" value="${esc(DSTATE.model || '')}">` +
     fmt +
     (local ? `<p class="note">${T().localNote}</p>`
