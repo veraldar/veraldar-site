@@ -332,12 +332,12 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 <header>
   <span class="mark">veraldar<span class="cur" style="width:.5em" aria-hidden="true"></span></span>
   <div class="hdr">
-    <button class="hb" type="button" id="root-btn" data-pop="root-pop" aria-haspopup="dialog" aria-expanded="false" aria-controls="root-pop">the root</button>
+    <button class="hb" type="button" id="root-btn" data-pop="root-pop" aria-haspopup="dialog" aria-expanded="false" aria-controls="root-pop">plant yggdrasil</button>
     <button class="hb" type="button" id="theme-btn" data-pop="theme-pop" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-pop" aria-label="theme">theme<span class="sw" aria-hidden="true"><i style="background:var(--oz-bg)"></i><i style="background:var(--oz-active)"></i><i style="background:var(--oz-info)"></i></span></button>
   </div>
   <div class="pop" id="root-pop" role="dialog" aria-labelledby="root-h" tabindex="-1" hidden>
-    <p class="pop-h" id="root-h">THE ROOT — WHAT WOULD BE INSTALLED</p>
-    <p class="rp-x">the bifrost brain, on your computer. three things:</p>
+    <p class="pop-h" id="root-h">PLANT YGGDRASIL — WHAT WOULD BE INSTALLED</p>
+    <p class="rp-x">yggdrasil — the world-tree on your box. the trunk everything runs on, the roots that feed it, your sessions as branches. planting it puts three things on the box:</p>
     <dl>
       <dt>one binary</dt><dd>the brain itself</dd>
       <dt>your keys</dt><dd>in <code>~/.config</code>, mode 600 — readable by you alone</dd>
@@ -509,7 +509,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 </section>
 
 
-<div id="door" hidden role="dialog" aria-modal="true" aria-label="bifrost onboarding">
+<div id="door" hidden role="dialog" aria-modal="true" aria-label="yggdrasil onboarding — bifrost is the bridge on your phone">
   <div class="door">
     <i class="rail vrail" id="dvrail" data-s="idle" data-testid="door-voice" aria-hidden="true"></i>
     <p class="dk">BIFROST — FIRST CONTACT<span class="vnote" id="dvnote" role="status" data-testid="door-voice-note"></span></p>
@@ -749,7 +749,7 @@ const T = () => isFr() ? {
   s1:'1 · collez ceci dans un terminal. ça installe votre arbre (yggdrasil) et crée son fichier de réglages.',
   s2:'2 · ouvrez <code>~/.config/yggdrasil/yggdrasil.env</code> et ajoutez ces lignes à la fin — avec votre clé à la place de PASTE_YOUR_KEY_HERE.',
   s3:'3 · démarrez-le. l’appli et la voix : <a href="start.html">veraldar.org/start</a>.',
-  notLinux:'bifrost tourne sur un ordinateur linux qui reste allumé (sous windows : wsl2). faites ces étapes sur cet ordinateur — <a href="start.html">veraldar.org/start</a>.',
+  notLinux:'yggdrasil tourne sur un ordinateur linux qui reste allumé (sous windows : wsl2). faites ces étapes sur cet ordinateur — <a href="start.html">veraldar.org/start</a>.',
   copyEnv: 'copier les réglages', copied: 'copié ✓',
   vwait:'la voix arrive…', vquiet:'pas de son ici — les mots sont à l’écran', fwait:'le film arrive…',
 } : {
@@ -781,7 +781,7 @@ const T = () => isFr() ? {
   s1:'1 · paste this in a terminal. it installs your tree (yggdrasil) and makes its settings file.',
   s2:'2 · open <code>~/.config/yggdrasil/yggdrasil.env</code> and add these lines at the end — your key where it says PASTE_YOUR_KEY_HERE.',
   s3:'3 · start it. the app and the voice: <a href="start.html">veraldar.org/start</a>.',
-  notLinux:'bifrost runs on a linux computer that stays on (on windows: wsl2). do these steps on that computer — <a href="start.html">veraldar.org/start</a>.',
+  notLinux:'yggdrasil runs on a linux computer that stays on (on windows: wsl2). do these steps on that computer — <a href="start.html">veraldar.org/start</a>.',
   copyEnv: 'copy the settings', copied: 'copied ✓',
   vwait:'the voice is on its way…', vquiet:'no sound here — the words are on screen', fwait:'the film is on its way…',
 };
@@ -805,7 +805,7 @@ function envBlock(){
   const who = local ? 'your own computer — nothing leaves your home'
     : (plan ? 'your coding plan' : p && p.id !== 'other' ? p.name : 'a cloud service') + ' — it sees what you send';
   return [
-    '# bifrost brain — written by the door on veraldar.org (' + new Date().toISOString().slice(0,10) + ')',
+    '# yggdrasil brain — written by the door on veraldar.org (' + new Date().toISOString().slice(0,10) + ')',
     '# who thinks: ' + who,
     '# later lines win: these replace the empty ones above them',
     plan && '# your plan base url — e.g. z.ai',
