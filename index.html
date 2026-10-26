@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="tokens.css">
 <script>
 /* world before first paint — no flash of the wrong palette */
-try{var t=localStorage.getItem('veraldar-theme');if(t==='terminus'||t==='drift'||t==='aether')document.documentElement.dataset.theme=t}catch(e){}
+try{var t=localStorage.getItem('veraldar-theme');if(['aether','terminus','drift','divergence','transcendence','control','utopia','stagnation'].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}
 </script>
 <style>
 @font-face{font-family:"Commit Mono";src:url(fonts/commit-mono-400-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
@@ -29,6 +29,29 @@ try{var t=localStorage.getItem('veraldar-theme');if(t==='terminus'||t==='drift'|
 :root{--rule:solid;--tick:0}
 [data-theme=terminus]{--tick:1}
 [data-theme=drift]{--rule:dotted}
+/* the five dialects below are verbatim from the dialects sheet; their short
+   names feed the --oz-* tokens this page reads */
+[data-theme=divergence]{color-scheme:dark;
+  --bg:#071a33;--surface:#0b2242;--hover:#112c52;--border:rgba(120,190,255,.20);
+  --text:#e2f0ff;--dim:#8aa6c8;--ok:#8ad67e;--act:#ecc05a;--danger:#f27f72;--info:#62c2f2;
+  --glow:rgba(98,194,242,.08);--rl:dashed;--tick:0}
+[data-theme=transcendence]{color-scheme:dark;
+  --bg:#170c2a;--surface:#1f1236;--hover:#291844;--border:rgba(220,170,255,.18);
+  --text:#f3e9ff;--dim:#a590c2;--ok:#92dcc4;--act:#f2b48e;--danger:#f07499;--info:#c4a0f4;
+  --glow:rgba(240,171,252,.07);--rl:double;--tick:0}
+[data-theme=control]{color-scheme:dark;
+  --bg:#1a1709;--surface:#221e0f;--hover:#2c2715;--border:rgba(232,190,90,.20);
+  --text:#f1e8cf;--dim:#a49a78;--ok:#6fbcb8;--act:#e8b04a;--danger:#e8705a;--info:#a0b0c4;
+  --glow:rgba(232,176,74,.06);--rl:solid;--tick:1}
+[data-theme=utopia]{color-scheme:light;
+  --bg:#e9efd8;--surface:#f6f8ee;--hover:#eef3e0;--border:rgba(26,46,28,.18);
+  --text:#1a2e1c;--dim:#55664f;--ok:#2c6a3a;--act:#8a5e10;--danger:#a63e2c;--info:#2c6a86;
+  --glow:rgba(214,170,60,.14);--rl:solid;--tick:0}
+[data-theme=stagnation]{color-scheme:dark;
+  --bg:#1d2126;--surface:#24292f;--hover:#2c3239;--border:rgba(170,182,198,.16);
+  --text:#d6dce3;--dim:#97a1ac;--ok:#8fb0a0;--act:#cfa968;--danger:#d8899a;--info:#93a9c0;
+  --glow:rgba(148,163,184,.05);--rl:solid;--tick:0}
+[data-theme=divergence],[data-theme=transcendence],[data-theme=control],[data-theme=utopia],[data-theme=stagnation]{--oz-bg:var(--bg);--oz-surface:var(--surface);--oz-surface-hover:var(--hover);--oz-border:var(--border);--oz-text:var(--text);--oz-dim:var(--dim);--oz-success:var(--ok);--oz-active:var(--act);--oz-danger:var(--danger);--oz-info:var(--info);--rule:var(--rl)}
 /* a world flip is one attribute, zero morph */
 html.swap *,html.swap *::before,html.swap *::after{transition:none!important}
 
@@ -355,6 +378,11 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
       <button type="button" role="menuitemradio" aria-checked="true" data-t="aether"><span class="sw" aria-hidden="true"><i style="background:#080810"></i><i style="background:#fbbf24"></i><i style="background:#38bdf8"></i></span>aether</button>
       <button type="button" role="menuitemradio" aria-checked="false" data-t="terminus"><span class="sw" aria-hidden="true"><i style="background:#100c14"></i><i style="background:#ffb24a"></i><i style="background:#a82840"></i></span>terminus</button>
       <button type="button" role="menuitemradio" aria-checked="false" data-t="drift"><span class="sw" aria-hidden="true"><i style="background:#ece8f8"></i><i style="background:#b9862e"></i><i style="background:#4aa8a0"></i></span>drift</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-t="divergence"><span class="sw" aria-hidden="true"><i style="background:#071a33"></i><i style="background:#ecc05a"></i><i style="background:#62c2f2"></i></span>divergence</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-t="transcendence"><span class="sw" aria-hidden="true"><i style="background:#170c2a"></i><i style="background:#f2b48e"></i><i style="background:#c4a0f4"></i></span>transcendence</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-t="control"><span class="sw" aria-hidden="true"><i style="background:#1a1709"></i><i style="background:#e8b04a"></i><i style="background:#a0b0c4"></i></span>control</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-t="utopia"><span class="sw" aria-hidden="true"><i style="background:#e9efd8"></i><i style="background:#8a5e10"></i><i style="background:#2c6a86"></i></span>utopia</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-t="stagnation"><span class="sw" aria-hidden="true"><i style="background:#1d2126"></i><i style="background:#cfa968"></i><i style="background:#93a9c0"></i></span>stagnation</button>
     </div>
   </div>
 </header>
@@ -542,7 +570,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.documentElement;
-const BG={aether:'#080810',terminus:'#100c14',drift:'#ece8f8'};
+const BG={aether:'#080810',terminus:'#100c14',drift:'#ece8f8',divergence:'#071a33',transcendence:'#170c2a',control:'#1a1709',utopia:'#e9efd8',stagnation:'#1d2126'};
 
 /* the tree's one acknowledgement: a single pulse up the trunk, then stillness */
 function wake(el){
