@@ -319,10 +319,14 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 .door .opt:hover{border-color:var(--oz-active)}
 .door .opt[aria-pressed=true]{border-color:var(--oz-active);color:var(--oz-active)}
 .door .opt small{display:block;color:var(--oz-dim);font-size:10.5px;line-height:1.6}
-.door .go{margin-top:16px;display:flex;justify-content:space-between;align-items:center}
-.door .next{border:1px solid var(--oz-border);background:var(--oz-text);color:var(--oz-bg);padding:9px 18px;font-size:11px;letter-spacing:.18em;cursor:pointer;font-family:inherit}
+/* the way on: continue, then the skip under it — a quiet line at the card's
+   bottom-right, below the film and everything else, never beside it */
+.door .go{margin-top:22px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.door .next{margin:0;border:1px solid var(--oz-border);background:var(--oz-text);color:var(--oz-bg);padding:9px 18px;font-size:11px;letter-spacing:.18em;cursor:pointer;font-family:inherit}
 .door .next[disabled]{opacity:.35;cursor:not-allowed}
-.door .skip{background:none;border:none;color:var(--oz-dim);font-size:10px;letter-spacing:.14em;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.door .skip{max-width:100%;margin:0 -2px 0 0;padding:6px 2px;background:none;border:none;color:var(--oz-dim);font:inherit;font-size:10px;line-height:1.5;letter-spacing:.14em;text-align:right;text-wrap:balance;cursor:pointer;text-decoration:underline transparent;text-underline-offset:3px;transition:color .15s ease-in-out,text-decoration-color .15s ease-in-out}
+.door .skip:hover,.door .skip:focus-visible{color:var(--oz-text);text-decoration-color:currentColor}
+@media (hover:none){.door .skip{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}}
 .door .cmd{background:#0b0b14;border:1px solid var(--oz-border);padding:10px 12px;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;color:var(--oz-success);margin:8px 0}
 .door .qr{display:block;margin:14px auto 4px;width:150px;height:150px;image-rendering:pixelated;border:1px solid var(--oz-border);background:#fff}
 .door .prog{display:flex;gap:6px;margin-bottom:16px}
@@ -547,8 +551,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
     <div class="opts" id="dopts"></div>
     <div id="dextra"></div>
     <div class="go">
-      <button class="skip" id="dskip">skip — just show the install line</button>
       <button class="next" id="dnext" disabled>continue</button>
+      <button class="skip" id="dskip" type="button">skip — just show the install line</button>
     </div>
   </div>
 </div>
