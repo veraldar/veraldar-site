@@ -217,7 +217,18 @@ details.why .next{margin-top:12px}
 #film .wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;font-size:11px;color:var(--oz-dim);animation:vin .3s ease-out .15s both}
 #film .wait .rail{width:140px}
 #film[data-up] .wait{display:none}
-#film .skip{position:absolute;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));height:30px;min-height:0;padding:0 12px;font-family:ui-monospace,'Cascadia Mono',monospace;font-size:11px !important;line-height:1;letter-spacing:.12em;color:#8888aa !important;border:1px solid rgba(255,255,255,.16);background:#080810 !important;cursor:pointer;z-index:5}
+/* skip ✕: top-right, just under the films' header rows (far-vision's ends
+   at 40px, tree's at 52px) — the empty band above each drawing, clear of the
+   play card and of the chapter line at the bottom; up to 820px it keeps
+   inside far-vision's 620px column. Its own colors: the films are dark in
+   every world */
+#film .skip{position:absolute;top:calc(60px + env(safe-area-inset-top));right:max(calc(12px + env(safe-area-inset-right)),calc(50% - 298px));z-index:5;display:inline-flex;align-items:center;height:36px;min-height:36px;min-width:44px;margin:0;padding:0 12px;font:400 11px/1 ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:none;color:#6a6480;background:#0b0b12;border:1px solid rgba(255,255,255,.14);border-radius:0;cursor:pointer;transition:color .15s ease-in-out,border-color .15s ease-in-out}
+#film .skip:hover,#film .skip:focus-visible{color:#e9e7e3;border-color:rgba(255,255,255,.32)}
+#film .skip:focus-visible{outline:1px solid #e9e7e3;outline-offset:2px}
+/* under 350px the tree film's header wraps to two lines (ends at 88px) */
+@media (max-width:349px){#film .skip{top:calc(96px + env(safe-area-inset-top))}}
+/* wide screens: the corner beside the film's column, level with its header */
+@media (min-width:820px){#film .skip{top:calc(12px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right))}}
 
 .card{position:relative;border:1px solid var(--oz-border);background:var(--oz-surface)}
 .card > *{padding:16px}
