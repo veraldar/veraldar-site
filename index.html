@@ -174,40 +174,11 @@ details.why .next{margin-top:12px}
 .hear{display:flex;gap:8px;margin-top:10px}
 .hear button{flex:1;min-height:40px;border:1px solid var(--oz-border);background:var(--oz-surface);color:var(--oz-text);font:inherit;font-size:12px;cursor:pointer}
 .hear button:active,.hear button[aria-pressed=true]{border-color:var(--oz-active);color:var(--oz-active)}
-/* the film — what it does (onboarding/far-vision.html): staged right under
-   the hero. The poster is a still from its third chapter, drawn in this
-   page's world: every computer its own tree, its root (the brain) green, the
-   private line sky, the app's arcs from one phone. Still unless true: on
-   first sight one pulse makes the trip that works today, once — phone → the
-   desk tree → down its trunk to the root (the 15 s film's trip). FILM-NAMING
-   10-22: it ran desk → tv, the part still growing. */
-.vision .poster{display:grid;width:100%;margin:0;padding:0;border:1px solid var(--oz-border);background:var(--oz-surface);cursor:pointer;text-align:left;color:var(--oz-text)}
-.vision .poster:hover,.vision .poster:focus-visible{border-color:var(--oz-text)}
-.vision .poster .pt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:12px 14px 0}
-.vision .poster .pt b{font-size:16px;font-weight:400}
-.vision .poster .pt i{font-style:normal;font-size:11px;color:var(--oz-dim)}
-.vision .poster svg{display:block;width:100%;height:auto;max-height:280px;margin:0 auto}
-.vision .poster .u-cr{color:var(--oz-text);opacity:.85}
-.vision .poster .u-rt{color:var(--oz-success)}
-.vision .poster .pl{fill:none;stroke:var(--oz-info);stroke-width:2}
-.vision .poster .arc{fill:none;stroke:var(--oz-text);stroke-width:1.5;stroke-dasharray:3 5;opacity:.5}
-.vision .poster .ph{fill:none;stroke:var(--oz-text);stroke-width:2}
-.vision .poster .pk{fill:var(--oz-success);opacity:0}
-.vision .poster text{font:12px "Commit Mono",ui-monospace,monospace;fill:var(--oz-dim)}
-.vision .poster .ts{fill:var(--oz-info)}
-.vision .poster .tg{fill:var(--oz-success)}
-.vision.wake .poster .pk{animation:blink 2.6s linear .3s both}
-@keyframes blink{0%{opacity:0}12%,85%{opacity:1}100%{opacity:0}}
-.vision .play{display:block;padding:10px 14px;font-size:12px;letter-spacing:.06em;background:var(--oz-text);color:var(--oz-bg)}
-.vision .lead{margin:14px 0 0;font-size:14px;line-height:1.6}
-.vision .lead + p{margin-top:8px;font-size:12px;color:var(--oz-dim)}
-.vision ol{list-style:none;margin-top:16px;display:grid;gap:1px;background:var(--oz-border);border:1px solid var(--oz-border);counter-reset:ch}
-.vision ol button{display:grid;grid-template-columns:2.2em 9em 1fr;gap:8px;align-items:baseline;width:100%;padding:10px 14px;text-align:left;font-size:12px;background:var(--oz-bg);color:var(--oz-text)}
-.vision ol button:hover,.vision ol button:focus-visible{background:var(--oz-surface-hover)}
-.vision ol button span:first-child{color:var(--oz-dim)}
-.vision ol button i{font-style:normal;color:var(--oz-dim)}
-.vision ol button b{font-weight:400;color:var(--oz-success)}
-@media (max-width:520px){.vision ol button{grid-template-columns:2.2em 1fr}.vision ol button i{grid-column:2}}
+/* the film — what it does (onboarding/far-vision.html): one quiet button
+   under the hero, the header's own (.hb), and one dim line. The chapters live
+   in the film; #&film=N still lands on one */
+.vision{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 40px}
+.vision > span{font-size:11px;color:var(--oz-dim)}
 /* the films — the far vision, and the app's tree film — in a sandboxed frame */
 #film{position:fixed;inset:0;z-index:80;background:var(--oz-bg)}
 #film[hidden]{display:none}
@@ -429,42 +400,10 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
   <p>Your computer is the tree. Bifrost is the app in your hand. No accounts, no cloud in the middle, source on the table.</p>
 </div>
 
-<section id="vision" class="vision" aria-labelledby="vision-h">
-  <h2 id="vision-h">what it does</h2>
-  <button type="button" class="poster" id="vision-play" data-testid="vision-play" aria-label="watch the film: what it does — about 1 min 45, sound on">
-    <span class="pt" aria-hidden="true"><b>what it does</b><i>one phone · your computers · today</i></span>
-    <svg viewBox="0 0 480 236" aria-hidden="true">
-      <defs>
-        <g id="pv-cr" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M56 120V62M60 122V18M64 120V62M56 92H36V72H22M56 80H42V52H30M60 40H48V28M60 30H72V18M64 80H78V52H90M64 92H84V72H98"/><circle cx="19" cy="72" r="3"/><circle cx="27" cy="52" r="3"/><circle cx="60" cy="15" r="3"/><circle cx="48" cy="25" r="3"/><circle cx="72" cy="15" r="3"/><circle cx="93" cy="52" r="3"/><circle cx="101" cy="72" r="3"/></g>
-        <g id="pv-rt" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M56 120V128H32V134M60 122V136M64 120V128H88V134M56 124H46V136M64 124H74V136"/><circle cx="32" cy="136" r="2"/><circle cx="46" cy="138" r="2"/><circle cx="60" cy="138" r="2"/><circle cx="74" cy="138" r="2"/><circle cx="88" cy="136" r="2"/></g>
-      </defs>
-      <rect class="ph" x="232" y="6" width="16" height="26" rx="3"/>
-      <path class="arc" d="M232 26C190 34 128 46 98 70M240 32V60M248 26C290 34 352 46 382 70"/>
-      <g transform="translate(36 52) scale(.9)"><use href="#pv-cr" class="u-cr"/><use href="#pv-rt" class="u-rt"/></g>
-      <g transform="translate(186 52) scale(.9)"><use href="#pv-cr" class="u-cr"/><use href="#pv-rt" class="u-rt"/></g>
-      <g transform="translate(336 52) scale(.9)"><use href="#pv-cr" class="u-cr"/><use href="#pv-rt" class="u-rt"/></g>
-      <path class="pl" d="M90 178V196H390V178M240 178V196"/>
-      <circle class="pk" r="4.5"><animateMotion id="pv-go" dur="2.6s" begin="indefinite" fill="freeze" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1" path="M232 26C190 34 128 46 98 70L90 72V160"/></circle>
-      <text x="90" y="214" text-anchor="middle">desk</text>
-      <text x="240" y="214" text-anchor="middle">tv</text>
-      <text x="390" y="214" text-anchor="middle">workshop</text>
-      <text class="tg" x="474" y="20" text-anchor="end">each root: its own brain</text>
-      <text class="ts" x="240" y="232" text-anchor="middle">the private line · only your devices</text>
-    </svg>
-    <span class="play" aria-hidden="true">▸ watch · 1 min 45 · sound on</span>
-  </button>
-  <p class="lead">You talk from your phone. The computer at your desk does the work, and the work stays there. Every computer you own can grow its own tree, with its own brain, on one private line. Nothing goes public.</p>
-  <p>A short film of what works today, in the door's own voice. The replies are written ahead; what is still being built is marked growing.</p>
-  <ol id="vision-ch" aria-label="chapters">
-    <li><button type="button" data-ch="1"><span>1</span><span>the way in</span><i>a phone in the pocket, hands busy</i></button></li>
-    <li><button type="button" data-ch="2"><span>2</span><span>the work</span><i>you talk, the desk computer builds</i></button></li>
-    <li><button type="button" data-ch="3"><span>3</span><span>the trees</span><i>every computer its own tree and brain</i></button></li>
-    <li><button type="button" data-ch="4"><span>4</span><span>the move</span><i>the work goes to the tv, privately <b>· growing</b></i></button></li>
-    <li><button type="button" data-ch="5"><span>5</span><span>the edge</span><i>nothing goes public; the one limit</i></button></li>
-    <li><button type="button" data-ch="6"><span>6</span><span>the world</span><i>trees host, the line carries</i></button></li>
-    <li><button type="button" data-ch="7"><span>7</span><span>your tree</span><i>hold it — the door opens</i></button></li>
-  </ol>
-</section>
+<p id="vision" class="vision">
+  <button type="button" class="hb" id="vision-play" data-testid="vision-play" aria-label="the yggdrasil vision — watch the film: what it does, about 1 min 45, sound on"><span aria-hidden="true">▸</span>the yggdrasil vision</button>
+  <span aria-hidden="true">what the tree does today · 1 min 45, sound on</span>
+</p>
 
 <section id="lore">
   <h2>one tree, up close</h2>
@@ -1088,7 +1027,6 @@ window.addEventListener('message', e => {
 $('#lore-hear').addEventListener('click', () => say(NAMES));
 $('#lore-film').addEventListener('click', () => openFilm('tree'));
 $('#vision-play').addEventListener('click', () => openFilm('film'));
-$$('#vision-ch [data-ch]').forEach(b => b.addEventListener('click', () => openFilm('film', +b.dataset.ch)));
 
 // back from the app (a fresh load at #door-step=N): the door stands at that
 // step, quiet until a tap (no gesture yet — nothing may play). A link to the
@@ -1103,13 +1041,6 @@ $$('#vision-ch [data-ch]').forEach(b => b.addEventListener('click', () => openFi
   if (f) openFilm(f.kind, f.ch);
 })();
 
-/* the film's poster: on first sight, one pulse makes the trip, once — your
-   words from the phone to the desk tree, down its trunk to the root */
-if ('IntersectionObserver' in window) {
-  const vis = $('#vision');
-  const vio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && en.intersectionRatio > .5) { vio.disconnect(); if (!RM.matches) { vis.classList.add('wake'); setTimeout(() => { try { $('#pv-go').beginElement(); } catch (_) {} }, 300); } } }), { threshold: [.5, .6] });
-  vio.observe(vis.querySelector('.poster'));
-}
 // the greeting is in cache before the hold: the release plays it at once
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => warm(['site_greet']));
 
