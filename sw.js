@@ -1,4 +1,4 @@
-const CACHE = 'veraldar-v10'; // v10 (FILM-NAMING 10-22): 3 voice lines re-rendered under their old names
+const CACHE = 'veraldar-v11'; // v10 (FILM-NAMING 10-22): 3 voice lines re-rendered under their old names
 const CORE = ['/', '/start.html', '/world-tree.html', '/icon.svg', '/tokens.css', '/theme.json', '/onboarding/manifest.json', '/onboarding/brain-presets.json', '/onboarding/en/site_greet.mp3'];
 self.addEventListener('install', e => {
   // a new door replaces the old one on the next visit, not after every tab closes
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(fresh(e.request));
     return;
   }
-  if (/realms\.json|feed\.xml|history\.json|trends\.json|countries\.json/.test(url.pathname)) {
+  if (/realms\.json|realms\.provenance\.json|feed\.xml|history\.json|trends\.json|countries\.json|github\.json|github-trends\.json/.test(url.pathname)) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;
   }
