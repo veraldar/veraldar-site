@@ -1,0 +1,6233 @@
+{
+ "as_of": "2026-11-19",
+ "indicators": {
+  "owid_geo.annual_healthcare_expenditure_per_capita": {
+   "label": "Health expenditure per capita (US$)",
+   "license": "CC BY 4.0",
+   "n_countries": 160,
+   "snapshot_sha256": "7ba7e310d78d2b2ee6a36c5c349138847015249d188406424a00165f148f5156",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/annual-healthcare-expenditure-per-capita",
+   "year_max": 2024
+  },
+  "owid_geo.deaths_from_natural_disasters": {
+   "label": "Deaths from natural disasters",
+   "license": "CC BY 4.0",
+   "n_countries": 158,
+   "per_capita": "wb.SP_POP_TOTL",
+   "snapshot_sha256": "90ce58221374b46e964a73988afb8592b488c0be2cb661e97998e86f04e8515a",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/deaths-from-natural-disasters",
+   "year_max": 2021
+  },
+  "owid_geo.deaths_in_armed_conflicts_by_country": {
+   "label": "Deaths in armed conflicts, where they occurred (UCDP)",
+   "license": "CC BY 4.0",
+   "n_countries": 160,
+   "per_capita": "wb.SP_POP_TOTL",
+   "snapshot_sha256": "e94164f985b9ed6413cce7e13a6fb33746cc21c7c6aec920228b0aacf777f9ca",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/deaths-in-armed-conflicts-by-country",
+   "year_max": 2025
+  },
+  "owid_geo.electoral_democracy_index": {
+   "label": "Electoral democracy index (V-Dem)",
+   "license": "CC BY 4.0",
+   "n_countries": 160,
+   "snapshot_sha256": "a0843a64486708e1638e5051be67dde8ddb0c82ae7be264c512173f503445afc",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/electoral-democracy-index",
+   "year_max": 2025
+  },
+  "owid_geo.liberal_democracy_index": {
+   "label": "Liberal democracy index (V-Dem)",
+   "license": "CC BY 4.0",
+   "n_countries": 160,
+   "snapshot_sha256": "8385cefc4a2feb8e3932b5ab00c6b91f69d55e4483e6015c235669f16fdfe261",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/liberal-democracy-index",
+   "year_max": 2025
+  },
+  "owid_geo.nuclear_energy_generation": {
+   "label": "Nuclear generation (TWh)",
+   "license": "CC BY 4.0",
+   "n_countries": 160,
+   "per_capita": "wb.SP_POP_TOTL",
+   "snapshot_sha256": "a39908399b229ccd71c107a151be20ced7333da88caf03879077c094588431da",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/nuclear-energy-generation",
+   "year_max": 2025
+  },
+  "owid_geo.per_capita_energy_use": {
+   "label": "Energy use per capita (kWh)",
+   "license": "CC BY 4.0",
+   "n_countries": 169,
+   "snapshot_sha256": "bce974e7096f4206140943a9253d54390d49600e8f8c86ea2e20ab9bdc88a8fb",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/per-capita-energy-use",
+   "year_max": 2025
+  },
+  "owid_geo.researchers_in_rd_per_million_people": {
+   "label": "Researchers in R&D (per million)",
+   "license": "CC BY 4.0",
+   "n_countries": 99,
+   "snapshot_sha256": "a224ebdec897e4a6f0d0a778778168f361fc8b666b012ba5b64a45d0f176b52a",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/researchers-in-rd-per-million-people",
+   "year_max": 2024
+  },
+  "owid_geo.share_of_individuals_using_the_internet": {
+   "label": "Individuals using the internet (%)",
+   "license": "CC BY 4.0",
+   "n_countries": 159,
+   "snapshot_sha256": "ca27f0e15bca7e535c955e79ca63d56f14ec652d4960f905de020a7dfc293873",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/share-of-individuals-using-the-internet",
+   "year_max": 2025
+  },
+  "owid_geo.solar_energy_consumption": {
+   "label": "Solar generation (TWh)",
+   "license": "CC BY 4.0",
+   "n_countries": 162,
+   "per_capita": "wb.SP_POP_TOTL",
+   "snapshot_sha256": "9e5ee0fdc8bbff587477cb18e53adbead0933a8b407fd38170ef97e58f04e6c6",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/solar-energy-consumption",
+   "year_max": 2025
+  },
+  "owid_geo.suicide_rate": {
+   "label": "Suicide rate (per 100k)",
+   "license": "CC BY 4.0",
+   "n_countries": 160,
+   "snapshot_sha256": "6bb6b5a1ae06ca651f7e8123e794783c52694c5423145c6232a7b1a706004515",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/suicide-rate",
+   "year_max": 2021
+  },
+  "owid_geo.terrorism_deaths": {
+   "label": "Terrorism deaths",
+   "license": "CC BY 4.0",
+   "n_countries": 155,
+   "per_capita": "wb.SP_POP_TOTL",
+   "snapshot_sha256": "7a805488e4dc947462fa7c90109f6235840537fd58da054ff75f06a5284f2370",
+   "source_id": "owid",
+   "source_url": "https://ourworldindata.org/terrorism-deaths",
+   "year_max": 2021
+  },
+  "unsdg.sn_itk_defc": {
+   "label": "Prevalence of undernourishment (%)",
+   "license": "UN terms (free reuse w/ attribution)",
+   "n_countries": 101,
+   "snapshot_sha256": "9ddb508aa5a0312a8efc86da66ad1ad87c00ee4a95fd11f948e4c3637405cd65",
+   "source_id": "unsdg",
+   "source_url": "https://unstats.un.org/sdgs/dataportal/SN_ITK_DEFC",
+   "year_max": 2024
+  },
+  "wb.EG_ELC_ACCS_ZS": {
+   "label": "Access to electricity (% population)",
+   "license": "CC BY 4.0",
+   "n_countries": 169,
+   "snapshot_sha256": "c9b3665e2d50119d868e6daedc6d354b1d1d36fdcc3abde49f10e853e9dba571",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/EG.ELC.ACCS.ZS",
+   "year_max": 2024
+  },
+  "wb.GB_XPD_RSDV_GD_ZS": {
+   "label": "R&D expenditure (% GDP)",
+   "license": "CC BY 4.0",
+   "n_countries": 106,
+   "snapshot_sha256": "c84569c614b774bb225a5d45158eced95c32ba793015e54ea5e678124eca2189",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/GB.XPD.RSDV.GD.ZS",
+   "year_max": 2024
+  },
+  "wb.IP_PAT_RESD": {
+   "label": "Patent applications by residents",
+   "license": "CC BY 4.0",
+   "n_countries": 126,
+   "per_capita": "wb.SP_POP_TOTL",
+   "snapshot_sha256": "0a3b9d892d760e273ba2e88fd19d3935b886b2dad1c9c6ec1cdfd64f4f7ef99c",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/IP.PAT.RESD",
+   "year_max": 2024
+  },
+  "wb.IT_CEL_SETS_P2": {
+   "label": "Mobile subscriptions (per 100 people)",
+   "license": "CC BY 4.0",
+   "n_countries": 169,
+   "snapshot_sha256": "dd3921a635f9026fc4624378600fc1fa24d71e43091eed93067fcb257cd6f7f0",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/IT.CEL.SETS.P2",
+   "year_max": 2024
+  },
+  "wb.SE_XPD_TOTL_GD_ZS": {
+   "label": "Government education spend (% GDP)",
+   "license": "CC BY 4.0",
+   "n_countries": 149,
+   "snapshot_sha256": "128645e6c16954bb654f54efe7176ef169f9d59b5e8c556781ca81c727712c42",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/SE.XPD.TOTL.GD.ZS",
+   "year_max": 2025
+  },
+  "wb.SH_H2O_BASW_ZS": {
+   "label": "Basic drinking water (% population)",
+   "license": "CC BY 4.0",
+   "n_countries": 165,
+   "snapshot_sha256": "31d2186227c975e7707515f4a580bd9a696826ab5c07037eb10e262b72499b5f",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/SH.H2O.BASW.ZS",
+   "year_max": 2024
+  },
+  "wb.SH_IMM_IDPT": {
+   "label": "DPT immunization (% infants)",
+   "license": "CC BY 4.0",
+   "n_countries": 166,
+   "snapshot_sha256": "fb66f5fd535080883856e3a22a01fd71249a6356f1f253df0b4077df4cd7d9b5",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/SH.IMM.IDPT",
+   "year_max": 2024
+  },
+  "wb.SH_XPD_CHEX_GD_ZS": {
+   "label": "Health expenditure (% GDP)",
+   "license": "CC BY 4.0",
+   "n_countries": 165,
+   "snapshot_sha256": "1cf0dd06a6dd8764d685cfe398f7793f6a6c7482a0df481239df9d8a9a92787b",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/SH.XPD.CHEX.GD.ZS",
+   "year_max": 2024
+  },
+  "wb.SI_POV_DDAY": {
+   "label": "Extreme poverty $2.15 (% population)",
+   "license": "CC BY 4.0",
+   "n_countries": 119,
+   "snapshot_sha256": "1560696885377823dacf1f1094658ef71d8ca387ef08fbe27a132f26a6157209",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/SI.POV.DDAY",
+   "year_max": 2025
+  },
+  "wb.TX_VAL_TECH_CD": {
+   "label": "High-tech exports (US$)",
+   "license": "CC BY 4.0",
+   "n_countries": 146,
+   "per_capita": "wb.SP_POP_TOTL",
+   "snapshot_sha256": "0a4cecdc01651bde82dc43e6bdc1738b9c4d822d4c51dccedbdacdcb35abfcf4",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/TX.VAL.TECH.CD",
+   "year_max": 2024
+  },
+  "wb.VC_IHR_PSRC_P5": {
+   "label": "Intentional homicides (per 100k)",
+   "license": "CC BY 4.0",
+   "n_countries": 120,
+   "snapshot_sha256": "6fe1358b5499c05b0eacae7b512278842966d64dbacc06972a352e785e17857e",
+   "source_id": "worldbank",
+   "source_url": "https://data.worldbank.org/VC.IHR.PSRC.P5",
+   "year_max": 2023
+  },
+  "who.uhc_index_reported": {
+   "label": "UHC service coverage index",
+   "license": "public domain (WHO)",
+   "n_countries": 166,
+   "snapshot_sha256": "c4e0ce42e2bd925318995cb3a7b5a300c5bde11b668c6d0148f844d3ff6418ee",
+   "source_id": "who_gho",
+   "source_url": "https://www.who.int/data/gho/UHC_INDEX_REPORTED",
+   "year_max": 2023
+  },
+  "who.whs4_100": {
+   "label": "DTP3 immunization coverage (%)",
+   "license": "public domain (WHO)",
+   "n_countries": 166,
+   "snapshot_sha256": "563e9bdd79644cc7d26dc62dc97de25e3addafeff8dbf7fc2f9554a3caf7c739",
+   "source_id": "who_gho",
+   "source_url": "https://www.who.int/data/gho/WHS4_100",
+   "year_max": 2025
+  }
+ },
+ "method_version": "0.6.0",
+ "n_provisional": 71,
+ "names": {
+  "AFG": "Afghanistan",
+  "AGO": "Angola",
+  "ALB": "Albania",
+  "ARE": "United Arab Emirates",
+  "ARG": "Argentina",
+  "ARM": "Armenia",
+  "ATF": "Fr. S. Antarctic Lands",
+  "AUS": "Australia",
+  "AUT": "Austria",
+  "AZE": "Azerbaijan",
+  "BDI": "Burundi",
+  "BEL": "Belgium",
+  "BEN": "Benin",
+  "BFA": "Burkina Faso",
+  "BGD": "Bangladesh",
+  "BGR": "Bulgaria",
+  "BHS": "Bahamas",
+  "BIH": "Bosnia and Herz.",
+  "BLR": "Belarus",
+  "BLZ": "Belize",
+  "BOL": "Bolivia",
+  "BRA": "Brazil",
+  "BRN": "Brunei",
+  "BTN": "Bhutan",
+  "BWA": "Botswana",
+  "CAF": "Central African Rep.",
+  "CAN": "Canada",
+  "CHE": "Switzerland",
+  "CHL": "Chile",
+  "CHN": "China",
+  "CIV": "Côte d'Ivoire",
+  "CMR": "Cameroon",
+  "COD": "Dem. Rep. Congo",
+  "COG": "Congo",
+  "COL": "Colombia",
+  "CRI": "Costa Rica",
+  "CUB": "Cuba",
+  "CYN": "N. Cyprus",
+  "CYP": "Cyprus",
+  "CZE": "Czechia",
+  "DEU": "Germany",
+  "DJI": "Djibouti",
+  "DNK": "Denmark",
+  "DOM": "Dominican Rep.",
+  "DZA": "Algeria",
+  "ECU": "Ecuador",
+  "EGY": "Egypt",
+  "ERI": "Eritrea",
+  "ESH": "W. Sahara",
+  "ESP": "Spain",
+  "EST": "Estonia",
+  "ETH": "Ethiopia",
+  "FIN": "Finland",
+  "FJI": "Fiji",
+  "FLK": "Falkland Is.",
+  "FRA": "France",
+  "GAB": "Gabon",
+  "GBR": "United Kingdom",
+  "GEO": "Georgia",
+  "GHA": "Ghana",
+  "GIN": "Guinea",
+  "GMB": "Gambia",
+  "GNB": "Guinea-Bissau",
+  "GNQ": "Eq. Guinea",
+  "GRC": "Greece",
+  "GRL": "Greenland",
+  "GTM": "Guatemala",
+  "GUY": "Guyana",
+  "HND": "Honduras",
+  "HRV": "Croatia",
+  "HTI": "Haiti",
+  "HUN": "Hungary",
+  "IDN": "Indonesia",
+  "IND": "India",
+  "IRL": "Ireland",
+  "IRN": "Iran",
+  "IRQ": "Iraq",
+  "ISL": "Iceland",
+  "ISR": "Israel",
+  "ITA": "Italy",
+  "JAM": "Jamaica",
+  "JOR": "Jordan",
+  "JPN": "Japan",
+  "KAZ": "Kazakhstan",
+  "KEN": "Kenya",
+  "KGZ": "Kyrgyzstan",
+  "KHM": "Cambodia",
+  "KOR": "South Korea",
+  "KOS": "Kosovo",
+  "KWT": "Kuwait",
+  "LAO": "Laos",
+  "LBN": "Lebanon",
+  "LBR": "Liberia",
+  "LBY": "Libya",
+  "LKA": "Sri Lanka",
+  "LSO": "Lesotho",
+  "LTU": "Lithuania",
+  "LUX": "Luxembourg",
+  "LVA": "Latvia",
+  "MAR": "Morocco",
+  "MDA": "Moldova",
+  "MDG": "Madagascar",
+  "MEX": "Mexico",
+  "MKD": "North Macedonia",
+  "MLI": "Mali",
+  "MMR": "Myanmar",
+  "MNE": "Montenegro",
+  "MNG": "Mongolia",
+  "MOZ": "Mozambique",
+  "MRT": "Mauritania",
+  "MWI": "Malawi",
+  "MYS": "Malaysia",
+  "NAM": "Namibia",
+  "NCL": "New Caledonia",
+  "NER": "Niger",
+  "NGA": "Nigeria",
+  "NIC": "Nicaragua",
+  "NLD": "Netherlands",
+  "NOR": "Norway",
+  "NPL": "Nepal",
+  "NZL": "New Zealand",
+  "OMN": "Oman",
+  "PAK": "Pakistan",
+  "PAN": "Panama",
+  "PER": "Peru",
+  "PHL": "Philippines",
+  "PNG": "Papua New Guinea",
+  "POL": "Poland",
+  "PRI": "Puerto Rico",
+  "PRK": "North Korea",
+  "PRT": "Portugal",
+  "PRY": "Paraguay",
+  "PSE": "Palestine",
+  "QAT": "Qatar",
+  "ROU": "Romania",
+  "RUS": "Russia",
+  "RWA": "Rwanda",
+  "SAU": "Saudi Arabia",
+  "SDN": "Sudan",
+  "SEN": "Senegal",
+  "SLB": "Solomon Is.",
+  "SLE": "Sierra Leone",
+  "SLV": "El Salvador",
+  "SOL": "Somaliland",
+  "SOM": "Somalia",
+  "SRB": "Serbia",
+  "SSD": "S. Sudan",
+  "SUR": "Suriname",
+  "SVK": "Slovakia",
+  "SVN": "Slovenia",
+  "SWE": "Sweden",
+  "SWZ": "eSwatini",
+  "SYR": "Syria",
+  "TCD": "Chad",
+  "TGO": "Togo",
+  "THA": "Thailand",
+  "TJK": "Tajikistan",
+  "TKM": "Turkmenistan",
+  "TLS": "Timor-Leste",
+  "TTO": "Trinidad and Tobago",
+  "TUN": "Tunisia",
+  "TUR": "Turkey",
+  "TWN": "Taiwan",
+  "TZA": "Tanzania",
+  "UGA": "Uganda",
+  "UKR": "Ukraine",
+  "URY": "Uruguay",
+  "USA": "United States of America",
+  "UZB": "Uzbekistan",
+  "VEN": "Venezuela",
+  "VNM": "Vietnam",
+  "VUT": "Vanuatu",
+  "YEM": "Yemen",
+  "ZAF": "South Africa",
+  "ZMB": "Zambia",
+  "ZWE": "Zimbabwe"
+ },
+ "note": "Per-country realm levels 0-100 = weighted cross-sectional percentile of mapping_geo.csv indicators (country vs all reporting countries, latest value within stale_years; no lookahead; provisional where indicator coverage < 0.5). Absolute totals are ranked per person (indicators[].per_capita, method 0.6.0). None of these indicators measures AI: they are the conditions each future would land in, country by country, as levels — not directions. World tree percentages are computed separately (realms.json). Every indicator: series/<id>.csv -> snapshot_sha256 -> raw/<...> -> source URL.",
+ "now": null,
+ "provenance": {
+  "mapping_geo_sha256": "5383d4bc02746b455ce25727066e29b3a09bc97770b3dce9e2748ba45286c70b",
+  "series_dir": "series/ (published under /data/)",
+  "sources_url": "https://veraldar.org/data/DATA.md"
+ },
+ "realms": {
+  "control": {
+   "countries": {
+    "AFG": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 1.7
+    },
+    "AGO": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 35.4
+    },
+    "ALB": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 50.9
+    },
+    "ARE": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 7.1
+    },
+    "ARG": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 69.4
+    },
+    "ARM": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 58.3
+    },
+    "AUS": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 91.8
+    },
+    "AUT": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 89.3
+    },
+    "AZE": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 13.0
+    },
+    "BDI": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 15.9
+    },
+    "BEL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 97.0
+    },
+    "BEN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 49.3
+    },
+    "BFA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 11.2
+    },
+    "BGD": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 22.4
+    },
+    "BGR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 60.4
+    },
+    "BLR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 9.9
+    },
+    "BOL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 56.8
+    },
+    "BRA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 81.7
+    },
+    "BTN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 58.2
+    },
+    "BWA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 67.1
+    },
+    "CAN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 89.1
+    },
+    "CHE": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 96.9
+    },
+    "CHL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 89.9
+    },
+    "CHN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 3.4
+    },
+    "CIV": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 41.1
+    },
+    "CMR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 26.6
+    },
+    "COD": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 30.8
+    },
+    "COG": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 24.1
+    },
+    "COL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 69.0
+    },
+    "CPV": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 77.1
+    },
+    "CRI": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 94.8
+    },
+    "CUB": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 14.5
+    },
+    "CYP": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 79.5
+    },
+    "CZE": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 92.8
+    },
+    "DEU": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 88.7
+    },
+    "DJI": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 25.2
+    },
+    "DNK": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 100.0
+    },
+    "DZA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 28.3
+    },
+    "ECU": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 59.3
+    },
+    "EGY": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 20.5
+    },
+    "ERI": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 1.0
+    },
+    "ESP": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 86.8
+    },
+    "EST": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 97.3
+    },
+    "ETH": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 24.1
+    },
+    "FIN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 93.9
+    },
+    "FJI": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 53.7
+    },
+    "FRA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 95.0
+    },
+    "GAB": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 34.3
+    },
+    "GBR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 79.7
+    },
+    "GEO": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 43.4
+    },
+    "GHA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 72.7
+    },
+    "GIN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 18.1
+    },
+    "GMB": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 66.0
+    },
+    "GNB": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 22.5
+    },
+    "GRC": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 73.8
+    },
+    "GTM": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 65.8
+    },
+    "GUY": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 52.0
+    },
+    "HKG": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 16.8
+    },
+    "HND": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 53.2
+    },
+    "HRV": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 70.9
+    },
+    "HTI": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 21.3
+    },
+    "HUN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 45.7
+    },
+    "IDN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 45.9
+    },
+    "IND": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 40.5
+    },
+    "IRL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 97.1
+    },
+    "IRN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 14.6
+    },
+    "IRQ": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 39.0
+    },
+    "ISL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 84.5
+    },
+    "ISR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 71.7
+    },
+    "ITA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 77.6
+    },
+    "JAM": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 82.8
+    },
+    "JOR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 35.2
+    },
+    "JPN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 85.3
+    },
+    "KAZ": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 28.1
+    },
+    "KEN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 57.2
+    },
+    "KGZ": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 35.3
+    },
+    "KHM": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 14.5
+    },
+    "KOR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 85.7
+    },
+    "KOS": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 61.5
+    },
+    "KWT": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 14.4
+    },
+    "LAO": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 12.1
+    },
+    "LBN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 43.4
+    },
+    "LBR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 58.1
+    },
+    "LBY": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 19.4
+    },
+    "LKA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 78.8
+    },
+    "LSO": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 66.2
+    },
+    "LTU": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 82.6
+    },
+    "LUX": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 93.7
+    },
+    "LVA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 88.5
+    },
+    "MAR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 32.1
+    },
+    "MDA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 56.2
+    },
+    "MDG": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 37.7
+    },
+    "MEX": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 44.7
+    },
+    "MKD": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 54.7
+    },
+    "MLI": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 19.1
+    },
+    "MMR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 2.5
+    },
+    "MNE": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 63.9
+    },
+    "MNG": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 55.3
+    },
+    "MOZ": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 31.7
+    },
+    "MRT": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 33.2
+    },
+    "MWI": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 57.2
+    },
+    "MYS": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 50.9
+    },
+    "NAM": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 64.2
+    },
+    "NER": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 26.6
+    },
+    "NGA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 49.9
+    },
+    "NIC": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 7.8
+    },
+    "NLD": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 88.5
+    },
+    "NOR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 99.2
+    },
+    "NPL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 65.4
+    },
+    "NZL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 92.0
+    },
+    "OMN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 20.1
+    },
+    "PAK": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 33.8
+    },
+    "PAN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 72.3
+    },
+    "PER": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 66.9
+    },
+    "PHL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 42.3
+    },
+    "PNG": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 49.9
+    },
+    "POL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 78.4
+    },
+    "PRK": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 2.7
+    },
+    "PRT": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 85.7
+    },
+    "PRY": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 56.4
+    },
+    "QAT": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 5.5
+    },
+    "ROU": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 60.6
+    },
+    "RUS": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 13.0
+    },
+    "RWA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 18.3
+    },
+    "SAU": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 2.5
+    },
+    "SDN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 5.3
+    },
+    "SEN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 62.9
+    },
+    "SLE": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 48.8
+    },
+    "SLV": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 28.6
+    },
+    "SOL": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 45.8
+    },
+    "SOM": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 18.4
+    },
+    "SRB": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 34.2
+    },
+    "SUR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 78.8
+    },
+    "SVK": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 73.0
+    },
+    "SVN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 71.5
+    },
+    "SWE": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 98.7
+    },
+    "SYR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 6.9
+    },
+    "TCD": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 19.9
+    },
+    "TGO": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 35.6
+    },
+    "THA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 45.9
+    },
+    "TJK": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 9.7
+    },
+    "TKM": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 7.4
+    },
+    "TLS": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 73.0
+    },
+    "TTO": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 81.6
+    },
+    "TUN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 42.3
+    },
+    "TUR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 28.4
+    },
+    "TWN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 82.9
+    },
+    "TZA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 41.2
+    },
+    "UGA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 28.5
+    },
+    "UKR": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 40.5
+    },
+    "URY": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 93.5
+    },
+    "USA": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 73.2
+    },
+    "UZB": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 19.1
+    },
+    "VEN": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 13.2
+    },
+    "VNM": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 12.2
+    },
+    "VUT": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 74.0
+    },
+    "YEM": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 5.6
+    },
+    "ZAF": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 76.7
+    },
+    "ZMB": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 51.2
+    },
+    "ZWE": {
+     "coverage": 1.0,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 30.2
+    }
+   },
+   "n_countries": 160,
+   "n_indicators": 2,
+   "w_map": 3
+  },
+  "divergence": {
+   "countries": {
+    "AFG": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 3.5
+    },
+    "AGO": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 12.4
+    },
+    "ALB": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 39.4
+    },
+    "ARE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 81.2
+    },
+    "ARG": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 57.8
+    },
+    "ARM": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 51.4
+    },
+    "AUS": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 77.2
+    },
+    "AUT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 84.6
+    },
+    "AZE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 55.5
+    },
+    "BDI": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 2.6
+    },
+    "BEL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 80.1
+    },
+    "BEN": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 29.2
+    },
+    "BFA": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 19.6
+    },
+    "BGD": {
+     "coverage": 0.714,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 23.0
+    },
+    "BGR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 61.7
+    },
+    "BHS": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 46.8
+    },
+    "BIH": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 55.3
+    },
+    "BLR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 71.2
+    },
+    "BLZ": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 26.0
+    },
+    "BOL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 27.7
+    },
+    "BRA": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 56.0
+    },
+    "BRN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 53.7
+    },
+    "BTN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 41.8
+    },
+    "BWA": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 43.0
+    },
+    "CAF": {
+     "coverage": 0.286,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 14.0
+    },
+    "CAN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 76.2
+    },
+    "CHE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 89.5
+    },
+    "CHL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 66.6
+    },
+    "CHN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 80.0
+    },
+    "CIV": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 41.2
+    },
+    "CMR": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 23.0
+    },
+    "COD": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 9.1
+    },
+    "COG": {
+     "coverage": 0.714,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 24.1
+    },
+    "COL": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 50.9
+    },
+    "CPV": {
+     "coverage": 0.286,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 39.9
+    },
+    "CRI": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 52.7
+    },
+    "CUB": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 30.2
+    },
+    "CYP": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 56.3
+    },
+    "CZE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 73.0
+    },
+    "DEU": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 87.2
+    },
+    "DJI": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 31.0
+    },
+    "DNK": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 91.3
+    },
+    "DOM": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 29.8
+    },
+    "DZA": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 52.5
+    },
+    "ECU": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 36.0
+    },
+    "EGY": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 38.2
+    },
+    "ERI": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 3.4
+    },
+    "ESP": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 74.9
+    },
+    "EST": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 75.0
+    },
+    "ETH": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 9.3
+    },
+    "FIN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 85.6
+    },
+    "FJI": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 52.4
+    },
+    "FRA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 77.2
+    },
+    "FSM": {
+     "coverage": 0.286,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 17.1
+    },
+    "GAB": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 45.0
+    },
+    "GBR": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 83.3
+    },
+    "GEO": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 61.1
+    },
+    "GHA": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 25.3
+    },
+    "GIN": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 19.2
+    },
+    "GMB": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 29.1
+    },
+    "GNB": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 35.9
+    },
+    "GNQ": {
+     "coverage": 0.143,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 4.2
+    },
+    "GRC": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 64.9
+    },
+    "GRL": {
+     "coverage": 0.143,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 54.8
+    },
+    "GTM": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 24.5
+    },
+    "GUY": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 41.3
+    },
+    "HKG": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 88.3
+    },
+    "HND": {
+     "coverage": 0.714,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 26.3
+    },
+    "HRV": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 59.5
+    },
+    "HTI": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 19.2
+    },
+    "HUN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 74.8
+    },
+    "IDN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 42.3
+    },
+    "IND": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 45.2
+    },
+    "IRL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 74.3
+    },
+    "IRN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 65.3
+    },
+    "IRQ": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 40.6
+    },
+    "ISL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 85.1
+    },
+    "ISR": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 81.1
+    },
+    "ITA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 77.5
+    },
+    "JAM": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 41.5
+    },
+    "JOR": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 45.5
+    },
+    "JPN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 81.7
+    },
+    "KAZ": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 69.9
+    },
+    "KEN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 32.3
+    },
+    "KGZ": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 55.4
+    },
+    "KHM": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 29.5
+    },
+    "KOR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 96.9
+    },
+    "KWT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 63.7
+    },
+    "LAO": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 22.1
+    },
+    "LBN": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 38.4
+    },
+    "LBR": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 7.7
+    },
+    "LBY": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 51.0
+    },
+    "LKA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 38.8
+    },
+    "LSO": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 14.7
+    },
+    "LTU": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 70.4
+    },
+    "LUX": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 89.9
+    },
+    "LVA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 73.2
+    },
+    "MAC": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 72.3
+    },
+    "MAR": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 63.6
+    },
+    "MDA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 47.2
+    },
+    "MDG": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 7.5
+    },
+    "MEX": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 50.3
+    },
+    "MKD": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 59.5
+    },
+    "MLI": {
+     "coverage": 0.714,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 19.4
+    },
+    "MMR": {
+     "coverage": 0.714,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 25.5
+    },
+    "MNE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 65.1
+    },
+    "MNG": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 58.1
+    },
+    "MOZ": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 8.1
+    },
+    "MRT": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 20.4
+    },
+    "MWI": {
+     "coverage": 0.714,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 6.3
+    },
+    "MYS": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 77.2
+    },
+    "NAM": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 19.0
+    },
+    "NCL": {
+     "coverage": 0.143,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 25.6
+    },
+    "NER": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 5.8
+    },
+    "NGA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 15.2
+    },
+    "NIC": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 31.3
+    },
+    "NLD": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 88.1
+    },
+    "NOR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 84.1
+    },
+    "NPL": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 21.2
+    },
+    "NZL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 77.2
+    },
+    "OMN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 63.6
+    },
+    "PAK": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 24.8
+    },
+    "PAN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 36.8
+    },
+    "PER": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 46.8
+    },
+    "PHL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 42.3
+    },
+    "PNG": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 7.3
+    },
+    "POL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 75.4
+    },
+    "PRI": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 62.3
+    },
+    "PRK": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 63.5
+    },
+    "PRT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 72.9
+    },
+    "PRY": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 39.7
+    },
+    "PSE": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 42.6
+    },
+    "QAT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 67.9
+    },
+    "ROU": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 67.5
+    },
+    "RUS": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 81.7
+    },
+    "RWA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 15.6
+    },
+    "SAU": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 76.6
+    },
+    "SDN": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 25.9
+    },
+    "SEN": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 36.9
+    },
+    "SLB": {
+     "coverage": 0.143,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 8.3
+    },
+    "SLE": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 18.6
+    },
+    "SLV": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 36.4
+    },
+    "SOM": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 8.1
+    },
+    "SRB": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 63.4
+    },
+    "SSD": {
+     "coverage": 0.143,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 2.4
+    },
+    "SUR": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 64.1
+    },
+    "SVK": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 74.8
+    },
+    "SVN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 78.9
+    },
+    "SWE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 91.3
+    },
+    "SWZ": {
+     "coverage": 0.286,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 55.9
+    },
+    "SYR": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 25.3
+    },
+    "TCD": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 6.6
+    },
+    "TGO": {
+     "coverage": 0.714,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 15.0
+    },
+    "THA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 67.8
+    },
+    "TJK": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 18.8
+    },
+    "TKM": {
+     "coverage": 0.143,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 23.8
+    },
+    "TLS": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 23.7
+    },
+    "TTO": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 38.9
+    },
+    "TUN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 52.1
+    },
+    "TUR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 68.6
+    },
+    "TZA": {
+     "coverage": 0.571,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 26.6
+    },
+    "UGA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 10.3
+    },
+    "UKR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 57.2
+    },
+    "URY": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 58.4
+    },
+    "USA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 81.3
+    },
+    "UZB": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 49.8
+    },
+    "VEN": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 28.1
+    },
+    "VNM": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 58.5
+    },
+    "VUT": {
+     "coverage": 0.429,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 29.1
+    },
+    "YEM": {
+     "coverage": 0.714,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 5.3
+    },
+    "ZAF": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 49.0
+    },
+    "ZMB": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 16.9
+    },
+    "ZWE": {
+     "coverage": 0.857,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 21.7
+    }
+   },
+   "n_countries": 173,
+   "n_indicators": 5,
+   "w_map": 7
+  },
+  "drift": {
+   "countries": {},
+   "n_countries": 0,
+   "n_indicators": 0,
+   "w_map": 0
+  },
+  "stagnation": {
+   "countries": {
+    "AGO": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 99.2
+    },
+    "ALB": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 72.3
+    },
+    "ARE": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 31.0
+    },
+    "ARG": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 51.4
+    },
+    "ARM": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 61.9
+    },
+    "AUS": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 16.9
+    },
+    "AUT": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 5.7
+    },
+    "AZE": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 54.5
+    },
+    "BDI": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 98.4
+    },
+    "BEL": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 11.8
+    },
+    "BFA": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 84.8
+    },
+    "BGD": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 87.2
+    },
+    "BGR": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 36.6
+    },
+    "BIH": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 63.1
+    },
+    "BLR": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 43.9
+    },
+    "BOL": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 90.0
+    },
+    "BRA": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 31.7
+    },
+    "BRN": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 72.6
+    },
+    "BTN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 74.4
+    },
+    "BWA": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 65.6
+    },
+    "CAN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 16.5
+    },
+    "CHE": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 8.9
+    },
+    "CHL": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 54.0
+    },
+    "CHN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 18.3
+    },
+    "COD": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 85.6
+    },
+    "COG": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 74.9
+    },
+    "COL": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 64.1
+    },
+    "CRI": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 67.2
+    },
+    "CUB": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 58.9
+    },
+    "CYP": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 55.0
+    },
+    "CZE": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 23.7
+    },
+    "DEU": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 7.3
+    },
+    "DJI": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 71.2
+    },
+    "DNK": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 6.8
+    },
+    "DOM": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 82.4
+    },
+    "DZA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 45.5
+    },
+    "ECU": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 70.4
+    },
+    "EGY": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 50.2
+    },
+    "ESP": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 30.7
+    },
+    "EST": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 27.4
+    },
+    "ETH": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 88.0
+    },
+    "FIN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 5.2
+    },
+    "FRA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 12.8
+    },
+    "GBR": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 10.0
+    },
+    "GEO": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 49.2
+    },
+    "GHA": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 94.4
+    },
+    "GRC": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 25.0
+    },
+    "GTM": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 96.8
+    },
+    "GUY": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 72.8
+    },
+    "HKG": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 12.2
+    },
+    "HND": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 88.0
+    },
+    "HRV": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 36.4
+    },
+    "HUN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 26.3
+    },
+    "IDN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 67.4
+    },
+    "IND": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 50.9
+    },
+    "IRL": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 28.0
+    },
+    "IRN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 33.9
+    },
+    "IRQ": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 77.4
+    },
+    "ISL": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 12.8
+    },
+    "ISR": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 6.0
+    },
+    "ITA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 23.5
+    },
+    "JAM": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 81.6
+    },
+    "JOR": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 80.0
+    },
+    "JPN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 7.0
+    },
+    "KAZ": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 56.1
+    },
+    "KEN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 58.3
+    },
+    "KGZ": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 74.4
+    },
+    "KHM": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 100.0
+    },
+    "KOR": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 0.3
+    },
+    "KWT": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 79.0
+    },
+    "LAO": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 95.2
+    },
+    "LBR": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 91.2
+    },
+    "LKA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 74.9
+    },
+    "LSO": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 90.8
+    },
+    "LTU": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 33.3
+    },
+    "LUX": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 19.7
+    },
+    "LVA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 34.5
+    },
+    "MAC": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 23.5
+    },
+    "MAR": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 54.4
+    },
+    "MDA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 60.7
+    },
+    "MDG": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 97.6
+    },
+    "MEX": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 66.4
+    },
+    "MKD": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 55.4
+    },
+    "MLI": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 89.4
+    },
+    "MMR": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 97.5
+    },
+    "MNE": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 53.0
+    },
+    "MNG": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 64.4
+    },
+    "MOZ": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 92.8
+    },
+    "MWI": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 88.0
+    },
+    "MYS": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 41.6
+    },
+    "NAM": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 73.7
+    },
+    "NGA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 81.4
+    },
+    "NLD": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 11.8
+    },
+    "NOR": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 11.6
+    },
+    "NZL": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 21.5
+    },
+    "OMN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 54.8
+    },
+    "PAK": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 76.3
+    },
+    "PAN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 75.9
+    },
+    "PER": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 69.5
+    },
+    "PHL": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 67.6
+    },
+    "PNG": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 96.8
+    },
+    "POL": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 22.9
+    },
+    "PRK": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 4.8
+    },
+    "PRT": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 17.2
+    },
+    "PRY": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 81.9
+    },
+    "QAT": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 53.1
+    },
+    "ROU": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 45.1
+    },
+    "RUS": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 27.7
+    },
+    "RWA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 72.3
+    },
+    "SAU": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 40.2
+    },
+    "SDN": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 68.0
+    },
+    "SLV": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 87.9
+    },
+    "SRB": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 36.0
+    },
+    "SVK": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 31.2
+    },
+    "SVN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 17.1
+    },
+    "SWE": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 3.6
+    },
+    "SYR": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 82.6
+    },
+    "TGO": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 82.6
+    },
+    "THA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 44.7
+    },
+    "TJK": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 93.2
+    },
+    "TKM": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 89.5
+    },
+    "TTO": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 80.3
+    },
+    "TUN": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 44.2
+    },
+    "TUR": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 24.9
+    },
+    "UGA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 79.2
+    },
+    "UKR": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 53.7
+    },
+    "URY": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 56.1
+    },
+    "USA": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 8.9
+    },
+    "UZB": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 65.5
+    },
+    "VEN": {
+     "coverage": 0.667,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 78.1
+    },
+    "VNM": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 55.3
+    },
+    "VUT": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 68.8
+    },
+    "YEM": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 93.6
+    },
+    "ZAF": {
+     "coverage": 1.0,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 61.5
+    },
+    "ZMB": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 84.0
+    },
+    "ZWE": {
+     "coverage": 0.333,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 79.2
+    }
+   },
+   "n_countries": 136,
+   "n_indicators": 3,
+   "w_map": 3
+  },
+  "terminus": {
+   "countries": {
+    "AFG": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 76.5
+    },
+    "AGO": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 57.2
+    },
+    "ALB": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 30.6
+    },
+    "ARE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 23.5
+    },
+    "ARG": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 53.4
+    },
+    "ARM": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 33.3
+    },
+    "AUS": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 39.8
+    },
+    "AUT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 39.6
+    },
+    "AZE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 32.6
+    },
+    "BDI": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 69.4
+    },
+    "BEL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 47.1
+    },
+    "BEN": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 58.9
+    },
+    "BFA": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 78.7
+    },
+    "BGD": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 45.2
+    },
+    "BGR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 35.4
+    },
+    "BHS": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 45.4
+    },
+    "BIH": {
+     "coverage": 0.25,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 35.3
+    },
+    "BLR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 43.8
+    },
+    "BLZ": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 45.7
+    },
+    "BOL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 47.5
+    },
+    "BRA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 72.0
+    },
+    "BRN": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 27.7
+    },
+    "BTN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 46.1
+    },
+    "BWA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 48.1
+    },
+    "CAN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 54.4
+    },
+    "CHE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 39.8
+    },
+    "CHL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 53.7
+    },
+    "CHN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 42.8
+    },
+    "CIV": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 50.1
+    },
+    "CMR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 73.2
+    },
+    "COD": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 85.4
+    },
+    "COG": {
+     "coverage": 0.5,
+     "n_indicators": 3,
+     "provisional": false,
+     "score": 81.1
+    },
+    "COL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 81.5
+    },
+    "CPV": {
+     "coverage": 0.125,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 81.8
+    },
+    "CRI": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 68.9
+    },
+    "CUB": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 46.3
+    },
+    "CYP": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 26.4
+    },
+    "CZE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 39.8
+    },
+    "DEU": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 52.5
+    },
+    "DJI": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 53.2
+    },
+    "DNK": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 33.5
+    },
+    "DOM": {
+     "coverage": 0.25,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 80.7
+    },
+    "DZA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 45.5
+    },
+    "ECU": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 69.8
+    },
+    "EGY": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 45.2
+    },
+    "ERI": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 38.5
+    },
+    "ESP": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 34.9
+    },
+    "EST": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 40.8
+    },
+    "ETH": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 77.5
+    },
+    "FIN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 36.5
+    },
+    "FJI": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 47.8
+    },
+    "FRA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 52.8
+    },
+    "FSM": {
+     "coverage": 0.125,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 94.3
+    },
+    "GAB": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 33.7
+    },
+    "GBR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 47.4
+    },
+    "GEO": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 35.5
+    },
+    "GHA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 51.8
+    },
+    "GIN": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 38.6
+    },
+    "GMB": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 41.9
+    },
+    "GNB": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 33.9
+    },
+    "GRC": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 42.2
+    },
+    "GRL": {
+     "coverage": 0.25,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 33.6
+    },
+    "GTM": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 60.1
+    },
+    "GUY": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 54.2
+    },
+    "HND": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 45.1
+    },
+    "HRV": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 33.2
+    },
+    "HTI": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 76.0
+    },
+    "HUN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 34.4
+    },
+    "IDN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 49.0
+    },
+    "IND": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 71.5
+    },
+    "IRL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 29.5
+    },
+    "IRN": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 65.7
+    },
+    "IRQ": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 72.5
+    },
+    "ISL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 37.5
+    },
+    "ISR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 59.1
+    },
+    "ITA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 29.9
+    },
+    "JAM": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 45.1
+    },
+    "JOR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 26.4
+    },
+    "JPN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 37.4
+    },
+    "KAZ": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 43.9
+    },
+    "KEN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 68.2
+    },
+    "KGZ": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 44.3
+    },
+    "KHM": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 51.9
+    },
+    "KOR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 33.0
+    },
+    "KWT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 21.0
+    },
+    "LAO": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 30.3
+    },
+    "LBN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 59.9
+    },
+    "LBR": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 32.2
+    },
+    "LBY": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 50.4
+    },
+    "LKA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 62.5
+    },
+    "LSO": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 42.5
+    },
+    "LTU": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 46.2
+    },
+    "LUX": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 37.0
+    },
+    "LVA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 56.9
+    },
+    "MAR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 38.8
+    },
+    "MDA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 43.6
+    },
+    "MDG": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 37.8
+    },
+    "MEX": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 79.8
+    },
+    "MKD": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 35.1
+    },
+    "MLI": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 71.7
+    },
+    "MMR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 65.4
+    },
+    "MNE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 32.9
+    },
+    "MNG": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 66.3
+    },
+    "MOZ": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 83.7
+    },
+    "MRT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 28.0
+    },
+    "MWI": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 43.0
+    },
+    "MYS": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 36.0
+    },
+    "NAM": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 47.6
+    },
+    "NCL": {
+     "coverage": 0.25,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 32.1
+    },
+    "NER": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 82.1
+    },
+    "NGA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 77.2
+    },
+    "NIC": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 43.1
+    },
+    "NLD": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 31.5
+    },
+    "NOR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 32.9
+    },
+    "NPL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 49.7
+    },
+    "NZL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 43.4
+    },
+    "OMN": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 27.7
+    },
+    "PAK": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 73.9
+    },
+    "PAN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 47.8
+    },
+    "PER": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 59.5
+    },
+    "PHL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 71.4
+    },
+    "PNG": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 42.2
+    },
+    "POL": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 38.0
+    },
+    "PRI": {
+     "coverage": 0.25,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 87.4
+    },
+    "PRK": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 36.7
+    },
+    "PRT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 31.9
+    },
+    "PRY": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 62.9
+    },
+    "PSE": {
+     "coverage": 0.5,
+     "n_indicators": 2,
+     "provisional": false,
+     "score": 54.6
+    },
+    "QAT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 33.6
+    },
+    "ROU": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 39.0
+    },
+    "RUS": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 68.3
+    },
+    "RWA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 62.9
+    },
+    "SAU": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 35.5
+    },
+    "SDN": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 78.9
+    },
+    "SEN": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 32.3
+    },
+    "SLE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 37.4
+    },
+    "SLV": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 64.7
+    },
+    "SOM": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 88.7
+    },
+    "SRB": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 39.2
+    },
+    "SUR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 49.9
+    },
+    "SVK": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 40.6
+    },
+    "SVN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 32.7
+    },
+    "SWE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 37.7
+    },
+    "SWZ": {
+     "coverage": 0.25,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 85.7
+    },
+    "SYR": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 72.8
+    },
+    "TCD": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 77.7
+    },
+    "TGO": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 52.9
+    },
+    "THA": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 77.4
+    },
+    "TJK": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 35.1
+    },
+    "TKM": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 33.0
+    },
+    "TLS": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 41.7
+    },
+    "TTO": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 53.2
+    },
+    "TUN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 55.5
+    },
+    "TUR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 61.4
+    },
+    "TZA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 59.7
+    },
+    "UGA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 65.7
+    },
+    "UKR": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 78.8
+    },
+    "URY": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 52.2
+    },
+    "USA": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 66.1
+    },
+    "UZB": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 41.5
+    },
+    "VEN": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 78.6
+    },
+    "VNM": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 41.8
+    },
+    "VUT": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 31.3
+    },
+    "YEM": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 80.1
+    },
+    "ZAF": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 83.0
+    },
+    "ZMB": {
+     "coverage": 0.75,
+     "n_indicators": 4,
+     "provisional": false,
+     "score": 33.1
+    },
+    "ZWE": {
+     "coverage": 1.0,
+     "n_indicators": 5,
+     "provisional": false,
+     "score": 54.3
+    }
+   },
+   "n_countries": 167,
+   "n_indicators": 5,
+   "w_map": 8
+  },
+  "transcendence": {
+   "countries": {
+    "AFG": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 0.3
+    },
+    "AGO": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 24.1
+    },
+    "ALB": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 44.1
+    },
+    "ARE": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 72.4
+    },
+    "ARG": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 40.0
+    },
+    "ARM": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 70.3
+    },
+    "AUS": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 71.7
+    },
+    "AUT": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 95.2
+    },
+    "AZE": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 33.1
+    },
+    "BDI": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 3.4
+    },
+    "BEL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 97.2
+    },
+    "BEN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 23.4
+    },
+    "BFA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 6.9
+    },
+    "BGR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 75.9
+    },
+    "BHS": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 0.3
+    },
+    "BIH": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 66.9
+    },
+    "BLR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 64.8
+    },
+    "BLZ": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 1.4
+    },
+    "BOL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 33.8
+    },
+    "BRA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 55.2
+    },
+    "BRN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 60.0
+    },
+    "BTN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 4.1
+    },
+    "BWA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 42.1
+    },
+    "CAF": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 26.2
+    },
+    "CAN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 82.1
+    },
+    "CHE": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 99.3
+    },
+    "CHL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 57.9
+    },
+    "CHN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 77.9
+    },
+    "CIV": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 29.7
+    },
+    "CMR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 9.7
+    },
+    "COD": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 6.2
+    },
+    "COG": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 34.5
+    },
+    "COL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 47.6
+    },
+    "CRI": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 77.2
+    },
+    "CUB": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 22.8
+    },
+    "CYP": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 62.8
+    },
+    "CZE": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 97.9
+    },
+    "DEU": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 93.8
+    },
+    "DJI": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 62.1
+    },
+    "DNK": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 93.1
+    },
+    "DOM": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 56.6
+    },
+    "ECU": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 39.3
+    },
+    "EGY": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 37.9
+    },
+    "ESP": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 74.5
+    },
+    "EST": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 88.3
+    },
+    "ETH": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 5.5
+    },
+    "FIN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 80.7
+    },
+    "FJI": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 31.0
+    },
+    "FRA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 89.0
+    },
+    "GAB": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 46.2
+    },
+    "GBR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 86.2
+    },
+    "GEO": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 41.4
+    },
+    "GHA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 20.0
+    },
+    "GMB": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 2.1
+    },
+    "GRC": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 69.7
+    },
+    "GTM": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 49.7
+    },
+    "GUY": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 45.5
+    },
+    "HND": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 40.7
+    },
+    "HRV": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 75.2
+    },
+    "HUN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 94.5
+    },
+    "IDN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 52.4
+    },
+    "IND": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 53.1
+    },
+    "IRL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 100.0
+    },
+    "IRN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 26.9
+    },
+    "ISL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 89.7
+    },
+    "ISR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 90.3
+    },
+    "ITA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 84.1
+    },
+    "JAM": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 17.2
+    },
+    "JOR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 44.8
+    },
+    "JPN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 80.0
+    },
+    "KAZ": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 73.1
+    },
+    "KEN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 22.1
+    },
+    "KGZ": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 48.3
+    },
+    "KHM": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 59.3
+    },
+    "KOR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 96.6
+    },
+    "KWT": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 61.4
+    },
+    "LAO": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 49.0
+    },
+    "LBN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 42.8
+    },
+    "LBR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 2.8
+    },
+    "LBY": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 8.3
+    },
+    "LKA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 35.9
+    },
+    "LSO": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 11.7
+    },
+    "LTU": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 87.6
+    },
+    "LUX": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 82.8
+    },
+    "LVA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 83.4
+    },
+    "MAR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 55.9
+    },
+    "MDA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 43.4
+    },
+    "MDG": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 11.0
+    },
+    "MEX": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 79.3
+    },
+    "MKD": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 69.0
+    },
+    "MLI": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 19.3
+    },
+    "MMR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 35.2
+    },
+    "MNE": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 57.2
+    },
+    "MNG": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 46.9
+    },
+    "MOZ": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 15.2
+    },
+    "MRT": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 13.8
+    },
+    "MWI": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 4.8
+    },
+    "MYS": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 95.9
+    },
+    "NAM": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 12.4
+    },
+    "NER": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 10.3
+    },
+    "NGA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 9.0
+    },
+    "NIC": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 28.3
+    },
+    "NLD": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 98.6
+    },
+    "NOR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 85.5
+    },
+    "NPL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 7.6
+    },
+    "NZL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 67.6
+    },
+    "OMN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 63.4
+    },
+    "PAK": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 25.5
+    },
+    "PAN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 16.6
+    },
+    "PER": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 38.6
+    },
+    "PHL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 71.0
+    },
+    "PNG": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 24.8
+    },
+    "POL": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 84.8
+    },
+    "PRT": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 73.8
+    },
+    "PRY": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 51.7
+    },
+    "PSE": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 32.4
+    },
+    "QAT": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 65.5
+    },
+    "ROU": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 76.6
+    },
+    "RUS": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 60.7
+    },
+    "RWA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 18.6
+    },
+    "SAU": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 37.2
+    },
+    "SEN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 27.6
+    },
+    "SLV": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 54.5
+    },
+    "SRB": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 68.3
+    },
+    "SUR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 50.3
+    },
+    "SVK": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 91.0
+    },
+    "SVN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 91.7
+    },
+    "SWE": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 92.4
+    },
+    "SWZ": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 30.3
+    },
+    "TGO": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 13.1
+    },
+    "THA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 81.4
+    },
+    "TJK": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 31.7
+    },
+    "TLS": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 14.5
+    },
+    "TTO": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 36.6
+    },
+    "TUN": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 64.1
+    },
+    "TUR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 66.2
+    },
+    "TZA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 15.9
+    },
+    "UGA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 17.9
+    },
+    "UKR": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 51.0
+    },
+    "URY": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 58.6
+    },
+    "USA": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 78.6
+    },
+    "UZB": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 29.0
+    },
+    "VNM": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 86.9
+    },
+    "ZAF": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 53.8
+    },
+    "ZMB": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 21.4
+    },
+    "ZWE": {
+     "coverage": 1.0,
+     "n_indicators": 1,
+     "provisional": false,
+     "score": 20.7
+    }
+   },
+   "n_countries": 146,
+   "n_indicators": 1,
+   "w_map": 1
+  },
+  "utopia": {
+   "countries": {
+    "AFG": {
+     "coverage": 0.842,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 22.1
+    },
+    "AGO": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 17.2
+    },
+    "ALB": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 61.3
+    },
+    "ARE": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 82.7
+    },
+    "ARG": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 59.8
+    },
+    "ARM": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 65.6
+    },
+    "AUS": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 76.2
+    },
+    "AUT": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 72.0
+    },
+    "AZE": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 37.9
+    },
+    "BDI": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 22.7
+    },
+    "BEL": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 88.7
+    },
+    "BEN": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 18.2
+    },
+    "BFA": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 28.6
+    },
+    "BGD": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 42.0
+    },
+    "BGR": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 71.2
+    },
+    "BHS": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 57.9
+    },
+    "BIH": {
+     "coverage": 0.684,
+     "n_indicators": 8,
+     "provisional": false,
+     "score": 50.0
+    },
+    "BLR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 78.1
+    },
+    "BLZ": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 47.1
+    },
+    "BOL": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 37.6
+    },
+    "BRA": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 68.4
+    },
+    "BRN": {
+     "coverage": 0.737,
+     "n_indicators": 10,
+     "provisional": false,
+     "score": 75.0
+    },
+    "BTN": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 65.6
+    },
+    "BWA": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 44.7
+    },
+    "CAF": {
+     "coverage": 0.789,
+     "n_indicators": 9,
+     "provisional": false,
+     "score": 9.5
+    },
+    "CAN": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 77.6
+    },
+    "CHE": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 83.8
+    },
+    "CHL": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 72.4
+    },
+    "CHN": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 75.3
+    },
+    "CIV": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 23.4
+    },
+    "CMR": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 26.9
+    },
+    "COD": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 9.5
+    },
+    "COG": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 19.8
+    },
+    "COL": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 56.1
+    },
+    "CPV": {
+     "coverage": 0.211,
+     "n_indicators": 3,
+     "provisional": true,
+     "score": 46.9
+    },
+    "CRI": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 66.7
+    },
+    "CUB": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 74.4
+    },
+    "CYP": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 73.8
+    },
+    "CZE": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 74.2
+    },
+    "DEU": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 75.1
+    },
+    "DJI": {
+     "coverage": 0.842,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 21.4
+    },
+    "DNK": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 79.0
+    },
+    "DOM": {
+     "coverage": 0.684,
+     "n_indicators": 8,
+     "provisional": false,
+     "score": 48.6
+    },
+    "DZA": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 53.6
+    },
+    "ECU": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 40.3
+    },
+    "EGY": {
+     "coverage": 0.947,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 58.5
+    },
+    "ERI": {
+     "coverage": 0.632,
+     "n_indicators": 9,
+     "provisional": false,
+     "score": 30.2
+    },
+    "ESH": {
+     "coverage": 0.053,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 17.9
+    },
+    "ESP": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 75.7
+    },
+    "EST": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 66.9
+    },
+    "ETH": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 13.2
+    },
+    "FIN": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 80.0
+    },
+    "FJI": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 45.1
+    },
+    "FRA": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 83.0
+    },
+    "FSM": {
+     "coverage": 0.105,
+     "n_indicators": 2,
+     "provisional": true,
+     "score": 33.9
+    },
+    "GAB": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 20.9
+    },
+    "GBR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 78.8
+    },
+    "GEO": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 53.7
+    },
+    "GHA": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 41.0
+    },
+    "GIN": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 18.9
+    },
+    "GMB": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 21.2
+    },
+    "GNB": {
+     "coverage": 0.947,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 17.7
+    },
+    "GNQ": {
+     "coverage": 0.526,
+     "n_indicators": 6,
+     "provisional": false,
+     "score": 19.3
+    },
+    "GRC": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 70.7
+    },
+    "GRL": {
+     "coverage": 0.368,
+     "n_indicators": 5,
+     "provisional": true,
+     "score": 67.9
+    },
+    "GTM": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 33.7
+    },
+    "GUY": {
+     "coverage": 0.842,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 58.4
+    },
+    "HKG": {
+     "coverage": 0.053,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 81.5
+    },
+    "HND": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 38.2
+    },
+    "HRV": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 66.0
+    },
+    "HTI": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 9.7
+    },
+    "HUN": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 79.7
+    },
+    "IDN": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 35.6
+    },
+    "IND": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 49.7
+    },
+    "IRL": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 65.8
+    },
+    "IRN": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 64.0
+    },
+    "IRQ": {
+     "coverage": 0.947,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 49.6
+    },
+    "ISL": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 79.1
+    },
+    "ISR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 80.1
+    },
+    "ITA": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 69.7
+    },
+    "JAM": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 56.1
+    },
+    "JOR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 59.1
+    },
+    "JPN": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 76.3
+    },
+    "KAZ": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 70.4
+    },
+    "KEN": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 25.9
+    },
+    "KGZ": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 49.1
+    },
+    "KHM": {
+     "coverage": 0.842,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 38.1
+    },
+    "KOR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 86.9
+    },
+    "KOS": {
+     "coverage": 0.053,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 57.7
+    },
+    "KWT": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 77.2
+    },
+    "LAO": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 30.3
+    },
+    "LBN": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 37.3
+    },
+    "LBR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 22.9
+    },
+    "LBY": {
+     "coverage": 0.842,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 42.3
+    },
+    "LKA": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 51.9
+    },
+    "LSO": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 35.0
+    },
+    "LTU": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 63.1
+    },
+    "LUX": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 80.1
+    },
+    "LVA": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 69.6
+    },
+    "MAC": {
+     "coverage": 0.053,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 60.7
+    },
+    "MAR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 56.0
+    },
+    "MDA": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 56.4
+    },
+    "MDG": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 8.7
+    },
+    "MEX": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 57.7
+    },
+    "MKD": {
+     "coverage": 0.842,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 53.1
+    },
+    "MLI": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 23.4
+    },
+    "MMR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 29.4
+    },
+    "MNE": {
+     "coverage": 0.842,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 54.4
+    },
+    "MNG": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 59.3
+    },
+    "MOZ": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 21.1
+    },
+    "MRT": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 30.9
+    },
+    "MWI": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 20.8
+    },
+    "MYS": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 67.8
+    },
+    "NAM": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 37.6
+    },
+    "NCL": {
+     "coverage": 0.474,
+     "n_indicators": 6,
+     "provisional": true,
+     "score": 76.0
+    },
+    "NER": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 18.5
+    },
+    "NGA": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 16.7
+    },
+    "NIC": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 40.1
+    },
+    "NLD": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 80.9
+    },
+    "NOR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 82.1
+    },
+    "NPL": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 47.3
+    },
+    "NZL": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 73.6
+    },
+    "OMN": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 64.5
+    },
+    "PAK": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 32.2
+    },
+    "PAN": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 50.1
+    },
+    "PER": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 43.1
+    },
+    "PHL": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 40.7
+    },
+    "PNG": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 8.3
+    },
+    "POL": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 66.3
+    },
+    "PRI": {
+     "coverage": 0.421,
+     "n_indicators": 6,
+     "provisional": true,
+     "score": 72.8
+    },
+    "PRK": {
+     "coverage": 0.632,
+     "n_indicators": 8,
+     "provisional": false,
+     "score": 53.6
+    },
+    "PRT": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 77.3
+    },
+    "PRY": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 51.4
+    },
+    "PSE": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 56.6
+    },
+    "QAT": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 70.0
+    },
+    "ROU": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 59.3
+    },
+    "RUS": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 73.0
+    },
+    "RWA": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 32.0
+    },
+    "SAU": {
+     "coverage": 0.789,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 72.7
+    },
+    "SDN": {
+     "coverage": 0.842,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 18.0
+    },
+    "SEN": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 39.1
+    },
+    "SLB": {
+     "coverage": 0.579,
+     "n_indicators": 7,
+     "provisional": false,
+     "score": 33.4
+    },
+    "SLE": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 22.8
+    },
+    "SLV": {
+     "coverage": 0.947,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 56.2
+    },
+    "SOM": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 11.5
+    },
+    "SRB": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 58.2
+    },
+    "SSD": {
+     "coverage": 0.526,
+     "n_indicators": 6,
+     "provisional": false,
+     "score": 16.5
+    },
+    "SUR": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 41.2
+    },
+    "SVK": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 72.8
+    },
+    "SVN": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 77.4
+    },
+    "SWE": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 80.9
+    },
+    "SWZ": {
+     "coverage": 0.684,
+     "n_indicators": 8,
+     "provisional": false,
+     "score": 40.0
+    },
+    "SYR": {
+     "coverage": 0.947,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 24.4
+    },
+    "TCD": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 10.8
+    },
+    "TGO": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 29.2
+    },
+    "THA": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 66.6
+    },
+    "TJK": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 47.1
+    },
+    "TKM": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 69.7
+    },
+    "TLS": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 33.3
+    },
+    "TTO": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 61.2
+    },
+    "TUN": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 68.0
+    },
+    "TUR": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 65.0
+    },
+    "TWN": {
+     "coverage": 0.053,
+     "n_indicators": 1,
+     "provisional": true,
+     "score": 89.9
+    },
+    "TZA": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 19.1
+    },
+    "UGA": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 23.9
+    },
+    "UKR": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 64.2
+    },
+    "URY": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 72.4
+    },
+    "USA": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 81.0
+    },
+    "UZB": {
+     "coverage": 0.895,
+     "n_indicators": 12,
+     "provisional": false,
+     "score": 59.5
+    },
+    "VEN": {
+     "coverage": 0.842,
+     "n_indicators": 11,
+     "provisional": false,
+     "score": 40.7
+    },
+    "VNM": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 58.9
+    },
+    "VUT": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 32.5
+    },
+    "YEM": {
+     "coverage": 0.737,
+     "n_indicators": 10,
+     "provisional": false,
+     "score": 21.9
+    },
+    "ZAF": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 45.7
+    },
+    "ZMB": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 26.0
+    },
+    "ZWE": {
+     "coverage": 1.0,
+     "n_indicators": 13,
+     "provisional": false,
+     "score": 23.7
+    }
+   },
+   "n_countries": 176,
+   "n_indicators": 13,
+   "w_map": 19
+  }
+ },
+ "schema": "worldtree.countries/1",
+ "stale_years": 7
+}

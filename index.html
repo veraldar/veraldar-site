@@ -436,8 +436,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
     <div class="top"><b>bifrost</b><span class="ver">v0.6.1 enthusiast</span></div>
     <p class="one">A self-hosted, voice-first remote for your coding agent. Talk to it from your phone; the work stays on your hardware.</p>
     <p class="attr">a Veraldar product.</p>
-<div class="cmd"><span class="p">$ </span>git clone https://github.com/veraldar/bifrost
-<span class="p">$ </span>cd bifrost/deploy
+<div class="cmd"><span class="p">$ </span>git clone https://github.com/veraldar/yggdrasil
+<span class="p">$ </span>cd yggdrasil/trunk/deploy
 <span class="p">$ </span>docker compose up -d</div>
     <ul class="facts">
       <li><span>speech</span><span>local models. audio stays on your network.</span></li>
@@ -448,7 +448,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
       <li><span>license</span><span>AGPL-3.0</span></li>
     </ul>
     <p class="limits"><b>limits</b> &nbsp;one Linux computer that stays on. Docker. Node 24+. A brain: your own key, or a model at home. Not a hosted service; nobody runs it for you.</p>
-    <p class="links"><a href="https://github.com/veraldar/bifrost">source</a><a href="https://github.com/veraldar/bifrost#readme">readme</a><a href="https://github.com/veraldar/bifrost/blob/main/docs/open-questions.md">open questions</a></p>
+    <p class="links"><a href="https://github.com/veraldar/yggdrasil">source</a><a href="https://github.com/veraldar/yggdrasil#readme">readme</a><a href="https://github.com/veraldar/yggdrasil/blob/main/docs/open-questions.md">open questions</a></p>
   </article>
   <p class="quote">They sell you the model.<br>Bifrost gives you the remote.</p>
   <p class="next">The tree above and the mic in bifrost answer the same way: hold, and it turns amber. Let go, and it goes dim.</p>
@@ -629,7 +629,7 @@ if (DSTATE.brain === 'openrouter') { DSTATE.brain = 'cloud'; DSTATE.prov = 'open
 if (DSTATE.brain === 'local') DSTATE.prov = 'local';
 delete DSTATE.vgender; delete DSTATE.voice; delete DSTATE.vlabel;
 const OS = /win/i.test(navigator.userAgent) ? 'windows' : /mac/i.test(navigator.userAgent) ? 'mac' : /android|iphone|ipad/i.test(navigator.userAgent) ? 'mobile' : 'linux';
-const CLONE = 'git clone https://github.com/veraldar/bifrost && cd bifrost/lab/yggdrasil/install && ./install.sh';
+const CLONE = 'git clone https://github.com/veraldar/yggdrasil && cd yggdrasil/root/install && ./install.sh';
 $('#root-cmd').textContent = CLONE + ' --now';   // the header's root: the same line, in one go
 const isFr = () => DSTATE.lang === 'fr';
 

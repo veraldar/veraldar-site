@@ -1,6 +1,6 @@
 {
- "updated": "2026-09-29T00:00:00Z",
- "window": "seed v1 \u2014 seven realms, hand-balanced until the pipeline overwrites",
+ "updated": "2026-11-19T13:34:10Z",
+ "window": "structured indicators · method 0.6.0 · 19 series · data 2025-12-31 → 2026-11-15",
  "colors": {
   "utopia": "#4ade80",
   "divergence": "#38bdf8",
@@ -10,22 +10,450 @@
   "stagnation": "#94a3b8",
   "transcendence": "#f0abfc"
  },
- "weights": {
-  "utopia": 14.3,
-  "divergence": 14.3,
-  "drift": 14.3,
-  "control": 14.3,
-  "terminus": 14.3,
-  "stagnation": 14.2,
-  "transcendence": 14.3
- },
  "definitions": {
-  "utopia": "AI broadly solves material problems \u2014 health, abundance, education",
-  "divergence": "intelligence escapes the few \u2014 open weights, local models, many small actors",
-  "drift": "attention eats everything \u2014 virality, slop, synthetic media, no direction",
-  "control": "humans keep the leash \u2014 regulation, audits, lawsuits, treaties",
-  "terminus": "the leash breaks badly \u2014 job losses, weapons, scams, existential risk",
-  "stagnation": "the revolution stalls \u2014 winters, plateaus, overpromising, disillusion",
-  "transcendence": "the horizon dissolves \u2014 superintelligence, minds beyond minds"
+  "utopia": "AI broadly solves material problems — health, abundance, education",
+  "divergence": "intelligence escapes the few — open weights, local models, many small actors",
+  "drift": "attention eats everything — virality, slop, synthetic media, no direction",
+  "control": "humans keep the leash — regulation, audits, lawsuits, treaties",
+  "terminus": "the leash breaks badly — job losses, weapons, scams, existential risk",
+  "stagnation": "the revolution stalls — winters, plateaus, overpromising, disillusion",
+  "transcendence": "the horizon dissolves — superintelligence, minds beyond minds"
+ },
+ "weights": {
+  "utopia": 14.6,
+  "divergence": 13.0,
+  "drift": 13.4,
+  "control": 15.4,
+  "terminus": 17.5,
+  "stagnation": 15.0,
+  "transcendence": 11.1
+ },
+ "world_weights": {
+  "utopia": 14.6,
+  "divergence": 13.0,
+  "drift": 13.4,
+  "control": 15.4,
+  "terminus": 17.5,
+  "stagnation": 15.0,
+  "transcendence": 11.1
+ },
+ "dimensions": {
+  "economy": 2.4,
+  "geopolitics": 26.2,
+  "society": 6.1,
+  "tech": 65.3
+ },
+ "top": {
+  "utopia": [
+   "Lean (formal-math) repos created per month (GitHub): 3,533 count (2026-10) · score 1.00",
+   "GDP per capita (const. 2015 $): 12,131 US$ (2025) · score 0.53"
+  ],
+  "divergence": [
+   "AI-tool repos created per month (GitHub topics llm · ai-agents · mcp · ai-tools): 70,194 count (2026-10) · score 0.92",
+   "AI repos: commits per month (GitHub): 9,167 count (2026-10) · score 1.00"
+  ],
+  "drift": [
+   "Attention: Synthetic media: 1,755 views (2026-10) · score 0.73"
+  ],
+  "control": [
+   "US federal AI documents: 31 count (2026-10) · score 0.78",
+   "Agent Restriction Index (ARI): 64.6 index 0-100 (2026-11-15) · score 0.60"
+  ],
+  "terminus": [
+   "Deaths in armed conflicts (UCDP): 244,579 count (2025) · score 0.97",
+   "Unemployment (ILO modeled): 4.791% (2025) · score 0.57"
+  ],
+  "stagnation": [
+   "Largest training run (12 mo): 26.97 log10 FLOP (2026-10) · score 0.74"
+  ],
+  "transcendence": [
+   "AI-tool repos created per month (GitHub topics llm · ai-agents · mcp · ai-tools): 70,194 count (2026-10) · score 0.92",
+   "Attention: AGI: 46,371 views (2026-10) · score 0.65"
+  ]
+ },
+ "sources": {
+  "World Bank": 2,
+  "PubMed (NCBI E-utilities)": 1,
+  "GitHub": 4,
+  "Epoch AI": 4,
+  "Wikimedia": 4,
+  "Federal Register": 1,
+  "Mac Studio ARI pipeline": 1,
+  "Our World in Data": 1,
+  "arXiv": 1
+ },
+ "feeds": [
+  {
+   "name": "Extreme poverty ($3/day)",
+   "state": "excluded: snapshot_age",
+   "tier": "world"
+  },
+  {
+   "name": "Life expectancy",
+   "state": "excluded: snapshot_age",
+   "tier": "world"
+  },
+  {
+   "name": "GDP per capita (const. 2015 $)",
+   "state": "2025 · score 0.53",
+   "tier": "world"
+  },
+  {
+   "name": "PubMed AI×biomed papers",
+   "state": "2026-10 · score 0.42",
+   "tier": "ai"
+  },
+  {
+   "name": "Lean (formal-math) repos created per month (GitHub)",
+   "state": "2026-10 · score 1.00",
+   "tier": "world"
+  },
+  {
+   "name": "Open-weights share of notable models (12 mo)",
+   "state": "2026-10 · score 0.23",
+   "tier": "ai"
+  },
+  {
+   "name": "Organisation diversity of notable models (12 mo)",
+   "state": "2026-10 · score 0.67",
+   "tier": "ai"
+  },
+  {
+   "name": "Country diversity of notable models (12 mo)",
+   "state": "2026-10 · score 0.33",
+   "tier": "ai"
+  },
+  {
+   "name": "AI repos: releases per year (GitHub)",
+   "state": "2025 · divergence 0.00 · transcendence 0.00",
+   "tier": "ai"
+  },
+  {
+   "name": "AI repos: commits per month (GitHub)",
+   "state": "2026-10 · score 1.00",
+   "tier": "ai"
+  },
+  {
+   "name": "AI-tool repos created per month (GitHub topics llm · ai-agents · mcp · ai-tools)",
+   "state": "2026-10 · divergence 0.92 · transcendence 0.92",
+   "tier": "ai"
+  },
+  {
+   "name": "Share of people using generative AI",
+   "state": "excluded: snapshot_age",
+   "tier": "ai"
+  },
+  {
+   "name": "Attention: Deepfake",
+   "state": "2026-10 · score 0.38",
+   "tier": "ai"
+  },
+  {
+   "name": "Attention: Synthetic media",
+   "state": "2026-10 · score 0.73",
+   "tier": "ai"
+  },
+  {
+   "name": "Attention: AI regulation",
+   "state": "2026-10 · score 0.32",
+   "tier": "ai"
+  },
+  {
+   "name": "Electoral democracy (V-Dem)",
+   "state": "excluded: snapshot_age",
+   "tier": "world"
+  },
+  {
+   "name": "US federal AI documents",
+   "state": "2026-10 · score 0.78",
+   "tier": "ai"
+  },
+  {
+   "name": "Agent Restriction Index (ARI)",
+   "state": "2026-11-15 · score 0.60",
+   "tier": "ai"
+  },
+  {
+   "name": "Deaths in armed conflicts (UCDP)",
+   "state": "2025 · score 0.97",
+   "tier": "world"
+  },
+  {
+   "name": "Unemployment (ILO modeled)",
+   "state": "2025 · score 0.57",
+   "tier": "world"
+  },
+  {
+   "name": "Attention: AI existential risk",
+   "state": "excluded: short_history (23/24)",
+   "tier": "ai"
+  },
+  {
+   "name": "Mauna Loa CO₂ monthly mean",
+   "state": "excluded: snapshot_age",
+   "tier": "world"
+  },
+  {
+   "name": "Private AI investment",
+   "state": "excluded: snapshot_age",
+   "tier": "ai"
+  },
+  {
+   "name": "Companies using AI",
+   "state": "excluded: snapshot_age",
+   "tier": "ai"
+  },
+  {
+   "name": "Largest training run (12 mo)",
+   "state": "2026-10 · stagnation 0.74 · transcendence 0.26",
+   "tier": "ai"
+  },
+  {
+   "name": "arXiv cs.AI submissions",
+   "state": "2026-10 · score 0.50",
+   "tier": "ai"
+  },
+  {
+   "name": "FrontierMath best score to date",
+   "state": "excluded: snapshot_age",
+   "tier": "ai"
+  },
+  {
+   "name": "Attention: AGI",
+   "state": "2026-10 · score 0.65",
+   "tier": "ai"
+  }
+ ],
+ "modes": {
+  "strict": {
+   "utopia": 13.1,
+   "divergence": 14.0,
+   "drift": 14.4,
+   "control": 16.6,
+   "terminus": 13.9,
+   "stagnation": 16.1,
+   "transcendence": 11.9
+  },
+  "wide": {
+   "utopia": 14.6,
+   "divergence": 13.0,
+   "drift": 13.4,
+   "control": 15.4,
+   "terminus": 17.5,
+   "stagnation": 15.0,
+   "transcendence": 11.1
+  },
+  "strict_top": {
+   "utopia": [],
+   "divergence": [
+    "AI-tool repos created per month (GitHub topics llm · ai-agents · mcp · ai-tools): 70,194 count (2026-10) · score 0.92",
+    "AI repos: commits per month (GitHub): 9,167 count (2026-10) · score 1.00"
+   ],
+   "drift": [
+    "Attention: Synthetic media: 1,755 views (2026-10) · score 0.73"
+   ],
+   "control": [
+    "US federal AI documents: 31 count (2026-10) · score 0.78",
+    "Agent Restriction Index (ARI): 64.6 index 0-100 (2026-11-15) · score 0.60"
+   ],
+   "terminus": [],
+   "stagnation": [
+    "Largest training run (12 mo): 26.97 log10 FLOP (2026-10) · score 0.74"
+   ],
+   "transcendence": [
+    "AI-tool repos created per month (GitHub topics llm · ai-agents · mcp · ai-tools): 70,194 count (2026-10) · score 0.92",
+    "Attention: AGI: 46,371 views (2026-10) · score 0.65"
+   ]
+  }
+ },
+ "method_version": "0.6.0",
+ "provenance": "realms.provenance.json",
+ "refresh": {
+  "cadence": "nightly",
+  "local_time": "14:30 Europe/Berlin",
+  "sources": [
+   {
+    "id": "ari",
+    "updated_from": "Mac Studio ARI report (tailnet) report-ari.html — embedded <script id=\"ari-data\"> JSON block, every week since 2026-04-06; the report is rebuilt daily, weeks dated after the as-of are not read"
+   },
+   {
+    "id": "arxiv",
+    "updated_from": "export.arxiv.org/api/query — cs.AI submission count per month; new complete months + the previous one re-fetched"
+   },
+   {
+    "id": "epoch",
+    "updated_from": "epoch.ai/data/notable_ai_models.csv — full model list, 12-month windows derived locally"
+   },
+   {
+    "id": "fedreg",
+    "updated_from": "federalregister.gov/api/v1/documents — documents mentioning \"artificial intelligence\" per month; new complete months + the previous one re-fetched"
+   },
+   {
+    "id": "github",
+    "updated_from": "api.github.com (keyless, no token) — 12 AI repos: stargazers_count every night, release lists re-fetched monthly (pages 2-5 once until the history is complete), commits per month via search total_count since 2019-01 (missing months first, then the last complete month re-checked); tools (method 0.5.0): new repos per month per AI-tool topic (llm, ai-agents, mcp, ai-tools) and in Lean, mathlib4 commits per month — same search rule — and 15 tool-layer repos' stars every night; every new public repo per month (method 0.6.0 — GitHub's own growth, the denominator of the tool and Lean counts), same search rule; budget ≤ 45 core + ≤ 150 search requests (and ≤ 8 min of search) a night, the rest next night"
+   },
+   {
+    "id": "ne",
+    "pulls": "Natural Earth 110m country polygons (map asset, fetched when upstream changes)"
+   },
+   {
+    "id": "noaa_gml",
+    "updated_from": "gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv — Mauna Loa monthly mean CO₂, full record since 1958-03"
+   },
+   {
+    "id": "owid",
+    "updated_from": "ourworldindata.org/grapher/<slug>.csv + .metadata.json — full history re-downloaded each night (19 charts: 8 world series, 12 country panels, 1 chart serving both)"
+   },
+   {
+    "id": "pubmed",
+    "updated_from": "eutils.ncbi.nlm.nih.gov esearch — AI×biomed paper count per month; new complete months + the previous one re-fetched"
+   },
+   {
+    "id": "unsdg",
+    "pulls": "SDG series values (country×year, all areas, one request per series)"
+   },
+   {
+    "id": "who_gho",
+    "pulls": "GHO indicator values (country×year, keyless OData)"
+   },
+   {
+    "id": "wikimedia",
+    "updated_from": "wikimedia.org/api/rest_v1/metrics/pageviews — monthly en.wikipedia user views since 2015-07 (5 articles + all-pages total)"
+   },
+   {
+    "id": "worldbank",
+    "updated_from": "api.worldbank.org/v2/country/WLD/indicator/{NY.GDP.PCAP.KD,SL.UEM.TOTL.ZS} — full annual history; country panels (country/all) for the atlas, incl. population SP.POP.TOTL, its per-capita denominator (method 0.6.0)"
+   }
+  ],
+  "timer": "worldtree-fetch.timer",
+  "utc_note": "12:30 UTC while Central European Summer Time applies; 13:30 UTC in winter (CET) — the timer fires at 14:30 local",
+  "utc_time": "12:30 UTC",
+  "pipeline": "worldtree-data method 0.6.0"
+ },
+ "geography": {
+  "regions": {
+   "AF": "Sub-Saharan Africa",
+   "ASIA": "Asia",
+   "EUR": "Europe",
+   "GLOBAL": "world aggregate / not regionally split",
+   "LATAM": "Latin America & Caribbean",
+   "MENA": "Middle East & North Africa",
+   "NA": "North America",
+   "OC": "Oceania"
+  },
+  "ari": {
+   "detail": "event-sourced restriction pressure on AI agents — global platforms, scored weekly (English-language tech news + HN + OS-vendor blogs; bias B14)",
+   "license": "dweeb.xyz Agent Restriction Index — verbatim capture, © pipeline output, methodology at report §method",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://dweeb-xzys-mac-studio.tail5435b1.ts.net/api/artifact/report-ari.html"
+  },
+  "arxiv": {
+   "detail": "cs.AI preprints submitted worldwide (US, CN, EU authors largest); counts not split by country",
+   "license": "CC0 1.0 (metadata)",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://info.arxiv.org/help/api/"
+  },
+  "epoch": {
+   "detail": "notable AI models attributed to the developer organisation's country (mostly US, CN, UK, EU, CA, KR, JP) — global industry, concentrated in a few countries",
+   "license": "CC BY 4.0",
+   "regions": [
+    "NA",
+    "ASIA",
+    "EUR",
+    "GLOBAL"
+   ],
+   "source_doc": "https://epoch.ai/data/notable-ai-models"
+  },
+  "fedreg": {
+   "detail": "US federal rulemaking and notices only — no other government is covered",
+   "license": "public domain (US gov work)",
+   "regions": [
+    "NA"
+   ],
+   "source_doc": "https://www.federalregister.gov/reader-aids/using-federalregister-gov/understanding-the-federal-register"
+  },
+  "github": {
+   "detail": "12 AI repositories on GitHub (US labs and companies, Alibaba Qwen, global contributor bases) plus 15 tool-layer repos, and search counts over every public repository (AI-tool topics, Lean) — activity is not split by country; GitHub itself is US-hosted",
+   "license": "GitHub ToS — counts are facts; metadata via public API",
+   "regions": [
+    "NA",
+    "ASIA",
+    "EUR",
+    "GLOBAL"
+   ],
+   "source_doc": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+  },
+  "ne": {
+   "detail": "country polygons for the map layer — geometry only, no indicators",
+   "license": "public domain",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://www.naturalearthdata.com"
+  },
+  "noaa_gml": {
+   "detail": "one station: Mauna Loa Observatory (US-HI), the long-running reference for well-mixed global background CO₂ (bias B13)",
+   "license": "public domain (US gov)",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://gml.noaa.gov/ccgg/trends/data.html"
+  },
+  "owid": {
+   "detail": "World aggregates only (entity World / All geographies) — OWID compiles UN WPP, World Bank PIP, V-Dem, UCDP, Stanford AI Index; no regional series used",
+   "license": "CC BY 4.0",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://ourworldindata.org/faqs#how-is-the-data-for-world-calculated"
+  },
+  "pubmed": {
+   "detail": "biomedical literature indexed by the US National Library of Medicine from journals worldwide",
+   "license": "public domain (NLM; US gov)",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://www.nlm.nih.gov/bsd/difference.html"
+  },
+  "unsdg": {
+   "detail": "UN member-state reporting — ~250 areas, country×year SDG series",
+   "license": "UN terms — free reuse with attribution",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://unstats.un.org/sdgapi"
+  },
+  "who_gho": {
+   "detail": "194 WHO member states reporting health indicators",
+   "license": "public domain (WHO)",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://www.who.int/data/gho"
+  },
+  "wikimedia": {
+   "detail": "English-Wikipedia page views from readers worldwide — English-language skew disclosed (bias B1)",
+   "license": "CC0 1.0",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews"
+  },
+  "worldbank": {
+   "detail": "WLD aggregate over the 217 economies in World Development Indicators",
+   "license": "CC BY 4.0",
+   "regions": [
+    "GLOBAL"
+   ],
+   "source_doc": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+  }
+ },
+ "history": {
+  "file": "realms-history.json",
+  "sha256": "5de2cc7ead01f4e311a7a5d0ad0f9b3ade132b5cef33af87cd4f2546b6673e04"
  }
 }

@@ -1,0 +1,3263 @@
+{
+ "schema": "worldtree.github/1",
+ "as_of": "2026-11-19",
+ "method_version": "0.6.0",
+ "repos": [
+  {
+   "repo": "tensorflow/tensorflow",
+   "why": "first-wave deep-learning framework — carries the 2015-2019 depth",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "pytorch/pytorch",
+   "why": "the training substrate of nearly every frontier and open model since 2017",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "jax-ml/jax",
+   "why": "Google DeepMind's research/training stack (Gemini, AlphaFold lineage)",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "huggingface/transformers",
+   "why": "every new open architecture lands here — the model-zoo pulse",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "vllm-project/vllm",
+   "why": "open-weights inference serving (2023+)",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "ollama/ollama",
+   "why": "local model runtime — open weights reaching end users (2023+)",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "ggml-org/llama.cpp",
+   "why": "CPU/edge inference of open weights (2023+)",
+   "releases": "excluded: one GitHub release per CI build (tag b####, thousands) — not a release cadence",
+   "commit_months": 94
+  },
+  {
+   "repo": "openai/openai-python",
+   "why": "OpenAI's API SDK — frontier-lab shipping cadence",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "anthropics/anthropic-sdk-python",
+   "why": "Anthropic's API SDK — frontier-lab shipping cadence",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "meta-llama/llama-models",
+   "why": "Meta's open-weights model releases",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "QwenLM/Qwen3",
+   "why": "Alibaba Qwen open-weights line — the non-US frontier",
+   "releases": "counted",
+   "commit_months": 94
+  },
+  {
+   "repo": "langchain-ai/langchain",
+   "why": "agent/application layer on top of the models",
+   "releases": "excluded: monorepo: one release per package version (langchain-core, -openai, …) — thousands",
+   "commit_months": 94
+  }
+ ],
+ "releases_by_year": [
+  {
+   "year": 2015,
+   "releases": 0,
+   "repos_releasing": 0,
+   "prereleases": 0,
+   "median_gap_days": "",
+   "bot_releases": 0
+  },
+  {
+   "year": 2016,
+   "releases": 22,
+   "repos_releasing": 2,
+   "prereleases": 13,
+   "median_gap_days": 17.0,
+   "bot_releases": 0
+  },
+  {
+   "year": 2017,
+   "releases": 33,
+   "repos_releasing": 2,
+   "prereleases": 15,
+   "median_gap_days": 13,
+   "bot_releases": 0
+  },
+  {
+   "year": 2018,
+   "releases": 39,
+   "repos_releasing": 3,
+   "prereleases": 20,
+   "median_gap_days": 9.0,
+   "bot_releases": 0
+  },
+  {
+   "year": 2019,
+   "releases": 45,
+   "repos_releasing": 3,
+   "prereleases": 18,
+   "median_gap_days": 13.0,
+   "bot_releases": 0
+  },
+  {
+   "year": 2020,
+   "releases": 63,
+   "repos_releasing": 4,
+   "prereleases": 14,
+   "median_gap_days": 9,
+   "bot_releases": 0
+  },
+  {
+   "year": 2021,
+   "releases": 113,
+   "repos_releasing": 5,
+   "prereleases": 11,
+   "median_gap_days": 7.0,
+   "bot_releases": 0
+  },
+  {
+   "year": 2022,
+   "releases": 115,
+   "repos_releasing": 5,
+   "prereleases": 11,
+   "median_gap_days": 8.0,
+   "bot_releases": 0
+  },
+  {
+   "year": 2023,
+   "releases": 227,
+   "repos_releasing": 8,
+   "prereleases": 9,
+   "median_gap_days": 5,
+   "bot_releases": 61
+  },
+  {
+   "year": 2024,
+   "releases": 389,
+   "repos_releasing": 8,
+   "prereleases": 6,
+   "median_gap_days": 3,
+   "bot_releases": 294
+  },
+  {
+   "year": 2025,
+   "releases": 362,
+   "repos_releasing": 9,
+   "prereleases": 12,
+   "median_gap_days": 4,
+   "bot_releases": 265
+  }
+ ],
+ "releases_by_repo_year": {
+  "tensorflow/tensorflow": {
+   "2025": 6,
+   "2024": 12,
+   "2023": 17,
+   "2022": 31,
+   "2021": 30,
+   "2020": 27,
+   "2019": 25,
+   "2018": 30,
+   "2017": 24,
+   "2016": 17
+  },
+  "pytorch/pytorch": {
+   "2025": 6,
+   "2024": 9,
+   "2023": 5,
+   "2022": 6,
+   "2021": 7,
+   "2020": 6,
+   "2019": 5,
+   "2018": 5,
+   "2017": 9,
+   "2016": 5
+  },
+  "jax-ml/jax": {
+   "2025": 13,
+   "2024": 24,
+   "2023": 38,
+   "2022": 39,
+   "2021": 11,
+   "2020": 5
+  },
+  "huggingface/transformers": {
+   "2025": 61,
+   "2024": 38,
+   "2023": 29,
+   "2022": 23,
+   "2021": 39,
+   "2020": 25,
+   "2019": 15,
+   "2018": 4
+  },
+  "vllm-project/vllm": {
+   "2025": 33,
+   "2024": 30,
+   "2023": 16
+  },
+  "ollama/ollama": {
+   "2025": 59,
+   "2024": 68,
+   "2023": 39
+  },
+  "openai/openai-python": {
+   "2025": 132,
+   "2024": 141,
+   "2023": 42,
+   "2022": 16,
+   "2021": 26
+  },
+  "anthropics/anthropic-sdk-python": {
+   "2025": 48,
+   "2024": 67,
+   "2023": 41
+  },
+  "meta-llama/llama-models": {
+   "2025": 4
+  }
+ },
+ "commits_by_month": [
+  {
+   "month": "2019-01",
+   "commits": 2696
+  },
+  {
+   "month": "2019-02",
+   "commits": 3188
+  },
+  {
+   "month": "2019-03",
+   "commits": 4346
+  },
+  {
+   "month": "2019-04",
+   "commits": 3294
+  },
+  {
+   "month": "2019-05",
+   "commits": 3433
+  },
+  {
+   "month": "2019-06",
+   "commits": 3516
+  },
+  {
+   "month": "2019-07",
+   "commits": 3692
+  },
+  {
+   "month": "2019-08",
+   "commits": 4077
+  },
+  {
+   "month": "2019-09",
+   "commits": 3605
+  },
+  {
+   "month": "2019-10",
+   "commits": 3951
+  },
+  {
+   "month": "2019-11",
+   "commits": 3226
+  },
+  {
+   "month": "2019-12",
+   "commits": 3308
+  },
+  {
+   "month": "2020-01",
+   "commits": 3136
+  },
+  {
+   "month": "2020-02",
+   "commits": 3399
+  },
+  {
+   "month": "2020-03",
+   "commits": 3699
+  },
+  {
+   "month": "2020-04",
+   "commits": 3764
+  },
+  {
+   "month": "2020-05",
+   "commits": 3451
+  },
+  {
+   "month": "2020-06",
+   "commits": 4101
+  },
+  {
+   "month": "2020-07",
+   "commits": 3887
+  },
+  {
+   "month": "2020-08",
+   "commits": 3527
+  },
+  {
+   "month": "2020-09",
+   "commits": 3564
+  },
+  {
+   "month": "2020-10",
+   "commits": 3684
+  },
+  {
+   "month": "2020-11",
+   "commits": 3049
+  },
+  {
+   "month": "2020-12",
+   "commits": 2879
+  },
+  {
+   "month": "2021-01",
+   "commits": 3079
+  },
+  {
+   "month": "2021-02",
+   "commits": 3117
+  },
+  {
+   "month": "2021-03",
+   "commits": 3960
+  },
+  {
+   "month": "2021-04",
+   "commits": 3580
+  },
+  {
+   "month": "2021-05",
+   "commits": 3178
+  },
+  {
+   "month": "2021-06",
+   "commits": 3309
+  },
+  {
+   "month": "2021-07",
+   "commits": 3002
+  },
+  {
+   "month": "2021-08",
+   "commits": 3001
+  },
+  {
+   "month": "2021-09",
+   "commits": 2791
+  },
+  {
+   "month": "2021-10",
+   "commits": 3281
+  },
+  {
+   "month": "2021-11",
+   "commits": 2589
+  },
+  {
+   "month": "2021-12",
+   "commits": 2520
+  },
+  {
+   "month": "2022-01",
+   "commits": 2483
+  },
+  {
+   "month": "2022-02",
+   "commits": 2549
+  },
+  {
+   "month": "2022-03",
+   "commits": 2985
+  },
+  {
+   "month": "2022-04",
+   "commits": 2830
+  },
+  {
+   "month": "2022-05",
+   "commits": 3138
+  },
+  {
+   "month": "2022-06",
+   "commits": 3244
+  },
+  {
+   "month": "2022-07",
+   "commits": 3983
+  },
+  {
+   "month": "2022-08",
+   "commits": 3377
+  },
+  {
+   "month": "2022-09",
+   "commits": 3163
+  },
+  {
+   "month": "2022-10",
+   "commits": 3596
+  },
+  {
+   "month": "2022-11",
+   "commits": 3456
+  },
+  {
+   "month": "2022-12",
+   "commits": 3022
+  },
+  {
+   "month": "2023-01",
+   "commits": 3286
+  },
+  {
+   "month": "2023-02",
+   "commits": 3449
+  },
+  {
+   "month": "2023-03",
+   "commits": 4515
+  },
+  {
+   "month": "2023-04",
+   "commits": 4126
+  },
+  {
+   "month": "2023-05",
+   "commits": 3967
+  },
+  {
+   "month": "2023-06",
+   "commits": 4022
+  },
+  {
+   "month": "2023-07",
+   "commits": 4173
+  },
+  {
+   "month": "2023-08",
+   "commits": 4738
+  },
+  {
+   "month": "2023-09",
+   "commits": 3809
+  },
+  {
+   "month": "2023-10",
+   "commits": 4266
+  },
+  {
+   "month": "2023-11",
+   "commits": 4038
+  },
+  {
+   "month": "2023-12",
+   "commits": 3397
+  },
+  {
+   "month": "2024-01",
+   "commits": 4431
+  },
+  {
+   "month": "2024-02",
+   "commits": 4652
+  },
+  {
+   "month": "2024-03",
+   "commits": 4656
+  },
+  {
+   "month": "2024-04",
+   "commits": 4730
+  },
+  {
+   "month": "2024-05",
+   "commits": 5080
+  },
+  {
+   "month": "2024-06",
+   "commits": 4562
+  },
+  {
+   "month": "2024-07",
+   "commits": 5159
+  },
+  {
+   "month": "2024-08",
+   "commits": 4861
+  },
+  {
+   "month": "2024-09",
+   "commits": 4141
+  },
+  {
+   "month": "2024-10",
+   "commits": 4629
+  },
+  {
+   "month": "2024-11",
+   "commits": 4162
+  },
+  {
+   "month": "2024-12",
+   "commits": 4032
+  },
+  {
+   "month": "2025-01",
+   "commits": 4381
+  },
+  {
+   "month": "2025-02",
+   "commits": 4176
+  },
+  {
+   "month": "2025-03",
+   "commits": 4742
+  },
+  {
+   "month": "2025-04",
+   "commits": 5182
+  },
+  {
+   "month": "2025-05",
+   "commits": 4878
+  },
+  {
+   "month": "2025-06",
+   "commits": 4387
+  },
+  {
+   "month": "2025-07",
+   "commits": 5036
+  },
+  {
+   "month": "2025-08",
+   "commits": 5019
+  },
+  {
+   "month": "2025-09",
+   "commits": 5272
+  },
+  {
+   "month": "2025-10",
+   "commits": 5579
+  },
+  {
+   "month": "2025-11",
+   "commits": 4472
+  },
+  {
+   "month": "2025-12",
+   "commits": 4716
+  },
+  {
+   "month": "2026-01",
+   "commits": 4646
+  },
+  {
+   "month": "2026-02",
+   "commits": 4721
+  },
+  {
+   "month": "2026-03",
+   "commits": 5938
+  },
+  {
+   "month": "2026-04",
+   "commits": 5694
+  },
+  {
+   "month": "2026-05",
+   "commits": 5633
+  },
+  {
+   "month": "2026-06",
+   "commits": 5634
+  },
+  {
+   "month": "2026-07",
+   "commits": 5759
+  },
+  {
+   "month": "2026-08",
+   "commits": 5838
+  },
+  {
+   "month": "2026-09",
+   "commits": 7174
+  },
+  {
+   "month": "2026-10",
+   "commits": 9167
+  }
+ ],
+ "stars": {
+  "tensorflow/tensorflow": 201632,
+  "pytorch/pytorch": 105682,
+  "jax-ml/jax": 36654,
+  "huggingface/transformers": 169249,
+  "vllm-project/vllm": 97207,
+  "ollama/ollama": 187604,
+  "ggml-org/llama.cpp": 135688,
+  "openai/openai-python": 32192,
+  "anthropics/anthropic-sdk-python": 4088,
+  "meta-llama/llama-models": 7726,
+  "QwenLM/Qwen3": 27749,
+  "langchain-ai/langchain": 149887
+ },
+ "stars_by_night": [
+  {
+   "date": "2026-10-04",
+   "total": 1131921
+  },
+  {
+   "date": "2026-10-05",
+   "total": 1132114
+  },
+  {
+   "date": "2026-10-06",
+   "total": 1132512
+  },
+  {
+   "date": "2026-10-07",
+   "total": 1132895
+  },
+  {
+   "date": "2026-10-08",
+   "total": 1133384
+  },
+  {
+   "date": "2026-10-09",
+   "total": 1132909
+  },
+  {
+   "date": "2026-10-10",
+   "total": 1133527
+  },
+  {
+   "date": "2026-10-11",
+   "total": 1134872
+  },
+  {
+   "date": "2026-10-12",
+   "total": 1135799
+  },
+  {
+   "date": "2026-10-13",
+   "total": 1136363
+  },
+  {
+   "date": "2026-10-14",
+   "total": 1137048
+  },
+  {
+   "date": "2026-10-15",
+   "total": 1137218
+  },
+  {
+   "date": "2026-10-16",
+   "total": 1137936
+  },
+  {
+   "date": "2026-10-17",
+   "total": 1138359
+  },
+  {
+   "date": "2026-10-18",
+   "total": 1138775
+  },
+  {
+   "date": "2026-10-19",
+   "total": 1139356
+  },
+  {
+   "date": "2026-10-20",
+   "total": 1140180
+  },
+  {
+   "date": "2026-10-21",
+   "total": 1140696
+  },
+  {
+   "date": "2026-10-22",
+   "total": 1141566
+  },
+  {
+   "date": "2026-10-23",
+   "total": 1142083
+  },
+  {
+   "date": "2026-10-24",
+   "total": 1142549
+  },
+  {
+   "date": "2026-10-25",
+   "total": 1143136
+  },
+  {
+   "date": "2026-10-26",
+   "total": 1143728
+  },
+  {
+   "date": "2026-10-27",
+   "total": 1144266
+  },
+  {
+   "date": "2026-10-28",
+   "total": 1144672
+  },
+  {
+   "date": "2026-10-29",
+   "total": 1145202
+  },
+  {
+   "date": "2026-10-30",
+   "total": 1145317
+  },
+  {
+   "date": "2026-10-31",
+   "total": 1145761
+  },
+  {
+   "date": "2026-11-01",
+   "total": 1146170
+  },
+  {
+   "date": "2026-11-02",
+   "total": 1146638
+  },
+  {
+   "date": "2026-11-03",
+   "total": 1147114
+  },
+  {
+   "date": "2026-11-05",
+   "total": 1148041
+  },
+  {
+   "date": "2026-11-06",
+   "total": 1148460
+  },
+  {
+   "date": "2026-11-08",
+   "total": 1149239
+  },
+  {
+   "date": "2026-11-09",
+   "total": 1149663
+  },
+  {
+   "date": "2026-11-10",
+   "total": 1150084
+  },
+  {
+   "date": "2026-11-11",
+   "total": 1150751
+  },
+  {
+   "date": "2026-11-12",
+   "total": 1151458
+  },
+  {
+   "date": "2026-11-14",
+   "total": 1152697
+  },
+  {
+   "date": "2026-11-15",
+   "total": 1153146
+  },
+  {
+   "date": "2026-11-16",
+   "total": 1153601
+  },
+  {
+   "date": "2026-11-17",
+   "total": 1154604
+  },
+  {
+   "date": "2026-11-18",
+   "total": 1155095
+  },
+  {
+   "date": "2026-11-19",
+   "total": 1155358
+  }
+ ],
+ "notes": [
+  "Releases/year: published (non-draft) GitHub releases of the tracked repos whose full release history is stored, summed per calendar year; the in-progress year is not shown.",
+  "Commits/month: default-branch commits by committer date via the keyless search API (total_count); a month appears only once every tracked repo has a count.",
+  "Stars: nightly stargazers_count snapshots — growth observed since 2026-10 only; star history before that is not reconstructed (pagination-prohibitive keyless).",
+  "Bias B15 (survivorship): the repo set is today's winners, chosen in 2026; repos born after 2019 add to the totals from their first release — ecosystem growth includes repo births by design. The like-for-like view is releases_by_repo_year: the repos that released in both years compared.",
+  "Bots (method 0.6.0): bot_releases counts the releases a year cut by automation — GitHub App bots (author type Bot: stainless-app[bot], github-actions[bot], openai-sdks[bot]) and the stainless-bot machine account (the Stainless SDK generator). They are real releases, but each merged API change can become one, so they measure release tooling as much as shipping speed."
+ ],
+ "tools": {
+  "topics": [
+   {
+    "topic": "llm",
+    "why": "repos built on or around large language models — the broadest 'building with models' tag",
+    "query": "topic:llm created:<month>"
+   },
+   {
+    "topic": "ai-agents",
+    "why": "agents: models given tools, memory and a loop",
+    "query": "topic:ai-agents created:<month>"
+   },
+   {
+    "topic": "mcp",
+    "why": "Model Context Protocol servers/clients — the open plug between any model and any tool (since 2024-11; repos created before that and tagged mcp are older AI projects that added MCP later — retro-tagging, B16)",
+    "query": "topic:mcp created:<month>"
+   },
+   {
+    "topic": "ai-tools",
+    "why": "tools made for AI use or with AI, self-described",
+    "query": "topic:ai-tools created:<month>"
+   }
+  ],
+  "tool_repos_by_month": [
+   {
+    "month": "2019-01",
+    "repos": 10,
+    "by_topic": {
+     "llm": 4,
+     "ai-agents": 2,
+     "mcp": 2,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2019-02",
+    "repos": 12,
+    "by_topic": {
+     "llm": 7,
+     "ai-agents": 1,
+     "mcp": 3,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2019-03",
+    "repos": 23,
+    "by_topic": {
+     "llm": 9,
+     "ai-agents": 9,
+     "mcp": 4,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2019-04",
+    "repos": 16,
+    "by_topic": {
+     "llm": 10,
+     "ai-agents": 3,
+     "mcp": 2,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2019-05",
+    "repos": 9,
+    "by_topic": {
+     "llm": 5,
+     "ai-agents": 2,
+     "mcp": 2,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2019-06",
+    "repos": 12,
+    "by_topic": {
+     "llm": 6,
+     "ai-agents": 1,
+     "mcp": 4,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2019-07",
+    "repos": 12,
+    "by_topic": {
+     "llm": 7,
+     "ai-agents": 2,
+     "mcp": 3,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2019-08",
+    "repos": 20,
+    "by_topic": {
+     "llm": 6,
+     "ai-agents": 10,
+     "mcp": 4,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2019-09",
+    "repos": 11,
+    "by_topic": {
+     "llm": 9,
+     "ai-agents": 1,
+     "mcp": 1,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2019-10",
+    "repos": 20,
+    "by_topic": {
+     "llm": 7,
+     "ai-agents": 4,
+     "mcp": 8,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2019-11",
+    "repos": 20,
+    "by_topic": {
+     "llm": 10,
+     "ai-agents": 2,
+     "mcp": 4,
+     "ai-tools": 4
+    }
+   },
+   {
+    "month": "2019-12",
+    "repos": 23,
+    "by_topic": {
+     "llm": 10,
+     "ai-agents": 3,
+     "mcp": 8,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2020-01",
+    "repos": 8,
+    "by_topic": {
+     "llm": 5,
+     "ai-agents": 1,
+     "mcp": 1,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2020-02",
+    "repos": 15,
+    "by_topic": {
+     "llm": 6,
+     "ai-agents": 3,
+     "mcp": 6,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2020-03",
+    "repos": 25,
+    "by_topic": {
+     "llm": 10,
+     "ai-agents": 4,
+     "mcp": 10,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2020-04",
+    "repos": 24,
+    "by_topic": {
+     "llm": 12,
+     "ai-agents": 4,
+     "mcp": 8,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2020-05",
+    "repos": 20,
+    "by_topic": {
+     "llm": 13,
+     "ai-agents": 2,
+     "mcp": 3,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2020-06",
+    "repos": 16,
+    "by_topic": {
+     "llm": 6,
+     "ai-agents": 3,
+     "mcp": 7,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2020-07",
+    "repos": 22,
+    "by_topic": {
+     "llm": 6,
+     "ai-agents": 7,
+     "mcp": 8,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2020-08",
+    "repos": 28,
+    "by_topic": {
+     "llm": 13,
+     "ai-agents": 9,
+     "mcp": 5,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2020-09",
+    "repos": 23,
+    "by_topic": {
+     "llm": 8,
+     "ai-agents": 9,
+     "mcp": 4,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2020-10",
+    "repos": 24,
+    "by_topic": {
+     "llm": 9,
+     "ai-agents": 5,
+     "mcp": 8,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2020-11",
+    "repos": 20,
+    "by_topic": {
+     "llm": 6,
+     "ai-agents": 4,
+     "mcp": 8,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2020-12",
+    "repos": 14,
+    "by_topic": {
+     "llm": 8,
+     "ai-agents": 4,
+     "mcp": 2,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2021-01",
+    "repos": 18,
+    "by_topic": {
+     "llm": 8,
+     "ai-agents": 5,
+     "mcp": 5,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2021-02",
+    "repos": 19,
+    "by_topic": {
+     "llm": 7,
+     "ai-agents": 4,
+     "mcp": 4,
+     "ai-tools": 4
+    }
+   },
+   {
+    "month": "2021-03",
+    "repos": 22,
+    "by_topic": {
+     "llm": 9,
+     "ai-agents": 6,
+     "mcp": 6,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2021-04",
+    "repos": 21,
+    "by_topic": {
+     "llm": 8,
+     "ai-agents": 5,
+     "mcp": 6,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2021-05",
+    "repos": 21,
+    "by_topic": {
+     "llm": 10,
+     "ai-agents": 7,
+     "mcp": 3,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2021-06",
+    "repos": 34,
+    "by_topic": {
+     "llm": 15,
+     "ai-agents": 12,
+     "mcp": 6,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2021-07",
+    "repos": 31,
+    "by_topic": {
+     "llm": 20,
+     "ai-agents": 4,
+     "mcp": 6,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2021-08",
+    "repos": 27,
+    "by_topic": {
+     "llm": 14,
+     "ai-agents": 4,
+     "mcp": 8,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2021-09",
+    "repos": 23,
+    "by_topic": {
+     "llm": 7,
+     "ai-agents": 9,
+     "mcp": 5,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2021-10",
+    "repos": 23,
+    "by_topic": {
+     "llm": 11,
+     "ai-agents": 4,
+     "mcp": 7,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2021-11",
+    "repos": 26,
+    "by_topic": {
+     "llm": 15,
+     "ai-agents": 5,
+     "mcp": 5,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2021-12",
+    "repos": 33,
+    "by_topic": {
+     "llm": 18,
+     "ai-agents": 6,
+     "mcp": 7,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2022-01",
+    "repos": 40,
+    "by_topic": {
+     "llm": 19,
+     "ai-agents": 12,
+     "mcp": 9,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2022-02",
+    "repos": 30,
+    "by_topic": {
+     "llm": 17,
+     "ai-agents": 7,
+     "mcp": 3,
+     "ai-tools": 3
+    }
+   },
+   {
+    "month": "2022-03",
+    "repos": 42,
+    "by_topic": {
+     "llm": 21,
+     "ai-agents": 9,
+     "mcp": 11,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2022-04",
+    "repos": 36,
+    "by_topic": {
+     "llm": 20,
+     "ai-agents": 4,
+     "mcp": 9,
+     "ai-tools": 3
+    }
+   },
+   {
+    "month": "2022-05",
+    "repos": 38,
+    "by_topic": {
+     "llm": 22,
+     "ai-agents": 5,
+     "mcp": 10,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2022-06",
+    "repos": 38,
+    "by_topic": {
+     "llm": 18,
+     "ai-agents": 12,
+     "mcp": 8,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2022-07",
+    "repos": 32,
+    "by_topic": {
+     "llm": 12,
+     "ai-agents": 9,
+     "mcp": 10,
+     "ai-tools": 1
+    }
+   },
+   {
+    "month": "2022-08",
+    "repos": 50,
+    "by_topic": {
+     "llm": 28,
+     "ai-agents": 12,
+     "mcp": 10,
+     "ai-tools": 0
+    }
+   },
+   {
+    "month": "2022-09",
+    "repos": 59,
+    "by_topic": {
+     "llm": 32,
+     "ai-agents": 7,
+     "mcp": 15,
+     "ai-tools": 5
+    }
+   },
+   {
+    "month": "2022-10",
+    "repos": 58,
+    "by_topic": {
+     "llm": 32,
+     "ai-agents": 13,
+     "mcp": 11,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2022-11",
+    "repos": 59,
+    "by_topic": {
+     "llm": 38,
+     "ai-agents": 6,
+     "mcp": 13,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2022-12",
+    "repos": 93,
+    "by_topic": {
+     "llm": 64,
+     "ai-agents": 13,
+     "mcp": 12,
+     "ai-tools": 4
+    }
+   },
+   {
+    "month": "2023-01",
+    "repos": 75,
+    "by_topic": {
+     "llm": 60,
+     "ai-agents": 9,
+     "mcp": 3,
+     "ai-tools": 3
+    }
+   },
+   {
+    "month": "2023-02",
+    "repos": 145,
+    "by_topic": {
+     "llm": 113,
+     "ai-agents": 12,
+     "mcp": 15,
+     "ai-tools": 5
+    }
+   },
+   {
+    "month": "2023-03",
+    "repos": 316,
+    "by_topic": {
+     "llm": 270,
+     "ai-agents": 17,
+     "mcp": 16,
+     "ai-tools": 13
+    }
+   },
+   {
+    "month": "2023-04",
+    "repos": 415,
+    "by_topic": {
+     "llm": 375,
+     "ai-agents": 20,
+     "mcp": 13,
+     "ai-tools": 7
+    }
+   },
+   {
+    "month": "2023-05",
+    "repos": 519,
+    "by_topic": {
+     "llm": 464,
+     "ai-agents": 22,
+     "mcp": 22,
+     "ai-tools": 11
+    }
+   },
+   {
+    "month": "2023-06",
+    "repos": 472,
+    "by_topic": {
+     "llm": 430,
+     "ai-agents": 20,
+     "mcp": 14,
+     "ai-tools": 8
+    }
+   },
+   {
+    "month": "2023-07",
+    "repos": 513,
+    "by_topic": {
+     "llm": 470,
+     "ai-agents": 18,
+     "mcp": 21,
+     "ai-tools": 4
+    }
+   },
+   {
+    "month": "2023-08",
+    "repos": 534,
+    "by_topic": {
+     "llm": 485,
+     "ai-agents": 24,
+     "mcp": 15,
+     "ai-tools": 10
+    }
+   },
+   {
+    "month": "2023-09",
+    "repos": 459,
+    "by_topic": {
+     "llm": 421,
+     "ai-agents": 24,
+     "mcp": 12,
+     "ai-tools": 2
+    }
+   },
+   {
+    "month": "2023-10",
+    "repos": 567,
+    "by_topic": {
+     "llm": 516,
+     "ai-agents": 29,
+     "mcp": 14,
+     "ai-tools": 8
+    }
+   },
+   {
+    "month": "2023-11",
+    "repos": 569,
+    "by_topic": {
+     "llm": 518,
+     "ai-agents": 26,
+     "mcp": 15,
+     "ai-tools": 10
+    }
+   },
+   {
+    "month": "2023-12",
+    "repos": 619,
+    "by_topic": {
+     "llm": 566,
+     "ai-agents": 24,
+     "mcp": 23,
+     "ai-tools": 6
+    }
+   },
+   {
+    "month": "2024-01",
+    "repos": 680,
+    "by_topic": {
+     "llm": 633,
+     "ai-agents": 21,
+     "mcp": 17,
+     "ai-tools": 9
+    }
+   },
+   {
+    "month": "2024-02",
+    "repos": 782,
+    "by_topic": {
+     "llm": 712,
+     "ai-agents": 37,
+     "mcp": 25,
+     "ai-tools": 8
+    }
+   },
+   {
+    "month": "2024-03",
+    "repos": 862,
+    "by_topic": {
+     "llm": 789,
+     "ai-agents": 36,
+     "mcp": 27,
+     "ai-tools": 10
+    }
+   },
+   {
+    "month": "2024-04",
+    "repos": 873,
+    "by_topic": {
+     "llm": 793,
+     "ai-agents": 47,
+     "mcp": 25,
+     "ai-tools": 8
+    }
+   },
+   {
+    "month": "2024-05",
+    "repos": 929,
+    "by_topic": {
+     "llm": 836,
+     "ai-agents": 52,
+     "mcp": 29,
+     "ai-tools": 12
+    }
+   },
+   {
+    "month": "2024-06",
+    "repos": 924,
+    "by_topic": {
+     "llm": 821,
+     "ai-agents": 57,
+     "mcp": 30,
+     "ai-tools": 16
+    }
+   },
+   {
+    "month": "2024-07",
+    "repos": 961,
+    "by_topic": {
+     "llm": 865,
+     "ai-agents": 55,
+     "mcp": 24,
+     "ai-tools": 17
+    }
+   },
+   {
+    "month": "2024-08",
+    "repos": 966,
+    "by_topic": {
+     "llm": 867,
+     "ai-agents": 55,
+     "mcp": 30,
+     "ai-tools": 14
+    }
+   },
+   {
+    "month": "2024-09",
+    "repos": 977,
+    "by_topic": {
+     "llm": 833,
+     "ai-agents": 75,
+     "mcp": 49,
+     "ai-tools": 20
+    }
+   },
+   {
+    "month": "2024-10",
+    "repos": 1089,
+    "by_topic": {
+     "llm": 965,
+     "ai-agents": 74,
+     "mcp": 35,
+     "ai-tools": 15
+    }
+   },
+   {
+    "month": "2024-11",
+    "repos": 1080,
+    "by_topic": {
+     "llm": 911,
+     "ai-agents": 86,
+     "mcp": 60,
+     "ai-tools": 23
+    }
+   },
+   {
+    "month": "2024-12",
+    "repos": 1303,
+    "by_topic": {
+     "llm": 962,
+     "ai-agents": 124,
+     "mcp": 186,
+     "ai-tools": 31
+    }
+   },
+   {
+    "month": "2025-01",
+    "repos": 1532,
+    "by_topic": {
+     "llm": 1135,
+     "ai-agents": 172,
+     "mcp": 178,
+     "ai-tools": 47
+    }
+   },
+   {
+    "month": "2025-02",
+    "repos": 1777,
+    "by_topic": {
+     "llm": 1335,
+     "ai-agents": 194,
+     "mcp": 205,
+     "ai-tools": 43
+    }
+   },
+   {
+    "month": "2025-03",
+    "repos": 2910,
+    "by_topic": {
+     "llm": 1705,
+     "ai-agents": 293,
+     "mcp": 829,
+     "ai-tools": 83
+    }
+   },
+   {
+    "month": "2025-04",
+    "repos": 3207,
+    "by_topic": {
+     "llm": 1744,
+     "ai-agents": 338,
+     "mcp": 1044,
+     "ai-tools": 81
+    }
+   },
+   {
+    "month": "2025-05",
+    "repos": 3205,
+    "by_topic": {
+     "llm": 1882,
+     "ai-agents": 367,
+     "mcp": 846,
+     "ai-tools": 110
+    }
+   },
+   {
+    "month": "2025-06",
+    "repos": 3649,
+    "by_topic": {
+     "llm": 1931,
+     "ai-agents": 492,
+     "mcp": 1082,
+     "ai-tools": 144
+    }
+   },
+   {
+    "month": "2025-07",
+    "repos": 3975,
+    "by_topic": {
+     "llm": 2145,
+     "ai-agents": 624,
+     "mcp": 1037,
+     "ai-tools": 169
+    }
+   },
+   {
+    "month": "2025-08",
+    "repos": 3944,
+    "by_topic": {
+     "llm": 2012,
+     "ai-agents": 774,
+     "mcp": 980,
+     "ai-tools": 178
+    }
+   },
+   {
+    "month": "2025-09",
+    "repos": 3502,
+    "by_topic": {
+     "llm": 1817,
+     "ai-agents": 650,
+     "mcp": 895,
+     "ai-tools": 140
+    }
+   },
+   {
+    "month": "2025-10",
+    "repos": 4194,
+    "by_topic": {
+     "llm": 2057,
+     "ai-agents": 927,
+     "mcp": 1021,
+     "ai-tools": 189
+    }
+   },
+   {
+    "month": "2025-11",
+    "repos": 4823,
+    "by_topic": {
+     "llm": 2391,
+     "ai-agents": 1122,
+     "mcp": 1073,
+     "ai-tools": 237
+    }
+   },
+   {
+    "month": "2025-12",
+    "repos": 6379,
+    "by_topic": {
+     "llm": 3073,
+     "ai-agents": 1568,
+     "mcp": 1408,
+     "ai-tools": 330
+    }
+   },
+   {
+    "month": "2026-01",
+    "repos": 9002,
+    "by_topic": {
+     "llm": 3919,
+     "ai-agents": 2400,
+     "mcp": 2110,
+     "ai-tools": 573
+    }
+   },
+   {
+    "month": "2026-02",
+    "repos": 15883,
+    "by_topic": {
+     "llm": 5918,
+     "ai-agents": 4852,
+     "mcp": 4132,
+     "ai-tools": 981
+    }
+   },
+   {
+    "month": "2026-03",
+    "repos": 27625,
+    "by_topic": {
+     "llm": 10186,
+     "ai-agents": 8194,
+     "mcp": 7219,
+     "ai-tools": 2026
+    }
+   },
+   {
+    "month": "2026-04",
+    "repos": 28429,
+    "by_topic": {
+     "llm": 10777,
+     "ai-agents": 8181,
+     "mcp": 7608,
+     "ai-tools": 1863
+    }
+   },
+   {
+    "month": "2026-05",
+    "repos": 31996,
+    "by_topic": {
+     "llm": 12057,
+     "ai-agents": 9374,
+     "mcp": 8568,
+     "ai-tools": 1997
+    }
+   },
+   {
+    "month": "2026-06",
+    "repos": 39274,
+    "by_topic": {
+     "llm": 15928,
+     "ai-agents": 12274,
+     "mcp": 9118,
+     "ai-tools": 1954
+    }
+   },
+   {
+    "month": "2026-07",
+    "repos": 46020,
+    "by_topic": {
+     "llm": 17117,
+     "ai-agents": 16180,
+     "mcp": 10933,
+     "ai-tools": 1790
+    }
+   },
+   {
+    "month": "2026-08",
+    "repos": 45740,
+    "by_topic": {
+     "llm": 15171,
+     "ai-agents": 17456,
+     "mcp": 11408,
+     "ai-tools": 1705
+    }
+   },
+   {
+    "month": "2026-09",
+    "repos": 50228,
+    "by_topic": {
+     "llm": 16187,
+     "ai-agents": 18149,
+     "mcp": 14495,
+     "ai-tools": 1397
+    }
+   },
+   {
+    "month": "2026-10",
+    "repos": 70194,
+    "by_topic": {
+     "llm": 21855,
+     "ai-agents": 24931,
+     "mcp": 22114,
+     "ai-tools": 1294
+    }
+   }
+  ],
+  "tool_repos_by_year": [
+   {
+    "year": 2019,
+    "repos": 188,
+    "months": 12,
+    "by_topic": {
+     "llm": 90,
+     "ai-agents": 40,
+     "mcp": 45,
+     "ai-tools": 13
+    }
+   },
+   {
+    "year": 2020,
+    "repos": 239,
+    "months": 12,
+    "by_topic": {
+     "llm": 102,
+     "ai-agents": 55,
+     "mcp": 70,
+     "ai-tools": 12
+    }
+   },
+   {
+    "year": 2021,
+    "repos": 298,
+    "months": 12,
+    "by_topic": {
+     "llm": 142,
+     "ai-agents": 71,
+     "mcp": 68,
+     "ai-tools": 17
+    }
+   },
+   {
+    "year": 2022,
+    "repos": 575,
+    "months": 12,
+    "by_topic": {
+     "llm": 323,
+     "ai-agents": 109,
+     "mcp": 121,
+     "ai-tools": 22
+    }
+   },
+   {
+    "year": 2023,
+    "repos": 5203,
+    "months": 12,
+    "by_topic": {
+     "llm": 4688,
+     "ai-agents": 245,
+     "mcp": 183,
+     "ai-tools": 87
+    }
+   },
+   {
+    "year": 2024,
+    "repos": 11426,
+    "months": 12,
+    "by_topic": {
+     "llm": 9987,
+     "ai-agents": 719,
+     "mcp": 537,
+     "ai-tools": 183
+    }
+   },
+   {
+    "year": 2025,
+    "repos": 43097,
+    "months": 12,
+    "by_topic": {
+     "llm": 23227,
+     "ai-agents": 7521,
+     "mcp": 10598,
+     "ai-tools": 1751
+    }
+   },
+   {
+    "year": 2026,
+    "repos": 364391,
+    "months": 10,
+    "by_topic": {
+     "llm": 129115,
+     "ai-agents": 121991,
+     "mcp": 97705,
+     "ai-tools": 15580
+    }
+   }
+  ],
+  "lean_repos_by_month": [
+   {
+    "month": "2019-01",
+    "repos": 19
+   },
+   {
+    "month": "2019-02",
+    "repos": 11
+   },
+   {
+    "month": "2019-03",
+    "repos": 15
+   },
+   {
+    "month": "2019-04",
+    "repos": 5
+   },
+   {
+    "month": "2019-05",
+    "repos": 2
+   },
+   {
+    "month": "2019-06",
+    "repos": 9
+   },
+   {
+    "month": "2019-07",
+    "repos": 13
+   },
+   {
+    "month": "2019-08",
+    "repos": 13
+   },
+   {
+    "month": "2019-09",
+    "repos": 13
+   },
+   {
+    "month": "2019-10",
+    "repos": 19
+   },
+   {
+    "month": "2019-11",
+    "repos": 14
+   },
+   {
+    "month": "2019-12",
+    "repos": 12
+   },
+   {
+    "month": "2020-01",
+    "repos": 15
+   },
+   {
+    "month": "2020-02",
+    "repos": 243
+   },
+   {
+    "month": "2020-03",
+    "repos": 114
+   },
+   {
+    "month": "2020-04",
+    "repos": 16
+   },
+   {
+    "month": "2020-05",
+    "repos": 20
+   },
+   {
+    "month": "2020-06",
+    "repos": 38
+   },
+   {
+    "month": "2020-07",
+    "repos": 31
+   },
+   {
+    "month": "2020-08",
+    "repos": 36
+   },
+   {
+    "month": "2020-09",
+    "repos": 19
+   },
+   {
+    "month": "2020-10",
+    "repos": 18
+   },
+   {
+    "month": "2020-11",
+    "repos": 17
+   },
+   {
+    "month": "2020-12",
+    "repos": 20
+   },
+   {
+    "month": "2021-01",
+    "repos": 27
+   },
+   {
+    "month": "2021-02",
+    "repos": 32
+   },
+   {
+    "month": "2021-03",
+    "repos": 28
+   },
+   {
+    "month": "2021-04",
+    "repos": 23
+   },
+   {
+    "month": "2021-05",
+    "repos": 35
+   },
+   {
+    "month": "2021-06",
+    "repos": 26
+   },
+   {
+    "month": "2021-07",
+    "repos": 23
+   },
+   {
+    "month": "2021-08",
+    "repos": 29
+   },
+   {
+    "month": "2021-09",
+    "repos": 31
+   },
+   {
+    "month": "2021-10",
+    "repos": 33
+   },
+   {
+    "month": "2021-11",
+    "repos": 52
+   },
+   {
+    "month": "2021-12",
+    "repos": 48
+   },
+   {
+    "month": "2022-01",
+    "repos": 43
+   },
+   {
+    "month": "2022-02",
+    "repos": 29
+   },
+   {
+    "month": "2022-03",
+    "repos": 53
+   },
+   {
+    "month": "2022-04",
+    "repos": 53
+   },
+   {
+    "month": "2022-05",
+    "repos": 53
+   },
+   {
+    "month": "2022-06",
+    "repos": 66
+   },
+   {
+    "month": "2022-07",
+    "repos": 63
+   },
+   {
+    "month": "2022-08",
+    "repos": 51
+   },
+   {
+    "month": "2022-09",
+    "repos": 63
+   },
+   {
+    "month": "2022-10",
+    "repos": 45
+   },
+   {
+    "month": "2022-11",
+    "repos": 58
+   },
+   {
+    "month": "2022-12",
+    "repos": 55
+   },
+   {
+    "month": "2023-01",
+    "repos": 62
+   },
+   {
+    "month": "2023-02",
+    "repos": 66
+   },
+   {
+    "month": "2023-03",
+    "repos": 48
+   },
+   {
+    "month": "2023-04",
+    "repos": 58
+   },
+   {
+    "month": "2023-05",
+    "repos": 74
+   },
+   {
+    "month": "2023-06",
+    "repos": 68
+   },
+   {
+    "month": "2023-07",
+    "repos": 72
+   },
+   {
+    "month": "2023-08",
+    "repos": 104
+   },
+   {
+    "month": "2023-09",
+    "repos": 115
+   },
+   {
+    "month": "2023-10",
+    "repos": 102
+   },
+   {
+    "month": "2023-11",
+    "repos": 98
+   },
+   {
+    "month": "2023-12",
+    "repos": 136
+   },
+   {
+    "month": "2024-01",
+    "repos": 136
+   },
+   {
+    "month": "2024-02",
+    "repos": 103
+   },
+   {
+    "month": "2024-03",
+    "repos": 106
+   },
+   {
+    "month": "2024-04",
+    "repos": 110
+   },
+   {
+    "month": "2024-05",
+    "repos": 112
+   },
+   {
+    "month": "2024-06",
+    "repos": 114
+   },
+   {
+    "month": "2024-07",
+    "repos": 116
+   },
+   {
+    "month": "2024-08",
+    "repos": 131
+   },
+   {
+    "month": "2024-09",
+    "repos": 139
+   },
+   {
+    "month": "2024-10",
+    "repos": 140
+   },
+   {
+    "month": "2024-11",
+    "repos": 112
+   },
+   {
+    "month": "2024-12",
+    "repos": 161
+   },
+   {
+    "month": "2025-01",
+    "repos": 167
+   },
+   {
+    "month": "2025-02",
+    "repos": 150
+   },
+   {
+    "month": "2025-03",
+    "repos": 175
+   },
+   {
+    "month": "2025-04",
+    "repos": 188
+   },
+   {
+    "month": "2025-05",
+    "repos": 216
+   },
+   {
+    "month": "2025-06",
+    "repos": 216
+   },
+   {
+    "month": "2025-07",
+    "repos": 205
+   },
+   {
+    "month": "2025-08",
+    "repos": 218
+   },
+   {
+    "month": "2025-09",
+    "repos": 302
+   },
+   {
+    "month": "2025-10",
+    "repos": 244
+   },
+   {
+    "month": "2025-11",
+    "repos": 325
+   },
+   {
+    "month": "2025-12",
+    "repos": 482
+   },
+   {
+    "month": "2026-01",
+    "repos": 420
+   },
+   {
+    "month": "2026-02",
+    "repos": 487
+   },
+   {
+    "month": "2026-03",
+    "repos": 732
+   },
+   {
+    "month": "2026-04",
+    "repos": 691
+   },
+   {
+    "month": "2026-05",
+    "repos": 896
+   },
+   {
+    "month": "2026-06",
+    "repos": 846
+   },
+   {
+    "month": "2026-07",
+    "repos": 1270
+   },
+   {
+    "month": "2026-08",
+    "repos": 1594
+   },
+   {
+    "month": "2026-09",
+    "repos": 2900
+   },
+   {
+    "month": "2026-10",
+    "repos": 3533
+   }
+  ],
+  "mathlib_commits_by_month": [
+   {
+    "month": "2019-01",
+    "commits": 0
+   },
+   {
+    "month": "2019-02",
+    "commits": 0
+   },
+   {
+    "month": "2019-03",
+    "commits": 0
+   },
+   {
+    "month": "2019-04",
+    "commits": 0
+   },
+   {
+    "month": "2019-05",
+    "commits": 0
+   },
+   {
+    "month": "2019-06",
+    "commits": 0
+   },
+   {
+    "month": "2019-07",
+    "commits": 0
+   },
+   {
+    "month": "2019-08",
+    "commits": 0
+   },
+   {
+    "month": "2019-09",
+    "commits": 0
+   },
+   {
+    "month": "2019-10",
+    "commits": 0
+   },
+   {
+    "month": "2019-11",
+    "commits": 0
+   },
+   {
+    "month": "2019-12",
+    "commits": 0
+   },
+   {
+    "month": "2020-01",
+    "commits": 0
+   },
+   {
+    "month": "2020-02",
+    "commits": 0
+   },
+   {
+    "month": "2020-03",
+    "commits": 0
+   },
+   {
+    "month": "2020-04",
+    "commits": 0
+   },
+   {
+    "month": "2020-05",
+    "commits": 0
+   },
+   {
+    "month": "2020-06",
+    "commits": 0
+   },
+   {
+    "month": "2020-07",
+    "commits": 0
+   },
+   {
+    "month": "2020-08",
+    "commits": 0
+   },
+   {
+    "month": "2020-09",
+    "commits": 0
+   },
+   {
+    "month": "2020-10",
+    "commits": 0
+   },
+   {
+    "month": "2020-11",
+    "commits": 0
+   },
+   {
+    "month": "2020-12",
+    "commits": 0
+   },
+   {
+    "month": "2021-01",
+    "commits": 0
+   },
+   {
+    "month": "2021-02",
+    "commits": 0
+   },
+   {
+    "month": "2021-03",
+    "commits": 0
+   },
+   {
+    "month": "2021-04",
+    "commits": 0
+   },
+   {
+    "month": "2021-05",
+    "commits": 43
+   },
+   {
+    "month": "2021-06",
+    "commits": 17
+   },
+   {
+    "month": "2021-07",
+    "commits": 11
+   },
+   {
+    "month": "2021-08",
+    "commits": 29
+   },
+   {
+    "month": "2021-09",
+    "commits": 6
+   },
+   {
+    "month": "2021-10",
+    "commits": 27
+   },
+   {
+    "month": "2021-11",
+    "commits": 33
+   },
+   {
+    "month": "2021-12",
+    "commits": 45
+   },
+   {
+    "month": "2022-01",
+    "commits": 19
+   },
+   {
+    "month": "2022-02",
+    "commits": 36
+   },
+   {
+    "month": "2022-03",
+    "commits": 29
+   },
+   {
+    "month": "2022-04",
+    "commits": 9
+   },
+   {
+    "month": "2022-05",
+    "commits": 7
+   },
+   {
+    "month": "2022-06",
+    "commits": 18
+   },
+   {
+    "month": "2022-07",
+    "commits": 41
+   },
+   {
+    "month": "2022-08",
+    "commits": 38
+   },
+   {
+    "month": "2022-09",
+    "commits": 44
+   },
+   {
+    "month": "2022-10",
+    "commits": 63
+   },
+   {
+    "month": "2022-11",
+    "commits": 241
+   },
+   {
+    "month": "2022-12",
+    "commits": 392
+   },
+   {
+    "month": "2023-01",
+    "commits": 613
+   },
+   {
+    "month": "2023-02",
+    "commits": 472
+   },
+   {
+    "month": "2023-03",
+    "commits": 646
+   },
+   {
+    "month": "2023-04",
+    "commits": 516
+   },
+   {
+    "month": "2023-05",
+    "commits": 732
+   },
+   {
+    "month": "2023-06",
+    "commits": 1000
+   },
+   {
+    "month": "2023-07",
+    "commits": 501
+   },
+   {
+    "month": "2023-08",
+    "commits": 494
+   },
+   {
+    "month": "2023-09",
+    "commits": 496
+   },
+   {
+    "month": "2023-10",
+    "commits": 463
+   },
+   {
+    "month": "2023-11",
+    "commits": 564
+   },
+   {
+    "month": "2023-12",
+    "commits": 503
+   },
+   {
+    "month": "2024-01",
+    "commits": 567
+   },
+   {
+    "month": "2024-02",
+    "commits": 786
+   },
+   {
+    "month": "2024-03",
+    "commits": 529
+   },
+   {
+    "month": "2024-04",
+    "commits": 577
+   },
+   {
+    "month": "2024-05",
+    "commits": 671
+   },
+   {
+    "month": "2024-06",
+    "commits": 661
+   },
+   {
+    "month": "2024-07",
+    "commits": 920
+   },
+   {
+    "month": "2024-08",
+    "commits": 748
+   },
+   {
+    "month": "2024-09",
+    "commits": 684
+   },
+   {
+    "month": "2024-10",
+    "commits": 1074
+   },
+   {
+    "month": "2024-11",
+    "commits": 1002
+   },
+   {
+    "month": "2024-12",
+    "commits": 561
+   },
+   {
+    "month": "2025-01",
+    "commits": 843
+   },
+   {
+    "month": "2025-02",
+    "commits": 867
+   },
+   {
+    "month": "2025-03",
+    "commits": 847
+   },
+   {
+    "month": "2025-04",
+    "commits": 758
+   },
+   {
+    "month": "2025-05",
+    "commits": 688
+   },
+   {
+    "month": "2025-06",
+    "commits": 648
+   },
+   {
+    "month": "2025-07",
+    "commits": 788
+   },
+   {
+    "month": "2025-08",
+    "commits": 1117
+   },
+   {
+    "month": "2025-09",
+    "commits": 795
+   },
+   {
+    "month": "2025-10",
+    "commits": 805
+   },
+   {
+    "month": "2025-11",
+    "commits": 1100
+   },
+   {
+    "month": "2025-12",
+    "commits": 995
+   },
+   {
+    "month": "2026-01",
+    "commits": 946
+   },
+   {
+    "month": "2026-02",
+    "commits": 838
+   },
+   {
+    "month": "2026-03",
+    "commits": 1310
+   },
+   {
+    "month": "2026-04",
+    "commits": 961
+   },
+   {
+    "month": "2026-05",
+    "commits": 879
+   },
+   {
+    "month": "2026-06",
+    "commits": 889
+   },
+   {
+    "month": "2026-07",
+    "commits": 615
+   },
+   {
+    "month": "2026-08",
+    "commits": 743
+   },
+   {
+    "month": "2026-09",
+    "commits": 780
+   },
+   {
+    "month": "2026-10",
+    "commits": 783
+   }
+  ],
+  "all_repos_by_month": [
+   {
+    "month": "2019-01",
+    "repos": 1125286
+   },
+   {
+    "month": "2019-02",
+    "repos": 1072906
+   },
+   {
+    "month": "2019-03",
+    "repos": 1283769
+   },
+   {
+    "month": "2019-04",
+    "repos": 1235498
+   },
+   {
+    "month": "2019-05",
+    "repos": 1237651
+   },
+   {
+    "month": "2019-06",
+    "repos": 1138024
+   },
+   {
+    "month": "2019-07",
+    "repos": 1202155
+   },
+   {
+    "month": "2019-08",
+    "repos": 1345520
+   },
+   {
+    "month": "2019-09",
+    "repos": 1585250
+   },
+   {
+    "month": "2019-10",
+    "repos": 1537976
+   },
+   {
+    "month": "2019-11",
+    "repos": 1499840
+   },
+   {
+    "month": "2019-12",
+    "repos": 1354255
+   },
+   {
+    "month": "2020-01",
+    "repos": 1450708
+   },
+   {
+    "month": "2020-02",
+    "repos": 1541363
+   },
+   {
+    "month": "2020-03",
+    "repos": 1809124
+   },
+   {
+    "month": "2020-04",
+    "repos": 1855159
+   },
+   {
+    "month": "2020-05",
+    "repos": 1850911
+   },
+   {
+    "month": "2020-06",
+    "repos": 1728243
+   },
+   {
+    "month": "2020-07",
+    "repos": 1783794
+   },
+   {
+    "month": "2020-08",
+    "repos": 1728559
+   },
+   {
+    "month": "2020-09",
+    "repos": 1859098
+   },
+   {
+    "month": "2020-10",
+    "repos": 1923236
+   },
+   {
+    "month": "2020-11",
+    "repos": 1878874
+   },
+   {
+    "month": "2020-12",
+    "repos": 1851304
+   },
+   {
+    "month": "2021-01",
+    "repos": 1957211
+   },
+   {
+    "month": "2021-02",
+    "repos": 1882061
+   },
+   {
+    "month": "2021-03",
+    "repos": 2318196
+   },
+   {
+    "month": "2021-04",
+    "repos": 2277947
+   },
+   {
+    "month": "2021-05",
+    "repos": 2373819
+   },
+   {
+    "month": "2021-06",
+    "repos": 2355448
+   },
+   {
+    "month": "2021-07",
+    "repos": 2451401
+   },
+   {
+    "month": "2021-08",
+    "repos": 2342936
+   },
+   {
+    "month": "2021-09",
+    "repos": 2467219
+   },
+   {
+    "month": "2021-10",
+    "repos": 2509599
+   },
+   {
+    "month": "2021-11",
+    "repos": 2430660
+   },
+   {
+    "month": "2021-12",
+    "repos": 2373605
+   },
+   {
+    "month": "2022-01",
+    "repos": 2639986
+   },
+   {
+    "month": "2022-02",
+    "repos": 2580285
+   },
+   {
+    "month": "2022-03",
+    "repos": 2900441
+   },
+   {
+    "month": "2022-04",
+    "repos": 2721634
+   },
+   {
+    "month": "2022-05",
+    "repos": 2841929
+   },
+   {
+    "month": "2022-06",
+    "repos": 2710446
+   },
+   {
+    "month": "2022-07",
+    "repos": 2656205
+   },
+   {
+    "month": "2022-08",
+    "repos": 2780548
+   },
+   {
+    "month": "2022-09",
+    "repos": 2919948
+   },
+   {
+    "month": "2022-10",
+    "repos": 2997122
+   },
+   {
+    "month": "2022-11",
+    "repos": 3012377
+   },
+   {
+    "month": "2022-12",
+    "repos": 2765904
+   },
+   {
+    "month": "2023-01",
+    "repos": 2834488
+   },
+   {
+    "month": "2023-02",
+    "repos": 2872621
+   },
+   {
+    "month": "2023-03",
+    "repos": 3403861
+   },
+   {
+    "month": "2023-04",
+    "repos": 3075250
+   },
+   {
+    "month": "2023-05",
+    "repos": 3271402
+   },
+   {
+    "month": "2023-06",
+    "repos": 3130773
+   },
+   {
+    "month": "2023-07",
+    "repos": 3142549
+   },
+   {
+    "month": "2023-08",
+    "repos": 3170969
+   },
+   {
+    "month": "2023-09",
+    "repos": 3369777
+   },
+   {
+    "month": "2023-10",
+    "repos": 3544348
+   },
+   {
+    "month": "2023-11",
+    "repos": 3280389
+   },
+   {
+    "month": "2023-12",
+    "repos": 3038761
+   },
+   {
+    "month": "2024-01",
+    "repos": 3296031
+   },
+   {
+    "month": "2024-02",
+    "repos": 3412523
+   },
+   {
+    "month": "2024-03",
+    "repos": 3762037
+   },
+   {
+    "month": "2024-04",
+    "repos": 3464289
+   },
+   {
+    "month": "2024-05",
+    "repos": 3588192
+   },
+   {
+    "month": "2024-06",
+    "repos": 3354610
+   },
+   {
+    "month": "2024-07",
+    "repos": 3472686
+   },
+   {
+    "month": "2024-08",
+    "repos": 3528407
+   },
+   {
+    "month": "2024-09",
+    "repos": 3826620
+   },
+   {
+    "month": "2024-10",
+    "repos": 4050538
+   },
+   {
+    "month": "2024-11",
+    "repos": 3926757
+   },
+   {
+    "month": "2024-12",
+    "repos": 3528182
+   },
+   {
+    "month": "2025-01",
+    "repos": 3746401
+   },
+   {
+    "month": "2025-02",
+    "repos": 4001348
+   },
+   {
+    "month": "2025-03",
+    "repos": 4584980
+   },
+   {
+    "month": "2025-04",
+    "repos": 4659696
+   },
+   {
+    "month": "2025-05",
+    "repos": 4953077
+   },
+   {
+    "month": "2025-06",
+    "repos": 4757522
+   },
+   {
+    "month": "2025-07",
+    "repos": 5008004
+   },
+   {
+    "month": "2025-08",
+    "repos": 5000725
+   },
+   {
+    "month": "2025-09",
+    "repos": 5345648
+   },
+   {
+    "month": "2025-10",
+    "repos": 5488790
+   },
+   {
+    "month": "2025-11",
+    "repos": 5620415
+   },
+   {
+    "month": "2025-12",
+    "repos": 5285960
+   },
+   {
+    "month": "2026-01",
+    "repos": 5677192
+   },
+   {
+    "month": "2026-02",
+    "repos": 6266448
+   },
+   {
+    "month": "2026-03",
+    "repos": 7748625
+   },
+   {
+    "month": "2026-04",
+    "repos": 7803933
+   },
+   {
+    "month": "2026-05",
+    "repos": 8225356
+   },
+   {
+    "month": "2026-06",
+    "repos": 8299478
+   },
+   {
+    "month": "2026-07",
+    "repos": 8257190
+   },
+   {
+    "month": "2026-08",
+    "repos": 9092334
+   },
+   {
+    "month": "2026-09",
+    "repos": 11438914
+   },
+   {
+    "month": "2026-10",
+    "repos": 10237406
+   }
+  ],
+  "repos": [
+   {
+    "repo": "modelcontextprotocol/servers",
+    "why": "MCP reference servers — the protocol that lets any model use any tool"
+   },
+   {
+    "repo": "modelcontextprotocol/python-sdk",
+    "why": "MCP Python SDK — what tool builders import"
+   },
+   {
+    "repo": "modelcontextprotocol/typescript-sdk",
+    "why": "MCP TypeScript SDK — what tool builders import"
+   },
+   {
+    "repo": "modelcontextprotocol/registry",
+    "why": "the official MCP server registry"
+   },
+   {
+    "repo": "langchain-ai/langgraph",
+    "why": "agent orchestration as graphs"
+   },
+   {
+    "repo": "run-llama/llama_index",
+    "why": "data/retrieval tooling for LLM apps"
+   },
+   {
+    "repo": "crewAIInc/crewAI",
+    "why": "multi-agent framework"
+   },
+   {
+    "repo": "microsoft/autogen",
+    "why": "multi-agent conversation framework (Microsoft Research)"
+   },
+   {
+    "repo": "openai/openai-agents-python",
+    "why": "OpenAI's agent SDK (successor of swarm)"
+   },
+   {
+    "repo": "huggingface/smolagents",
+    "why": "agents that act by writing code"
+   },
+   {
+    "repo": "browser-use/browser-use",
+    "why": "the web browser as a tool for models"
+   },
+   {
+    "repo": "ShishirPatil/gorilla",
+    "why": "Berkeley Function-Calling Leaderboard (BFCL) — the tool-use benchmark"
+   },
+   {
+    "repo": "sierra-research/tau2-bench",
+    "why": "τ²-bench — agents using tools with a user in the loop"
+   },
+   {
+    "repo": "SWE-bench/SWE-bench",
+    "why": "SWE-bench — agents using a developer's tools on real issues"
+   },
+   {
+    "repo": "leanprover-community/mathlib4",
+    "why": "mathlib4 — formal mathematics as a tool AI provers stand on"
+   }
+  ],
+  "stars": {
+   "modelcontextprotocol/servers": 92101,
+   "modelcontextprotocol/python-sdk": 24904,
+   "modelcontextprotocol/typescript-sdk": 13787,
+   "modelcontextprotocol/registry": 7479,
+   "langchain-ai/langgraph": 45156,
+   "run-llama/llama_index": 52954,
+   "crewAIInc/crewAI": 61100,
+   "microsoft/autogen": 61937,
+   "openai/openai-agents-python": 30765,
+   "huggingface/smolagents": 30444,
+   "browser-use/browser-use": 121481,
+   "ShishirPatil/gorilla": 13079,
+   "sierra-research/tau2-bench": 2484,
+   "SWE-bench/SWE-bench": 6221,
+   "leanprover-community/mathlib4": 4500
+  },
+  "stars_by_night": [
+   {
+    "date": "2026-10-08",
+    "total": 555114
+   },
+   {
+    "date": "2026-10-09",
+    "total": 555248
+   },
+   {
+    "date": "2026-10-10",
+    "total": 555603
+   },
+   {
+    "date": "2026-10-11",
+    "total": 555890
+   },
+   {
+    "date": "2026-10-13",
+    "total": 556629
+   },
+   {
+    "date": "2026-10-14",
+    "total": 557000
+   },
+   {
+    "date": "2026-10-15",
+    "total": 557379
+   },
+   {
+    "date": "2026-10-16",
+    "total": 557730
+   },
+   {
+    "date": "2026-10-17",
+    "total": 557978
+   },
+   {
+    "date": "2026-10-18",
+    "total": 558277
+   },
+   {
+    "date": "2026-10-20",
+    "total": 559033
+   },
+   {
+    "date": "2026-10-21",
+    "total": 559408
+   },
+   {
+    "date": "2026-10-22",
+    "total": 559801
+   },
+   {
+    "date": "2026-10-23",
+    "total": 560151
+   },
+   {
+    "date": "2026-10-24",
+    "total": 560381
+   },
+   {
+    "date": "2026-10-25",
+    "total": 560654
+   },
+   {
+    "date": "2026-10-26",
+    "total": 560980
+   },
+   {
+    "date": "2026-10-27",
+    "total": 561336
+   },
+   {
+    "date": "2026-10-28",
+    "total": 561696
+   },
+   {
+    "date": "2026-10-29",
+    "total": 562049
+   },
+   {
+    "date": "2026-10-30",
+    "total": 562382
+   },
+   {
+    "date": "2026-11-01",
+    "total": 562933
+   },
+   {
+    "date": "2026-11-02",
+    "total": 563262
+   },
+   {
+    "date": "2026-11-03",
+    "total": 563571
+   },
+   {
+    "date": "2026-11-04",
+    "total": 563827
+   },
+   {
+    "date": "2026-11-05",
+    "total": 564180
+   },
+   {
+    "date": "2026-11-06",
+    "total": 564476
+   },
+   {
+    "date": "2026-11-08",
+    "total": 564950
+   },
+   {
+    "date": "2026-11-09",
+    "total": 565238
+   },
+   {
+    "date": "2026-11-10",
+    "total": 565585
+   },
+   {
+    "date": "2026-11-11",
+    "total": 565930
+   },
+   {
+    "date": "2026-11-12",
+    "total": 566276
+   },
+   {
+    "date": "2026-11-14",
+    "total": 566852
+   },
+   {
+    "date": "2026-11-15",
+    "total": 567142
+   },
+   {
+    "date": "2026-11-16",
+    "total": 567470
+   },
+   {
+    "date": "2026-11-17",
+    "total": 567760
+   },
+   {
+    "date": "2026-11-18",
+    "total": 568119
+   },
+   {
+    "date": "2026-11-19",
+    "total": 568392
+   }
+  ],
+  "notes": [
+   "Tool repos a month: new public repositories (forks excluded) created that month carrying the topic — keyless search total_count, one request per topic-month since 2019-01. The value sums four topics (llm, ai-agents, mcp, ai-tools); search has no OR across topics, so a repo tagged with two of them counts twice (probe 2025-06: 175 repos carry both mcp and llm, against 1,082 mcp and 1,931 llm).",
+   "Bias B16 (self-tagged topics): owners add topics when they like, so the counts are what GitHub returns at retrieval — each month is fetched once and the last complete month re-checked nightly; older months have had longer to be tagged (this understates growth), deleted repos drop out of every month. MCP was released 2024-11: repos created before that and tagged mcp are older AI projects that added MCP later (dify, open-webui, LibreChat… — 372 created 2021–2023), retro-tagging in plain sight.",
+   "Lean repos a month: repositories whose primary language GitHub detects as Lean, created that month — formal mathematics and proof engineering, the medium AI provers work in.",
+   "mathlib commits a month: leanprover-community/mathlib4 default-branch commits by committer date (search total_count). Its 2023 peak is the mathlib3 → mathlib4 port, so it is drawn as velocity and not mapped.",
+   "Tool stars: nightly stargazers_count of the tool layer (MCP servers + SDKs + registry, agent frameworks, tool-use benchmarks, mathlib4) — growth observed since 2026-10 only, so not mapped.",
+   "GitHub itself (method 0.6.0): all_repos_by_month = every new public repository a month (forks excluded, the same rule as the topic counts). The platform's own growth sped up — ×1.14 a year 2023→24, ×1.40 2024→25, ×2.25 2025-09→2026-09 — so a raw repo count partly measures GitHub. The world method scores tool and Lean repos per million new repos (their share of everything built); the curves here stay raw counts."
+  ]
+ },
+ "provenance": {
+  "source": "api.github.com (keyless: 60 core req/h + 10 search req/min)",
+  "license": "GitHub ToS — counts are facts; metadata via public API",
+  "series": [
+   "series/github.releases_year.csv",
+   "series/github.commits_month.csv",
+   "series/github.stars_snapshot.csv",
+   "series/github.tool_repos_month.csv",
+   "series/github.lean_repos_month.csv",
+   "series/github.mathlib_commits_month.csv",
+   "series/github.tool_stars_snapshot.csv",
+   "series/github.all_repos_month.csv"
+  ],
+  "raw_files": 3031,
+  "file": "github-trends.provenance.json",
+  "sha256": "e3e8301c594d148b215edd00af882f03bb22ecf3e48618d279fd4753c593c5a4"
+ }
+}
