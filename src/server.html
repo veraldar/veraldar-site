@@ -1,0 +1,32 @@
+<!-- what the server can see | Your trunk carries your words, your files and your voice without the keys to read them. Its limits, plainly. -->
+<!-- CLAIMS: docs/own-trunk.md "What the server can see" (the source of this page, said shorter); branch/components/pin-state.tsx (the four states); sim/trunk-rtc-e2e.sh (the pinned channel, voice over 443, a mismatched key refused). -->
+<p class="crumb"><a href="index.html">veraldar</a> / what the server can see</p>
+<h1 class="t">What the server can see</h1>
+<p>Your trunk is a server you rent. It carries everything between your phone and your computers. Once your phone is paired, it carries it without the keys to read it.</p>
+
+<section>
+<h3>After pairing: end to end</h3>
+<p>The pairing code also carries your home computer's key. From then on your phone opens its own encrypted channel straight to your home computer, keyed by that, and sends everything over it: your messages, the answers, your files, your voice and the spoken replies. The server passes those bytes on, and has no key for them.</p>
+</section>
+
+<section>
+<h3>The line at the bottom of your phone</h3>
+<ul class="list">
+<li><b>end to end</b><span>The channel is up. The server sees encrypted bytes, nothing else.</span></li>
+<li><b>via the trunk's TLS</b><span>The channel could not come up, on a network that blocks it. The phone uses the server's own line instead, and the server <em>can</em> read what passes.</span></li>
+<li><b>reconnecting</b><span>The channel dropped. The phone sends nothing until it is back, and never falls back by itself.</span></li>
+<li><b>box key mismatch</b><span>The key that answered is not the one from pairing. Maybe someone in the middle. The phone refuses and sends nothing.</span></li>
+</ul>
+</section>
+
+<section>
+<h3>The limits</h3>
+<p class="limit">The app's pages come from the server, like any website. A server that is actively malicious could serve changed pages. The channel protects what you send and receive, not the page that sends it. So the trunk must be a server you rent and trust, never one run by someone else.</p>
+<p class="limit">Pairing itself, the one-time code in the QR, passes through the server.</p>
+</section>
+
+<section>
+<h3>What it does not hold</h3>
+<p>Your model key, your sessions and your files stay on your computers. On the server: its own key and certificate, and a fingerprint of your home computer's token. Nothing else.</p>
+</section>
+<p class="next"><a href="phone.html">← on your phone</a><a href="keys.html">who holds the keys →</a></p>

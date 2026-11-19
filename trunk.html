@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="aether">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080810">
+<title>your own trunk — veraldar</title>
+<meta name="description" content="The small server you rent: the one public address your phone and your computers reach. One command installs it.">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="preload" href="fonts/commit-mono-400-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css?v=3">
+<script>try{var t=localStorage.getItem('veraldar-theme');if(t&&/^[a-z]+$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header>
+  <a class="mark" href="index.html" style="text-decoration:none">veraldar<span class="cur" style="width:.5em" aria-hidden="true"></span></a>
+  <div class="hdr">
+    <a class="hb" href="start.html">start</a>
+    <details class="thm"><summary class="hb" aria-label="theme">theme<span class="sw" aria-hidden="true"><i style="background:var(--oz-bg)"></i><i style="background:var(--oz-active)"></i><i style="background:var(--oz-info)"></i></span></summary>
+    <div class="pop" id="theme-pop"><p class="pop-h" aria-hidden="true">THEME</p><div role="menu" id="theme-menu" aria-label="theme"><button type="button" role="menuitemradio" aria-checked="true" data-t="aether"><span class="sw" aria-hidden="true"><i style="background:#080810"></i><i style="background:#fbbf24"></i><i style="background:#38bdf8"></i></span>aether</button><button type="button" role="menuitemradio" aria-checked="false" data-t="terminus"><span class="sw" aria-hidden="true"><i style="background:#100c14"></i><i style="background:#ffb24a"></i><i style="background:#a82840"></i></span>terminus</button><button type="button" role="menuitemradio" aria-checked="false" data-t="drift"><span class="sw" aria-hidden="true"><i style="background:#ece8f8"></i><i style="background:#b9862e"></i><i style="background:#4aa8a0"></i></span>drift</button><button type="button" role="menuitemradio" aria-checked="false" data-t="divergence"><span class="sw" aria-hidden="true"><i style="background:#071a33"></i><i style="background:#ecc05a"></i><i style="background:#62c2f2"></i></span>divergence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="transcendence"><span class="sw" aria-hidden="true"><i style="background:#170c2a"></i><i style="background:#f2b48e"></i><i style="background:#c4a0f4"></i></span>transcendence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="control"><span class="sw" aria-hidden="true"><i style="background:#1a1709"></i><i style="background:#e8b04a"></i><i style="background:#a0b0c4"></i></span>control</button><button type="button" role="menuitemradio" aria-checked="false" data-t="utopia"><span class="sw" aria-hidden="true"><i style="background:#e9efd8"></i><i style="background:#8a5e10"></i><i style="background:#2c6a86"></i></span>utopia</button><button type="button" role="menuitemradio" aria-checked="false" data-t="stagnation"><span class="sw" aria-hidden="true"><i style="background:#1d2126"></i><i style="background:#cfa968"></i><i style="background:#93a9c0"></i></span>stagnation</button></div></div></details>
+  </div>
+</header>
+<main>
+<!-- CLAIMS: docs/own-trunk.md (the source of this page); sim/own-trunk-e2e.sh (fresh machines, the signed release, Pebble for Let's Encrypt, forged releases refused); the real VPS for ap.veraldar.org. -->
+<p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / your trunk</p>
+<h1 class="t">Your own trunk</h1>
+<p>A small server you rent, at a provider and in a country you choose. Your phone and your computers all reach it. Your computers dial out to it, so nothing at home opens a port.</p>
+
+<section>
+<h3>What you need</h3>
+<ul>
+<li>A server: Linux x86_64 with systemd, Debian 11+ or Ubuntu 20.04+ (tested on Debian 12). The smallest plan is enough: 1 CPU, 512 MB. Admin access (<code>sudo</code>).</li>
+<li>A name for it on a domain you own, for example <code>trunk.example.org</code>: a DNS record (A, and AAAA if it has IPv6) pointing at the server.</li>
+<li>Ports 443 and 80 open, also in your provider's firewall panel. 443 carries everything, voice included. 80 is only for Let's Encrypt.</li>
+</ul>
+</section>
+
+<section>
+<h3>Install it</h3>
+<div class="cmd"><span class="w">ON THE SERVER</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/v0.9.1/trunk.sh
+sudo bash trunk.sh --name trunk.example.org</pre></div>
+<p>It checks the server first, then downloads the trunk and checks it: the signature, then the checksum. It makes the server's key and gets a certificate that renews by itself. It turns the firewall on (ssh, 443, 80), turns on Debian's automatic security updates, and checks once a week for a newer signed release.</p>
+<p class="see"><b>It ends</b> with one connect line, <code>wss://trunk.example.org/ap#pin=…,token=…</code>. It is shown once. Paste it at home when <code>install.sh</code> asks (<a href="home.html">step 2</a>), never in a command: the token in it is a secret. The server keeps only a fingerprint of it.</p>
+<p class="d">Lost the line? <code>sudo bash trunk.sh --rotate-token</code> prints a new one, and the old one stops working.</p>
+</section>
+
+<section>
+<h3>Good to know</h3>
+<ul>
+<li>Running it again is safe. It keeps the key and the token, so your home computer needs nothing new.</li>
+<li>A website already on that server: run it with <code>--behind-proxy</code>. It prints how to share port 443 by name; your website keeps its own certificate. <a href="https://github.com/veraldar/yggdrasil/blob/main/docs/own-trunk.md#a-website-on-the-same-server">The details</a>.</li>
+<li>Take it away: <code>sudo bash trunk.sh --uninstall</code> lists what it removes and asks first.</li>
+<li><a href="server.html">What the server can see →</a></li>
+</ul>
+<details><summary>Check the release yourself, before running anything</summary>
+<div class="cmd"><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/v0.9.1/SHA256SUMS
+curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/v0.9.1/SHA256SUMS.sig
+echo 'release@yggdrasil namespaces="yggdrasil-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJyKwTSmRf3Cy1cHpzKHl3teRvCQtgK8/dcFRvlNCDJg' >allowed_signers
+ssh-keygen -Y verify -f allowed_signers -I release@yggdrasil -n yggdrasil-release -s SHA256SUMS.sig &lt;SHA256SUMS
+sha256sum --ignore-missing -c SHA256SUMS</pre></div>
+<p class="d">The same key is written into every script, which never fetches the key it checks with.</p>
+</details>
+</section>
+<p class="next"><a href="start.html">← start</a><a href="home.html">your home computer →</a></p>
+</main>
+<footer>
+  <span class="lic">AGPL-3.0. Free for everyone. Your computers, your keys, your words.</span>
+  <div class="row"><a href="start.html">start</a><a href="phone.html">on your phone</a><a href="server.html">what the server sees</a><a href="keys.html">who holds the keys</a><a href="world-tree.html">world-tree</a><a href="https://github.com/veraldar/yggdrasil">source</a></div>
+  <span>yggdrasil — a Veraldar product.</span>
+</footer>
+<script src="site.js?v=3" defer></script>
+</body>
+</html>

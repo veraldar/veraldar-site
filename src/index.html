@@ -1,0 +1,99 @@
+<!-- veraldar | Your phone, one private line, all your computers, by voice. Nothing in the middle can read it. You own all of it. -->
+<!-- CLAIMS — each line on this page and the scenario that proves it (implementation-plan.md §5.2, lead-review.md L10):
+     talk, hear the answer ......... S12 voice over the trunk (sim/trunk-rtc-e2e.sh), S15 the real phone, S16 another computer's MAIN by mic
+     type .......................... S14 live smoke, S15
+     send a file, get one back ..... S17 (a PDF to a session on another computer, a file it made opened on the phone), S8
+     every computer's sessions ..... S10 the whole tree (sim/trunk-full-e2e.sh)
+     put work on any of them ....... S18 (root A places work on root B, the home list shows it), S10
+     nothing in the middle reads it  docs/own-trunk.md "What the server can see"; sim/trunk-rtc-e2e.sh (pinned channel, mismatch refused)
+     you own all of it ............. AGPL-3.0; signed releases checked before they run (sim/own-trunk-e2e.sh: forged releases refused)
+     per system .................... S11 + §5.3 (M1–M8 the Mac, W1–W7 Windows). A system is "beta" until P4 reports it PROVEN. -->
+<div class="hero">
+  <h1 class="word">veraldar<span class="cur" aria-hidden="true"></span></h1>
+  <p class="gloss">old norse, <b>"the world"</b> &nbsp;/ˈvɛr.al.dar/</p>
+  <p class="say">Your phone. One private line. All your computers, by voice.</p>
+  <p>Talk to any computer you own, from anywhere. It does the work and answers out loud. Nothing in the middle can read it. You own all of it.</p>
+  <div class="go"><a class="btn p" href="start.html">start</a><a class="btn" href="#today">what it does today</a></div>
+</div>
+
+<figure class="tree ygg" id="tree" aria-label="The tree, drawn as circuit traces: your computers, working for you.">
+    <svg viewBox="0 0 1408 768" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g class="base"><path d="base"/><path d="M195 0 296 102 296 178 358 242 488 243 528 284 527 305 355 305 373 325 545 325 650 431 650 489 508 344 345 344 228 222 199 222 335 364 498 364 568 435 512 436 429 520 323 520 243 600 272 600 332 540 438 540 521 456 588 456 651 520 651 641 525 767 555 767 650 672 651 703 587 767 617 767 672 712 671 423 549 299 548 275 497 223 369 223 335 188 544 187 594 237 594 308 671 386 671 313 714 270 714 154 777 92 777 0 756 0 756 83 693 146 694 260 671 283 670 96 714 52 714 0 693 0 693 44 671 65 670 20 650 0 621 0 650 30 649 176 556 81 556 0 535 0 534 70 462 0 432 0 472 41 409 41 368 0 338 0 400 62 495 62 516 82 419 83 438 103 548 104 567 123 461 124 481 145 589 145 650 207 649 335 615 299 615 229 554 167 422 167 354 99 353 64 289 0 259 0 333 74 333 108 391 165 390 167 318 167 317 93 225 0Z"/><path d="M1407 58 1284 183 1213 183 1066 344 900 344 737 510 737 711 792 767 821 767 758 703 759 673 852 767 882 767 758 642 758 518 819 456 887 457 969 540 1076 540 1136 600 1164 600 1106 542 1107 540 1139 540 1181 582 1407 582 1407 562 1191 562 1148 520 978 520 895 436 840 435 909 364 1047 365 1009 407 905 407 886 427 1075 427 1209 281 1321 281 1341 261 1199 261 1065 407 1039 407 1044 399 1187 242 1407 242 1407 222 1206 221 1223 203 1294 203 1407 88Z"/><path d="M1211 0 1181 0 1065 117 1065 196 1033 229 905 229 860 275 860 329 825 366 816 366 816 236 865 187 963 187 1025 124 1026 159 975 210 1003 211 1047 166 1047 102 1148 0 1118 0 953 167 855 167 794 229 794 359 737 417 737 473 814 386 834 386 894 325 1034 325 1053 305 882 306 881 284 915 249 1042 249 1085 205 1086 125Z"/><path d="M1069 0 1040 0 999 41 936 41 975 0 946 0 874 70 873 0 852 0 853 80 737 198 737 320 693 364 694 767 714 767 714 373 758 329 758 207 819 145 878 145 918 104 968 104 990 83 910 83 869 124 840 123 875 88 886 88 912 62 1007 62Z"/><path d="M0 582 226 582 306 501 423 501 443 481 208 481 155 422 155 453 198 501 216 502 199 520 0 520 0 540 208 540 246 501 276 502 217 562 0 562Z"/><path d="M1407 303 1257 303 1115 449 932 449 952 469 1187 469 1267 387 1238 387 1177 449 1146 448 1267 323 1407 323Z"/><path d="M1277 0 1247 0 1108 141 1109 170 1156 122 1158 126 1157 160 1054 272 930 273 912 293 1063 293 1177 169 1178 100Z"/><path d="M0 303 0 323 176 323 278 427 524 427 505 407 287 407 186 303Z"/><path d="M1407 540 1407 520 1209 520 1192 503 1215 502 1246 470 1246 441 1206 482 965 482 985 502 1161 502 1199 540Z"/><path d="M128 0 253 126 253 193 255 199 338 285 489 286 470 265 348 265 275 190 274 118 157 0Z"/><path d="M0 197 0 217 135 217 178 260 116 261 136 281 199 282 302 386 331 386 145 197Z"/><path d="M80 344 100 364 154 364 156 387 228 469 454 469 474 449 237 449 176 378 176 362 159 344Z"/><path d="M1250 364 1313 364 1332 344 1269 344Z"/></g>
+      <!-- signals: every trace starts at the trunk and runs outward. --i = order when held -->
+      <g>
+        <path class="sig t" pathLength="1" style="--i:0" d="M704 767 704 364 737 329 737 207 819 145 918 104 968 104 990 83"/>
+        <path class="sig" pathLength="1" style="--i:1" d="M660 500 588 456 521 456 438 540 332 540 272 600"/>
+        <path class="sig" pathLength="1" style="--i:2" d="M737 500 819 456 887 457 969 540 1076 540 1136 600"/>
+        <path class="sig" pathLength="1" style="--i:3" d="M649 335 615 299 615 229 554 167 422 167 391 165 318 167 317 93 225 0"/>
+        <path class="sig" pathLength="1" style="--i:4" d="M737 460 952 459 1115 449 1257 313 1407 313"/>
+        <path class="sig" pathLength="1" style="--i:5" d="M650 176 556 81 556 0"/>
+        <path class="sig" pathLength="1" style="--i:6" d="M651 641 525 767M737 711 759 673 852 767"/>
+      </g>
+    </svg>
+    <figcaption class="cap"><i></i><span id="cap" role="status">hold to start</span></figcaption>
+  <figcaption class="cap"><i></i><a href="#films">watch it work</a></figcaption>
+</figure>
+
+<section id="today">
+  <h2>what it does today</h2>
+  <ul class="list">
+    <li><b>talk</b><span>Hold, speak, let go. It answers out loud.</span></li>
+    <li><b>type</b><span>The same conversation, by keyboard, when you can't speak.</span></li>
+    <li><b>files</b><span>Send it any file. Open the files it makes, on whichever computer made them.</span></li>
+    <li><b>every computer</b><span>All your computers in one list, each with its own sessions, live.</span></li>
+    <li><b>work anywhere</b><span>Put work on any of them: from your phone, or from another computer.</span></li>
+  </ul>
+</section>
+
+<section id="films">
+  <h2>see it</h2>
+  <div class="films">
+    <!-- film: talk — sim/films/talk.mjs on a twin, real voice (a wav as the mic, the real voice agent, the answer spoken) -->
+    <figure class="film" id="film-talk"><div class="poster">talk to your computer<br>recorded from the real app</div>
+      <p>talk to your computer <span>· hold, speak, hear the answer</span></p></figure>
+    <!-- film: tree — the roots sheet, another computer's MAIN (needs packages 2 and 3) -->
+    <figure class="film" id="film-tree"><div class="poster">all your computers<br>recorded from the real app</div>
+      <p>all your computers <span>· one list, each with its own sessions</span></p></figure>
+    <!-- film: file — send a PDF, open the file it makes (needs packages 2 and 3) -->
+    <figure class="film" id="film-file"><div class="poster">send it a file<br>recorded from the real app</div>
+      <p>send it a file <span>· and open the one it makes</span></p></figure>
+  </div>
+  <p class="old">The drawn films from October: <a href="onboarding/far-vision.html">the yggdrasil vision</a> · <a href="onboarding/tree.html">one tree</a>.</p>
+</section>
+
+<section id="how">
+  <h2>how it fits</h2>
+<pre class="tree-txt">$ tree veraldar
+veraldar/        <i>the world: all your trees</i>
+└─ yggdrasil/    <i>the tree: your computers, working for you</i>
+   ├─ root       <i>the brain on each computer. thinks, remembers, does the work</i>
+   ├─ trunk      <i>the private line: one small server you rent. carries, cannot read</i>
+   └─ branch     <i>bifrost, the app on your phone</i></pre>
+  <p class="d" style="margin-top:12px">Every computer you add is one more root on the same trunk. Your phone reaches all of them through it. The computers dial out to the trunk, so nothing at home opens a port.</p>
+</section>
+
+<section id="needs">
+  <h2>what it needs</h2>
+  <ul class="list">
+    <li><b>a computer</b><span>Linux (x86_64) that stays on: your home computer. Macs (Apple silicon) and Windows PCs join as more computers <span class="tag">beta</span></span></li>
+    <li><b>a server</b><span>The smallest plan at a provider you pick: Debian or Ubuntu, a name you own pointing at it. This is your trunk.</span></li>
+    <li><b>a model</b><span>Your key for a service you pick, or a model on your own hardware.</span></li>
+    <li><b>a phone</b><span>Its browser. The app is a web page you add to the home screen. No app store, no account with us.</span></li>
+  </ul>
+</section>
+
+<section id="map">
+  <h2>step by step</h2>
+  <ul class="list">
+    <li><a href="start.html"><b>start</b><span>From nothing to talking to your computer.</span></a></li>
+    <li><a href="trunk.html"><b>your trunk</b><span>The small server: one command.</span></a></li>
+    <li><a href="home.html"><b>your home</b><span>The computer that stays on: one command.</span></a></li>
+    <li><a href="pair.html"><b>your phone</b><span>Scan a code. Hold the tree. Talk.</span></a></li>
+    <li><a href="add-linux.html"><b>add Linux</b><span>Another Linux computer. <span class="tag">beta</span></span></a></li>
+    <li><a href="add-mac.html"><b>add a Mac</b><span>Apple silicon. <span class="tag">beta</span></span></a></li>
+    <li><a href="add-windows.html"><b>add Windows</b><span>One installer, seven steps. <span class="tag">beta</span></span></a></li>
+    <li><a href="phone.html"><b>on the phone</b><span>What you see: your main session, your computers, each one's sessions.</span></a></li>
+    <li><a href="server.html"><b>the server</b><span>What it can see, and what it can't.</span></a></li>
+    <li><a href="keys.html"><b>the keys</b><span>Who holds which key, and how to take one back.</span></a></li>
+  </ul>
+</section>

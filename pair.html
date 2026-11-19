@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="aether">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080810">
+<title>pair your phone — veraldar</title>
+<meta name="description" content="Scan one code with your phone&#x27;s camera. The app opens; add it to your home screen; hold the tree and talk.">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="preload" href="fonts/commit-mono-400-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css?v=3">
+<script>try{var t=localStorage.getItem('veraldar-theme');if(t&&/^[a-z]+$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header>
+  <a class="mark" href="index.html" style="text-decoration:none">veraldar<span class="cur" style="width:.5em" aria-hidden="true"></span></a>
+  <div class="hdr">
+    <a class="hb" href="start.html">start</a>
+    <details class="thm"><summary class="hb" aria-label="theme">theme<span class="sw" aria-hidden="true"><i style="background:var(--oz-bg)"></i><i style="background:var(--oz-active)"></i><i style="background:var(--oz-info)"></i></span></summary>
+    <div class="pop" id="theme-pop"><p class="pop-h" aria-hidden="true">THEME</p><div role="menu" id="theme-menu" aria-label="theme"><button type="button" role="menuitemradio" aria-checked="true" data-t="aether"><span class="sw" aria-hidden="true"><i style="background:#080810"></i><i style="background:#fbbf24"></i><i style="background:#38bdf8"></i></span>aether</button><button type="button" role="menuitemradio" aria-checked="false" data-t="terminus"><span class="sw" aria-hidden="true"><i style="background:#100c14"></i><i style="background:#ffb24a"></i><i style="background:#a82840"></i></span>terminus</button><button type="button" role="menuitemradio" aria-checked="false" data-t="drift"><span class="sw" aria-hidden="true"><i style="background:#ece8f8"></i><i style="background:#b9862e"></i><i style="background:#4aa8a0"></i></span>drift</button><button type="button" role="menuitemradio" aria-checked="false" data-t="divergence"><span class="sw" aria-hidden="true"><i style="background:#071a33"></i><i style="background:#ecc05a"></i><i style="background:#62c2f2"></i></span>divergence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="transcendence"><span class="sw" aria-hidden="true"><i style="background:#170c2a"></i><i style="background:#f2b48e"></i><i style="background:#c4a0f4"></i></span>transcendence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="control"><span class="sw" aria-hidden="true"><i style="background:#1a1709"></i><i style="background:#e8b04a"></i><i style="background:#a0b0c4"></i></span>control</button><button type="button" role="menuitemradio" aria-checked="false" data-t="utopia"><span class="sw" aria-hidden="true"><i style="background:#e9efd8"></i><i style="background:#8a5e10"></i><i style="background:#2c6a86"></i></span>utopia</button><button type="button" role="menuitemradio" aria-checked="false" data-t="stagnation"><span class="sw" aria-hidden="true"><i style="background:#1d2126"></i><i style="background:#cfa968"></i><i style="background:#93a9c0"></i></span>stagnation</button></div></div></details>
+  </div>
+</header>
+<main>
+<!-- CLAIMS: root/install/pair.sh (5 minutes, one use); S15 the real phone; S12 voice over the trunk; revoke cuts live connections within a second: docs/own-trunk.md "Taking access away". -->
+<p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / your phone</p>
+<h1 class="t">Pair your phone</h1>
+<p>Your phone needs nothing but its browser. Pairing gives it its own key for your home computer, and only for it.</p>
+
+<section>
+<h3>Scan</h3>
+<div class="cmd"><span class="w">ON YOUR HOME COMPUTER</span><pre>bash install.sh pair</pre></div>
+<p class="see"><b>You see</b> a QR code in the terminal. Scan it with the phone's camera within 5 minutes; it works once. The phone opens your trunk's address and pairs itself. The first time, it asks you a few things. Then you see your main session.</p>
+</section>
+
+<section>
+<h3>Keep it on the home screen</h3>
+<ul>
+<li>iPhone, Safari: Share → <b>Add to Home Screen</b>.</li>
+<li>Android, Chrome: ⋮ → <b>Add to Home screen</b>.</li>
+</ul>
+<p>It opens like an app from then on, from anywhere: Wi-Fi or mobile data.</p>
+</section>
+
+<section>
+<h3>Talk</h3>
+<p>Hold the tree, speak, let go. It answers out loud. Or type.</p>
+<p class="d">A small line at the bottom says how your phone reaches home. <code>end to end</code> is what you want. <a href="server.html">What each one means →</a></p>
+</section>
+
+<section>
+<h3>More phones, a lost phone</h3>
+<ul>
+<li>Another phone: run <code>bash install.sh pair</code> again.</li>
+<li>See them all: <code>bash install.sh pair --list</code>. Take one away: <code>bash install.sh pair --revoke NAME</code>. Its connections are cut within a second.</li>
+<li>Not sure which one? <code>bash install.sh pair --kill</code> takes every phone away. Pair again after.</li>
+</ul>
+</section>
+<p class="next"><a href="home.html">← your home computer</a><a href="phone.html">what you see on it →</a></p>
+</main>
+<footer>
+  <span class="lic">AGPL-3.0. Free for everyone. Your computers, your keys, your words.</span>
+  <div class="row"><a href="start.html">start</a><a href="phone.html">on your phone</a><a href="server.html">what the server sees</a><a href="keys.html">who holds the keys</a><a href="world-tree.html">world-tree</a><a href="https://github.com/veraldar/yggdrasil">source</a></div>
+  <span>yggdrasil — a Veraldar product.</span>
+</footer>
+<script src="site.js?v=3" defer></script>
+</body>
+</html>

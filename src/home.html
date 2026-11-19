@@ -1,0 +1,37 @@
+<!-- your home computer | The Linux computer that stays on: the brain, the app, voice. One command, no admin rights, no docker. -->
+<!-- CLAIMS: root/install/install.sh (header); docs/own-trunk.md step 2; sim/own-trunk-e2e.sh; S11 Linux; S14. "type and listen without the trunk": v0.9.0 start page, browsers give the mic only over https. -->
+<p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / your home computer</p>
+<h1 class="t">Your home computer</h1>
+<p>The computer that stays on. It holds the brain, your main session, your files and the voice. It runs as your user: no admin rights, no docker.</p>
+
+<section>
+<h3>What you need</h3>
+<ul>
+<li>Linux x86_64 with systemd: Debian, Ubuntu, Arch and others.</li>
+<li>A few packages. On Debian or Ubuntu:</li>
+</ul>
+<div class="cmd"><pre>sudo apt install curl ca-certificates openssh-client libopus0 python3-venv</pre></div>
+<ul>
+<li>The connect line from <a href="trunk.html">your trunk</a>.</li>
+<li>Your model: its address, its name, and your key. A service (Anthropic, OpenAI, OpenRouter, z.ai and others) or a model on your own hardware.</li>
+</ul>
+</section>
+
+<section>
+<h3>Install it</h3>
+<div class="cmd"><span class="w">ON YOUR HOME COMPUTER</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/install.sh
+bash install.sh --trunk</pre></div>
+<p>When it asks, paste the connect line, then your model and key. Neither is shown while you paste, and neither lands in your shell's history. It downloads the release, checks its signature, and installs everything prebuilt.</p>
+<p class="see"><b>It ends</b> by checking the whole path. Look for <code>trunk https://trunk.example.org/pair → 200</code>.</p>
+<p class="d">It keeps running when you log out, and starts when the computer starts. If it says it could not turn that on: <code>sudo loginctl enable-linger $USER</code>.</p>
+</section>
+
+<section>
+<h3>Good to know</h3>
+<ul>
+<li>Your model key stays on this computer, in <code>~/.config/yggdrasil/yggdrasil.env</code>, readable by you alone. Every file it writes is listed in <code>~/.config/bifrost/install-manifest.txt</code>.</li>
+<li>No server yet? <code>bash install.sh</code> alone gives you the app on your own Wi-Fi: you can type and listen. Speaking needs the trunk: a phone gives a web page its microphone only over https.</li>
+<li>Update: <code>bash install.sh --update</code>. Remove: <code>bash install.sh --uninstall</code>, which lists what goes and asks first.</li>
+</ul>
+</section>
+<p class="next"><a href="trunk.html">← your trunk</a><a href="pair.html">your phone →</a></p>

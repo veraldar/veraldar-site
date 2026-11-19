@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="aether">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080810">
+<title>add a Windows PC — veraldar</title>
+<meta name="description" content="Make a Windows 10 or 11 PC one more root of your tree: one installer, seven steps, approve it on your phone.">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="preload" href="fonts/commit-mono-400-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css?v=3">
+<script>try{var t=localStorage.getItem('veraldar-theme');if(t&&/^[a-z]+$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header>
+  <a class="mark" href="index.html" style="text-decoration:none">veraldar<span class="cur" style="width:.5em" aria-hidden="true"></span></a>
+  <div class="hdr">
+    <a class="hb" href="start.html">start</a>
+    <details class="thm"><summary class="hb" aria-label="theme">theme<span class="sw" aria-hidden="true"><i style="background:var(--oz-bg)"></i><i style="background:var(--oz-active)"></i><i style="background:var(--oz-info)"></i></span></summary>
+    <div class="pop" id="theme-pop"><p class="pop-h" aria-hidden="true">THEME</p><div role="menu" id="theme-menu" aria-label="theme"><button type="button" role="menuitemradio" aria-checked="true" data-t="aether"><span class="sw" aria-hidden="true"><i style="background:#080810"></i><i style="background:#fbbf24"></i><i style="background:#38bdf8"></i></span>aether</button><button type="button" role="menuitemradio" aria-checked="false" data-t="terminus"><span class="sw" aria-hidden="true"><i style="background:#100c14"></i><i style="background:#ffb24a"></i><i style="background:#a82840"></i></span>terminus</button><button type="button" role="menuitemradio" aria-checked="false" data-t="drift"><span class="sw" aria-hidden="true"><i style="background:#ece8f8"></i><i style="background:#b9862e"></i><i style="background:#4aa8a0"></i></span>drift</button><button type="button" role="menuitemradio" aria-checked="false" data-t="divergence"><span class="sw" aria-hidden="true"><i style="background:#071a33"></i><i style="background:#ecc05a"></i><i style="background:#62c2f2"></i></span>divergence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="transcendence"><span class="sw" aria-hidden="true"><i style="background:#170c2a"></i><i style="background:#f2b48e"></i><i style="background:#c4a0f4"></i></span>transcendence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="control"><span class="sw" aria-hidden="true"><i style="background:#1a1709"></i><i style="background:#e8b04a"></i><i style="background:#a0b0c4"></i></span>control</button><button type="button" role="menuitemradio" aria-checked="false" data-t="utopia"><span class="sw" aria-hidden="true"><i style="background:#e9efd8"></i><i style="background:#8a5e10"></i><i style="background:#2c6a86"></i></span>utopia</button><button type="button" role="menuitemradio" aria-checked="false" data-t="stagnation"><span class="sw" aria-hidden="true"><i style="background:#1d2126"></i><i style="background:#cfa968"></i><i style="background:#93a9c0"></i></span>stagnation</button></div></div></details>
+  </div>
+</header>
+<main>
+<!-- CLAIMS: implementation-plan.md E3 AP-16 (the installer's seven steps) and §5.3 W1–W7 (this checklist, adapted: a new user types their own trunk's address) + A1–A4 (checked from the hub). beta until the owner's run passes and P4 reports Windows PROVEN. Unsigned for v0.9.1, hence the SmartScreen step. -->
+<p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / add a computer</p>
+<h1 class="t">Add a Windows PC <span class="tag">beta</span></h1>
+<div class="os">
+<a href="add-linux.html">Linux<small>beta</small></a>
+<a href="add-mac.html">Mac<small>Apple silicon · beta</small></a>
+<a href="add-windows.html" aria-current="page">Windows<small>10 and 11 · beta</small></a>
+</div>
+<p>Windows 10 (version 2004 or later) or Windows 11, on a 64-bit Intel or AMD PC. One installer, no terminal. It sets up WSL, Windows' own Linux, runs your computer's root there, and may restart Windows once.</p>
+<p>Before you start: your home computer and phone set up (<a href="start.html">start</a>), and your trunk's address.</p>
+
+<section>
+<h3>Seven steps</h3>
+<table class="steps">
+<thead><tr><th></th><th>DO</th><th>YOU SEE</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>On the PC, download <a href="https://github.com/veraldar/yggdrasil/releases/download/v0.9.1/Veraldar-Setup-0.9.1.exe">Veraldar-Setup-0.9.1.exe</a>.</td><td>The file in Downloads.</td></tr>
+<tr><td>2</td><td>Open it. If a blue box says "Windows protected your PC", tap <b>More info</b>, then <b>Run anyway</b>.</td><td>The Veraldar installer.</td></tr>
+<tr><td>3</td><td>Click <b>Next</b>. If it asks to restart Windows, let it, and log in again. It goes on by itself.</td><td>The same installer, back without you opening it.</td></tr>
+<tr><td>4</td><td>Type your trunk's address, the one your phone opens (for example <code>https://trunk.example.org</code>), and click <b>Connect</b>.</td><td>A large code and a QR.</td></tr>
+<tr><td>5</td><td>On your phone, a request to add this PC appears. Check that the code is the same, then tap <b>Add to my tree</b>.</td><td>The installer says <b>Connected as …</b></td></tr>
+<tr><td>6</td><td>On your phone, open your computers. Then restart the PC, log in, and wait two minutes.</td><td>The PC in the list. After the restart, back by itself.</td></tr>
+<tr><td>7</td><td>Talk to the PC's main session from your phone.</td><td>It answers, from Windows.</td></tr>
+</tbody>
+</table>
+<p class="d">The blue box in step 2 is there because this release is not signed with a Microsoft certificate yet. The installer is in the release's signed list of checksums, like every other file.</p>
+</section>
+
+<section>
+<h3>If a step fails</h3>
+<p>The last screen shows a short code, for example <code>W-WSL</code> (Windows' Linux), <code>W-NET</code> (the network), <code>W-SIG</code> (the release check) or <code>W-JOIN</code> (the join). The file <code>%LOCALAPPDATA%\Veraldar\install-report.txt</code> says what happened at each step, with no secrets in it. Send the code or a photo of the screen to your main session, or <a href="https://github.com/veraldar/yggdrasil/issues">open an issue</a> with it.</p>
+</section>
+
+<section>
+<h3>Remove it</h3>
+<p>Windows Settings → Apps → <b>Veraldar</b> → Uninstall. It stops the PC's root and removes it from startup; WSL itself stays. Then hold the PC in the list on your phone and remove it there.</p>
+</section>
+<p class="next"><a href="start.html">← start</a><a href="phone.html">what you see on your phone →</a></p>
+</main>
+<footer>
+  <span class="lic">AGPL-3.0. Free for everyone. Your computers, your keys, your words.</span>
+  <div class="row"><a href="start.html">start</a><a href="phone.html">on your phone</a><a href="server.html">what the server sees</a><a href="keys.html">who holds the keys</a><a href="world-tree.html">world-tree</a><a href="https://github.com/veraldar/yggdrasil">source</a></div>
+  <span>yggdrasil — a Veraldar product.</span>
+</footer>
+<script src="site.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="aether">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080810">
+<title>add a Linux computer — veraldar</title>
+<meta name="description" content="Make another Linux computer one more root of your tree: one command, then approve it on your phone.">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="preload" href="fonts/commit-mono-400-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css?v=3">
+<script>try{var t=localStorage.getItem('veraldar-theme');if(t&&/^[a-z]+$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header>
+  <a class="mark" href="index.html" style="text-decoration:none">veraldar<span class="cur" style="width:.5em" aria-hidden="true"></span></a>
+  <div class="hdr">
+    <a class="hb" href="start.html">start</a>
+    <details class="thm"><summary class="hb" aria-label="theme">theme<span class="sw" aria-hidden="true"><i style="background:var(--oz-bg)"></i><i style="background:var(--oz-active)"></i><i style="background:var(--oz-info)"></i></span></summary>
+    <div class="pop" id="theme-pop"><p class="pop-h" aria-hidden="true">THEME</p><div role="menu" id="theme-menu" aria-label="theme"><button type="button" role="menuitemradio" aria-checked="true" data-t="aether"><span class="sw" aria-hidden="true"><i style="background:#080810"></i><i style="background:#fbbf24"></i><i style="background:#38bdf8"></i></span>aether</button><button type="button" role="menuitemradio" aria-checked="false" data-t="terminus"><span class="sw" aria-hidden="true"><i style="background:#100c14"></i><i style="background:#ffb24a"></i><i style="background:#a82840"></i></span>terminus</button><button type="button" role="menuitemradio" aria-checked="false" data-t="drift"><span class="sw" aria-hidden="true"><i style="background:#ece8f8"></i><i style="background:#b9862e"></i><i style="background:#4aa8a0"></i></span>drift</button><button type="button" role="menuitemradio" aria-checked="false" data-t="divergence"><span class="sw" aria-hidden="true"><i style="background:#071a33"></i><i style="background:#ecc05a"></i><i style="background:#62c2f2"></i></span>divergence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="transcendence"><span class="sw" aria-hidden="true"><i style="background:#170c2a"></i><i style="background:#f2b48e"></i><i style="background:#c4a0f4"></i></span>transcendence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="control"><span class="sw" aria-hidden="true"><i style="background:#1a1709"></i><i style="background:#e8b04a"></i><i style="background:#a0b0c4"></i></span>control</button><button type="button" role="menuitemradio" aria-checked="false" data-t="utopia"><span class="sw" aria-hidden="true"><i style="background:#e9efd8"></i><i style="background:#8a5e10"></i><i style="background:#2c6a86"></i></span>utopia</button><button type="button" role="menuitemradio" aria-checked="false" data-t="stagnation"><span class="sw" aria-hidden="true"><i style="background:#1d2126"></i><i style="background:#cfa968"></i><i style="background:#93a9c0"></i></span>stagnation</button></div></div></details>
+  </div>
+</header>
+<main>
+<!-- CLAIMS: root/install/join.sh (header); S11 Linux (a Debian 12 container, only TCP 443 out, the real trunk); S10 (it shows in the list with its own MAIN). beta until P4 reports Linux PROVEN on v0.9.1. -->
+<p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / add a computer</p>
+<h1 class="t">Add a Linux computer <span class="tag">beta</span></h1>
+<div class="os">
+<a href="add-linux.html" aria-current="page">Linux<small>beta</small></a>
+<a href="add-mac.html">Mac<small>Apple silicon · beta</small></a>
+<a href="add-windows.html">Windows<small>10 and 11 · beta</small></a>
+</div>
+<p>Any other Linux computer you own (x86_64), at home or elsewhere. It dials out to your trunk, so it needs no open port. It runs as your user, with its own main session and its own model key.</p>
+
+<section>
+<h3>What you need</h3>
+<ul>
+<li>Your home computer and phone set up (<a href="start.html">start</a>), and your trunk's address.</li>
+<li>A few packages. On Debian or Ubuntu:</li>
+</ul>
+<div class="cmd"><pre>sudo apt install curl ca-certificates openssh-client python3</pre></div>
+</section>
+
+<section>
+<h3>Join</h3>
+<div class="cmd"><span class="w">ON THE COMPUTER TO ADD</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/v0.9.1/join.sh
+bash join.sh --hub https://trunk.example.org</pre></div>
+<p>It asks for this computer's model and key, the same way the home computer did.</p>
+<p class="see"><b>You see</b> a QR code and a short code. Scan the QR with your paired phone. Check that the code on the phone is the same, then tap <b>Add to my tree</b>.</p>
+<p class="see"><b>It ends</b> joined and running. On your phone, the computer is in your list, with its own main session.</p>
+<p class="d">It keeps running when you log out, and starts with the computer. If it says it could not turn that on: <code>sudo loginctl enable-linger $USER</code>.</p>
+</section>
+
+<section>
+<h3>Good to know</h3>
+<ul>
+<li>Its name in your tree is the computer's name. Another one: <code>--name NAME</code>.</li>
+<li>Everything it keeps is in <code>~/.local/share/yggdrasil-root</code>.</li>
+<li>Remove: <code>bash join.sh --uninstall</code> here, then hold it in the list on your phone and remove it there.</li>
+</ul>
+</section>
+<p class="next"><a href="start.html">← start</a><a href="phone.html">what you see on your phone →</a></p>
+</main>
+<footer>
+  <span class="lic">AGPL-3.0. Free for everyone. Your computers, your keys, your words.</span>
+  <div class="row"><a href="start.html">start</a><a href="phone.html">on your phone</a><a href="server.html">what the server sees</a><a href="keys.html">who holds the keys</a><a href="world-tree.html">world-tree</a><a href="https://github.com/veraldar/yggdrasil">source</a></div>
+  <span>yggdrasil — a Veraldar product.</span>
+</footer>
+<script src="site.js?v=3" defer></script>
+</body>
+</html>

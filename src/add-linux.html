@@ -1,0 +1,39 @@
+<!-- add a Linux computer | Make another Linux computer one more root of your tree: one command, then approve it on your phone. -->
+<!-- CLAIMS: root/install/join.sh (header); S11 Linux (a Debian 12 container, only TCP 443 out, the real trunk); S10 (it shows in the list with its own MAIN). beta until P4 reports Linux PROVEN on v0.9.1. -->
+<p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / add a computer</p>
+<h1 class="t">Add a Linux computer <span class="tag">beta</span></h1>
+<div class="os">
+<a href="add-linux.html" aria-current="page">Linux<small>beta</small></a>
+<a href="add-mac.html">Mac<small>Apple silicon · beta</small></a>
+<a href="add-windows.html">Windows<small>10 and 11 · beta</small></a>
+</div>
+<p>Any other Linux computer you own (x86_64), at home or elsewhere. It dials out to your trunk, so it needs no open port. It runs as your user, with its own main session and its own model key.</p>
+
+<section>
+<h3>What you need</h3>
+<ul>
+<li>Your home computer and phone set up (<a href="start.html">start</a>), and your trunk's address.</li>
+<li>A few packages. On Debian or Ubuntu:</li>
+</ul>
+<div class="cmd"><pre>sudo apt install curl ca-certificates openssh-client python3</pre></div>
+</section>
+
+<section>
+<h3>Join</h3>
+<div class="cmd"><span class="w">ON THE COMPUTER TO ADD</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/join.sh
+bash join.sh --hub https://trunk.example.org</pre></div>
+<p>It asks for this computer's model and key, the same way the home computer did.</p>
+<p class="see"><b>You see</b> a QR code and a short code. Scan the QR with your paired phone. Check that the code on the phone is the same, then tap <b>Add to my tree</b>.</p>
+<p class="see"><b>It ends</b> joined and running. On your phone, the computer is in your list, with its own main session.</p>
+<p class="d">It keeps running when you log out, and starts with the computer. If it says it could not turn that on: <code>sudo loginctl enable-linger $USER</code>.</p>
+</section>
+
+<section>
+<h3>Good to know</h3>
+<ul>
+<li>Its name in your tree is the computer's name. Another one: <code>--name NAME</code>.</li>
+<li>Everything it keeps is in <code>~/.local/share/yggdrasil-root</code>.</li>
+<li>Remove: <code>bash join.sh --uninstall</code> here, then hold it in the list on your phone and remove it there.</li>
+</ul>
+</section>
+<p class="next"><a href="start.html">← start</a><a href="phone.html">what you see on your phone →</a></p>

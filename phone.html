@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="aether">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080810">
+<title>what you see on your phone — veraldar</title>
+<meta name="description" content="Your main session first. Then all your computers, each with its own main session and its own sessions.">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="preload" href="fonts/commit-mono-400-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css?v=3">
+<script>try{var t=localStorage.getItem('veraldar-theme');if(t&&/^[a-z]+$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header>
+  <a class="mark" href="index.html" style="text-decoration:none">veraldar<span class="cur" style="width:.5em" aria-hidden="true"></span></a>
+  <div class="hdr">
+    <a class="hb" href="start.html">start</a>
+    <details class="thm"><summary class="hb" aria-label="theme">theme<span class="sw" aria-hidden="true"><i style="background:var(--oz-bg)"></i><i style="background:var(--oz-active)"></i><i style="background:var(--oz-info)"></i></span></summary>
+    <div class="pop" id="theme-pop"><p class="pop-h" aria-hidden="true">THEME</p><div role="menu" id="theme-menu" aria-label="theme"><button type="button" role="menuitemradio" aria-checked="true" data-t="aether"><span class="sw" aria-hidden="true"><i style="background:#080810"></i><i style="background:#fbbf24"></i><i style="background:#38bdf8"></i></span>aether</button><button type="button" role="menuitemradio" aria-checked="false" data-t="terminus"><span class="sw" aria-hidden="true"><i style="background:#100c14"></i><i style="background:#ffb24a"></i><i style="background:#a82840"></i></span>terminus</button><button type="button" role="menuitemradio" aria-checked="false" data-t="drift"><span class="sw" aria-hidden="true"><i style="background:#ece8f8"></i><i style="background:#b9862e"></i><i style="background:#4aa8a0"></i></span>drift</button><button type="button" role="menuitemradio" aria-checked="false" data-t="divergence"><span class="sw" aria-hidden="true"><i style="background:#071a33"></i><i style="background:#ecc05a"></i><i style="background:#62c2f2"></i></span>divergence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="transcendence"><span class="sw" aria-hidden="true"><i style="background:#170c2a"></i><i style="background:#f2b48e"></i><i style="background:#c4a0f4"></i></span>transcendence</button><button type="button" role="menuitemradio" aria-checked="false" data-t="control"><span class="sw" aria-hidden="true"><i style="background:#1a1709"></i><i style="background:#e8b04a"></i><i style="background:#a0b0c4"></i></span>control</button><button type="button" role="menuitemradio" aria-checked="false" data-t="utopia"><span class="sw" aria-hidden="true"><i style="background:#e9efd8"></i><i style="background:#8a5e10"></i><i style="background:#2c6a86"></i></span>utopia</button><button type="button" role="menuitemradio" aria-checked="false" data-t="stagnation"><span class="sw" aria-hidden="true"><i style="background:#1d2126"></i><i style="background:#cfa968"></i><i style="background:#93a9c0"></i></span>stagnation</button></div></div></details>
+  </div>
+</header>
+<main>
+<!-- CLAIMS: lead-review.md package 3 (the roots key, one row per computer with its state, tap: its MAIN then its sessions, start a session there, hold to remove) = S10, S18; package 2 (live text, mic and cancel on another computer; any file both ways) = S16, S17; the road line = branch/components/pin-state.tsx. Stills come from the films' twin (seeded sessions, none of the owner's). PUBLISH ONLY after packages 2 and 3 are merged. -->
+<p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / on your phone</p>
+<h1 class="t">What you see on your phone</h1>
+<p>One app for all your computers. It opens on your home computer's main session.</p>
+
+<section>
+<h3>Your main session</h3>
+<p>The one you talk to first. Ask it anything; give it work. Bigger work it hands to a new session, on whichever computer fits, and reports back to you when it's done. Its sessions are listed under it, live.</p>
+</section>
+
+<section>
+<h3>Your computers</h3>
+<p>A key on the home screen opens the list of your computers: one row each, with its state. Tap one and you see its own main session first, then its sessions. Start a new session there. Hold a row to remove that computer.</p>
+</section>
+
+<section>
+<h3>Each computer's main session</h3>
+<p>Every computer has its own, and it works the same as the one at home: hold to talk, type, send it a file, stop it mid-answer. The text comes in live, wherever the work runs. Any main session can put work on any of your computers, and you see it on your phone.</p>
+</section>
+
+<section>
+<h3>Files</h3>
+<p>The paperclip sends any file to any session, on any computer. A file a session makes opens on your phone, on whichever computer it was made.</p>
+</section>
+
+<section>
+<h3>The line at the bottom</h3>
+<p>It says how your phone reaches home: <code>end to end</code>, or why not. <a href="server.html">What each one means →</a></p>
+</section>
+<p class="next"><a href="pair.html">← your phone</a><a href="server.html">what the server can see →</a></p>
+</main>
+<footer>
+  <span class="lic">AGPL-3.0. Free for everyone. Your computers, your keys, your words.</span>
+  <div class="row"><a href="start.html">start</a><a href="phone.html">on your phone</a><a href="server.html">what the server sees</a><a href="keys.html">who holds the keys</a><a href="world-tree.html">world-tree</a><a href="https://github.com/veraldar/yggdrasil">source</a></div>
+  <span>yggdrasil — a Veraldar product.</span>
+</footer>
+<script src="site.js?v=3" defer></script>
+</body>
+</html>
