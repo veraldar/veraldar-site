@@ -110,6 +110,8 @@ if __name__ == "__main__":
     pages = read_pages()
     for name, (title, desc, body) in pages.items():
         (ROOT / f"{name}.html").write_text(page(name, title, desc, body))
+    sw = ROOT / "sw.js"   # the service worker caches site.css/site.js by their ?v= — keep it in step
+    sw.write_text(re.sub(r"site\.(css|js)\?v=\d+", lambda m: f"site.{m.group(1)}?v={CSS_V}", sw.read_text()))
     print(f"built {len(pages)} pages for {VERSION}: {' '.join(pages)}")
     if "--preview" in sys.argv:
         preview(pages, sys.argv[sys.argv.index("--preview") + 1])

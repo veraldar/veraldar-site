@@ -1,5 +1,5 @@
-const CACHE = 'veraldar-v11'; // v10 (FILM-NAMING 10-22): 3 voice lines re-rendered under their old names
-const CORE = ['/', '/start.html', '/world-tree.html', '/icon.svg', '/tokens.css', '/theme.json', '/onboarding/manifest.json', '/onboarding/brain-presets.json', '/onboarding/en/site_greet.mp3'];
+const CACHE = 'veraldar-v12'; // v12 (site v0.9.1): new pages, site.css/site.js; the voice door's files left the first page
+const CORE = ['/', '/start.html', '/site.css?v=4', '/site.js?v=4', '/tokens.css', '/icon.svg', '/fonts/commit-mono-400-regular.woff'];
 self.addEventListener('install', e => {
   // a new door replaces the old one on the next visit, not after every tab closes
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
