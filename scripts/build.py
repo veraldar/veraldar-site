@@ -13,7 +13,7 @@ import base64, html, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 VERSION = (ROOT / "RELEASE").read_text().strip()          # v0.9.1 — every install line uses it
-CSS_V = "3"                                                # bump when site.css changes (the service worker caches it)
+CSS_V = "4"                                                # bump when site.css changes (the service worker caches it)
 
 WORLDS = [("aether", "#080810", "#fbbf24", "#38bdf8"), ("terminus", "#100c14", "#ffb24a", "#a82840"),
           ("drift", "#ece8f8", "#b9862e", "#4aa8a0"), ("divergence", "#071a33", "#ecc05a", "#62c2f2"),
@@ -69,7 +69,7 @@ def page(name, title, desc, body):
 <script>try{{var t=localStorage.getItem('veraldar-theme');if(t&&/^[a-z]+$/.test(t))document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body>
-{header()}{'<p class="wtline"><a href="world-tree.html" id="wt">the world-tree <b id="wt-realm">terminus</b> leads · <span id="wt-pct">30.7%</span><span class="arr">→</span></a></p>' + chr(10) if name == 'index' else ''}<main>
+{header()}{'<p class="wtline"><a href="world-tree.html" id="wt">the world-tree <b id="wt-realm">terminus</b> leads · <span id="wt-pct">30.7%</span><span class="arr">→</span></a></p>' + chr(10) if name == 'index' else ''}<main{'' if name == 'index' else ' class="in"'}>
 {body}</main>
 {FOOTER}<script src="site.js?v={CSS_V}" defer></script>
 </body>
@@ -99,7 +99,7 @@ def preview(pages, out):
     for name, (title, desc, body) in pages.items():
         note = '<p class="pvw">PREVIEW — not live. veraldar.org changes only when the release it links to is out.</p>\n'
         wt = '<p class="wtline"><a href="world-tree.html">the world-tree <b>terminus</b> leads<span class="arr">→</span></a></p>\n' if name == "index" else ""
-        secs.append(f'<div class="pg" id="p-{name}">\n{links(header())}{note}{links(wt)}<main>\n{links(body)}</main>\n{links(FOOTER)}</div>\n')
+        secs.append(f'<div class="pg" id="p-{name}">\n{links(header())}{note}{links(wt)}<main{'' if name == 'index' else ' class="in"'}>\n{links(body)}</main>\n{links(FOOTER)}</div>\n')
     doc = (f'<!doctype html>\n<html lang="en" data-theme="aether">\n<head>\n<meta charset="utf-8">\n'
            f'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>veraldar.org — preview {VERSION}</title>\n'
            f'<style>{css}</style>\n</head>\n<body>\n{"".join(secs)}</body>\n</html>\n')

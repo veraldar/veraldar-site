@@ -145,13 +145,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 .crumb a{color:var(--oz-dim)}
 h1.t{font-size:22px;font-weight:600;line-height:1.25;margin:20px 0 8px;letter-spacing:-.01em}
 h1.t + p{color:var(--oz-dim);margin-bottom:8px}
-article section{padding:28px 0}
-article h3{font-size:15px;font-weight:600;margin:0 0 10px}
-article p{margin:0 0 10px}
-article p.d,article .d{color:var(--oz-dim)}
-article ul,article ol{margin:0 0 12px 1.4em}
-article li{margin:4px 0}
-article li::marker{color:var(--oz-dim)}
+.in section{padding:28px 0}
+.in h3{font-size:15px;font-weight:600;margin:0 0 10px}
+.in p{margin:0 0 10px}
+.in p.d,.in .d{color:var(--oz-dim)}
+.in ul,.in ol{margin:0 0 12px 1.4em}
+.in li{margin:4px 0}
+.in li::marker{color:var(--oz-dim)}
 code{font:inherit;color:var(--oz-success)}
 .cmd{position:relative;margin:10px 0 14px;border:1px solid var(--oz-border);background:var(--oz-surface)}
 .cmd .w{display:block;font-size:10px;letter-spacing:.2em;color:var(--oz-dim);padding:8px 12px 0}
@@ -179,6 +179,14 @@ table.steps{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px
 .thm summary{list-style:none}
 .thm summary::-webkit-details-marker{display:none}
 .thm[open] summary{color:var(--oz-text);border-color:var(--oz-text);background:var(--oz-surface-hover)}
-.cap a::before{content:"▸ "}
+
 pre.tree-txt{font:inherit;font-size:12.5px;line-height:1.7;padding:14px;border:1px solid var(--oz-border);background:var(--oz-surface);overflow-x:auto;white-space:pre}
 pre.tree-txt i{font-style:normal;color:var(--oz-dim)}
+.in > p{margin:0 0 10px}
+@media (max-width:560px){
+  .steps thead{display:none}
+  .steps tr{display:grid;grid-template-columns:1.8em 1fr;border-bottom:1px var(--rule) var(--oz-border)}
+  .steps td{border:0;padding:10px 0 2px}
+  .steps td:last-child{grid-column:2;padding:0 0 10px}
+  .steps td:last-child::before{content:"→ "}
+}
