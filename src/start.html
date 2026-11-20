@@ -9,7 +9,7 @@
 <ul>
 <li>A Linux computer (x86_64) that stays on, with 2.5 GB free: Debian 12+, Ubuntu 22.04+, Arch and others. This is your home computer.</li>
 <li>A small rented server, Debian 11+ or Ubuntu 20.04+, the smallest plan. And a name you own pointing at it, for example <code>trunk.example.org</code>.</li>
-<li>Your key for a model service, or a model on your own hardware.</li>
+<li>Your key for a model provider (Z AI, OpenRouter, Anthropic, OpenAI or another), or a model on your own network.</li>
 <li>Your phone.</li>
 </ul>
 </section>
@@ -26,7 +26,7 @@ sudo bash trunk.sh --name trunk.example.org</pre></div>
 <h3>2 · Your home computer</h3>
 <div class="cmd"><span class="w">ON YOUR HOME COMPUTER</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/install.sh
 bash install.sh --trunk</pre></div>
-<p class="see"><b>It asks</b> for your model (its address, its name, your key), then for the connect line. The key and the line are not shown while you paste. <b>It ends</b> with <code>trunk https://trunk.example.org/pair → 200</code>.</p>
+<p class="see"><b>It asks</b> for your model provider and its key, and for the connect line. The key and the line are not shown while you paste. <b>It ends</b> with <code>trunk https://trunk.example.org/pair → 200</code>.</p>
 <p><a href="home.html">Your home computer, in full →</a></p>
 </section>
 
@@ -44,7 +44,7 @@ bash install.sh --trunk</pre></div>
 <a href="add-mac.html">Mac<small>Apple silicon · beta</small></a>
 <a href="add-windows.html">Windows<small>10 and 11 · beta</small></a>
 </div>
-<p>Each one shows a QR and a code. Scan the QR with your paired phone, check that the code is the same, then tap <b>Add to my tree</b>. It joins with its own main session, and you can talk to it like the first.</p>
+<p>Each one shows a QR and a code. Scan the QR with your paired phone, check that the code is the same, then tap <b>Add to my tree</b>. It can use the same model as your home computer, or its own. It joins with its own main session, and you can talk to it like the first.</p>
 </section>
 
 <section>

@@ -41,8 +41,16 @@ FOOTER = ('<footer>\n  <span class="lic">AGPL-3.0. Free for everyone. Your compu
 
 def read_pages():
     pages = {}
+    model = (SRC / "_model.html").read_text()
+    model = re.sub(r"<!--.*?-->\n", "", model, count=1, flags=re.S)
+    variants = {"join": re.sub(r"\{\{/?JOIN_ONLY\}\}", "", model),
+                "home": re.sub(r"\{\{JOIN_ONLY\}\}.*?\{\{/JOIN_ONLY\}\}\n", "", model, flags=re.S)}
     for f in sorted(SRC.glob("*.html")):
+        if f.name.startswith("_"):
+            continue
         text = f.read_text()
+        for k, v in variants.items():
+            text = text.replace("{{MODEL:%s}}" % k, v)
         m = re.match(r"<!--\s*(.*?)\s*\|\s*(.*?)\s*-->\n", text)
         if not m:
             sys.exit(f"{f.name}: the first line must be <!-- title | description -->")

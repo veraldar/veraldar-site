@@ -1,0 +1,12 @@
+<!-- THE MODEL STEP (L15 revised 11-20 12:35, from the owner's words at 12:29) — ONE block, the same words on every page that installs something (home, add-linux, add-mac, add-windows). ALIGN with the installers' own wording when P4's branch has it (install.sh, join.sh, the Windows installer). Proof: P4's installer tests with a fake upstream; P3's peer route (approval-gated, peer-token checked, L8). -->
+<section>
+<h3>The model</h3>
+<p>The install asks which model this computer thinks with. One question, the same on every system.</p>
+<ul class="list">
+{{JOIN_ONLY}}<li><b>Same as the home root</b><span>The default when you add a computer. When you approve it on your phone, your home computer hands it its own model settings over the private line between your computers, encrypted end to end: your server sees only encrypted bytes. The new computer keeps them and calls the provider itself, so it keeps thinking when the home computer is off.</span></li>{{/JOIN_ONLY}}
+<li><b>Z AI</b><span>Asks only for your Z AI API key and fills in the rest. Model: <code>glm-5.3-flash</code>, or pick <code>glm-5.3</code> or <code>glm-5.2</code>.</span></li>
+<li><b>OpenRouter, Anthropic, OpenAI</b><span>Each asks only for its key and fills in its address.</span></li>
+<li><b>Other</b><span>Any OpenAI- or Anthropic-compatible API: its address, its kind (<code>openai</code> or <code>anthropic</code>), the model, the key. A model on your own network is Other, with no key.</span></li>
+</ul>
+<p class="d">The model shown is the provider's default, and you can change it. The key is never shown after you type it and never written to a log.</p>
+</section>

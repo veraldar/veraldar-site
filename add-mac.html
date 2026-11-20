@@ -33,7 +33,7 @@
 <a href="add-mac.html" aria-current="page">Mac<small>Apple silicon · beta</small></a>
 <a href="add-windows.html">Windows<small>10 and 11 · beta</small></a>
 </div>
-<p>A Mac with Apple silicon (M1 and later). It runs as your user, in its own folder, with its own main session and its own model key. It dials out to your trunk, so it needs no open port.</p>
+<p>A Mac with Apple silicon (M1 and later). It runs as your user, in its own folder, with its own main session. It dials out to your trunk, so it needs no open port.</p>
 
 <section>
 <h3>What you need</h3>
@@ -49,10 +49,22 @@
 <h3>Join</h3>
 <div class="cmd"><span class="w">IN TERMINAL, ON THE MAC</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/v0.9.1/join.sh
 bash join.sh --hub https://trunk.example.org</pre></div>
-<p>It asks for this Mac's model and key, the same way the home computer did.</p>
+<p>It asks which model this computer thinks with (below). <b>Same as the home root</b> is the default: nothing to type.</p>
 <p class="see"><b>You see</b> a QR code and a short code. Scan the QR with your paired phone. Check that the code on the phone is the same, then tap <b>Add to my tree</b>.</p>
 <p class="see"><b>It ends</b> joined and running. On your phone, the Mac is in your list, with its own main session.</p>
 <p class="d">It starts when you log in to the Mac. If the Mac does not log in by itself after a restart, it starts at your next login.</p>
+</section>
+
+<section>
+<h3>The model</h3>
+<p>The install asks which model this computer thinks with. One question, the same on every system.</p>
+<ul class="list">
+<li><b>Same as the home root</b><span>The default when you add a computer. When you approve it on your phone, your home computer hands it its own model settings over the private line between your computers, encrypted end to end: your server sees only encrypted bytes. The new computer keeps them and calls the provider itself, so it keeps thinking when the home computer is off.</span></li>
+<li><b>Z AI</b><span>Asks only for your Z AI API key and fills in the rest. Model: <code>glm-5.3-flash</code>, or pick <code>glm-5.3</code> or <code>glm-5.2</code>.</span></li>
+<li><b>OpenRouter, Anthropic, OpenAI</b><span>Each asks only for its key and fills in its address.</span></li>
+<li><b>Other</b><span>Any OpenAI- or Anthropic-compatible API: its address, its kind (<code>openai</code> or <code>anthropic</code>), the model, the key. A model on your own network is Other, with no key.</span></li>
+</ul>
+<p class="d">The model shown is the provider's default, and you can change it. The key is never shown after you type it and never written to a log.</p>
 </section>
 
 <section>
