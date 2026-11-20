@@ -28,9 +28,9 @@
 <section>
 <h3>More phones, a lost phone</h3>
 <ul>
-<li>Another phone: run <code>bash install.sh pair</code> again.</li>
-<li>See them all: <code>bash install.sh pair --list</code>. Take one away: <code>bash install.sh pair --revoke NAME</code>. Its connections are cut within a second.</li>
-<li>Not sure which one? <code>bash install.sh pair --kill</code> takes every phone away. Pair again after.</li>
+<li>Another phone: give it a name, for example <code>bash install.sh pair anna</code>.</li>
+<li>See them all: <code>bash install.sh pair --list</code>. Take one away: <code>bash install.sh pair --revoke NAME</code>. Its connections are cut within a second, and so are the computers it approved: join them again with <code>bash join.sh --rejoin --hub https://trunk.example.org</code>.</li>
+<li>Not sure which one? <code>bash install.sh pair --kill</code> takes every phone away, and every joined computer with them. Pair and join again after.</li>
 </ul>
 </section>
 <p class="next"><a href="home.html">← your home computer</a><a href="phone.html">what you see on it →</a></p>

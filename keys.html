@@ -33,10 +33,10 @@
 <ul class="list">
 <li><b>the connect line</b><span>Binds your home computer to your server. Printed once by the server, pasted at home, kept there. The server keeps only a fingerprint. New one: <code>sudo bash trunk.sh --rotate-token</code>, then <code>bash install.sh --trunk</code> at home.</span></li>
 <li><b>the admin key</b><span>Your home computer's own, made by the install, kept in <code>~/.config/bifrost</code>, readable by you alone.</span></li>
-<li><b>your phones</b><span>Each paired phone holds its own key. The first one approves every computer that joins. Take one back: <code>bash install.sh pair --revoke NAME</code>.</span></li>
-<li><b>each computer</b><span>Makes its own link key when it joins. Only its fingerprint leaves; your phone shows it next to the code, and approving pins it. Take it back: hold it in the list and remove it.</span></li>
+<li><b>your phones</b><span>Each paired phone holds its own key, and any of them can approve a computer that joins. Take one back: <code>bash install.sh pair --revoke NAME</code>. The computers it approved go with it.</span></li>
+<li><b>each computer</b><span>Makes its own link key when it joins. Only its public half leaves; your phone shows its fingerprint next to the code, and approving pins it. Take it back: hold it in the list and remove it.</span></li>
 <li><b>your model key</b><span>On each computer that uses it, readable by you alone. Never on the server.</span></li>
-<li><b>the release key</b><span>Signs every release of yggdrasil. Its public half is written into each script, which checks every download against it before running any of it. A changed or foreign release is refused.</span></li>
+<li><b>the release key</b><span>Signs every release of Yggdrasil. Its public half is written into each script, which checks the release against it before running any of it. A changed or foreign release is refused. Voice's Python packages and speech models come from their own sources, outside that check.</span></li>
 </ul>
 </section>
 <p class="next"><a href="server.html">← what the server can see</a><a href="start.html">start →</a></p>

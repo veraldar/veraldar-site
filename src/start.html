@@ -2,12 +2,12 @@
 <!-- CLAIMS: the path end to end = phase-8 demo (a fresh Debian VM from these pages alone), S11 Linux, S15 the real phone. Every command here is run as written in a clean container before publishing (scripts/check-commands.sh). -->
 <p class="crumb"><a href="index.html">veraldar</a> / start</p>
 <h1 class="t">From nothing to talking to your computer</h1>
-<p>Four steps. The first three once, the fourth for each computer you add. Every download is checked against the release's signature before any of it runs.</p>
+<p>Four steps. The first three once, the fourth for each computer you add. Everything in the release is checked against its signature before any of it runs.</p>
 
 <section>
 <h3>What you need</h3>
 <ul>
-<li>A Linux computer (x86_64) that stays on: Debian, Ubuntu, Arch and others. This is your home computer.</li>
+<li>A Linux computer (x86_64) that stays on, with 2.5 GB free: Debian 12+, Ubuntu 22.04+, Arch and others. This is your home computer.</li>
 <li>A small rented server, Debian 11+ or Ubuntu 20.04+, the smallest plan. And a name you own pointing at it, for example <code>trunk.example.org</code>.</li>
 <li>Your key for a model service, or a model on your own hardware.</li>
 <li>Your phone.</li>
@@ -26,7 +26,7 @@ sudo bash trunk.sh --name trunk.example.org</pre></div>
 <h3>2 · Your home computer</h3>
 <div class="cmd"><span class="w">ON YOUR HOME COMPUTER</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/install.sh
 bash install.sh --trunk</pre></div>
-<p class="see"><b>It asks</b> for the connect line, then for your model and its key. Neither is shown while you paste. <b>It ends</b> with <code>trunk https://trunk.example.org/pair → 200</code>.</p>
+<p class="see"><b>It asks</b> for your model (its address, its name, your key), then for the connect line. The key and the line are not shown while you paste. <b>It ends</b> with <code>trunk https://trunk.example.org/pair → 200</code>.</p>
 <p><a href="home.html">Your home computer, in full →</a></p>
 </section>
 
@@ -44,7 +44,7 @@ bash install.sh --trunk</pre></div>
 <a href="add-mac.html">Mac<small>Apple silicon · beta</small></a>
 <a href="add-windows.html">Windows<small>10 and 11 · beta</small></a>
 </div>
-<p>Each one shows a code. Your phone asks to add it: check that the code is the same, then tap <b>Add to my tree</b>. It joins with its own main session, and you can talk to it like the first.</p>
+<p>Each one shows a QR and a code. Scan the QR with your paired phone, check that the code is the same, then tap <b>Add to my tree</b>. It joins with its own main session, and you can talk to it like the first.</p>
 </section>
 
 <section>

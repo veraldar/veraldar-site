@@ -17,7 +17,7 @@
 <h3>Install it</h3>
 <div class="cmd"><span class="w">ON THE SERVER</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/trunk.sh
 sudo bash trunk.sh --name trunk.example.org</pre></div>
-<p>It checks the server first, then downloads the trunk and checks it: the signature, then the checksum. It makes the server's key and gets a certificate that renews by itself. It turns the firewall on (ssh, 443, 80), turns on Debian's automatic security updates, and checks once a week for a newer signed release.</p>
+<p>It checks the server first, then downloads the trunk and checks it: the signature, then the checksum. It makes the server's key and gets a certificate that renews by itself. It turns the firewall on with only ssh, 443 and 80 open (if other services listen there, it says which and leaves the firewall as it is), turns on Debian's automatic security updates, and checks once a week for a newer signed release.</p>
 <p class="see"><b>It ends</b> with one connect line, <code>wss://trunk.example.org/ap#pin=…,token=…</code>. It is shown once. Paste it at home when <code>install.sh</code> asks (<a href="home.html">step 2</a>), never in a command: the token in it is a secret. The server keeps only a fingerprint of it.</p>
 <p class="d">Lost the line? <code>sudo bash trunk.sh --rotate-token</code> prints a new one, and the old one stops working.</p>
 </section>
@@ -25,13 +25,15 @@ sudo bash trunk.sh --name trunk.example.org</pre></div>
 <section>
 <h3>Good to know</h3>
 <ul>
+<li>No <code>sudo</code> on the server? Log in as its admin user and leave the word out. No <code>curl</code>? <code>apt install curl</code> first.</li>
 <li>Running it again is safe. It keeps the key and the token, so your home computer needs nothing new.</li>
 <li>A website already on that server: run it with <code>--behind-proxy</code>. It prints how to share port 443 by name; your website keeps its own certificate. <a href="https://github.com/veraldar/yggdrasil/blob/main/docs/own-trunk.md#a-website-on-the-same-server">The details</a>.</li>
 <li>Take it away: <code>sudo bash trunk.sh --uninstall</code> lists what it removes and asks first.</li>
 <li><a href="server.html">What the server can see →</a></li>
 </ul>
 <details><summary>Check the release yourself, before running anything</summary>
-<div class="cmd"><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/SHA256SUMS
+<div class="cmd"><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/trunk.sh
+curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/SHA256SUMS
 curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/SHA256SUMS.sig
 echo 'release@yggdrasil namespaces="yggdrasil-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJyKwTSmRf3Cy1cHpzKHl3teRvCQtgK8/dcFRvlNCDJg' >allowed_signers
 ssh-keygen -Y verify -f allowed_signers -I release@yggdrasil -n yggdrasil-release -s SHA256SUMS.sig &lt;SHA256SUMS
