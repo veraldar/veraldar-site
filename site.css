@@ -190,3 +190,4 @@ pre.tree-txt i{font-style:normal;color:var(--oz-dim)}
   .steps td:last-child{grid-column:2;padding:0 0 10px}
   .steps td:last-child::before{content:"→ "}
 }
+.cmd > pre:first-child{padding-top:38px}  /* no label row: room for the copy button */

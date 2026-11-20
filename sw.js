@@ -1,5 +1,5 @@
 const CACHE = 'veraldar-v12'; // v12 (site v0.9.1): new pages, site.css/site.js; the voice door's files left the first page
-const CORE = ['/', '/start.html', '/site.css?v=4', '/site.js?v=4', '/tokens.css', '/icon.svg', '/fonts/commit-mono-400-regular.woff'];
+const CORE = ['/', '/start.html', '/site.css?v=5', '/site.js?v=5', '/tokens.css', '/icon.svg', '/fonts/commit-mono-400-regular.woff'];
 self.addEventListener('install', e => {
   // a new door replaces the old one on the next visit, not after every tab closes
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
