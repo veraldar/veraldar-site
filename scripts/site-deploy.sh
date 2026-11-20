@@ -50,7 +50,7 @@ cd "$ROOT"
 python3 -I scripts/build.py >/dev/null
 [ -z "$(git status --porcelain -- '*.html')" ] || die "the built pages differ from the committed ones: build, commit, then deploy"
 V=$(cat RELEASE); REV=$(git rev-parse --short HEAD)
-mapfile -t PAGES < <(cd src && ls -1 *.html)
+mapfile -t PAGES < <(cd src && ls -1 [!_]*.html)   # _*.html are shared blocks, not pages
 mapfile -t FILMS < <(ls -1 films/*.mp4 films/*.webm films/*.jpg 2>/dev/null)
 for v in $(grep -oh 'films/[a-z]*\.\(mp4\|webm\|jpg\)' index.html | sort -u); do
   [ -f "$v" ] || die "index.html shows $v, which is not in the repo: record the films first (tree-next sim/films/record.sh, then scripts/films-in.sh)"
