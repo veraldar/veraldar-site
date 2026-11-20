@@ -63,7 +63,7 @@ curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/v0.9.1/SHA25
 echo 'release@yggdrasil namespaces="yggdrasil-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJyKwTSmRf3Cy1cHpzKHl3teRvCQtgK8/dcFRvlNCDJg' >allowed_signers
 ssh-keygen -Y verify -f allowed_signers -I release@yggdrasil -n yggdrasil-release -s SHA256SUMS.sig &lt;SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS</pre></div>
-<p class="d">The same key is written into every script, which never fetches the key it checks with.</p>
+<p class="d">It needs <code>ssh-keygen</code>, which every server you reach by ssh has. The same key is written into every script, which never fetches the key it checks with.</p>
 </details>
 </section>
 <p class="next"><a href="start.html">← start</a><a href="home.html">your home computer →</a></p>

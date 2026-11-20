@@ -19,6 +19,9 @@ args = sys.argv[1:]
 RUN_V = args[args.index("--version") + 1] if "--version" in args else PAGES_V
 SRC = pathlib.Path(os.path.expanduser(args[args.index("--src") + 1] if "--src" in args else "~/Work/tree-next"))
 IMAGES = ["debian:12", "ubuntu:24.04", "ubuntu:22.04"]
+# a page about a rented server starts from what every such server has: its ssh server (which brings ssh-keygen)
+BASE_EXTRA = {"trunk": "openssh-server"}
+ONLY = args[args.index("--page") + 1].split(",") if "--page" in args else None
 SCRIPTS = {"trunk.sh": [SRC / "trunk/install/trunk.sh"],
            "install.sh": [SRC / "root/install/install.sh", SRC / "root/install/pair.sh"],
            "join.sh": [SRC / "root/install/join.sh"]}
@@ -73,6 +76,8 @@ def main():
     print("   baseline: the image + a user with sudo + curl, ca-certificates, tzdata (what a rented server or a desktop has)")
     jobs = []
     for page in dict.fromkeys(r[0] for r in runnable):
+        if ONLY and page not in ONLY:
+            continue
         cmds = [r for r in runnable if r[0] == page]
         for img in IMAGES:
             jobs.append((page, img, cmds))
@@ -106,7 +111,7 @@ def main():
 def run_job(job):
     page, img, cmds = job
     name = f"p5-cmdcheck-{os.getpid()}-{page}-{img.replace(':', '-').replace('.', '')}"
-    prep = ("export DEBIAN_FRONTEND=noninteractive; apt-get -qq update >/dev/null && apt-get -qq install -y sudo curl ca-certificates tzdata >/dev/null "
+    prep = ("export DEBIAN_FRONTEND=noninteractive; apt-get -qq update >/dev/null && apt-get -qq install -y sudo curl ca-certificates tzdata " + BASE_EXTRA.get(page, "") + " >/dev/null "
             "&& useradd -m -s /bin/bash me && echo 'me ALL=(ALL) NOPASSWD:ALL' >/etc/sudoers.d/me")
     lines = ["d=$(mktemp -d) && cd $d"]
     for i, (_, _, text) in enumerate(cmds):
