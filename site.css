@@ -190,3 +190,6 @@ pre.tree-txt i{font-style:normal;color:var(--oz-dim)}
   .steps td:last-child::before{content:"→ "}
 }
 .cmd > pre:first-child{padding-top:38px}  /* no label row: room for the copy button */
+.tree-map{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;padding:14px;border:1px solid var(--oz-border);background:var(--oz-surface);font-size:12.5px;line-height:1.55}
+.tree-map .k{white-space:pre}
+.tree-map .g{color:var(--oz-dim)}
