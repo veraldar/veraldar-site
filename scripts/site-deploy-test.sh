@@ -40,7 +40,7 @@ check "refuses while the release is not on GitHub (nothing touched)" "! ${D[*]} 
 check "dry run lists the change and touches nothing" "${D[*]} --no-release-check --dry-run >$T/o3 2>&1 && grep -q 'dry run' $T/o3 && snap | diff -q - $T/before >/dev/null"
 check "deploy: copied, every file matches live, start.html links the release" "${D[*]} --no-release-check >$T/o4 2>&1 && grep -q '^live ' $T/o4"
 check "deploy left the pipeline's data/ alone" "docker exec $C cat /var/www/veraldar/data/keep.csv | grep -qx pipeline"
-check "the backup is outside the web root" "docker exec $C sh -c 'ls /home/debian/site-backups/*/old.tar' >/dev/null && ! docker exec $C sh -c 'ls -d /var/www/veraldar/.deploy-*' >/dev/null 2>&1"
+check "the backup is outside the web root" "docker exec $C sh -c 'ls /home/debian/site-backups/*/old.tar' >/dev/null && ! docker exec $C sh -c 'ls -d /var/www/veraldar/site-backups /var/www/veraldar/*.bak*' >/dev/null 2>&1"
 check "a second deploy changes nothing" "${D[*]} --no-release-check >$T/o5 2>&1 && grep -q 'already has these files' $T/o5"
 check "undo: the web root is byte-identical to before" "${D[*]} --undo >$T/o6 2>&1 && snap | diff -q - $T/before >/dev/null"
 # a live check that fails (the address serves something else) must put everything back by itself

@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <link rel="preload" href="fonts/commit-mono-400-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 <script>try{var t=localStorage.getItem('veraldar-theme');if(t&&/^[a-z]+$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -73,16 +73,17 @@
 
 <section id="films">
   <h2>see it</h2>
+  <!-- FILMS: recorded by tree-next sim/films/record.sh (sim/trunk-rtc-e2e.sh --scenario films): the real app on a Pixel 7 through a trunk, an invented world, a scripted model. Re-record at every release, copy with scripts/films-in.sh. -->
   <div class="films">
-    <!-- film: talk — sim/films/talk.mjs on a twin, real voice (a wav as the mic, the real voice agent, the answer spoken) -->
-    <figure class="film" id="film-talk"><div class="poster">talk to your computer<br>recorded from the real app</div>
-      <p>talk to your computer <span>· hold, speak, hear the answer</span></p></figure>
-    <!-- film: tree — the roots sheet, another computer's MAIN (needs packages 2 and 3) -->
-    <figure class="film" id="film-tree"><div class="poster">all your computers<br>recorded from the real app</div>
-      <p>all your computers <span>· one list, each with its own sessions</span></p></figure>
-    <!-- film: file — send a PDF, open the file it makes (needs packages 2 and 3) -->
-    <figure class="film" id="film-file"><div class="poster">send it a file<br>recorded from the real app</div>
-      <p>send it a file <span>· and open the one it makes</span></p></figure>
+    <!-- film talk: S12 voice over the trunk, S15; recorded with real voice: a WAV as the microphone, the real voice agent and speech engines, the answer spoken -->
+    <figure class="film" id="film-talk"><video controls muted playsinline preload="none" poster="films/talk.jpg" width="1080" height="1920" aria-label="talk to your computer: hold, speak, hear the answer"><source src="films/talk.mp4" type="video/mp4"><source src="films/talk.webm" type="video/webm"></video>
+      <figcaption>talk to your computer <span>· hold, speak, hear the answer</span></figcaption></figure>
+    <!-- film tree: S10 the whole tree, S16/S18: the roots sheet, another computer's MAIN, a turn there -->
+    <figure class="film" id="film-tree"><video controls muted playsinline preload="none" poster="films/tree.jpg" width="1080" height="1920" aria-label="all your computers: one list, each with its own sessions"><source src="films/tree.mp4" type="video/mp4"><source src="films/tree.webm" type="video/webm"></video>
+      <figcaption>all your computers <span>· one list, each with its own sessions</span></figcaption></figure>
+    <!-- film file: S17, S8: the paperclip, a PDF, a file the session made opened on the phone -->
+    <figure class="film" id="film-file"><video controls muted playsinline preload="none" poster="films/file.jpg" width="1080" height="1920" aria-label="send it a file: and open the one it makes"><source src="films/file.mp4" type="video/mp4"><source src="films/file.webm" type="video/webm"></video>
+      <figcaption>send it a file <span>· and open the one it makes</span></figcaption></figure>
   </div>
   <p class="old">The drawn films from October: <a href="onboarding/far-vision.html">the yggdrasil vision</a> · <a href="onboarding/tree.html">one tree</a>.</p>
 </section>
@@ -129,6 +130,6 @@ veraldar/        <i>the world: all your trees</i>
   <div class="row"><a href="start.html">start</a><a href="phone.html">on your phone</a><a href="server.html">what the server sees</a><a href="keys.html">who holds the keys</a><a href="world-tree.html">world-tree</a><a href="https://github.com/veraldar/yggdrasil">source</a></div>
   <span>yggdrasil — a Veraldar product.</span>
 </footer>
-<script src="site.js?v=5" defer></script>
+<script src="site.js?v=6" defer></script>
 </body>
 </html>

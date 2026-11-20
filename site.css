@@ -135,8 +135,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 .film{border:1px solid var(--oz-border);background:var(--oz-surface)}
 .film video,.film .poster{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;object-fit:contain;background:var(--oz-bg)}
 .film .poster{display:flex;align-items:center;justify-content:center;color:var(--oz-dim);font-size:12px;padding:20px;text-align:center;border-bottom:1px dashed var(--oz-border)}
-.film p{padding:10px 12px;font-size:12px}
-.film p span{color:var(--oz-dim)}
+.film figcaption{padding:10px 12px;font-size:12px}
+.film figcaption span{color:var(--oz-dim)}
 .old{margin-top:18px;font-size:12px;color:var(--oz-dim)}
 @media (min-width:720px){.films{grid-template-columns:repeat(3,1fr)}.film video,.film .poster{max-height:none}}
 

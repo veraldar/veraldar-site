@@ -13,7 +13,7 @@ import base64, html, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 VERSION = (ROOT / "RELEASE").read_text().strip()          # v0.9.1 — every install line uses it
-CSS_V = "5"                                                # bump when site.css changes (the service worker caches it)
+CSS_V = "6"                                                # bump when site.css changes (the service worker caches it)
 
 WORLDS = [("aether", "#080810", "#fbbf24", "#38bdf8"), ("terminus", "#100c14", "#ffb24a", "#a82840"),
           ("drift", "#ece8f8", "#b9862e", "#4aa8a0"), ("divergence", "#071a33", "#ecc05a", "#62c2f2"),
@@ -103,8 +103,18 @@ def preview(pages, out):
                 return m.group(0)
             return f'{m.group(1)}"https://veraldar.org/{target}"'   # live-only pages (world-tree…) open the live site
         return re.sub(r'(href=)"([^"]+)"', fix, s)
+    def embed(m):
+        f = ROOT / m.group(2)
+        if not f.exists():
+            return m.group(0)
+        mime = {".mp4": "video/mp4", ".webm": "video/webm", ".jpg": "image/jpeg"}[f.suffix]
+        return f'{m.group(1)}="data:{mime};base64,{base64.b64encode(f.read_bytes()).decode()}"'
+    def films(s):
+        s = re.sub(r'<source src="films/[a-z]+\.webm" type="video/webm">', "", s)   # one copy of each film is enough here
+        return re.sub(r'(src|poster)="(films/[a-z]+\.(?:mp4|jpg))"', embed, s)
     secs = []
     for name, (title, desc, body) in pages.items():
+        body = films(body)
         note = '<p class="pvw">PREVIEW — not live. veraldar.org changes only when the release it links to is out.</p>\n'
         wt = '<p class="wtline"><a href="world-tree.html">the world-tree <b>terminus</b> leads<span class="arr">→</span></a></p>\n' if name == "index" else ""
         secs.append(f'<div class="pg" id="p-{name}">\n{links(header())}{note}{links(wt)}<main{'' if name == 'index' else ' class="in"'}>\n{links(body)}</main>\n{links(FOOTER)}</div>\n')

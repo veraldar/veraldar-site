@@ -46,12 +46,16 @@ fi
 
 # ── build, from committed sources only ─────────────────────────────────────
 cd "$ROOT"
-[ -z "$(git status --porcelain -- src scripts site.css site.js sw.js RELEASE)" ] || die "uncommitted changes in the sources: commit first"
+[ -z "$(git status --porcelain -- src scripts films site.css site.js sw.js RELEASE)" ] || die "uncommitted changes in the sources: commit first"
 python3 -I scripts/build.py >/dev/null
 [ -z "$(git status --porcelain -- '*.html')" ] || die "the built pages differ from the committed ones: build, commit, then deploy"
 V=$(cat RELEASE); REV=$(git rev-parse --short HEAD)
 mapfile -t PAGES < <(cd src && ls -1 *.html)
-FILES=("${PAGES[@]}" site.css site.js sw.js)
+mapfile -t FILMS < <(ls -1 films/*.mp4 films/*.webm films/*.jpg 2>/dev/null)
+for v in $(grep -oh 'films/[a-z]*\.\(mp4\|webm\|jpg\)' index.html | sort -u); do
+  [ -f "$v" ] || die "index.html shows $v, which is not in the repo: record the films first (tree-next sim/films/record.sh, then scripts/films-in.sh)"
+done
+FILES=("${PAGES[@]}" site.css site.js sw.js "${FILMS[@]}")
 
 # ── the release the pages link to must exist ───────────────────────────────
 mapfile -t ASSETS < <(grep -oh "https://github.com/veraldar/yggdrasil/releases/download/$V/[A-Za-z0-9._-]*" "${PAGES[@]}" | sort -u)
@@ -86,8 +90,7 @@ on "set -e; b=~/site-backups/$STAMP; mkdir -p \"\$b\"; cd '$WEBROOT'
     tar -cpf \"\$b/old.tar\" ${CHANGED[*]:-} --files-from /dev/null
     printf '%s\n' ${NEW[*]:-} > \"\$b/new.txt\"; echo '$REV $V' > \"\$b/what.txt\""
 say "backup   ~/site-backups/$STAMP on $HOST"
-rsync -a --chmod=F644 -e "ssh ${SSHO[*]}" "${CHANGED[@]}" "${NEW[@]}" "$HOST:$WEBROOT/.deploy-$STAMP/"
-on "set -e; cd '$WEBROOT'; for f in \$(ls -A .deploy-$STAMP); do mv -f \".deploy-$STAMP/\$f\" \"\$f\"; done; rmdir .deploy-$STAMP"
+rsync -aR --chmod=F644,D755 -e "ssh ${SSHO[*]}" "${CHANGED[@]}" "${NEW[@]}" "$HOST:$WEBROOT/"
 say "copied   $(( ${#CHANGED[@]} + ${#NEW[@]} )) files"
 
 # ── check it live: every file byte for byte, the release lines, no old install lines ─
