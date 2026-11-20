@@ -28,7 +28,7 @@ SCRIPTS = {"trunk.sh": [SRC / "trunk/install/trunk.sh"],
 
 def blocks():
     out = []
-    for f in sorted((ROOT / "src").glob("*.html")):
+    for f in sorted((ROOT / "src").glob("[!_]*.html")):   # _*.html are shared blocks, not pages
         page = (ROOT / f.name).read_text()
         for m in re.finditer(r'<div class="cmd">(?:<span class="w">([^<]*)</span>)?<pre>(.*?)</pre>', page, re.S):
             out.append((f.stem, m.group(1) or "", html.unescape(m.group(2)).strip()))
