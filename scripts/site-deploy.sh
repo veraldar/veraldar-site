@@ -15,6 +15,8 @@
 #   --url URL      the live address (default https://veraldar.org)
 #   --no-release-check   tests only: refused for the real host
 # Env: SITE_SSH_CONFIG=FILE   an ssh config for the host (tests).
+#      SITE_RELEASES=URL      tests only (refused for the real host): where the release check looks, in
+#                             place of https://github.com/veraldar/yggdrasil/releases
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 HOST=veraldar WEBROOT=/var/www/veraldar URL=https://veraldar.org MODE=deploy RELCHECK=1
@@ -32,6 +34,8 @@ die() { printf 'site-deploy: %s\n' "$*" >&2; exit 1; }
 SSHO=(-o BatchMode=yes -o ConnectTimeout=10); [ -n "${SITE_SSH_CONFIG:-}" ] && SSHO+=(-F "$SITE_SSH_CONFIG")
 on() { ssh "${SSHO[@]}" "$HOST" "$@"; }
 [ $RELCHECK = 1 ] || [ "$HOST" != veraldar ] || die "--no-release-check is for test hosts only"
+REL_BASE=https://github.com/veraldar/yggdrasil/releases
+[ -z "${SITE_RELEASES:-}" ] || [ "$HOST" != veraldar ] || die "SITE_RELEASES is for test hosts only"
 
 if [ $MODE = list ]; then on 'ls -1 ~/site-backups 2>/dev/null || echo "(none)"'; exit 0; fi
 
@@ -63,7 +67,7 @@ mapfile -t ASSETS < <(grep -oh "https://github.com/veraldar/yggdrasil/releases/d
 if [ $RELCHECK = 1 ]; then
   miss=0
   for a in "${ASSETS[@]}"; do
-    c=$(curl -s -o /dev/null -w '%{http_code}' -IL --max-time 20 "$a" || true)
+    c=$(curl -s -o /dev/null -w '%{http_code}' -IL --max-time 20 "${SITE_RELEASES:-$REL_BASE}${a#"$REL_BASE"}" || true)
     [ "$c" = 200 ] || { say "  missing  $a → $c"; miss=1; }
   done
   [ $miss = 0 ] || die "the $V release is not complete on GitHub: publish it first (nothing was changed)"

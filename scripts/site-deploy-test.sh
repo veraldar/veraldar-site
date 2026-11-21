@@ -36,7 +36,9 @@ snap() { docker exec "$C" sh -c 'cd /var/www/veraldar && find . -type f ! -name 
 sleep 1; snap > "$T/before"
 
 check "refuses --no-release-check against the real server" "! scripts/site-deploy.sh --no-release-check --dry-run >$T/o1 2>&1 && grep -q 'test hosts only' $T/o1"
-check "refuses while the release is not on GitHub (nothing touched)" "! ${D[*]} >$T/o2 2>&1 && grep -q 'not complete' $T/o2 && snap | diff -q - $T/before >/dev/null"
+check "refuses SITE_RELEASES against the real server" "! SITE_RELEASES=http://127.0.0.1:9/x scripts/site-deploy.sh --dry-run >$T/o1b 2>&1 && grep -q 'test hosts only' $T/o1b"
+# a release that is not out: the check is pointed at an address that has none of its files
+check "refuses while the release is not out (nothing touched)" "! SITE_RELEASES=http://127.0.0.1:$HP/no-release ${D[*]} >$T/o2 2>&1 && grep -q 'not complete' $T/o2 && snap | diff -q - $T/before >/dev/null"
 check "dry run lists the change and touches nothing" "${D[*]} --no-release-check --dry-run >$T/o3 2>&1 && grep -q 'dry run' $T/o3 && snap | diff -q - $T/before >/dev/null"
 check "deploy: copied, every file matches live, start.html links the release" "${D[*]} --no-release-check >$T/o4 2>&1 && grep -q '^live ' $T/o4"
 check "deploy left the pipeline's data/ alone" "docker exec $C cat /var/www/veraldar/data/keep.csv | grep -qx pipeline"
