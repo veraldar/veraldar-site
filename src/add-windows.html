@@ -1,6 +1,6 @@
 <!-- add a Windows PC | Make a Windows 10 or 11 PC one more root of your tree: one installer, seven steps, approve it on your phone. -->
 <!-- CLAIMS: implementation-plan.md E3 AP-16 (the installer's seven steps) and §5.3 W1–W7 (this checklist, adapted: a new user types their own trunk's address) + A1–A4 (checked from the hub). beta until the owner's run passes and P4 reports Windows PROVEN. Unsigned for v0.9.1, hence the SmartScreen step. -->
-<!-- GATE: publish only when (1) p4-release + p4-win are merged and the .exe is in the signed SHA256SUMS, (2) the model step (L15 revised) is in P4's installer and step 4 here matches where its page sits. NOT held for the owner's run: it goes out with v0.9.1 marked beta until that run passes. "hold it in the list" = package 3. -->
+<!-- GATE: publish only when (1) p4-release + p4-win are merged and the .exe is in the signed SHA256SUMS, (2) DONE 11-21: the model step is in the installer (tree-next 8fc5d3b2 win/veraldar.nsi) and steps 3–5 here follow its screens: Restart Windows → Trunk address → Model → Getting this PC ready → Approve on your phone → Connected as. NOT held for the owner's run: it goes out with v0.9.1 marked beta until that run passes. "hold it in the list" = package 3. -->
 <p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / add a computer</p>
 <h1 class="t">Add a Windows PC <span class="tag">beta</span></h1>
 <div class="os">
@@ -19,8 +19,8 @@
 <tr><td>1</td><td>On the PC, download <a href="https://github.com/veraldar/yggdrasil/releases/download/{{V}}/Veraldar-Setup-{{N}}.exe">Veraldar-Setup-{{N}}.exe</a>.</td><td>The file in Downloads.</td></tr>
 <tr><td>2</td><td>Open it. If a blue box says "Windows protected your PC", tap <b>More info</b>, then <b>Run anyway</b>.</td><td>The Veraldar installer.</td></tr>
 <tr><td>3</td><td>Click <b>Next</b>. If WSL is missing, Windows asks once for admin permission, then to restart: let it, and log in again. It goes on by itself.</td><td>The same installer, back without you opening it.</td></tr>
-<tr><td>4</td><td>Type your trunk's address, the one your phone opens (for example <code>https://trunk.example.org</code>). Pick the model for this PC (below): <b>Same as the home root</b> is the default. Click <b>Connect</b>.</td><td>A large code and a QR.</td></tr>
-<tr><td>5</td><td>Scan the QR with your paired phone. Check that the code is the same, then tap <b>Add to my tree</b>.</td><td>The installer says <b>Connected as …</b></td></tr>
+<tr><td>4</td><td>On <b>Trunk address</b>, type your trunk's address, the one your phone opens (for example <code>https://trunk.example.org</code>). On <b>Model</b>, leave <b>Same as the home root</b>, or pick a provider (below).</td><td><b>Getting this PC ready</b>, for a few minutes. Then a QR and a row of letters.</td></tr>
+<tr><td>5</td><td>Scan the code with your paired phone. Check that the phone shows the same letters, then tap <b>Add to my tree</b>.</td><td>The installer says <b>Connected as …</b></td></tr>
 <tr><td>6</td><td>On your phone, open your computers. Then restart the PC, log in, and wait two minutes.</td><td>The PC in the list. After the restart, back by itself.</td></tr>
 <tr><td>7</td><td>Talk to the PC's main session from your phone.</td><td>It answers, from Windows.</td></tr>
 </tbody>
@@ -31,7 +31,7 @@
 {{MODEL:join}}
 <section>
 <h3>If a step fails</h3>
-<p>The last screen shows a short code, for example <code>W-OS</code> (this Windows), <code>W-WSL</code> (Windows' Linux), <code>W-NET</code> (the network), <code>W-SIG</code> (the release check), <code>W-MODEL</code> (the model), <code>W-JOIN</code> (the join) or <code>W-RUN</code> (starting it). The file <code>%LOCALAPPDATA%\Veraldar\install-report.txt</code> says what happened at each step, with no secrets in it. Send the code or a photo of the screen to your main session, or <a href="https://github.com/veraldar/yggdrasil/issues">open an issue</a> with it.</p>
+<p>The last screen shows a step code, for example <code>W-OS</code> (this Windows), <code>W-WSL</code> (Windows' Linux), <code>W-NET</code> (the network), <code>W-SIG</code> (the release check), <code>W-MODEL</code> (the model), <code>W-JOIN</code> (the join) or <code>W-RUN</code> (starting it). The file <code>%LOCALAPPDATA%\Veraldar\install-report.txt</code> says what happened at each step, with no secrets in it. Send the code or a photo of the screen to your main session, or <a href="https://github.com/veraldar/yggdrasil/issues">open an issue</a> with it.</p>
 </section>
 
 <section>

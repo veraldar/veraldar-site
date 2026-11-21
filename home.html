@@ -46,18 +46,18 @@
 <h3>Install it</h3>
 <div class="cmd"><span class="w">ON YOUR HOME COMPUTER</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/v0.9.1/install.sh
 bash install.sh --trunk</pre></div>
-<p>It asks two things: the model (below) and the connect line. The key and the line are not shown while you paste, and never land in your shell's history. It downloads the release, checks its signature, and installs everything prebuilt. Voice also fetches its Python packages and speech models from their own sources, which the release's signature does not cover.</p>
+<p>It asks two things: the model provider (below), then the connect line. The key and the line are not shown while you paste, and never land in your shell's history. It downloads the release, checks its signature, and installs everything prebuilt. Voice also fetches its Python packages and speech models from their own sources, which the release's signature does not cover.</p>
 <p class="see"><b>It ends</b> by checking the whole path. Look for <code>trunk https://trunk.example.org/pair → 200</code>.</p>
 <p class="d">It keeps running when you log out, and starts when the computer starts. If it says it could not turn that on: <code>sudo loginctl enable-linger $USER</code>.</p>
 </section>
 
 <section>
-<h3>The model</h3>
-<p>The install asks which model this computer thinks with. One question, the same on every system.</p>
+<h3>Model provider</h3>
+<p>The install asks which model this computer thinks with. One step, the same on every system.</p>
 <ul class="list">
-<li><b>Z AI</b><span>Asks only for your Z AI API key and fills in the rest. Model: <code>glm-5.3-flash</code>, or pick <code>glm-5.3</code> or <code>glm-5.2</code>.</span></li>
-<li><b>OpenRouter, Anthropic, OpenAI</b><span>Each asks only for its key and fills in its address.</span></li>
-<li><b>Other</b><span>Any OpenAI- or Anthropic-compatible API: its address, its kind (<code>openai</code> or <code>anthropic</code>), the model, the key. A model on your own network is Other, with no key.</span></li>
+<li><b>Z AI</b><span>Asks only for your Z AI API key and fills in the rest. Model: <code>glm-5.3-flash</code>, or <code>glm-5.3</code>, <code>glm-5.2</code>.</span></li>
+<li><b>OpenRouter, Anthropic, OpenAI</b><span>Each asks only for its API key and fills in its address and a model.</span></li>
+<li><b>Other</b><span>Any OpenAI- or Anthropic-compatible API: address, kind (<code>openai</code> or <code>anthropic</code>), model, key. A model on your own network is Other, with the key left empty.</span></li>
 </ul>
 <p class="d">The model shown is the provider's default, and you can change it. The key is never shown after you type it and never written to a log.</p>
 </section>

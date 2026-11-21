@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """check-commands.py — every command the built pages show, checked.
 
-  python3 -I scripts/check-commands.py [--version vX.Y.Z] [--src ~/Work/tree-next]
+  python3 -I scripts/check-commands.py [--version vX.Y.Z] [--src ~/Work/tree-next] [--dist DIR] [--page a,b]
+
+  --dist DIR   a release that is not public yet (the draft): its files, as built, in DIR. The containers fetch
+               them from a mirror on this machine (the address in each download line is swapped, nothing
+               else), the options are checked against the release's OWN scripts, and every file the pages
+               link is checked against the release's signed SHA256SUMS.
 
 1. RUN, as written, in clean containers (debian:12, ubuntu:24.04, ubuntu:22.04) as a user with sudo:
    the package lines, the downloads, the signature check. --version runs them against another release
@@ -25,6 +30,18 @@ ONLY = args[args.index("--page") + 1].split(",") if "--page" in args else None
 SCRIPTS = {"trunk.sh": [SRC / "trunk/install/trunk.sh"],
            "install.sh": [SRC / "root/install/install.sh", SRC / "root/install/pair.sh"],
            "join.sh": [SRC / "root/install/join.sh"]}
+DIST = pathlib.Path(os.path.expanduser(args[args.index("--dist") + 1])) if "--dist" in args else None
+MIRROR = ""   # http://<docker bridge>:<port>/ while --dist runs
+GITHUB = "https://github.com/"
+if DIST:
+    import tarfile, tempfile
+    _x = pathlib.Path(tempfile.mkdtemp(prefix="p5-dist-"))
+    n = PAGES_V.lstrip("v")
+    with tarfile.open(DIST / f"yggdrasil-{n}-linux-x86_64.tar.gz") as tf:
+        for m in ("install.sh", "join.sh", "pair.sh"):
+            (_x / m).write_bytes(tf.extractfile(f"yggdrasil-{n}/root/install/{m}").read())
+    SCRIPTS = {"trunk.sh": [DIST / "trunk.sh"], "install.sh": [DIST / "install.sh", _x / "install.sh", _x / "pair.sh"],
+               "join.sh": [DIST / "join.sh", _x / "join.sh"]}
 
 def blocks():
     out = []
@@ -71,6 +88,31 @@ def main():
     seen = set(); optcheck = [o for o in optcheck if not (o[1] in seen or seen.add(o[1]))]
     seen = set(); notrun = [n for n in notrun if not (n[1] in seen or seen.add(n[1]))]
     fails = 0
+    server = None
+    if DIST:
+        global MIRROR
+        import hashlib, shutil, tempfile
+        # 0 · the files the pages link are in the release, and are the ones its signed list names
+        print(f"== 0 · the files the pages link, against the release's SHA256SUMS ({DIST})")
+        sums = {l.split()[1].lstrip("*"): l.split()[0] for l in (DIST / "SHA256SUMS").read_text().splitlines() if l.strip()}
+        linked = sorted({m for f in sorted(ROOT.glob("*.html")) for m in re.findall(GITHUB + r"veraldar/yggdrasil/releases/download/" + re.escape(PAGES_V) + r"/([A-Za-z0-9._-]+)", f.read_text())})
+        for name in linked:
+            f = DIST / name
+            got = hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else ""
+            ok = bool(got) and (name.startswith("SHA256SUMS") or sums.get(name) == got)
+            print(f"   {'PASS' if ok else 'FAIL'}  {name}" + ("" if ok else ("   not in the release" if not got else "   differs from SHA256SUMS")))
+            fails += not ok
+        # the mirror: the same bytes, served to the containers on the docker bridge only
+        web = pathlib.Path(tempfile.mkdtemp(prefix="p5-mirror-"))
+        d = web / "veraldar/yggdrasil/releases/download" / PAGES_V
+        d.mkdir(parents=True)
+        for name in linked:
+            if (DIST / name).exists() and (DIST / name).stat().st_size < 5_000_000:
+                shutil.copy(DIST / name, d / name)
+        bridge = subprocess.run(["docker", "network", "inspect", "bridge", "-f", "{{(index .IPAM.Config 0).Gateway}}"], capture_output=True, text=True).stdout.strip()
+        server = subprocess.Popen([sys.executable, "-m", "http.server", "18791", "--bind", bridge, "--directory", str(web)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        MIRROR = f"http://{bridge}:18791/"
+        print(f"   mirror for the containers: {MIRROR} (in place of {GITHUB})\n")
 
     print(f"== 1 · run as written, a fresh container per page and system (pages link {PAGES_V}; run against {RUN_V})")
     print("   baseline: the image + a user with sudo + curl, ca-certificates, tzdata (what a rented server or a desktop has)")
@@ -105,6 +147,8 @@ def main():
     print("\n== 3 · not run here: they need a real trunk, a phone, or another system (the phase-8 run)")
     for page, cmd in notrun:
         print(f"   ·     {page:<10} {cmd}")
+    if server:
+        server.terminate()   # the mirror this run started
     print(f"\n{'ALL PASS' if not fails else f'{fails} FAILED'}")
     return 1 if fails else 0
 
@@ -116,6 +160,8 @@ def run_job(job):
     lines = ["d=$(mktemp -d) && cd $d"]
     for i, (_, _, text) in enumerate(cmds):
         t = text.replace(f"/download/{PAGES_V}/", f"/download/{RUN_V}/")
+        if MIRROR:
+            t = t.replace(GITHUB, MIRROR)
         lines.append(f"if yes | timeout 600 bash -euo pipefail -c {sh_quote(t)} >$d/out.{i} 2>&1; then echo 'PASS {i}'; "
                      f"else echo 'FAIL {i}'; tail -4 $d/out.{i} | sed 's/^/      /'; fi")
     try:
