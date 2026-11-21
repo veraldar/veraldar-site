@@ -113,7 +113,10 @@ def main():
         os.chmod(web, 0o755)
         server = f"p5-mirror-{os.getpid()}"
         subprocess.run(["docker", "run", "-d", "--name", server, "-v", f"{web}:/srv:ro", "caddy:2-alpine", "caddy", "file-server", "--root", "/srv", "--listen", ":8080"], check=True, capture_output=True)
-        ip = subprocess.run(["docker", "inspect", "-f", "{{.NetworkSettings.IPAddress}}", server], capture_output=True, text=True).stdout.strip()
+        ip = subprocess.run(["docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", server], capture_output=True, text=True).stdout.strip()
+        if not ip:
+            subprocess.run(["docker", "rm", "-f", server], capture_output=True)
+            sys.exit("the mirror container has no address")
         MIRROR = f"http://{ip}:8080/"
         print(f"   mirror for the containers: {MIRROR} (in place of {GITHUB})\n")
 
