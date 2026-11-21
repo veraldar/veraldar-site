@@ -22,5 +22,7 @@ if($('#wt-realm'))fetch('realms.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   $('#wt-realm').textContent=top;$('#wt-pct').textContent=w[top]+'%';
   $('#wt-realm').style.color=top==='terminus'?'var(--oz-danger)':'var(--oz-text)';
 }).catch(()=>{});
+/* the films speak: when one starts, the others stop */
+document.addEventListener('play',e=>{$$('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
