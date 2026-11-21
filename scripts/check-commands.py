@@ -109,9 +109,12 @@ def main():
         for name in linked:
             if (DIST / name).exists() and (DIST / name).stat().st_size < 5_000_000:
                 shutil.copy(DIST / name, d / name)
-        bridge = subprocess.run(["docker", "network", "inspect", "bridge", "-f", "{{(index .IPAM.Config 0).Gateway}}"], capture_output=True, text=True).stdout.strip()
-        server = subprocess.Popen([sys.executable, "-m", "http.server", "18791", "--bind", bridge, "--directory", str(web)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        MIRROR = f"http://{bridge}:18791/"
+        # served from a container of its own: a firewall on this machine may keep containers from the host itself
+        os.chmod(web, 0o755)
+        server = f"p5-mirror-{os.getpid()}"
+        subprocess.run(["docker", "run", "-d", "--name", server, "-v", f"{web}:/srv:ro", "caddy:2-alpine", "caddy", "file-server", "--root", "/srv", "--listen", ":8080"], check=True, capture_output=True)
+        ip = subprocess.run(["docker", "inspect", "-f", "{{.NetworkSettings.IPAddress}}", server], capture_output=True, text=True).stdout.strip()
+        MIRROR = f"http://{ip}:8080/"
         print(f"   mirror for the containers: {MIRROR} (in place of {GITHUB})\n")
 
     print(f"== 1 · run as written, a fresh container per page and system (pages link {PAGES_V}; run against {RUN_V})")
@@ -138,7 +141,7 @@ def main():
                 print(line)
                 fails += line.strip().startswith("FAIL")
 
-    print(f"\n== 2 · options the pages show, against the installer source ({SRC})")
+    print(f"\n== 2 · options the pages show, against " + (f"the release's own scripts ({DIST}: trunk.sh, install.sh, join.sh, and pair.sh from its archive)" if DIST else f"the installer source ({SRC})"))
     for page, cmd in optcheck:
         script, bad = options_ok(cmd)
         print(f"   {'PASS' if not bad else 'FAIL'}  {page:<10} {cmd}" + (f"   unknown: {' '.join(bad)}" if bad else ""))
@@ -148,7 +151,7 @@ def main():
     for page, cmd in notrun:
         print(f"   ·     {page:<10} {cmd}")
     if server:
-        server.terminate()   # the mirror this run started
+        subprocess.run(["docker", "rm", "-f", server], capture_output=True)   # the mirror this run started
     print(f"\n{'ALL PASS' if not fails else f'{fails} FAILED'}")
     return 1 if fails else 0
 
