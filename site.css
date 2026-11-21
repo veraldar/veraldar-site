@@ -137,7 +137,9 @@ footer .row{display:flex;flex-wrap:wrap;gap:16px}
 .film figcaption{padding:10px 12px;font-size:12px}
 .film figcaption span{color:var(--oz-dim)}
 .old{margin-top:18px;font-size:12px;color:var(--oz-dim)}
-@media (min-width:720px){.films{grid-template-columns:repeat(3,1fr)}.film video{max-height:none}}
+/* wider screens: two across, then three across in a row wider than the text column, so the captions stay readable */
+@media (min-width:720px){.films{grid-template-columns:repeat(2,1fr)}.film video{max-height:none}}
+@media (min-width:1000px){.films{grid-template-columns:repeat(3,1fr);width:min(1080px,94vw);margin-left:50%;transform:translateX(-50%)}}
 
 /* an inner page */
 .crumb{font-size:12px;color:var(--oz-dim);margin:8px 0 0}
