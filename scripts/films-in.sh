@@ -10,4 +10,9 @@ for n in talk tree file; do
   for x in mp4 webm; do cp "$D/$n.$x" "$ROOT/films/$n.$x"; done
   ffmpeg -v error -y -i "$D/$n.jpg" -vf scale=720:-2 -q:v 5 "$ROOT/films/$n.jpg"
 done
+# the main film, when that run has one (tree-next sim/films/movie/make.sh RUN)
+if [ -f "$D/movie/yggdrasil.mp4" ]; then
+  for x in mp4 webm; do cp "$D/movie/yggdrasil.$x" "$ROOT/films/yggdrasil.$x"; done
+  ffmpeg -v error -y -i "$D/movie/yggdrasil.jpg" -vf scale=720:-2 -q:v 5 "$ROOT/films/yggdrasil.jpg"
+fi
 ls -l "$ROOT/films" | awk 'NR>1 {print $5, $9}'

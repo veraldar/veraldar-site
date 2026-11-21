@@ -13,7 +13,7 @@ import base64, html, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 VERSION = (ROOT / "RELEASE").read_text().strip()          # v0.9.1 — every install line uses it
-CSS_V = "10"                                                # bump when site.css changes (the service worker caches it)
+CSS_V = "11"                                                # bump when site.css changes (the service worker caches it)
 
 WORLDS = [("aether", "#080810", "#fbbf24", "#38bdf8"), ("terminus", "#100c14", "#ffb24a", "#a82840"),
           ("drift", "#ece8f8", "#b9862e", "#4aa8a0"), ("divergence", "#071a33", "#ecc05a", "#62c2f2"),

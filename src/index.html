@@ -47,7 +47,14 @@
 
 <section id="films">
   <h2>see it</h2>
-  <!-- FILMS: recorded by tree-next sim/films/record.sh (sim/trunk-rtc-e2e.sh --scenario films): the real app on a Pixel 7 through a trunk, an invented world, a scripted model. Re-record at every release, copy with scripts/films-in.sh. -->
+  <!-- THE FILM: "what yggdrasil is", ~70 s, drawn by script (tree-next sim/films/movie: movie.html rendered frame by frame by
+       make.sh) around REAL footage of the app (the three recordings below, made by sim/films/record.sh on the release tree).
+       The owner asked for the films to be redone with full freedom (11-20, 11-21). What it claims and the proof:
+       a root on each computer (S10) · the trunk carries and holds no key (docs/own-trunk.md "What the server can see",
+       sim/trunk-rtc-e2e.sh) · talk (S12, S15) · every computer, one list (S10, S16) · files both ways (S17, S8) · AGPL-3.0. -->
+  <figure class="film main" id="film-yggdrasil"><video controls muted playsinline preload="none" poster="films/yggdrasil.jpg" width="1080" height="1920" aria-label="what yggdrasil is, in about a minute"><source src="films/yggdrasil.mp4" type="video/mp4"><source src="films/yggdrasil.webm" type="video/webm"></video>
+    <figcaption>what yggdrasil is <span>· about a minute, no sound needed</span></figcaption></figure>
+  <p class="up">up close, from the real app</p>
   <div class="films">
     <!-- film talk: S12 voice over the trunk, S15; recorded with real voice: a WAV as the microphone, the real voice agent and speech engines, the answer spoken -->
     <figure class="film" id="film-talk"><video controls muted playsinline preload="none" poster="films/talk.jpg" width="1080" height="1920" aria-label="talk to your computer: hold, speak, hear the answer"><source src="films/talk.mp4" type="video/mp4"><source src="films/talk.webm" type="video/webm"></video>
@@ -59,7 +66,6 @@
     <figure class="film" id="film-file"><video controls muted playsinline preload="none" poster="films/file.jpg" width="1080" height="1920" aria-label="send it a file: and open the one it makes"><source src="films/file.mp4" type="video/mp4"><source src="films/file.webm" type="video/webm"></video>
       <figcaption>send it a file <span>· and open the one it makes</span></figcaption></figure>
   </div>
-  <p class="old">The drawn films from October: <a href="onboarding/far-vision.html">the yggdrasil vision</a> · <a href="onboarding/tree.html">one tree</a>.</p>
 </section>
 
 <section id="how">

@@ -196,3 +196,5 @@ pre.tree-txt i{font-style:normal;color:var(--oz-dim)}
 .tree-map .k{white-space:pre}
 .tree-map .g{color:var(--oz-dim)}
 .in > p.limit{margin:10px 0 12px}
+.film.main{max-width:430px;margin:0 auto 34px}
+.up{font-size:12px;letter-spacing:.2em;color:var(--oz-dim);margin:0 0 14px}
