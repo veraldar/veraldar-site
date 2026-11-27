@@ -1,15 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- veraldar mark: the triangle — branch (apex), trunk (bottom left), root (bottom right) -->
 <rect width="512" height="512" rx="96" fill="#080810"/>
 <g stroke="#e8e8f0" stroke-width="30" fill="none" stroke-linecap="square">
-  <path d="M256 396 V240"/>
-  <path d="M256 300 L156 200 H96"/>
-  <path d="M256 300 L356 200 H416"/>
-  <path d="M256 240 V150"/>
+  <path d="M256 116 L96 384"/>
+  <path d="M256 116 L416 384"/>
+  <path d="M96 384 H416"/>
 </g>
-<rect x="72" y="176" width="48" height="48" fill="#e8e8f0"/>
-<rect x="392" y="176" width="48" height="48" fill="#e8e8f0"/>
-<rect x="232" y="126" width="48" height="48" fill="#e8e8f0"/>
-<g stroke="#55556e" stroke-width="8" fill="none">
-  <path d="M200 396 L184 428 M256 396 V436 M312 396 L328 428"/>
-</g>
+<rect x="233" y="93" width="46" height="46" fill="#e8e8f0"/>
+<rect x="73" y="361" width="46" height="46" fill="#e8e8f0"/>
+<rect x="393" y="361" width="46" height="46" fill="#e8e8f0"/>
 </svg>

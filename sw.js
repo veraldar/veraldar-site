@@ -1,4 +1,4 @@
-const CACHE = 'veraldar-v12'; // v12 (site v0.9.1): new pages, site.css/site.js; the voice door's files left the first page
+const CACHE = 'veraldar-v13'; // v13: the triangle icon replaces the Y-tree mark (icon.svg etc., all pages v=6); the voice door's files left the first page
 const CORE = ['/', '/start.html', '/site.css?v=12', '/site.js?v=12', '/tokens.css', '/icon.svg', '/fonts/commit-mono-400-regular.woff'];
 self.addEventListener('install', e => {
   // a new door replaces the old one on the next visit, not after every tab closes

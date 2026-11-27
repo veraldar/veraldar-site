@@ -1,3 +1,12 @@
-data/
+-background
 *.bak*
+data/
+icon-128.png
+icon-16.png
+icon-180.png
+icon-256.png
+icon-32.png
+icon-384.png
+icon-48.png
+icon-64.png
 __pycache__/
