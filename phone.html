@@ -25,36 +25,42 @@
   </div>
 </header>
 <main class="in">
-<!-- CLAIMS: lead-review.md package 3 (the roots key, one row per computer with its state, tap: its MAIN then its sessions, start a session there, hold to remove) = S10, S18; package 2 (live text, mic and cancel on another computer; any file both ways) = S16, S17; the road line = branch/components/pin-state.tsx. Stills come from the films' twin (seeded sessions, none of the owner's). PUBLISH ONLY after packages 2 and 3 are merged. -->
+<!-- CLAIMS (release v1.2.0; file:line at the tag v1.2.0 of tree-next):
+     main session: hold the mic ("hold the mic ↓") = branch/app/session/[slug]/page.tsx:174; type and send = :4806; attach (paperclip) = :4706; stop = :4410 (aria-label "stop"); the phone lands in MAIN after the door = spec S9.
+     the session list (back from main): header with roots, requests, artifacts, refresh keys = branch/components/app/home-parts.tsx:58-98 (roots key aria-label "roots", ArtifactsKey, refresh).
+     roots page /roots: one row per computer with its state; tap opens that computer's own screen (its MAIN bar and sessions); hold a row (not home) asks "Remove <name>?" = branch/components/roots-sheet.tsx:1-12, :348-373; branch/app/roots/[root]/page.tsx:10-13; the page links to the trunk page (the "trunk" key) = roots-sheet.tsx:399-400.
+     the trunk page lists your computers and devices and has "Pair a phone" = frontend/trunk/devices.html:19-33.
+     files a session makes: the artifacts key and its page = home-parts.tsx:15-31, branch/app/roots/[root]/artifacts/page.tsx:3-6.
+     the small line (end to end, or why not) = branch/components/pin-state.tsx:40-47. Left out, not verifiable at v1.2.0: a main session starting work on another computer, any-file-to-any-computer, the speaker tags as pills (v1.2.0 still has plain "(you)"/"(agent)" text: session-message.tsx:426-448 (spec S9 for "back from main")). -->
 <p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / on your phone</p>
 <h1 class="t">What you see on your phone</h1>
-<p>One app for all your computers. It opens on your home computer's main session.</p>
+<p>One app for all your computers. It opens on your main session.</p>
 
 <section>
 <h3>Your main session</h3>
-<p>The one you talk to first. Ask it anything; give it work. Bigger work it hands to a new session, on whichever computer fits, and reports back to you when it's done. Its sessions are listed under it, live.</p>
+<p>Talk to it first. Hold the mic to speak, or type. The paperclip sends it a file. Stop it mid-answer.</p>
 </section>
 
 <section>
 <h3>Your computers</h3>
-<p>A key on the home screen opens the list of your computers: one row each, with its state. Tap one and you see its own main session first, then its sessions. Start a new session there. Hold a row to remove that computer.</p>
-</section>
-
-<section>
-<h3>Each computer's main session</h3>
-<p>Every computer has its own, and it works the same as the one at home: hold to talk, type, send it a file, stop it mid-answer. The text comes in live, wherever the work runs. Any main session can put work on any of your computers, and you see it on your phone.</p>
+<p>Press back from main to see your sessions. The roots key in the header lists your computers, each with its state. Tap one: its own screen, with its main session and its sessions. Hold another computer's row to remove it.</p>
 </section>
 
 <section>
 <h3>Files</h3>
-<p>The paperclip sends any file to any session, on any computer. A file a session makes opens on your phone, on whichever computer it was made.</p>
+<p>What a session makes appears under the artifacts key.</p>
 </section>
 
 <section>
-<h3>The line at the bottom</h3>
-<p>It says how your phone reaches home: <code>end to end</code>, or why not. <a href="server.html">What each one means →</a></p>
+<h3>Your server</h3>
+<p>On the roots page, <b>trunk</b> opens your server's page: your phones, your computers, and <b>Pair a phone</b>.</p>
 </section>
-<p class="next"><a href="pair.html">← your phone</a><a href="server.html">what the server can see →</a></p>
+
+<section>
+<h3>The small line</h3>
+<p>It says how your phone reaches your computer: <code>end to end</code>, or why not. <a href="server.html">What each one means →</a></p>
+</section>
+<p class="next"><a href="start.html">← start</a><a href="server.html">what the server can see →</a></p>
 </main>
 <footer>
   <span class="lic">AGPL-3.0. Free for everyone. Your computers, your keys, your words.</span>

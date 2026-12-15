@@ -25,19 +25,30 @@
   </div>
 </header>
 <main class="in">
-<!-- CLAIMS: plan AP-23 (the connect line, the hub's admin token, the first paired phone, RELEASE-KEY.pub); docs/own-trunk.md "Taking access away"; install.sh (keys mode 600, ~/.config/bifrost: admin token); join.sh (each computer's own link key, mode 600, its fingerprint pinned on approval). -->
+<!-- CLAIMS (release v1.2.0; file:line at the tag v1.2.0 of tree-next unless a script is named):
+     your account: email + password + authenticator code + recovery codes = frontend/trunk/claim.html:46-52, :74-110; password kept as an argon2id hash = trunk/src/v1/idp/password.rs:1;
+       recovery codes kept as hashes = trunk/src/v1/migrations/001_idp_core.sql:19-24; the authenticator's secret is a *_enc column, sealed under the server's own trunk-kek = 001_idp_core.sql:1, :12-17.
+       No passkey is offered at v1.2.0 (its markup is commented out: claim.html:55-63, :96-108), so the page says nothing about passkeys.
+     your phones: Remove, "Its sessions, routes and voice die with it", asks a fresh code (good for 10 minutes) = frontend/trunk/shell.js:745, :872, :880; cut at once = trunk/src/v1/idp/devices.rs:209-212;
+       "Kill every device" = frontend/trunk/devices.html:41; the page is /trunk (and /devices goes to it) = trunk/src/v1/shell/mod.rs:114-116; the app's roots page links to it = branch/components/roots-sheet.tsx:399.
+     each computer: root key mode 600, WireGuard key, DTLS identity, "only public halves ever leave this machine" = root/install/root.sh:907-919 (root.sh is the release asset of v1.2.0; the same file is root/install/root.sh at the tag); folder mode 700 = root.sh:803;
+       what the computer sends to enroll (name, host, system, public keys, fingerprint, two flags) = root/install/rootjoin-v1.py:374-379 and trunk/src/v1/roots/mod.rs:387-405; "Connect" = the approval card (spec S6b);
+       Remove: "It disconnects now and its key is refused for good" = shell.js:955; the install line prints the way back = root.sh:533.
+     your model key: typed at the computer, kept in brain.env mode 600 = root.sh:1195-1243; the enroll body above has no key; no other root.sh path sends it to the trunk (spec S4c).
+     the server: its key (mode 600, root) = trunk/install/trunk.sh:678; the kek (mode 600, root; "trunk.db and its backups are unreadable without it") = trunk.sh:665-670; --uninstall = trunk.sh:13, :120.
+     the release key: YGG_SIGNER written into the script, signature checked, foreign release refused = root.sh:54, :170-186 (same in trunk.sh:66-68); voice's Python packages and speech models are fetched by uv pip / the agent itself, outside the check = root.sh:1066, :1072. -->
 <p class="crumb"><a href="index.html">veraldar</a> / who holds the keys</p>
 <h1 class="t">Who holds the keys</h1>
-<p>Every key is on a machine of yours. None is with us.</p>
+<p>Every key that opens your data is on a machine of yours. None is with us.</p>
 
 <section>
 <ul class="list">
-<li><b>the connect line</b><span>Binds your home computer to your server. Printed once by the server, pasted at home, kept there. The server keeps only a fingerprint. New one: <code>sudo bash trunk.sh --rotate-token</code>, then <code>bash install.sh --trunk</code> at home.</span></li>
-<li><b>the admin key</b><span>Your home computer's own, made by the install, kept in <code>~/.config/bifrost</code>, readable by you alone.</span></li>
-<li><b>your phones</b><span>Each paired phone holds its own key, and any of them can approve a computer that joins. Take one back: <code>bash install.sh pair --revoke NAME</code>. The computers it approved go with it.</span></li>
-<li><b>each computer</b><span>Makes its own link key when it joins. Only its public half leaves; your phone shows its fingerprint next to the code, and approving pins it. Take it back: hold it in the list and remove it.</span></li>
-<li><b>your model key</b><span>On each computer that uses it, readable by you alone. A computer you add can get it from your home computer when you approve it, over the private line between your computers, encrypted end to end. Never on the server.</span></li>
-<li><b>the release key</b><span>Signs every release of Yggdrasil. Its public half is written into each script, which checks the release against it before running any of it. A changed or foreign release is refused. Voice's Python packages and speech models come from their own sources, outside that check.</span></li>
+<li><b>your account</b><span>Email, password, and a 6-digit code from your authenticator app. Recovery codes come once: keep them. The server keeps your password only as a hash.</span></li>
+<li><b>your phones</b><span>Each phone is signed in on its own. Take one back: your server's <code>/trunk</code> page, <b>Remove</b>. It is cut at once. Lost it? <b>Kill every device</b>.</span></li>
+<li><b>each computer</b><span>Makes its own keys. They stay on it, readable by you alone. Only the public halves leave. Take it back: <code>/trunk</code>, <b>Remove</b>. Its key is refused for good.</span></li>
+<li><b>your model key</b><span>Typed on each computer, kept there. Never sent to the server.</span></li>
+<li><b>the server</b><span>Its own key and certificate, and a key that seals its secrets. Only root on the server reads them.</span></li>
+<li><b>the release key</b><span>Signs every release. Each script checks the release against it before running any of it. A changed or foreign release is refused. Voice's Python packages and speech models come from other sources, outside that check.</span></li>
 </ul>
 </section>
 <p class="next"><a href="server.html">← what the server can see</a><a href="start.html">start →</a></p>
