@@ -198,3 +198,68 @@ pre.tree-txt i{font-style:normal;color:var(--oz-dim)}
 .in > p.limit{margin:10px 0 12px}
 .film.main{max-width:430px;margin:0 auto 34px}
 .up{font-size:12px;letter-spacing:.2em;color:var(--oz-dim);margin:0 0 14px}
+
+/* ── start: the short page (12-15). Pictures carry it; every colour is a theme token ── */
+.k-h{font-size:28px;margin-top:22px}
+.k-lead{font-size:15px;color:var(--oz-dim);margin:0 0 6px}
+.k-hero{margin:18px 0 4px}
+.k-hero svg,.k-shot{display:block;width:100%;height:auto}
+.k-hero svg *{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k-dev,.k-dev *{stroke:var(--oz-text)}
+.k-fill{fill:var(--oz-surface)!important;stroke:var(--oz-border)!important;stroke-width:1!important}
+.k-wire{stroke:var(--oz-border)}
+.k-flow{stroke:var(--oz-active);stroke-dasharray:6 14;animation:kflow 1.1s linear infinite}
+.k-d2{animation-delay:-.5s}
+@keyframes kflow{to{stroke-dashoffset:-40}}
+.k-voice path{stroke:var(--oz-success);transform-box:fill-box;transform-origin:center;animation:kwave 1s ease-in-out infinite}
+.k-voice path:nth-child(2){animation-delay:-.25s}.k-voice path:nth-child(3){animation-delay:-.5s}.k-voice path:nth-child(4){animation-delay:-.75s}
+@keyframes kwave{50%{transform:scaleY(.35)}}
+.k-led circle{fill:var(--oz-success)!important;stroke:none!important;animation:breathe 1.6s ease-in-out infinite}
+.k-led circle:nth-child(2){animation-delay:-.5s}.k-led circle:nth-child(3){animation-delay:-1s}
+.k-tree{stroke:var(--oz-success)!important}
+.k-lab text{fill:var(--oz-dim)!important;stroke:none!important;font:11px "Commit Mono",ui-monospace,monospace}
+.k-film{margin:0 0 6px;font-size:13px;text-align:center}
+.k-film a{color:var(--oz-active);text-decoration:none}
+.k-sec{padding:26px 0!important}
+.k-sec h2{margin-bottom:14px}
+.k-get{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.k-get div{border:1px solid var(--oz-border);background:var(--oz-surface);padding:14px 8px 12px;text-align:center;font-size:12px;line-height:1.35}
+.k-get svg,.k-need svg{width:26px;height:26px;fill:none;stroke:var(--oz-active);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.k-get svg{display:block;margin:0 auto 8px}
+.k-get b{display:block;font-weight:600;font-size:13px;margin-bottom:3px}
+.k-get span{color:var(--oz-dim)}
+.in .k-need{list-style:none;margin:0;display:grid;gap:10px}
+.in .k-need li{display:flex;align-items:center;gap:12px;margin:0;font-size:13px}
+.k-need svg{flex:none;width:22px;height:22px;stroke:var(--oz-dim)}
+.k-step{padding:28px 0!important}
+.k-n{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.22em;color:var(--oz-dim);margin:0 0 12px!important}
+.k-n i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--oz-active);color:var(--oz-bg);font-size:17px;font-weight:600;letter-spacing:0}
+.k-shot{margin:12px 0}
+.k-narrow{max-width:300px}
+.k-shot text{font-family:"Commit Mono",ui-monospace,monospace;font-size:10.5px;fill:var(--oz-text)}
+.k-win{fill:var(--oz-surface);stroke:var(--oz-border)}
+.k-dot{fill:var(--oz-border)}
+.k-bar{fill:var(--oz-surface-hover);stroke:var(--oz-border)}
+.k-shot .k-sm{font-size:8.5px;fill:var(--oz-dim)}
+.k-shot .k-ok{fill:var(--oz-success)}
+.k-shot .k-hi{fill:var(--oz-active)}
+.k-shot .k-code{fill:var(--oz-success);font-size:9.5px}
+.k-box{fill:var(--oz-bg);stroke:var(--oz-border)}
+.k-btn{fill:var(--oz-active);animation:breathe 1.8s ease-in-out infinite}
+.k-shot .k-btx{fill:var(--oz-bg);font-weight:600}
+.k-qr>rect:first-child{fill:#fff;stroke:var(--oz-border)}
+.k-qf{fill:#111}
+.k-scan{fill:var(--oz-active)!important;animation:kscan 1.8s ease-in-out infinite alternate}
+@keyframes kscan{to{transform:translateY(74px)}}
+.k-arrow{fill:none;stroke:var(--oz-active);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k-step .k-dev rect{fill:var(--oz-bg);stroke:var(--oz-text);stroke-width:2}
+.k-mic{fill:var(--oz-active);animation:breathe 1.4s ease-in-out infinite}
+.k-mfg{fill:var(--oz-bg)}
+.k-bub{fill:var(--oz-border)}
+.k-bub2{fill:var(--oz-success);opacity:.7}
+.k-then{font-size:15px;line-height:1.5}
+.k-then b{color:var(--oz-active);font-weight:600}
+.k-more p{font-size:14px}
+.k-rm{margin-top:10px;font-size:12px}
+.k-rm summary{cursor:pointer;color:var(--oz-dim)}
+.k-rm p{margin-top:8px!important}

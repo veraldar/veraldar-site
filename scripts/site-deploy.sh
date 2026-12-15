@@ -103,8 +103,8 @@ for f in "${FILES[@]}"; do
   got=$(curl -fsS --max-time 20 "$URL/$f?deploy=$STAMP" | sha256sum | cut -d' ' -f1 || true)
   [ "$got" = "$(sha256sum "$f" | cut -d' ' -f1)" ] || { say "  differs  $URL/$f"; bad=1; }
 done
-n=$(curl -fsS --max-time 20 "$URL/start.html?deploy=$STAMP" | grep -c "releases/download/$V/install.sh" || true)
-[ "${n:-0}" -ge 1 ] || { say "  start.html does not link releases/download/$V/install.sh"; bad=1; }
+n=$(curl -fsS --max-time 20 "$URL/start.html?deploy=$STAMP" | grep -c "releases/download/$V/trunk.sh" || true)
+[ "${n:-0}" -ge 1 ] || { say "  start.html does not link releases/download/$V/trunk.sh"; bad=1; }
 for f in "${PAGES[@]}"; do
   curl -fsS --max-time 20 "$URL/$f?deploy=$STAMP" | grep -qiE 'git clone|lab/yggdrasil|docker compose' \
     && { say "  $f still shows an old install line"; bad=1; }

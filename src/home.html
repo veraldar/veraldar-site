@@ -1,38 +1,5 @@
-<!-- your home computer | The Linux computer that stays on: the brain, the app, voice. One command, no admin rights, no docker. -->
-<!-- CLAIMS: root/install/install.sh (header); docs/own-trunk.md step 2; sim/own-trunk-e2e.sh; S11 Linux; S14. "type and listen without the trunk": v0.9.0 start page, browsers give the mic only over https. -->
-<p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / your home computer</p>
-<h1 class="t">Your home computer</h1>
-<p>The computer that stays on. It holds the brain, your main session, your files and the voice. It runs as your user: no admin rights, no docker.</p>
-
-<section>
-<h3>What you need</h3>
-<ul>
-<li>Linux x86_64 with systemd, and 2.5 GB free: Debian 12+, Ubuntu 22.04+, Arch and others. Voice needs Python 3.10 or newer.</li>
-<li>A few packages. On Debian or Ubuntu:</li>
-</ul>
-<div class="cmd"><pre>sudo apt install curl ca-certificates openssh-client libopus0 python3-venv bzip2</pre></div>
-<ul>
-<li>The connect line from <a href="trunk.html">your trunk</a>.</li>
-<li>Your key for a model provider (Z AI, OpenRouter, Anthropic, OpenAI or another), or a model on your own network.</li>
-</ul>
-</section>
-
-<section>
-<h3>Install it</h3>
-<div class="cmd"><span class="w">ON YOUR HOME COMPUTER</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/install.sh
-bash install.sh --trunk</pre></div>
-<p>It asks two things: the model provider (below), then the connect line. The key and the line are not shown while you paste, and never land in your shell's history. It downloads the release, checks its signature, and installs everything prebuilt. Voice also fetches its Python packages and speech models from their own sources, which the release's signature does not cover.</p>
-<p class="see"><b>It ends</b> by checking the whole path. Look for <code>trunk https://trunk.example.org/pair → 200</code>.</p>
-<p class="d">It keeps running when you log out, and starts when the computer starts. If it says it could not turn that on: <code>sudo loginctl enable-linger $USER</code>.</p>
-</section>
-
-{{MODEL:home}}
-<section>
-<h3>Good to know</h3>
-<ul>
-<li>Your model key stays on this computer, in <code>~/.config/yggdrasil/yggdrasil.env</code>, readable by you alone. Every file it writes is listed in <code>~/.config/bifrost/install-manifest.txt</code>.</li>
-<li>No server yet? <code>bash install.sh</code> alone gives you the app on your own Wi-Fi: you can type and listen. Speaking needs the trunk: a phone gives a web page its microphone only over https.</li>
-<li>Update: <code>bash install.sh --update</code>. Remove: <code>bash install.sh --uninstall</code>, which lists what goes and asks first.</li>
-</ul>
-</section>
-<p class="next"><a href="trunk.html">← your trunk</a><a href="pair.html">your phone →</a></p>
+<!-- your home computer | Setup is now three steps on one page: veraldar.org/start.html -->
+<p class="crumb"><a href="index.html">veraldar</a> / your home computer</p>
+<h1 class="t">Setup is three steps now</h1>
+<p>Server, computer, phone — all on one page.</p>
+<p class="k-then"><a href="start.html">start →</a></p>

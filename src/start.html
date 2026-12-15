@@ -1,54 +1,86 @@
-<!-- start | From nothing to talking to your computer: a small server, your home computer, your phone, then your other computers. -->
-<!-- CLAIMS: the path end to end = phase-8 demo (a fresh Debian VM from these pages alone), S11 Linux, S15 the real phone. Every command here is run as written in a clean container before publishing (scripts/check-commands.sh). -->
+<!-- start | Your own AI in three steps: a small server, your computer, your phone. -->
+<!-- CLAIMS (release {{V}}, onboarding walk GREEN on these files, see its release notes): trunk.sh --name ends with a claim link (S1);
+     the link opened on the computer makes the admin account with an authenticator code (S2); the trunk's page then shows
+     `curl -fsSL https://<trunk>/install/root.sh | bash` (S3); root.sh asks provider + key + model (S4), opens "connect this computer?" (S6b);
+     "add your phone" QR on the connected page, the phone goes on by itself (S6c, S8). root.sh runs on Linux, WSL2, macOS. -->
 <p class="crumb"><a href="index.html">veraldar</a> / start</p>
-<h1 class="t">From nothing to talking to your computer</h1>
-<p>Four steps. The first three once, the fourth for each computer you add. Everything in the release is checked against its signature before any of it runs.</p>
+<h1 class="t k-h">Your own AI.<br>Three steps.</h1>
+<p class="k-lead">It lives on your computer. You talk to it from your phone.</p>
 
-<section>
-<h3>What you need</h3>
-<ul>
-<li>A Linux computer (x86_64) that stays on, with 2.5 GB free: Debian 12+, Ubuntu 22.04+, Arch and others. This is your home computer.</li>
-<li>A small rented server, Debian 11+ or Ubuntu 20.04+, the smallest plan. And a name you own pointing at it, for example <code>trunk.example.org</code>.</li>
-<li>Your key for a model provider (Z AI, OpenRouter, Anthropic, OpenAI or another), or a model on your own network.</li>
-<li>Your phone.</li>
+<figure class="k-hero" aria-label="your phone talks to your computer through your own small server">
+<svg viewBox="0 0 352 128" role="img" aria-hidden="true">
+  <path class="k-wire" d="M66 58 H138"/><path class="k-wire" d="M202 58 H274"/>
+  <path class="k-flow" d="M66 58 H138"/><path class="k-flow k-d2" d="M202 58 H274"/>
+  <g class="k-dev"><rect x="22" y="18" width="44" height="80" rx="8"/><rect class="k-fill" x="28" y="28" width="32" height="56" rx="2"/><line x1="38" y1="91" x2="50" y2="91"/></g>
+  <g class="k-voice"><path d="M36 50 v16"/><path d="M41 44 v28"/><path d="M46 52 v12"/><path d="M51 47 v22"/></g>
+  <g class="k-dev"><rect x="138" y="32" width="64" height="16" rx="2"/><rect x="138" y="52" width="64" height="16" rx="2"/><rect x="138" y="72" width="64" height="16" rx="2"/></g>
+  <g class="k-led"><circle cx="148" cy="40" r="2"/><circle cx="148" cy="60" r="2"/><circle cx="148" cy="80" r="2"/></g>
+  <g class="k-dev"><rect x="274" y="26" width="52" height="38" rx="3"/><rect class="k-fill" x="279" y="31" width="42" height="28"/><path d="M290 64 l-4 14 h28 l-4 -14"/></g>
+  <path class="k-tree" d="M300 54 v-14 M300 46 l-8 -6 M300 46 l8 -6 M300 52 l-6 -4 M300 52 l6 -4"/>
+  <g class="k-lab"><text x="44" y="118" text-anchor="middle">your phone</text><text x="170" y="118" text-anchor="middle">your server</text><text x="300" y="118" text-anchor="middle">your computer</text></g>
+</svg>
+</figure>
+<p class="k-film"><a href="index.html#films">▶ watch the film</a></p>
+
+<section class="k-sec">
+<h2>you get</h2>
+<div class="k-get">
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>Talk to it</b><span>voice or text, anywhere</span></div>
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="11" height="8" rx="1"/><rect x="10" y="12" width="11" height="8" rx="1"/><path d="M8 12v4h2"/></svg><b>All your computers</b><span>one phone for all</span></div>
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Yours</b><span>your keys, your model</span></div>
+</div>
+</section>
+
+<section class="k-sec">
+<h2>you need</h2>
+<ul class="k-need">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/></svg>a small rented server, with a name</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8"/></svg>a computer: Linux, Mac or Windows (WSL2)</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>a phone with an authenticator app</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v3"/></svg>a model key, or a model of your own</li>
 </ul>
 </section>
 
-<section>
-<h3>1 · Your trunk</h3>
-<div class="cmd"><span class="w">ON THE SERVER</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/trunk.sh
+<section class="k-step">
+<p class="k-n"><i>1</i>server</p>
+<div class="cmd"><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/trunk.sh
 sudo bash trunk.sh --name trunk.example.org</pre></div>
-<p class="see"><b>You see</b> one connect line, once. Keep it for step 2, and don't put it in a command: it holds a secret.</p>
-<p><a href="trunk.html">Your trunk, in full →</a></p>
+<svg class="k-shot" viewBox="0 0 320 92" aria-hidden="true">
+  <rect class="k-win" x="1" y="1" width="318" height="90" rx="4"/><circle class="k-dot" cx="12" cy="11" r="3"/><circle class="k-dot" cx="22" cy="11" r="3"/><circle class="k-dot" cx="32" cy="11" r="3"/>
+  <text class="k-ok" x="12" y="34">✓ signed release</text><text class="k-ok" x="12" y="50">✓ certificate</text>
+  <text class="k-hi" x="12" y="74">CLAIM IT → https://trunk…/claim</text>
+  <g class="k-qr" transform="translate(254 20)"><rect width="56" height="56"/><path d="M4 4h14v14H4zM38 4h14v14H38zM4 38h14v14H4z" class="k-qf"/><path d="M24 6h6v6h-6zM24 18h4v8h-4zM32 26h8v4h-8zM24 32h6v6h-6zM44 32h6v8h-6zM34 42h6v10h-6zM24 44h6v6h-6z" class="k-qf"/></g>
+</svg>
+<p class="k-then">Open the link it prints <b>on your computer</b>.</p>
 </section>
 
-<section>
-<h3>2 · Your home computer</h3>
-<div class="cmd"><span class="w">ON YOUR HOME COMPUTER</span><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/install.sh
-bash install.sh --trunk</pre></div>
-<p class="see"><b>It asks</b> for your model provider and its key, and for the connect line. The key and the line are not shown while you paste. <b>It ends</b> with <code>trunk https://trunk.example.org/pair → 200</code>.</p>
-<p><a href="home.html">Your home computer, in full →</a></p>
+<section class="k-step">
+<p class="k-n"><i>2</i>computer</p>
+<svg class="k-shot" viewBox="0 0 320 132" aria-hidden="true">
+  <rect class="k-win" x="1" y="1" width="318" height="130" rx="4"/><rect class="k-bar" x="44" y="6" width="190" height="12" rx="6"/><text class="k-sm" x="54" y="15">trunk.example.org</text>
+  <circle class="k-dot" cx="12" cy="12" r="3"/><circle class="k-dot" cx="22" cy="12" r="3"/><circle class="k-dot" cx="32" cy="12" r="3"/>
+  <text class="k-tx" x="14" y="42">1 · make your account</text>
+  <text class="k-tx" x="14" y="62">2 · paste this line in a terminal:</text>
+  <rect class="k-box" x="14" y="70" width="292" height="18"/><text class="k-code" x="20" y="83">curl -fsSL https://trunk…/install/root.sh | bash</text>
+  <text class="k-tx" x="14" y="112">3 · connect this computer?</text><rect class="k-btn" x="222" y="99" width="84" height="20" rx="2"/><text class="k-btx" x="264" y="113" text-anchor="middle">Connect</text>
+</svg>
+<p class="k-then">Make your account. Paste the line it shows. Pick your model. <b>Connect</b>.</p>
 </section>
 
-<section>
-<h3>3 · Your phone</h3>
-<div class="cmd"><span class="w">ON YOUR HOME COMPUTER</span><pre>bash install.sh pair</pre></div>
-<p class="see"><b>You see</b> a QR code. Scan it with the phone's camera within 5 minutes. The app opens on your phone. Add it to the home screen, hold the tree and talk.</p>
-<p><a href="pair.html">Your phone, in full →</a></p>
+<section class="k-step">
+<p class="k-n"><i>3</i>phone</p>
+<svg class="k-shot k-narrow" viewBox="0 0 220 150" aria-hidden="true">
+  <rect class="k-win" x="1" y="1" width="218" height="148" rx="4"/><text class="k-tx" x="14" y="24">add your phone</text>
+  <g class="k-qr" transform="translate(14 34)"><rect width="76" height="76"/><path d="M6 6h18v18H6zM52 6h18v18H52zM6 52h18v18H6z" class="k-qf"/><path d="M32 8h8v8h-8zM32 24h6v10h-6zM42 34h12v6H42zM30 44h8v8h-8zM58 44h8v10h-8zM46 56h8v12h-8zM32 58h8v8h-8z" class="k-qf"/><rect class="k-scan" x="2" y="0" width="72" height="2"/></g>
+  <path class="k-arrow" d="M100 72 h22 m-6 -6 l6 6 l-6 6"/>
+  <g class="k-dev"><rect x="134" y="24" width="64" height="112" rx="8"/></g>
+  <circle class="k-mic" cx="166" cy="104" r="14"/><rect class="k-mfg" x="162" y="96" width="8" height="13" rx="4"/>
+  <rect class="k-bub" x="142" y="40" width="42" height="12" rx="6"/><rect class="k-bub2" x="150" y="58" width="40" height="12" rx="6"/>
+</svg>
+<p class="k-then">Scan the QR. <b>Talk.</b></p>
 </section>
 
-<section>
-<h3>4 · Your other computers</h3>
-<div class="os">
-<a href="add-linux.html">Linux<small>x86_64</small></a>
-<a href="add-mac.html">Mac<small>Apple silicon · beta</small></a>
-<a href="add-windows.html">Windows<small>10 and 11 · beta</small></a>
-</div>
-<p>Each one shows a QR and a code. Scan the QR with your paired phone, check that the code is the same, then tap <b>Add to my tree</b>. It can use the same model as your home computer, or its own. It joins with its own main session, and you can talk to it like the first.</p>
-</section>
-
-<section>
-<h3>Then</h3>
-<p><a href="phone.html">What you see on your phone →</a></p>
-<p class="d">To take any of it away: <code>sudo bash trunk.sh --uninstall</code> on the server, <code>bash install.sh --uninstall</code> at home, <code>bash join.sh --uninstall</code> on another computer. Each lists what goes and asks first.</p>
+<section class="k-sec k-more">
+<p><b>More computers?</b> Paste the same line on each.</p>
+<details class="k-rm"><summary>remove it</summary><p class="d">Server: <code>sudo bash trunk.sh --uninstall</code><br>Computer: the same line, ending <code>| bash -s -- --uninstall -y</code></p></details>
 </section>

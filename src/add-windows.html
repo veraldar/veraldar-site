@@ -1,42 +1,5 @@
-<!-- add a Windows PC | Make a Windows 10 or 11 PC one more root of your tree: one installer, seven steps, approve it on your phone. -->
-<!-- CLAIMS: implementation-plan.md E3 AP-16 (the installer's seven steps) and §5.3 W1–W7 (this checklist, adapted: a new user types their own trunk's address) + A1–A4 (checked from the hub). beta until the owner's run passes and P4 reports Windows PROVEN. Unsigned for v0.9.1, hence the SmartScreen step. -->
-<!-- GATE: publish only when (1) p4-release + p4-win are merged and the .exe is in the signed SHA256SUMS, (2) DONE 11-21: the model step is in the installer (tree-next 8fc5d3b2 win/veraldar.nsi) and steps 3–5 here follow its screens: Restart Windows → Trunk address → Model → Getting this PC ready → Approve on your phone → Connected as. NOT held for the owner's run: it goes out with v0.9.1 marked beta until that run passes. "hold it in the list" = package 3. -->
-<p class="crumb"><a href="index.html">veraldar</a> / <a href="start.html">start</a> / add a computer</p>
-<h1 class="t">Add a Windows PC <span class="tag">beta</span></h1>
-<div class="os">
-<a href="add-linux.html">Linux<small>x86_64</small></a>
-<a href="add-mac.html">Mac<small>Apple silicon · beta</small></a>
-<a href="add-windows.html" aria-current="page">Windows<small>10 and 11 · beta</small></a>
-</div>
-<p>Windows 10 (version 2004 or later) or Windows 11, on a 64-bit Intel or AMD PC. One installer, no terminal. It sets up WSL, Windows' own Linux, runs your computer's root there, and may restart Windows once.</p>
-<p class="limit">Where it stands: the installer has passed its checks on a stand-in for Windows, not yet on a real PC. That run is the next test.</p>
-<p>Before you start: your home computer and phone set up (<a href="start.html">start</a>), and your trunk's address.</p>
-
-<section>
-<h3>Seven steps</h3>
-<table class="steps">
-<thead><tr><th></th><th>DO</th><th>YOU SEE</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>On the PC, download <a href="https://github.com/veraldar/yggdrasil/releases/download/{{V}}/Veraldar-Setup-{{N}}.exe">Veraldar-Setup-{{N}}.exe</a>.</td><td>The file in Downloads.</td></tr>
-<tr><td>2</td><td>Open it. If a blue box says "Windows protected your PC", tap <b>More info</b>, then <b>Run anyway</b>.</td><td>The Veraldar installer.</td></tr>
-<tr><td>3</td><td>Click <b>Next</b>. If WSL is missing, Windows asks once for admin permission, then to restart: let it, and log in again. It goes on by itself.</td><td>The same installer, back without you opening it.</td></tr>
-<tr><td>4</td><td>On <b>Trunk address</b>, type your trunk's address, the one your phone opens (for example <code>https://trunk.example.org</code>). On <b>Model</b>, leave <b>Same as the home root</b>, or pick a provider (below).</td><td><b>Getting this PC ready</b>, for a few minutes. Then a QR and a row of letters.</td></tr>
-<tr><td>5</td><td>Scan the code with your paired phone. Check that the phone shows the same letters, then tap <b>Add to my tree</b>.</td><td>The installer says <b>Connected as …</b></td></tr>
-<tr><td>6</td><td>On your phone, open your computers. Then restart the PC, log in, and wait two minutes.</td><td>The PC in the list. After the restart, back by itself.</td></tr>
-<tr><td>7</td><td>Talk to the PC's main session from your phone.</td><td>It answers, from Windows.</td></tr>
-</tbody>
-</table>
-<p class="d">The blue box in step 2 is there because this release is not signed with a Microsoft certificate yet. The installer is in the release's signed list of checksums, like every other file.</p>
-</section>
-
-{{MODEL:join}}
-<section>
-<h3>If a step fails</h3>
-<p>The last screen shows a step code, for example <code>W-OS</code> (this Windows), <code>W-WSL</code> (Windows' Linux), <code>W-NET</code> (the network), <code>W-SIG</code> (the release check), <code>W-MODEL</code> (the model), <code>W-JOIN</code> (the join) or <code>W-RUN</code> (starting it). The file <code>%LOCALAPPDATA%\Veraldar\install-report.txt</code> says what happened at each step, with no secrets in it. Send the code or a photo of the screen to your main session, or <a href="https://github.com/veraldar/yggdrasil/issues">open an issue</a> with it.</p>
-</section>
-
-<section>
-<h3>Remove it</h3>
-<p>Windows Settings → Apps → <b>Veraldar</b> → Uninstall. It stops the PC's root and removes it from startup; WSL itself stays. Then hold the PC in the list on your phone and remove it there.</p>
-</section>
-<p class="next"><a href="start.html">← start</a><a href="phone.html">what you see on your phone →</a></p>
+<!-- add a Windows PC | Setup is now three steps on one page: veraldar.org/start.html -->
+<p class="crumb"><a href="index.html">veraldar</a> / add a Windows PC</p>
+<h1 class="t">Setup is three steps now</h1>
+<p>Server, computer, phone — all on one page.</p>
+<p class="k-then"><a href="start.html">start →</a></p>
