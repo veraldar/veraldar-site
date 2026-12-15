@@ -1,4 +1,4 @@
-const CACHE = 'veraldar-v14'; // v14: the short start page + the 40 s main film (films/yggdrasil.* ?v=2); v13: the triangle icon replaces the Y-tree mark (icon.svg etc., all pages v=6); the voice door's files left the first page
+const CACHE = 'veraldar-v15'; // v15: the three close-ups re-recorded on today's app (?v=2); v14: the short start page + the 40 s main film (films/yggdrasil.* ?v=2); v13: the triangle icon replaces the Y-tree mark (icon.svg etc., all pages v=6); the voice door's files left the first page
 const CORE = ['/', '/start.html', '/site.css?v=13', '/site.js?v=13', '/tokens.css', '/icon.svg', '/fonts/commit-mono-400-regular.woff'];
 self.addEventListener('install', e => {
   // a new door replaces the old one on the next visit, not after every tab closes
