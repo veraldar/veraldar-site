@@ -10,6 +10,14 @@ function setTheme(t,save){if(!BG[t])t='aether';root.classList.add('swap');root.d
 setTheme(root.dataset.theme,false);
 $$('#theme-menu [data-t]').forEach(b=>b.addEventListener('click',()=>{setTheme(b.dataset.t,true);const d=b.closest('details');if(d)d.open=false}));
 document.addEventListener('click',e=>{const d=$('details.thm[open]');if(d&&!d.contains(e.target))d.open=false});
+/* with a mouse, pointing at a theme shows it on the page at once; leaving the menu, or closing it, goes back to the
+   chosen one (the card with aria-checked). Touch and pen never preview: a tap still just selects. */
+const look=t=>{if(!BG[t]||root.dataset.theme===t)return;root.classList.add('swap');root.dataset.theme=t;
+  const m=$('meta[name=theme-color]');if(m)m.setAttribute('content',BG[t]);requestAnimationFrame(()=>root.classList.remove('swap'))};
+const menu=$('#theme-menu'),chosen=()=>{const c=$('[aria-checked=true]',menu);return c?c.dataset.t:'aether'};
+if(menu){$$('[data-t]',menu).forEach(b=>b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')look(b.dataset.t)}));
+  menu.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')look(chosen())});
+  const d=menu.closest('details');if(d)d.addEventListener('toggle',()=>{if(!d.open)look(chosen())})}
 /* copy: the command exactly as shown */
 $$('.cmd').forEach(c=>{const pre=$('pre',c);if(!pre||!navigator.clipboard)return;
   const b=document.createElement('button');b.type='button';b.textContent='copy';
