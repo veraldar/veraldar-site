@@ -263,3 +263,15 @@ pre.tree-txt i{font-style:normal;color:var(--oz-dim)}
 .k-rm{margin-top:10px;font-size:12px}
 .k-rm summary{cursor:pointer;color:var(--oz-dim)}
 .k-rm p{margin-top:8px!important}
+
+/* ── theme picker (12-16): a grid of cards — a colour strip of the world, its name, a tick on the current one ── */
+#theme-pop{left:0;right:0;min-width:0;padding:0 10px 10px}
+#theme-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#theme-menu button{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:64px;padding:8px;border:1px solid var(--oz-border);background:var(--oz-surface);text-align:left;font-size:13px;color:var(--oz-text);position:relative}
+#theme-menu button:hover{border-color:var(--oz-text)}
+#theme-menu button[aria-checked=true]{border:2px solid var(--oz-active);padding:7px}
+#theme-menu button[aria-checked=true]::after{content:"✓";position:absolute;right:8px;bottom:6px;color:var(--oz-active);font-weight:600}
+#theme-menu .sw{display:flex;gap:0;height:22px;width:100%;box-shadow:0 0 0 1px var(--oz-border)}
+#theme-menu .sw i{width:auto;height:100%;border-radius:0;box-shadow:none;flex:1}
+#theme-menu .sw i:first-child{flex:2}
+@media (min-width:560px){#theme-menu{grid-template-columns:repeat(4,1fr)}}
