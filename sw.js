@@ -1,4 +1,4 @@
-const CACHE = 'veraldar-v17'; // v17: hovering a theme with a mouse previews it (site.js v15); v16: the theme picker as a grid of cards (css v14); v15: the three close-ups re-recorded on today's app (?v=2); v14: the short start page + the 40 s main film (films/yggdrasil.* ?v=2); v13: the triangle icon replaces the Y-tree mark (icon.svg etc., all pages v=6); the voice door's files left the first page
+const CACHE = 'veraldar-v18'; // v18: evolution.json (world-tree AI EVOLUTION lines) fetched network-first like the other data files; v17: hovering a theme with a mouse previews it (site.js v15); v16: the theme picker as a grid of cards (css v14); v15: the three close-ups re-recorded on today's app (?v=2); v14: the short start page + the 40 s main film (films/yggdrasil.* ?v=2); v13: the triangle icon replaces the Y-tree mark (icon.svg etc., all pages v=6); the voice door's files left the first page
 const CORE = ['/', '/start.html', '/site.css?v=15', '/site.js?v=15', '/tokens.css', '/icon.svg', '/fonts/commit-mono-400-regular.woff'];
 self.addEventListener('install', e => {
   // a new door replaces the old one on the next visit, not after every tab closes
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(fresh(e.request));
     return;
   }
-  if (/realms\.json|realms\.provenance\.json|feed\.xml|history\.json|trends\.json|countries\.json|github\.json|github-trends\.json/.test(url.pathname)) {
+  if (/realms\.json|realms\.provenance\.json|feed\.xml|history\.json|trends\.json|countries\.json|github\.json|github-trends\.json|evolution\.json/.test(url.pathname)) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;
   }

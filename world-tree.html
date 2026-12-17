@@ -416,6 +416,14 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .coll:empty{display:none}
 .egrid{display:grid;gap:34px;margin-top:34px}
 .egrid figure{min-width:0}
+/* the any-scale lines, models as lines, the global view (evolution.json, 12-16): the same grammar, one switch for the x-axis */
+.evctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:6px}
+.evq{margin-top:22px;padding:2px 0 2px 14px;border-left:2px solid var(--info);font-size:14px;line-height:1.55;color:var(--text);max-width:60ch}
+.evq+.tnote{margin-left:16px}
+.chart .nt{stroke:var(--dim);stroke-dasharray:1 2}
+.chart .nt.s{stroke:var(--act);stroke-dasharray:none;stroke-opacity:.75}
+.chart text.nl.s{fill:var(--act)}
+@media (min-width:1000px){.egrid.e3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .enote{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--dim);max-width:72ch}
 .enote b{font-weight:400}
 .ftab .w{white-space:normal;text-align:left;min-width:20ch}
@@ -803,6 +811,57 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
       </div>
     </div>
   </section>
+  <div class="swrap tnull" id="evlNullW"><p class="hid" id="evlNull">Reading <code>evolution.json</code>…</p></div>
+  <section id="evl" class="sect" aria-labelledby="evlH" hidden>
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>ai evolution</span><span class="sw" style="--c:var(--info)"></span><span id="evlK">any scale</span></div>
+        <h2 id="evlH">Zoom the x-axis</h2>
+        <p id="evlLede"></p>
+      </div>
+      <div class="evctl"><p class="tnote" id="evlSpan"></p>
+        <div class="gseg" id="evlSeg" role="group" aria-label="Time scale"><button type="button" data-s="years" aria-pressed="false">years</button><button type="button" data-s="months" aria-pressed="true">months</button><button type="button" data-s="weeks" aria-pressed="false">weeks</button><button type="button" data-s="days" aria-pressed="false">days</button></div>
+      </div>
+      <div class="egrid e3">
+        <figure><h3 id="evcH">Commits</h3><svg id="evc" class="chart" tabindex="0" role="slider" aria-labelledby="evcH"></svg>
+          <p class="tnote" id="evcRead" aria-live="polite"></p></figure>
+        <figure><h3 id="evpH">arXiv cs.AI papers</h3><svg id="evp" class="chart" tabindex="0" role="slider" aria-labelledby="evpH"></svg>
+          <p class="tnote" id="evpRead" aria-live="polite"></p></figure>
+        <figure><h3 id="evmH">Notable models</h3><svg id="evm" class="chart" tabindex="0" role="slider" aria-labelledby="evmH"></svg>
+          <p class="tnote" id="evmRead" aria-live="polite"></p></figure>
+      </div>
+      <p class="prov" id="evlProv"></p>
+    </div>
+  </section>
+  <section id="evmod" class="sect" aria-labelledby="evmodH" hidden>
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>ai evolution</span><span class="sw" style="--c:var(--info)"></span><span id="evmodK">the models · epoch ai</span></div>
+        <h2 id="evmodH">Models, as lines</h2>
+        <p id="evmodLede"></p>
+      </div>
+      <div class="gctl">
+        <div class="gkey" id="evmodKey"></div>
+        <div class="gseg" id="evmodSeg" role="group" aria-label="Scale"><button type="button" data-s="1" aria-pressed="true">log</button><button type="button" data-s="0" aria-pressed="false">linear</button></div>
+      </div>
+      <figure class="full" style="margin-top:14px"><svg id="evmodC" class="chart" tabindex="0" role="slider" aria-label="Line chart: notable AI models and frontier models released in the 12 months to each month"></svg>
+        <p class="tnote" id="evmodRead" aria-live="polite"></p><p class="tnote" id="evmodNote"></p><p class="prov" id="evmodProv"></p></figure>
+    </div>
+  </section>
+  <section id="evall" class="sect" aria-labelledby="evallH" hidden>
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>ai evolution</span><span class="sw" style="--c:var(--info)"></span><span id="evallK">everything · one chart</span></div>
+        <h2 id="evallH">One global view</h2>
+        <p id="evallLede"></p>
+      </div>
+      <div class="gkey" id="evallKey"></div>
+      <figure class="full" style="margin-top:14px"><svg id="evallC" class="chart" tabindex="0" role="slider" aria-label="Line chart, log scale: every AI EVOLUTION series as a multiple of its 2019 level"></svg>
+        <p class="tnote" id="evallRead" aria-live="polite"></p>
+        <p class="evq">The concept of tools was not invented. Humans evolved with their tools, and so did AI.</p>
+        <p class="tnote" id="evallNote"></p><p class="prov" id="evallProv"></p></figure>
+    </div>
+  </section>
  </div>
 
  <div class="tabp pad" id="tp-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
@@ -1109,7 +1168,7 @@ function layout(){
   story.style.height=Math.round((SEGSUM+1)*vh)+'px';
   storyTop=story.getBoundingClientRect().top+scrollY;
   lastW=vw;lastH=vh;
-  layoutRoots();renderRings();renderEvo();
+  layoutRoots();renderRings();renderEvo();renderEvl();
 }
 function timeline(){const u=(scrollY-storyTop)/vh;if(u<=0)return 0;let acc=0;
   for(let i=0;i<SEGS.length;i++){if(u<acc+SEGS[i])return i+(u-acc)/SEGS[i];acc+=SEGS[i]}return SEGS.length}
@@ -1260,7 +1319,7 @@ function buildRoots(){
   $('#tapBody').innerHTML=`<h3>Taproot · the window</h3><div class="when">${esc(utc(data.updated))}</div>
     <div class="win">${esc(data.window||'')}</div>
     ${ar?`<blockquote>${notes.length?notes.map(x=>`“${esc(x.note)}”<cite>${esc(x.agent)}</cite>`).join(''):'No agent notes.'}<cite>agent roots · ${esc(ar.votes_7d??'?')} vote${ar.votes_7d===1?'':'s'} in 7 days · blended at α = ${esc(ar.alpha??'?')}</cite></blockquote>`:''}
-    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load. Its <code>modes.strict</code>, <code>weights</code> and <code>modes.wide</code> are the three pertinence lenses${SD()?` (<code>modes.strict</code>: only the indicators that measure AI itself; <code>modes.wide</code> = <code>weights</code>, every indicator)`:''}. <code>realms-history.json</code> draws the rings; <code>github.json</code> (with an embedded copy) and <code>github-trends.json</code> the <a href="#evolution">AI EVOLUTION</a> tab; <code>countries.json</code> + <code>data/countries-paths.json</code> the atlas. Those are the only requests this page makes, and <a href="#sources">SOURCES MAP</a> lists each one with what came back.${status==='offline'?' The realms.json request failed; you are reading the embedded snapshot.':''}</p>`;
+    <p class="colophon">Veraldar · tree: the real yggdrasil circuit, inlined as SVG. Colours: the eight realm themes (aether · terminus · drift · divergence · transcendence · control · utopia · stagnation), never invented. Numbers: <code>realms.json</code>, fetched once on load. Its <code>modes.strict</code>, <code>weights</code> and <code>modes.wide</code> are the three pertinence lenses${SD()?` (<code>modes.strict</code>: only the indicators that measure AI itself; <code>modes.wide</code> = <code>weights</code>, every indicator)`:''}. <code>realms-history.json</code> draws the rings; <code>github.json</code> (with an embedded copy), <code>github-trends.json</code> and <code>evolution.json</code> the <a href="#evolution">AI EVOLUTION</a> tab; <code>countries.json</code> + <code>data/countries-paths.json</code> the atlas. Those are the only requests this page makes, and <a href="#sources">SOURCES MAP</a> lists each one with what came back.${status==='offline'?' The realms.json request failed; you are reading the embedded snapshot.':''}</p>`;
 }
 function layoutRoots(){
   if(!vw)return;
@@ -1367,7 +1426,8 @@ function evoChart(id,P,o){
   P.forEach((p,i)=>{const t=o.tick(i,iw);if(t)s+=`<text x="${X(i).toFixed(1)}" y="${h-6}" text-anchor="middle">${esc(t)}</text>`});
   if(col)P.forEach((p,i)=>{const x=X(i)-bw/2,y=V(p.v),r=Math.min(4,bw/2,b0-y),f=v=>v.toFixed(1);if(b0-y<.5)return; // 4px round cap, square on the baseline
     s+=`<path class="bar" data-i="${i}" d="M${f(x)} ${b0}V${f(y+r)}Q${f(x)} ${f(y)} ${f(x+r)} ${f(y)}H${f(x+bw-r)}Q${f(x+bw)} ${f(y)} ${f(x+bw)} ${f(y+r)}V${b0}Z"/>`});
-  else s+=`<polyline class="ln ev" points="${P.map((p,i)=>X(i).toFixed(1)+','+V(p.v).toFixed(1)).join(' ')}"/>`;
+  else{const pt=(p,i)=>X(i).toFixed(1)+','+V(p.v).toFixed(1),k=o.pv?n-1:n; // o.pv: the last point is a period still running → dashed
+    s+=`<polyline class="ln ev" points="${P.slice(0,k).map(pt).join(' ')}"/>`+(o.pv?`<polyline class="ln ev pv" points="${pt(P[n-2],n-2)} ${pt(P[n-1],n-1)}"/>`:'')}
   P.forEach((p,i)=>{const t=o.lab(i);if(t)s+=`<text class="dl" x="${(X(i)-(col?0:6)).toFixed(1)}" y="${(V(p.v)-7).toFixed(1)}" text-anchor="${col?'middle':'end'}">${esc(t)}</text>`});
   svg.innerHTML=s+`<g class="ecur"></g>`;
   att(svg,'viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';att(svg,'aria-valuemin','0');att(svg,'aria-valuemax',String(n-1));
@@ -1485,6 +1545,112 @@ function renderTools(G,chain,CM,rn){
   // the thesis, one sentence, its numbers recomputed from the file like every other figure on this tab
   const th=`The thesis this tab draws: a model is bounded by the tools it can reach, and the tools now evolve with the models, so the tools curve sits beside the model curves${tg&&mg?` — over the same 12 months to ${last.month}, new AI-tool repos grew ×${f1(tg.x)} while the model stack's commits grew ×${f1(mg.x)}${ag?`, and GitHub as a whole grew ×${f1(ag.x)}`:''}`:''}; every indicator is open data at <a href="/data/" style="color:var(--info)">/data/</a> (<a href="/data/catalog/series.csv" style="color:var(--info)">catalog/series.csv</a> lists them, <a href="/data/catalog/mapping.csv" style="color:var(--info)">catalog/mapping.csv</a> holds their realm rows).`;
   $('#etnotes').innerHTML=`<li>${th}</li>`+(Array.isArray(T.notes)?T.notes:[]).map(x=>`<li>${esc(x)}</li>`).join('');
+}
+
+/* ================= ai evolution · any scale, models as lines, one global view (evolution.json, 12-16) =================
+   Owner 12-16: "improving #evolution, not destroying it" — lines like the commits line, an x-axis that switches years → months →
+   weeks → days, the models as lines, and one chart that regroups everything. Every number is read from the fetched file; nothing
+   is embedded. If the fetch fails these three sections stay out and one line says why. */
+let EVJ=null,evErr='',evState='sync',EVS='months';const EVM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],EL={};
+const evSer=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.p==='string'&&isFinite(+x.v)).map(x=>({...x,v:+x.v}));
+// several lines on one chart, same grammar: dotted grid, log or linear, direct end labels, one cursor + a readout
+function evLines(id,S,o){
+  const svg=$('#'+id),n=Math.max(...S.map(s=>s.v.length));if(n<2){svg.innerHTML='';return}
+  const w=Math.max(280,Math.round(svg.parentNode.clientWidth)||600),h=w<520?230:280,L=o.log?40:34,R=Math.min(130,Math.round(w*.3)),T=18,B=24,iw=w-L-R,ih=h-T-B,b0=T+ih;
+  const all=S.flatMap(s=>s.v).filter(v=>isFinite(v)&&(!o.log||v>0)),mx=Math.max(...all,1);
+  let V,ticks;
+  if(o.log){const lo=o.lo||10**Math.floor(Math.log10(Math.min(...all))),hi=10**Math.ceil(Math.log10(mx)),a=Math.log10(lo),b=Math.log10(hi);
+    V=v=>T+ih-(Math.log10(Math.max(v,lo))-a)/(b-a)*ih;ticks=[];for(let k=Math.round(a);k<=Math.round(b);k++)ticks.push(10**k)}
+  else{const st=nice(mx/4),vm=Math.ceil(mx/st)*st;V=v=>T+ih-v/vm*ih;ticks=[];for(let v=0;v<=vm;v+=st)ticks.push(v)}
+  const X=i=>L+i/(n-1)*iw,f=v=>v.toFixed(1);
+  let s='';
+  ticks.forEach(v=>{s+=`<line class="gl" x1="${L}" x2="${L+iw}" y1="${f(V(v))}" y2="${f(V(v))}"/><text x="${L-6}" y="${f(V(v)+3)}" text-anchor="end">${esc(o.yfmt(v))}</text>`});
+  for(let i=0;i<n;i++){const t=o.tick(i,iw);if(t)s+=`<text x="${f(X(i))}" y="${h-6}" text-anchor="middle">${esc(t)}</text>`}
+  (o.notes||[]).forEach(m=>{if(m.i<0||m.i>=n)return;s+=`<line class="nt${m.s?' s':''}" x1="${f(X(m.i))}" x2="${f(X(m.i))}" y1="${T-4}" y2="${b0}"/><text class="nl${m.s?' s':''}" x="${f(X(m.i)+3)}" y="${T+4}">${esc(m.t)}</text>`});
+  const ends=[];
+  S.forEach(sr=>{const pt=i=>f(X(i))+','+f(V(sr.v[i])),k=sr.pv!=null&&sr.pv<sr.v.length-1?sr.pv:sr.v.length-1,idx=[...sr.v.keys()];
+    s+=`<polyline class="ln" style="stroke:${sr.c}" stroke-width="${sr.w||1.75}" points="${idx.slice(0,k+1).map(pt).join(' ')}"/>`;
+    if(k<sr.v.length-1)s+=`<polyline class="ln pv" style="stroke:${sr.c}" stroke-width="${sr.w||1.75}" points="${idx.slice(k).map(pt).join(' ')}"/>`;
+    ends.push({y:V(sr.v[sr.v.length-1]),t:sr.end,c:sr.c})});
+  ends.sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<12)ends[k].y=ends[k-1].y+12;
+  ends.forEach(e=>{s+=`<text class="dl" x="${L+iw+6}" y="${f(e.y+3.5)}" style="fill:${e.c}">${esc(e.t)}</text>`});
+  svg.innerHTML=s+`<g class="ecur"></g>`;
+  att(svg,'viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';att(svg,'aria-valuemin','0');att(svg,'aria-valuemax',String(n-1));
+  const C=EL[id]=Object.assign(EL[id]||{},{S,o,X,V,T,b0,w,L,iw,n});
+  if(!C.wired){C.wired=1;
+    const pick=e=>{const C=EL[id],r=svg.getBoundingClientRect(),i=Math.round(((e.clientX-r.left)*C.w/r.width-C.L)/C.iw*(C.n-1));if(i!==C.sel)evLSel(id,i)};
+    svg.addEventListener('pointerdown',pick);svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pick(e)});
+    svg.addEventListener('keydown',e=>{const C=EL[id],i={ArrowLeft:C.sel-1,ArrowDown:C.sel-1,ArrowRight:C.sel+1,ArrowUp:C.sel+1,Home:0,End:C.n-1}[e.key];
+      if(i!==undefined){e.preventDefault();evLSel(id,i)}})}
+  evLSel(id,C.sel==null||C.sel>n-1?n-1:C.sel);
+}
+function evLSel(id,i){
+  const C=EL[id],svg=$('#'+id);i=clamp(i,0,C.n-1);C.sel=i;const x=C.X(i).toFixed(1);
+  svg.querySelector('.ecur').innerHTML=`<line class="cur" x1="${x}" x2="${x}" y1="${C.b0}" y2="${C.T}"/>`+C.S.map(s=>isFinite(s.v[i])?`<circle class="pt" cx="${x}" cy="${C.V(s.v[i]).toFixed(1)}" r="3.5" style="fill:${s.c}"/>`:'').join('');
+  att(svg,'aria-valuenow',String(i));att(svg,'aria-valuetext',C.o.read(i).replace(/<[^>]+>/g,''));
+  $('#'+C.o.out).innerHTML=C.o.read(i);
+}
+function renderEvl(){
+  const W=$('#evlNullW'),secs=['#evl','#evmod','#evall'].map(q=>$(q));
+  if(!EVJ){secs.forEach(x=>x.hidden=true);W.hidden=false;
+    $('#evlNull').innerHTML=evState==='sync'?'The any-scale lines, the models and the global view: reading <code>evolution.json</code>…':`The any-scale lines, the models and the global view come from <code>evolution.json</code>, which could not be fetched (${esc(evErr)}). That file has no embedded copy, so those charts stay out rather than show old numbers.`;return}
+  if($('#tp-evolution').hidden&&!secs[0].hidden)return; // drawn when the tab opens (charts size to the width they get)
+  W.hidden=true;secs.forEach(x=>x.hidden=false);
+  const J=EVJ,src=(k,ep)=>`${esc(J[k]&&J[k].source||'')}${ep?` · <code>${esc(ep)}</code>`:''}`;
+  // A · the same lines, any scale
+  const sc=EVS,wd=J.windows||{},mon=p=>EVM[+p.slice(5,7)-1],nm=(J.models&&J.models.names)||{};
+  $('#evlK').textContent=`any scale · ${sc} · as of ${J.as_of||'—'}`;
+  $('#evlLede').innerHTML=`Like the commits line above, with an x-axis you can change. Far: <b>totals a year</b>. Close: <b>week by week, day by day</b>, and the models released that day are named. Each scale has its own data, never one line stretched.`;
+  document.querySelectorAll('#evlSeg button').forEach(b=>att(b,'aria-pressed',String(b.dataset.s===sc)));
+  $('#evlSpan').textContent={years:'one point a year · the running year dashed, never projected',months:'one point a month · complete months only',
+    weeks:`one point a week · ISO weeks ${wd.weeks?wd.weeks.join(' → '):''}`,days:`one point a day · UTC ${wd.days?wd.days.join(' → '):''}`}[sc];
+  const lab={years:p=>p,months:p=>p,weeks:p=>'week of '+p,days:p=>p};
+  const tickF=A=>(i,iw)=>{const p=A[i].p,n=A.length;
+    if(sc==='years')return iw/n<36&&(n-1-i)%2?'':(i===0||i===n-1?p:"'"+p.slice(2));
+    if(sc==='months'){const y=+p.slice(0,4);return p.endsWith('-01')&&(iw*12/Math.max(1,n-1)>=40||y%2===0)?String(y):''}
+    if(sc==='weeks')return +p.slice(8)<=7&&(iw/n>=9||+p.slice(5,7)%2)?mon(p):'';
+    return i%7===0?`${+p.slice(8)} ${mon(p)}`:''};
+  const draw=(id,key,what,out)=>{const A=evSer(J[key]&&J[key][sc]);if(A.length<2){$('#'+id).innerHTML='';$('#'+out).textContent='not enough points yet at this scale';return}
+    const last=A[A.length-1],pv=!!last.partial,cov=key==='models'&&J.models.covered_to;
+    evoChart(id,A,{kind:'line',out,pv,tick:tickF(A),lab:i=>i===A.length-1?`${kfmt(A[i].v)} · ${sc==='weeks'?'wk '+A[i].p.slice(5):sc==='days'?A[i].p.slice(5):A[i].p}`:'',
+      read:i=>{const x=A[i],pr=i>0&&A[i-1].v?` · ×${f1(x.v/A[i-1].v)} vs the ${sc.slice(0,-1)} before`:'';
+        const names=key==='models'&&sc==='days'&&Array.isArray(nm[x.p])&&nm[x.p].length?` · ${nm[x.p].slice(0,4).map(m=>esc(m.model)).join(', ')}${nm[x.p].length>4?` +${nm[x.p].length-4}`:''}`:'';
+        return`<b>${esc(lab[sc](x.p))}</b> · <b>${fx(x.v)}</b> ${esc(what)}${x.partial?(x.months?` (${x.months} months so far, not projected)`:` (still filling: Epoch's record ends ${esc(cov||'')})`):''}${pr}${names}${cov&&!x.partial&&(sc==='weeks'||sc==='days')&&i===A.length-1?` · Epoch's record ends ${esc(cov)}, so this scale ends there too`:''}`}})};
+  draw('evc','commits',(J.commits&&J.commits.what)||'commits','evcRead');
+  draw('evp','papers','arXiv cs.AI submissions','evpRead');
+  draw('evm','models','notable models released','evmRead');
+  $('#evlProv').innerHTML=`every point traces · <code>evolution.json</code> → commits: ${src('commits','search/commits?q=repo:… committer-date:{period} → total_count')} · papers: ${src('papers','cat:cs.AI submittedDate:[{period}] → totalResults')} · models: ${src('models','Publication date')} · years and months are the nightly series (<a href="/data/series/github.commits_month.csv">commits</a>, <a href="/data/series/arxiv.cs_ai.csv">papers</a>); weeks and days are fetched with the same query, finished periods only · updated ${esc(utc(J.updated))}`;
+  // B · models, as lines: the last 12 months at every month since 2015, the frontier in the accent
+  const BM=(J.models&&Array.isArray(J.models.by_month)?J.models.by_month:[]).filter(x=>x&&/^\d{4}-\d{2}$/.test(x.p));
+  const t12=k=>BM.map((x,i)=>BM.slice(Math.max(0,i-11),i+1).reduce((s,y)=>s+(+y[k]||0),0)),A12=t12('all'),F12=t12('frontier');
+  const fu=J.models.frontier_flag_until,fi=fu?BM.findIndex(x=>x.p===fu):-1,lg=EVJ._log!==false;
+  document.querySelectorAll('#evmodSeg button').forEach(b=>att(b,'aria-pressed',String((b.dataset.s==='1')===lg)));
+  $('#evmodLede').innerHTML=`Every notable AI model Epoch records, as a line: how many were released in the 12 months to each month, since 2015. The frontier gets its own line, in the accent, like ai-agents on the capability curve. ${fx(J.models.n_models||0)} models on record.`;
+  $('#evmodKey').innerHTML=`<span><i class="gsw" style="--c:${GH_COL.ai}"></i><b>notable</b> · 12 months to each month</span><span><i class="gsw" style="--c:${GH_COL['ai-agents']}"></i><b>frontier</b> · Epoch's flag</span>`;
+  if(BM.length>13){const s0=BM.findIndex((x,i)=>i>=11);
+    const cut=a=>a.slice(s0),B2=BM.slice(s0);
+    evLines('evmodC',[{v:cut(A12),c:GH_COL.ai,w:1.75,end:`${A12[A12.length-1]} notable`},{v:cut(F12),c:GH_COL['ai-agents'],w:2.75,pv:fi>=s0?fi-s0:null,end:`${F12[F12.length-1]} frontier`}],
+      {log:lg,lo:1,out:'evmodRead',yfmt:v=>kfmt(v),tick:(i,iw)=>{const p=B2[i].p,y=+p.slice(0,4);return p.endsWith('-01')&&(iw*12/B2.length>=40||y%2===0)?(iw*12/B2.length>=40?String(y):"'"+String(y).slice(2)):''},
+       read:i=>`<b>${B2[i].p}</b> · <b>${fx(cut(A12)[i])}</b> notable models in the 12 months to here · <b>${fx(cut(F12)[i])}</b> frontier${fu&&B2[i].p>fu?' (flag not yet given: missing data)':''} · ${fx(B2[i].all)} released this month`})}
+  $('#evmodNote').textContent=fu?`dashed after ${fu}: Epoch gives the frontier flag once it has a compute estimate, and it has flagged almost none since, so the drop is missing data, not a fall.`:'';
+  $('#evmodProv').innerHTML=`every point traces · <code>evolution.json</code> → models.by_month → ${src('models','Publication date · Frontier model')} · counted by release month, summed over the 12 months to each month`;
+  // C · everything, one chart: each series' last 12 months as a multiple of its 12 months to 2019-12, log scale
+  const mser=a=>Object.fromEntries(evSer(a).filter(x=>/^\d{4}-\d{2}$/.test(x.p)).map(x=>[x.p,x.v]));
+  const SR=[['ai tools',mser(J.tools&&J.tools.months),GH_COL['ai-agents'],2.75],['cs.AI papers',mser(J.papers&&J.papers.months),'#d6dce3',1.75],
+    ['lean',mser(J.lean&&J.lean.months),GH_COL.ai,1.75],['commits',mser(J.commits&&J.commits.months),GH_COL.llm,1.75],['models',Object.fromEntries(BM.map(x=>[x.p,+x.all||0])),'#6f7389',1.75]];
+  const mi=p=>+p.slice(0,4)*12+ +p.slice(5,7)-1,mp=k=>`${Math.floor(k/12)}-${String(k%12+1).padStart(2,'0')}`;
+  const endK=Math.min(...SR.map(r=>Math.max(...Object.keys(r[1]).map(mi)))),M=[];for(let k=mi('2019-12');k<=endK;k++)M.push(mp(k));
+  const roll=(o,p)=>{let s=0;for(let j=0;j<12;j++){const v=o[mp(mi(p)-j)];if(!isFinite(v))return NaN;s+=v}return s};
+  const L3=SR.map(([nmx,o,c,w])=>{const b=roll(o,'2019-12'),v=M.map(p=>roll(o,p)/b);return{nm:nmx,v,c,w,end:`×${v[v.length-1]>=100?fx(Math.round(v[v.length-1])):f1(v[v.length-1])} ${nmx.replace('cs.AI ','')}`}}).filter(x=>x.v.every(isFinite));
+  $('#evallLede').innerHTML=`Commits, papers, models, AI tools and Lean projects on one chart: each line is its last 12 months as a multiple of the same 12 months to 2019-12. Log scale, so ×1 and ×1,000 fit together. The marks are dated: the 2022 one is where the story turns, the year agents grew smarter than the tools they use.`;
+  $('#evallKey').innerHTML=L3.map(x=>`<span><i class="gsw" style="--c:${x.c}"></i><b>${esc(x.nm)}</b></span>`).join('');
+  if(M.length>2&&L3.length){const at=p=>M.indexOf(p);
+    evLines('evallC',L3.map(x=>({v:x.v,c:x.c,w:x.w,end:x.end})),{log:true,lo:.1,out:'evallRead',yfmt:v=>'×'+(v>=1000?kfmt(v):String(r1(v))),
+      notes:[{i:at('2020-05'),t:'GPT-3'},{i:at('2022-11'),t:'ChatGPT',s:1},{i:at('2024-11'),t:'MCP'}],
+      tick:(i,iw)=>{const p=M[i],y=+p.slice(0,4);return p.endsWith('-01')&&(iw*12/M.length>=40||y%2===0)?String(y):''},
+      read:i=>`<b>${M[i]}</b> · 12 months to here vs 2019: ${L3.map(x=>`${esc(x.nm)} <b>×${x.v[i]>=100?fx(Math.round(x.v[i])):f1(x.v[i])}</b>`).join(' · ')}`})}
+  $('#evallNote').textContent=`2020-05 GPT-3 · 2022-11 ChatGPT, then agents that pick their own tools · 2024-11 MCP, one plug for every tool.`;
+  $('#evallProv').innerHTML=`every line is a series this tab already shows, read from <code>evolution.json</code> (tools, lean, papers, commits: the nightly series in <a href="/data/">/data/</a>; models: Epoch) · base = the 12 months to 2019-12 = ×1 · a month where any input is missing is left out, never filled`;
 }
 
 /* ================= ai evolution · the toolbox (github.json): new public repos a year per topic tag — one card per topic, then the curve =================
@@ -1636,6 +1802,8 @@ $('#ghSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   const go=now=>{const k=reduce?1:gEio((now-t0)/850);ghMix=k>=1?to:from+(to-from)*k;ghDraw();if(k<1)ghRaf=requestAnimationFrame(go)};
   ghRaf=requestAnimationFrame(go)});
 addEventListener('resize',()=>{if(ghWrap.clientWidth&&ghWrap.clientWidth!==ghW)ghDraw()});
+$('#evlSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&b.dataset.s!==EVS){EVS=b.dataset.s;['evc','evp','evm'].forEach(id=>{if(EC[id])EC[id].sel=null});renderEvl()}});
+$('#evmodSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&EVJ){EVJ._log=b.dataset.s==='1';renderEvl()}});
 function renderGh(){
   ghBadge();
   const Y=GH.years,a=Y[0],z=Y[Y.length-1],S=GH.s,P=GH.partial,end=P?gDay(P):'',n0=v=>v==null?'—':fx(v);
@@ -1926,6 +2094,8 @@ function renderReport(){
       utc(GH.updated),ghState==='live'?`${GH.ts.length} topics · ${GH.years[0]}–${GH.years[GH.years.length-1]}`:ghWhy],
     ['github-trends.json','releases, commits, the tool layer · AI EVOLUTION',gState==='sync'?syn:G?ok('live'):bad('not drawn · no embedded copy'),
       G?String(G.as_of||'—'):'—',G?`${nr} repos · method ${G.method_version||'—'}`:gErr],
+    ['evolution.json','the any-scale lines, models as lines, one global view · AI EVOLUTION',evState==='sync'?syn:EVJ?ok('live'):bad('not drawn · no embedded copy'),
+      EVJ?String(EVJ.as_of||'—'):'—',EVJ?`weeks ${(EVJ.windows&&EVJ.windows.weeks||[]).join('→')} · days ${(EVJ.windows&&EVJ.windows.days||[]).join('→')} · ${fx(EVJ.models.n_models||0)} models`:evErr],
     ['countries.json + data/countries-paths.json','the atlas · SOURCES MAP',aState==='sync'?syn:ATC?ok('live'):bad('not drawn · no embedded copy'),
       ATC?String(ATC.as_of||'—'):'—',ATC?`${Object.keys(ATC.names||{}).length} countries · method ${ATC.method_version||'—'}`:aErr]];
   $('#ledFiles').innerHTML=F.map(([f,d,s,a,x])=>`<li><span class="a"><code>${esc(f)}</code></span><span class="b">${s}</span><span class="c">draws <b>${esc(d)}</b> · as of ${esc(a)}${x?` · ${esc(x)}`:''}</span></li>`).join('');
@@ -2004,6 +2174,17 @@ setData(SNAP,'sync');
     GHT=j;gState='live';
   }catch(err){GHT=null;gState='offline';gErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err)}
   renderEvo();renderReport();
+})();
+(async()=>{
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+    const res=await fetch('evolution.json',{cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const j=await res.json();
+    if(!j||j.schema!=='worldtree.evolution/1'||!j.commits||!j.papers||!j.models)throw new Error('unexpected shape');
+    EVJ=j;evState='live';
+  }catch(err){EVJ=null;evState='offline';evErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err)}
+  renderEvl();renderReport();
 })();
 (async()=>{
   try{
@@ -2090,7 +2271,7 @@ function showTab(t,first){
   const out=t==='outcomes';rail.hidden=!out;lensEl.hidden=!out;measureTop(); // the header loses or regains its rail + lens rows
   if(out){layout();curMode=null;curRail=-9;lastG=-1;if(!outSeen){outSeen=true;born=performance.now()}} // first sight of the tree: it grows in
   else{applyTheme('aether');curMode=null}
-  if(t==='evolution'){renderEvo();ghDraw()} // charts size to the width they now have
+  if(t==='evolution'){renderEvo();ghDraw();renderEvl()} // charts size to the width they now have
   if(!first)scrollTo(0,SCR[t]||0);
 }
 function goTab(t){if(location.hash!=='#'+t)location.hash=t;else showTab(t)}
