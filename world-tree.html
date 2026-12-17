@@ -1571,7 +1571,7 @@ const evSer=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.p==='string'&&isFin
 // several lines on one chart, same grammar: dotted grid, log or linear, direct end labels, one cursor + a readout
 function evLines(id,S,o){
   const svg=$('#'+id),n=Math.max(...S.map(s=>s.v.length));if(n<2){svg.innerHTML='';return}
-  const w=Math.max(280,Math.round(svg.parentNode.clientWidth)||600),h=o.h?o.h(w):w<520?230:280,L=o.log?40:34,R=Math.min(130,Math.round(w*.3)),T=18,B=24,iw=w-L-R,ih=h-T-B,b0=T+ih;
+  const w=Math.max(280,Math.round(svg.parentNode.clientWidth)||600),h=o.h?o.h(w):w<520?230:280,L=o.log?40:34,R=Math.min(Math.round(w*.42),Math.max(48,Math.ceil(Math.max(...S.map(x=>String(x.end||'').length))*6.7+12))),T=18,B=24,iw=w-L-R,ih=h-T-B,b0=T+ih;
   const ok=v=>isFinite(v)&&(!o.log||v>0),all=S.flatMap(s=>s.v).filter(ok),mx=Math.max(...all,1);
   let V,ticks;
   if(o.log){const lo=o.lo||10**Math.floor(Math.log10(Math.min(...all))),hi=10**Math.ceil(Math.log10(mx)),a=Math.log10(lo),b=Math.log10(hi);
