@@ -862,6 +862,21 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
         <p class="tnote" id="evallNote"></p><p class="prov" id="evallProv"></p></figure>
     </div>
   </section>
+  <section id="evfld" class="sect" aria-labelledby="evfldH" hidden>
+    <div class="swrap">
+      <div class="rhead">
+        <div class="kicker"><span>ai evolution</span><span class="sw" style="--c:var(--info)"></span><span id="evfldK">science · field by field</span></div>
+        <h2 id="evfldH">Science, field by field</h2>
+        <p id="evfldLede"></p>
+      </div>
+      <div class="evctl"><p class="tnote" id="evfldSpan"></p>
+        <div class="gseg" id="evfldSeg" role="group" aria-label="Time scale"><button type="button" data-s="years" aria-pressed="true">years</button><button type="button" data-s="months" aria-pressed="false">months</button><button type="button" data-s="weeks" aria-pressed="false">weeks</button><button type="button" data-s="days" aria-pressed="false">days</button></div>
+      </div>
+      <div class="gkey" id="evfldKey" style="margin-top:12px"></div>
+      <figure class="full" style="margin-top:14px"><svg id="evfldC" class="chart" tabindex="0" role="slider" aria-label="Line chart: papers per field of science"></svg>
+        <p class="tnote" id="evfldRead" aria-live="polite"></p><p class="tnote" id="evfldNote"></p><p class="prov" id="evfldProv"></p></figure>
+    </div>
+  </section>
  </div>
 
  <div class="tabp pad" id="tp-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
@@ -1551,13 +1566,13 @@ function renderTools(G,chain,CM,rn){
    Owner 12-16: "improving #evolution, not destroying it" — lines like the commits line, an x-axis that switches years → months →
    weeks → days, the models as lines, and one chart that regroups everything. Every number is read from the fetched file; nothing
    is embedded. If the fetch fails these three sections stay out and one line says why. */
-let EVJ=null,evErr='',evState='sync',EVS='months';const EVM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],EL={};
+let EVJ=null,evErr='',evState='sync',EVS='months',EVF='years';const EVM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],EL={};
 const evSer=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.p==='string'&&isFinite(+x.v)).map(x=>({...x,v:+x.v}));
 // several lines on one chart, same grammar: dotted grid, log or linear, direct end labels, one cursor + a readout
 function evLines(id,S,o){
   const svg=$('#'+id),n=Math.max(...S.map(s=>s.v.length));if(n<2){svg.innerHTML='';return}
-  const w=Math.max(280,Math.round(svg.parentNode.clientWidth)||600),h=w<520?230:280,L=o.log?40:34,R=Math.min(130,Math.round(w*.3)),T=18,B=24,iw=w-L-R,ih=h-T-B,b0=T+ih;
-  const all=S.flatMap(s=>s.v).filter(v=>isFinite(v)&&(!o.log||v>0)),mx=Math.max(...all,1);
+  const w=Math.max(280,Math.round(svg.parentNode.clientWidth)||600),h=o.h?o.h(w):w<520?230:280,L=o.log?40:34,R=Math.min(130,Math.round(w*.3)),T=18,B=24,iw=w-L-R,ih=h-T-B,b0=T+ih;
+  const ok=v=>isFinite(v)&&(!o.log||v>0),all=S.flatMap(s=>s.v).filter(ok),mx=Math.max(...all,1);
   let V,ticks;
   if(o.log){const lo=o.lo||10**Math.floor(Math.log10(Math.min(...all))),hi=10**Math.ceil(Math.log10(mx)),a=Math.log10(lo),b=Math.log10(hi);
     V=v=>T+ih-(Math.log10(Math.max(v,lo))-a)/(b-a)*ih;ticks=[];for(let k=Math.round(a);k<=Math.round(b);k++)ticks.push(10**k)}
@@ -1568,11 +1583,15 @@ function evLines(id,S,o){
   for(let i=0;i<n;i++){const t=o.tick(i,iw);if(t)s+=`<text x="${f(X(i))}" y="${h-6}" text-anchor="middle">${esc(t)}</text>`}
   (o.notes||[]).forEach(m=>{if(m.i<0||m.i>=n)return;s+=`<line class="nt${m.s?' s':''}" x1="${f(X(m.i))}" x2="${f(X(m.i))}" y1="${T-4}" y2="${b0}"/><text class="nl${m.s?' s':''}" x="${f(X(m.i)+3)}" y="${T+4}">${esc(m.t)}</text>`});
   const ends=[];
-  S.forEach(sr=>{const pt=i=>f(X(i))+','+f(V(sr.v[i])),k=sr.pv!=null&&sr.pv<sr.v.length-1?sr.pv:sr.v.length-1,idx=[...sr.v.keys()];
-    s+=`<polyline class="ln" style="stroke:${sr.c}" stroke-width="${sr.w||1.75}" points="${idx.slice(0,k+1).map(pt).join(' ')}"/>`;
-    if(k<sr.v.length-1)s+=`<polyline class="ln pv" style="stroke:${sr.c}" stroke-width="${sr.w||1.75}" points="${idx.slice(k).map(pt).join(' ')}"/>`;
-    ends.push({y:V(sr.v[sr.v.length-1]),t:sr.end,c:sr.c})});
+  // a missing point is skipped (the line joins its neighbours), never drawn as zero; sr.pv = the index the dashed part starts from
+  S.forEach(sr=>{const pt=i=>f(X(i))+','+f(V(sr.v[i])),idx=[...sr.v.keys()].filter(i=>ok(sr.v[i]));if(!idx.length)return;
+    const z=idx[idx.length-1],k=sr.pv!=null&&sr.pv<z?sr.pv:z;
+    s+=`<polyline class="ln" style="stroke:${sr.c}" stroke-width="${sr.w||1.75}" points="${idx.filter(i=>i<=k).map(pt).join(' ')}"/>`;
+    if(k<z)s+=`<polyline class="ln pv" style="stroke:${sr.c}" stroke-width="${sr.w||1.75}" points="${idx.filter(i=>i>=k).map(pt).join(' ')}"/>`;
+    if(sr.dots)idx.forEach(i=>{s+=`<circle cx="${f(X(i))}" cy="${f(V(sr.v[i]))}" r="1.9" style="fill:${sr.c}"/>`});
+    ends.push({y:V(sr.v[z]),t:sr.end,c:sr.c})});
   ends.sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<12)ends[k].y=ends[k-1].y+12;
+  if(ends.length&&ends[ends.length-1].y>b0+2){ends[ends.length-1].y=b0+2;for(let k=ends.length-2;k>=0;k--)if(ends[k+1].y-ends[k].y<12)ends[k].y=ends[k+1].y-12}
   ends.forEach(e=>{s+=`<text class="dl" x="${L+iw+6}" y="${f(e.y+3.5)}" style="fill:${e.c}">${esc(e.t)}</text>`});
   svg.innerHTML=s+`<g class="ecur"></g>`;
   att(svg,'viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';att(svg,'aria-valuemin','0');att(svg,'aria-valuemax',String(n-1));
@@ -1586,16 +1605,16 @@ function evLines(id,S,o){
 }
 function evLSel(id,i){
   const C=EL[id],svg=$('#'+id);i=clamp(i,0,C.n-1);C.sel=i;const x=C.X(i).toFixed(1);
-  svg.querySelector('.ecur').innerHTML=`<line class="cur" x1="${x}" x2="${x}" y1="${C.b0}" y2="${C.T}"/>`+C.S.map(s=>isFinite(s.v[i])?`<circle class="pt" cx="${x}" cy="${C.V(s.v[i]).toFixed(1)}" r="3.5" style="fill:${s.c}"/>`:'').join('');
+  svg.querySelector('.ecur').innerHTML=`<line class="cur" x1="${x}" x2="${x}" y1="${C.b0}" y2="${C.T}"/>`+C.S.map(s=>isFinite(s.v[i])&&(!C.o.log||s.v[i]>0)?`<circle class="pt" cx="${x}" cy="${C.V(s.v[i]).toFixed(1)}" r="3.5" style="fill:${s.c}"/>`:'').join('');
   att(svg,'aria-valuenow',String(i));att(svg,'aria-valuetext',C.o.read(i).replace(/<[^>]+>/g,''));
   $('#'+C.o.out).innerHTML=C.o.read(i);
 }
 function renderEvl(){
-  const W=$('#evlNullW'),secs=['#evl','#evmod','#evall'].map(q=>$(q));
+  const W=$('#evlNullW'),secs=['#evl','#evmod','#evall','#evfld'].map(q=>$(q));
   if(!EVJ){secs.forEach(x=>x.hidden=true);W.hidden=false;
     $('#evlNull').innerHTML=evState==='sync'?'The any-scale lines, the models and the global view: reading <code>evolution.json</code>…':`The any-scale lines, the models and the global view come from <code>evolution.json</code>, which could not be fetched (${esc(evErr)}). That file has no embedded copy, so those charts stay out rather than show old numbers.`;return}
   if($('#tp-evolution').hidden&&!secs[0].hidden)return; // drawn when the tab opens (charts size to the width they get)
-  W.hidden=true;secs.forEach(x=>x.hidden=false);
+  W.hidden=true;secs.slice(0,3).forEach(x=>x.hidden=false);
   const J=EVJ,src=(k,ep)=>`${esc(J[k]&&J[k].source||'')}${ep?` · <code>${esc(ep)}</code>`:''}`;
   // A · the same lines, any scale
   const sc=EVS,wd=J.windows||{},mon=p=>EVM[+p.slice(5,7)-1],nm=(J.models&&J.models.names)||{};
@@ -1615,7 +1634,7 @@ function renderEvl(){
     evoChart(id,A,{kind:'line',out,pv,tick:tickF(A),lab:i=>i===A.length-1?`${kfmt(A[i].v)} · ${sc==='weeks'?'wk '+A[i].p.slice(5):sc==='days'?A[i].p.slice(5):A[i].p}`:'',
       read:i=>{const x=A[i],pr=i>0&&A[i-1].v?` · ×${f1(x.v/A[i-1].v)} vs the ${sc.slice(0,-1)} before`:'';
         const names=key==='models'&&sc==='days'&&Array.isArray(nm[x.p])&&nm[x.p].length?` · ${nm[x.p].slice(0,4).map(m=>esc(m.model)).join(', ')}${nm[x.p].length>4?` +${nm[x.p].length-4}`:''}`:'';
-        return`<b>${esc(lab[sc](x.p))}</b> · <b>${fx(x.v)}</b> ${esc(what)}${x.partial?(x.months?` (${x.months} months so far, not projected)`:` (still filling: Epoch's record ends ${esc(cov||'')})`):''}${pr}${names}${cov&&!x.partial&&(sc==='weeks'||sc==='days')&&i===A.length-1?` · Epoch's record ends ${esc(cov)}, so this scale ends there too`:''}`}})};
+        return`<b>${esc(lab[sc](x.p))}</b> · <b>${fx(x.v)}</b> ${esc(what)}${x.partial?(x.months?` (${x.months} months so far, not projected)`:x.why?` (still filling: ${esc(x.why)})`:` (still filling: Epoch's record ends ${esc(cov||'')})`):''}${pr}${names}${cov&&!x.partial&&(sc==='weeks'||sc==='days')&&i===A.length-1?` · Epoch's record ends ${esc(cov)}, so this scale ends there too`:''}`}})};
   draw('evc','commits',(J.commits&&J.commits.what)||'commits','evcRead');
   draw('evp','papers','arXiv cs.AI submissions','evpRead');
   draw('evm','models','notable models released','evmRead');
@@ -1642,15 +1661,75 @@ function renderEvl(){
   const endK=Math.min(...SR.map(r=>Math.max(...Object.keys(r[1]).map(mi)))),M=[];for(let k=mi('2019-12');k<=endK;k++)M.push(mp(k));
   const roll=(o,p)=>{let s=0;for(let j=0;j<12;j++){const v=o[mp(mi(p)-j)];if(!isFinite(v))return NaN;s+=v}return s};
   const L3=SR.map(([nmx,o,c,w])=>{const b=roll(o,'2019-12'),v=M.map(p=>roll(o,p)/b);return{nm:nmx,v,c,w,end:`×${v[v.length-1]>=100?fx(Math.round(v[v.length-1])):f1(v[v.length-1])} ${nmx.replace('cs.AI ','')}`}}).filter(x=>x.v.every(isFinite));
-  $('#evallLede').innerHTML=`Commits, papers, models, AI tools and Lean projects on one chart: each line is its last 12 months as a multiple of the same 12 months to 2019-12. Log scale, so ×1 and ×1,000 fit together. The marks are dated: the 2022 one is where the story turns, the year agents grew smarter than the tools they use.`;
-  $('#evallKey').innerHTML=L3.map(x=>`<span><i class="gsw" style="--c:${x.c}"></i><b>${esc(x.nm)}</b></span>`).join('');
+  // the fields of science (chart D's OpenAlex years): a calendar year is the 12 months to its December, so one point a December, ×2019
+  const FL=evFields(J),FLC=FL?FL.list.filter(x=>x.key!=='ai'):[],L4=[];
+  FLC.forEach(x=>{const Y=Object.fromEntries(x.years.filter(y=>!y.held).map(y=>[y.p,y])),b=Y['2019']&&+Y['2019'].v;if(!b)return;
+    const v=M.map(p=>p.endsWith('-12')&&Y[p.slice(0,4)]?+Y[p.slice(0,4)].v/b:NaN),z=v.filter(isFinite);if(z.length<2)return;
+    L4.push({nm:x.short,v,c:x.c,w:1.1,dots:1,yr:Y,end:`×${f1(z[z.length-1])} ${x.short}`})});
+  const lastY=L4.length?Math.max(...L4.map(x=>+Object.keys(x.yr).sort().pop())):null;
+  $('#evallLede').innerHTML=`Commits, papers, models, AI tools and Lean projects on one chart: each line is its last 12 months as a multiple of the same 12 months to 2019-12. Log scale, so ×1 and ×1,000 fit together. The marks are dated: the 2022 one is where the story turns, the year agents grew smarter than the tools they use.${L4.length?` The thin blue lines are the fields of science from the chart below, one point a calendar year: AI's tools run away while science as a whole stays near ×1.`:''}`;
+  $('#evallKey').innerHTML=L3.map(x=>`<span><i class="gsw" style="--c:${x.c}"></i><b>${esc(x.nm)}</b></span>`).join('')+(L4.length?`<span><i class="gsw" style="--c:${FCOL.cs}"></i><b>fields</b> · ${L4.map(x=>esc(x.nm)).join(' · ')}</span>`:'');
   if(M.length>2&&L3.length){const at=p=>M.indexOf(p);
-    evLines('evallC',L3.map(x=>({v:x.v,c:x.c,w:x.w,end:x.end})),{log:true,lo:.1,out:'evallRead',yfmt:v=>'×'+(v>=1000?kfmt(v):String(r1(v))),
+    const fread=i=>{if(!L4.length)return'';let y=+M[i].slice(0,4)-(M[i].endsWith('-12')?0:1);y=Math.min(y,lastY);if(y<2019)return'';
+      return` · fields, ${y} vs 2019: ${L4.filter(x=>x.yr[y]).map(x=>`${esc(x.nm)} <b>×${f1(+x.yr[y].v/+x.yr['2019'].v)}</b>${x.yr[y].spike?' (catalogue spike)':''}`).join(' · ')}`};
+    evLines('evallC',L3.map(x=>({v:x.v,c:x.c,w:x.w,end:x.end})).concat(L4.map(x=>({v:x.v,c:x.c,w:x.w,dots:1,end:x.end}))),{log:true,lo:.1,out:'evallRead',h:w=>L4.length?(w<520?300:330):(w<520?230:280),yfmt:v=>'×'+(v>=1000?kfmt(v):String(r1(v))),
       notes:[{i:at('2020-05'),t:'GPT-3'},{i:at('2022-11'),t:'ChatGPT',s:1},{i:at('2024-11'),t:'MCP'}],
       tick:(i,iw)=>{const p=M[i],y=+p.slice(0,4);return p.endsWith('-01')&&(iw*12/M.length>=40||y%2===0)?String(y):''},
-      read:i=>`<b>${M[i]}</b> · 12 months to here vs 2019: ${L3.map(x=>`${esc(x.nm)} <b>×${x.v[i]>=100?fx(Math.round(x.v[i])):f1(x.v[i])}</b>`).join(' · ')}`})}
-  $('#evallNote').textContent=`2020-05 GPT-3 · 2022-11 ChatGPT, then agents that pick their own tools · 2024-11 MCP, one plug for every tool.`;
-  $('#evallProv').innerHTML=`every line is a series this tab already shows, read from <code>evolution.json</code> (tools, lean, papers, commits: the nightly series in <a href="/data/">/data/</a>; models: Epoch) · base = the 12 months to 2019-12 = ×1 · a month where any input is missing is left out, never filled`;
+      read:i=>`<b>${M[i]}</b> · 12 months to here vs 2019: ${L3.map(x=>`${esc(x.nm)} <b>×${x.v[i]>=100?fx(Math.round(x.v[i])):f1(x.v[i])}</b>`).join(' · ')}${fread(i)}`})}
+  $('#evallNote').textContent=`2020-05 GPT-3 · 2022-11 ChatGPT, then agents that pick their own tools · 2024-11 MCP, one plug for every tool.${L4.length?` The field lines end at ${lastY}-12: ${Object.keys(FL.held).sort().join(', ')} held back (see below), never projected.`:''}`;
+  $('#evallProv').innerHTML=`every line is a series this tab already shows, read from <code>evolution.json</code> (tools, lean, papers, commits: the nightly series in <a href="/data/">/data/</a>; models: Epoch${L4.length?'; fields: OpenAlex papers a calendar year, the chart below':''}) · base = the 12 months to 2019-12 = ×1 · a month where any input is missing is left out, never filled`;
+  renderFld();
+}
+
+/* ---- D · science, field by field (evolution.json → fields, owner 12-17: "Papers per field … needs to be there and also in global view")
+   Years: OpenAlex papers a year per field, 2015 = ×1, AI in the text colour. A held year (still running, or a catalogue jump in every
+   field at once) is left out and named; a one-year catalogue spike is drawn as recorded and named. Months, weeks, days: arXiv per field
+   + PubMed (biomedicine) counts, log scale; chemistry has no open count at those scales, so it has no line there (never zeros). */
+const FCOL={ai:'#e9ebf5',cs:'#7ab4e6',math:'#a8cdee',physics:'#5f95c9',biology:'#46739f',chemistry:'#d8899a'};
+const FSH={ai:'AI',cs:'comp. sci.',math:'math',physics:'physics',biology:'biology',chemistry:'chemistry'};
+function evFields(J){const F=J&&J.fields;if(!F||!Array.isArray(F.list))return null;
+  const list=F.list.filter(x=>x&&FCOL[x.key]&&Array.isArray(x.years)).map(x=>({...x,short:FSH[x.key],c:FCOL[x.key],
+    years:x.years.filter(y=>y&&/^\d{4}$/.test(y.p)&&isFinite(+y.v)&&+y.v>0).map(y=>({...y,v:+y.v}))}));
+  return list.length?{...F,list,held:F.held&&typeof F.held==='object'?F.held:{},close:F.close&&typeof F.close==='object'?F.close:{}}:null}
+function renderFld(){
+  const sec=$('#evfld'),F=evFields(EVJ);if(!F){sec.hidden=true;return}sec.hidden=false;
+  const J=EVJ,sc=EVF,base=String(F.base||'2015'),held=F.held,hy=Object.keys(held).sort(),mon=p=>EVM[+p.slice(5,7)-1];
+  document.querySelectorAll('#evfldSeg button').forEach(b=>att(b,'aria-pressed',String(b.dataset.s===sc)));
+  $('#evfldK').textContent=`science · field by field · ${sc}`;
+  const key=L=>L.map(x=>`<span><i class="gsw" style="--c:${x.c}"></i><b>${esc(x.nm||x.short)}</b></span>`).join('');
+  if(sc==='years'){
+    const ys=[...new Set(F.list.flatMap(x=>x.years.filter(y=>!y.held&&y.p>=base).map(y=>y.p)))].sort();
+    const L=F.list.map(x=>{const Y=Object.fromEntries(x.years.map(y=>[y.p,y])),b=Y[base]&&Y[base].v;if(!b)return null;
+      const v=ys.map(p=>Y[p]&&!Y[p].held?Y[p].v/b:NaN),z=v.filter(isFinite);if(z.length<2)return null;
+      return{...x,Y,b,v,w:x.key==='ai'?2.75:1.6,end:`×${f1(z[z.length-1])} ${x.short}`}}).filter(Boolean);
+    if(ys.length<2||!L.length){$('#evfldC').innerHTML='';$('#evfldRead').textContent='not enough years yet';return}
+    const ai=L.find(x=>x.key==='ai'),cs=L.find(x=>x.key==='cs'),ly=ys[ys.length-1],m=(x,y)=>x&&x.Y[y]?x.Y[y].v/x.b:NaN;
+    $('#evfldLede').innerHTML=`Papers a year in each field of science, ${base} = ×1.${ai?` <b>AI papers ×${f1(m(ai,ly))}</b> by ${ly}`:''}${cs&&isFinite(m(cs,'2022'))?`; computer science ×${f1(m(cs,'2022'))} in 2022, ×${f1(m(cs,ly))} in ${ly}`:''}. Next to them, the rest of science barely moves.`;
+    $('#evfldSpan').textContent=`one point a year · OpenAlex, by publication year${hy.length?` · ${hy.join(', ')} held back`:''}`;
+    $('#evfldKey').innerHTML=key(L);
+    const sp=L.flatMap(x=>x.years.filter(y=>y.spike&&y.p>=base).map(y=>`${x.short} ${y.p} (×${f1(y.v/x.b)})`));
+    evLines('evfldC',L.map(x=>({v:x.v,c:x.c,w:x.w,end:x.end})),{log:false,out:'evfldRead',yfmt:v=>'×'+r1(v),
+      tick:(i,iw)=>iw/ys.length<36&&(ys.length-1-i)%2?'':(i===0||i===ys.length-1?ys[i]:"'"+ys[i].slice(2)),
+      read:i=>`<b>${ys[i]}</b> · papers vs ${base}: `+L.filter(x=>x.Y[ys[i]]).map(x=>{const y=x.Y[ys[i]];return`${esc(x.short)} <b>×${f1(y.v/x.b)}</b> (${fx(y.v)})${y.spike?' · a one-year spike in the catalogue':''}`}).join(' · ')});
+    $('#evfldNote').textContent=[...hy.map(y=>`${y} held back: ${held[y]}.`),sp.length?`Drawn as recorded, not smoothed: ${sp.join(', ')} is a one-year spike in OpenAlex's catalogue (more than 1.6× the years on both sides), not a burst of research.`:''].filter(Boolean).join(' ');
+  }else{
+    const C=F.close,one=a=>evSer(a).filter(x=>sc!=='months'||x.p>='2019-01');
+    const R=[['ai','AI · cs.AI',one(J.papers&&J.papers[sc])],...['cs','math','physics','biology'].map(k=>[k,k==='biology'?'biomed':FSH[k],one(C[k]&&C[k][sc])])].filter(r=>r[2].length>1);
+    const P=[...new Set(R.flatMap(r=>r[2].map(x=>x.p)))].sort();
+    if(P.length<2||!R.length){$('#evfldC').innerHTML='';$('#evfldRead').textContent='not enough points yet at this scale: the nightly job fills it in';return}
+    const L=R.map(([k,nm,A])=>{const o=Object.fromEntries(A.map(x=>[x.p,x])),v=P.map(p=>o[p]?o[p].v:NaN),fp=P.findIndex(p=>o[p]&&o[p].partial),z=v.filter(x=>isFinite(x)&&x>0);
+      return{key:k,nm,o,v,c:FCOL[k],w:k==='ai'?2.75:1.6,pv:fp>0?fp-1:null,end:`${kfmt(z[z.length-1])} ${nm.replace('AI · cs.AI','AI')}`}});
+    const wd=J.windows||{};
+    $('#evfldLede').innerHTML=`Close up, the same fields as raw counts, log scale: <b>AI</b> is arXiv cs.AI (the papers line above), computer science, math and physics are their arXiv archives, and <b>biomed</b> is everything PubMed records. Chemistry has no open count by month, week or day, so it is yearly only.`;
+    $('#evfldSpan').textContent={months:`one point a month · complete months since 2019`,weeks:`one point a week · ISO weeks ${wd.weeks?wd.weeks.join(' → '):''}`,days:`one point a day · UTC ${wd.days?wd.days.join(' → '):''}`}[sc]+' · a newest point still being announced is dashed';
+    $('#evfldKey').innerHTML=key(L);
+    evLines('evfldC',L,{log:true,out:'evfldRead',yfmt:v=>kfmt(v),
+      tick:(i,iw)=>{const p=P[i],n=P.length;if(sc==='months'){const y=+p.slice(0,4);return p.endsWith('-01')&&(iw*12/Math.max(1,n-1)>=40||y%2===0)?String(y):''}
+        if(sc==='weeks')return +p.slice(8)<=7&&(iw/n>=9||+p.slice(5,7)%2)?mon(p):'';return i%7===0?`${+p.slice(8)} ${mon(p)}`:''},
+      read:i=>`<b>${sc==='weeks'?'week of '+P[i]:P[i]}</b> · `+L.filter(x=>x.o[P[i]]).map(x=>{const y=x.o[P[i]];return`${esc(x.nm)} <b>${fx(y.v)}</b>${y.partial?' (still being announced)':''}`}).join(' · ')+(L.some(x=>!x.o[P[i]])?` · ${L.filter(x=>!x.o[P[i]]).map(x=>esc(x.nm)).join(', ')}: not fetched yet`:'')});
+    $('#evfldNote').textContent=`arXiv counts a paper in every archive it is listed in, and announces it a day or more after submission. Biomed is all of PubMed by the day each record entered it, so it is wider than the biology line in the years view.`;
+  }
+  $('#evfldProv').innerHTML=`every point traces · <code>evolution.json</code> → fields · years: ${esc(F.source||'')} (fields 17 computer science, 26 math, 31 physics, 13 biology, 16 chemistry; subfield 1702 AI)${F.openalex_fetched?`, fetched ${esc(F.openalex_fetched)}`:''} · months, weeks, days: ${esc(F.close_source||'')} · AI close up = the cs.AI papers above · updated ${esc(utc(J.updated))}`;
 }
 
 /* ================= ai evolution · the toolbox (github.json): new public repos a year per topic tag — one card per topic, then the curve =================
@@ -1803,6 +1882,7 @@ $('#ghSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   ghRaf=requestAnimationFrame(go)});
 addEventListener('resize',()=>{if(ghWrap.clientWidth&&ghWrap.clientWidth!==ghW)ghDraw()});
 $('#evlSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&b.dataset.s!==EVS){EVS=b.dataset.s;['evc','evp','evm'].forEach(id=>{if(EC[id])EC[id].sel=null});renderEvl()}});
+$('#evfldSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&b.dataset.s!==EVF){EVF=b.dataset.s;if(EL.evfldC)EL.evfldC.sel=null;renderFld()}});
 $('#evmodSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&EVJ){EVJ._log=b.dataset.s==='1';renderEvl()}});
 function renderGh(){
   ghBadge();
@@ -2094,8 +2174,8 @@ function renderReport(){
       utc(GH.updated),ghState==='live'?`${GH.ts.length} topics · ${GH.years[0]}–${GH.years[GH.years.length-1]}`:ghWhy],
     ['github-trends.json','releases, commits, the tool layer · AI EVOLUTION',gState==='sync'?syn:G?ok('live'):bad('not drawn · no embedded copy'),
       G?String(G.as_of||'—'):'—',G?`${nr} repos · method ${G.method_version||'—'}`:gErr],
-    ['evolution.json','the any-scale lines, models as lines, one global view · AI EVOLUTION',evState==='sync'?syn:EVJ?ok('live'):bad('not drawn · no embedded copy'),
-      EVJ?String(EVJ.as_of||'—'):'—',EVJ?`weeks ${(EVJ.windows&&EVJ.windows.weeks||[]).join('→')} · days ${(EVJ.windows&&EVJ.windows.days||[]).join('→')} · ${fx(EVJ.models.n_models||0)} models`:evErr],
+    ['evolution.json','the any-scale lines, models as lines, one global view, science field by field · AI EVOLUTION',evState==='sync'?syn:EVJ?ok('live'):bad('not drawn · no embedded copy'),
+      EVJ?String(EVJ.as_of||'—'):'—',EVJ?`weeks ${(EVJ.windows&&EVJ.windows.weeks||[]).join('→')} · days ${(EVJ.windows&&EVJ.windows.days||[]).join('→')} · ${fx(EVJ.models.n_models||0)} models${evFields(EVJ)?` · ${evFields(EVJ).list.length} fields`:' · no fields yet'}`:evErr],
     ['countries.json + data/countries-paths.json','the atlas · SOURCES MAP',aState==='sync'?syn:ATC?ok('live'):bad('not drawn · no embedded copy'),
       ATC?String(ATC.as_of||'—'):'—',ATC?`${Object.keys(ATC.names||{}).length} countries · method ${ATC.method_version||'—'}`:aErr]];
   $('#ledFiles').innerHTML=F.map(([f,d,s,a,x])=>`<li><span class="a"><code>${esc(f)}</code></span><span class="b">${s}</span><span class="c">draws <b>${esc(d)}</b> · as of ${esc(a)}${x?` · ${esc(x)}`:''}</span></li>`).join('');
