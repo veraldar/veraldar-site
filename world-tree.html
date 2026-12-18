@@ -1597,6 +1597,8 @@ function evLines(id,S,o){
   let s='';
   ticks.forEach(v=>{s+=`<line class="gl" x1="${L}" x2="${L+iw}" y1="${f(V(v))}" y2="${f(V(v))}"/><text x="${L-6}" y="${f(V(v)+3)}" text-anchor="end">${esc(o.yfmt(v))}</text>`});
   for(let i=0;i<n;i++){const t=o.tick(i,iw);if(t)s+=`<text x="${f(X(i))}" y="${h-6}" text-anchor="middle">${esc(t)}</text>`}
+  if(o.band&&o.band.i1>o.band.i0){const x0=X(o.band.i0),x1=X(o.band.i1);
+    s+=`<rect x="${f(x0)}" y="${T-4}" width="${f(x1-x0)}" height="${f(b0-T+4)}" style="fill:var(--dim);fill-opacity:.07"/><text class="nl" x="${f((x0+x1)/2)}" y="${f(b0-6)}" text-anchor="middle">${esc(o.band.t)}</text>`}
   (o.notes||[]).forEach(m=>{if(m.i<0||m.i>=n)return;s+=`<line class="nt${m.s?' s':''}" x1="${f(X(m.i))}" x2="${f(X(m.i))}" y1="${T-4}" y2="${b0}"/><text class="nl${m.s?' s':''}" x="${f(X(m.i)+3)}" y="${T+4}">${esc(m.t)}</text>`});
   const ends=[];
   // a missing point is skipped (the line joins its neighbours), never drawn as zero; sr.pv = the index the dashed part starts from
@@ -1618,7 +1620,7 @@ function evLines(id,S,o){
     svg.addEventListener('pointerdown',pick);svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pick(e)});
     svg.addEventListener('keydown',e=>{const C=EL[id],i={ArrowLeft:C.sel-1,ArrowDown:C.sel-1,ArrowRight:C.sel+1,ArrowUp:C.sel+1,Home:0,End:C.n-1}[e.key];
       if(i!==undefined){e.preventDefault();evLSel(id,i)}})}
-  evLSel(id,C.sel==null||C.sel>n-1?n-1:C.sel);
+  evLSel(id,C.sel==null||C.sel>n-1?(o.sel0!=null?o.sel0:n-1):C.sel);
 }
 function evLSel(id,i){
   const C=EL[id],svg=$('#'+id);i=clamp(i,0,C.n-1);C.sel=i;const x=C.X(i).toFixed(1);
@@ -1761,23 +1763,26 @@ function renderPat(){
   const sc=EVP.sc,X=S[sc],base=String(P.base||'2015'),R=X.rows||{},ix=EVP.m==='x';
   document.querySelectorAll('#evpatScope button').forEach(b=>{b.hidden=!S[b.dataset.s];att(b,'aria-pressed',String(b.dataset.s===sc))});
   document.querySelectorAll('#evpatSeg button').forEach(b=>att(b,'aria-pressed',String((b.dataset.s==='x')===ix)));
-  const ys=Object.keys((R.total&&R.total.v)||{}).filter(y=>/^\d{4}$/.test(y)&&y>=base).sort();
-  if(ys.length<2){$('#evpatC').innerHTML='';$('#evpatRead').textContent='not enough years yet';return}
+  const yd=Object.keys((R.total&&R.total.v)||{}).filter(y=>/^\d{4}$/.test(y)&&y>=base).sort(),ly=yd[yd.length-1],ys=yd.slice();
+  const nowY=+String(EVJ.as_of||'').slice(0,4)||new Date().getUTCFullYear();for(let y=+ly+1;ly&&y<=nowY;y++)ys.push(String(y));
+  if(yd.length<2){$('#evpatC').innerHTML='';$('#evpatRead').textContent='not enough years yet';return}
   const ord=['total','medicine','elec','chem','mech','instr','other','ai'].filter(k=>R[k]&&R[k].v);
-  const val=(k,y)=>{const v=+R[k].v[y];return isFinite(v)&&v>0?v:NaN},b=k=>val(k,base),m=(k,y)=>val(k,y)/b(k),ly=ys[ys.length-1];
+  const val=(k,y)=>{const v=+R[k].v[y];return isFinite(v)&&v>0?v:NaN},b=k=>val(k,base),m=(k,y)=>val(k,y)/b(k),li=yd.length-1;
   const L=ord.map(k=>{const v=ys.map(y=>ix?m(k,y):val(k,y)),z=v.filter(isFinite);if(z.length<2)return null;
     return{k,nm:k==='elec'?'electrical + computing':PSH[k],v,c:PCOL[k],w:k==='total'||k==='medicine'?2.75:k==='ai'?1.6:1.2,op:k==='total'||k==='medicine'||k==='ai'?0:.5,end:`${ix?'×'+f1(z[z.length-1]):kfmt(z[z.length-1])} ${PSH[k]}`}}).filter(Boolean);
   const sh=y=>val('medicine',y)/val('total',y)*100,parts=R.medicine&&R.medicine.parts||{};
   $('#evpatK').textContent=`patents · all and by field · ${sc==='us'?'US grants':'world · PCT'}`;
   $('#evpatLede').innerHTML=`Patents a year: <b>all together</b> on the white line, then split by field, with <b>medicine</b> on its own line in the accent (medical technology + pharmaceuticals). ${sc==='us'?'US patents granted':'Worldwide international (PCT) filings'}, ${base} → ${ly}: all patents <b>×${m('total',ly).toFixed(2)}</b>, medicine <b>×${m('medicine',ly).toFixed(2)}</b>, ${f1(sh(ly))} % of the total${R.ai&&isFinite(m('ai',ly))?`; AI-related <b>×${f1(m('ai',ly))}</b>`:''}.`;
-  $('#evpatSpan').textContent=`one point a year · ${X.what||''} · ${base} → ${ly}`;
+  $('#evpatSpan').textContent=`one point a year · ${X.what||''} · data through ${ly}${+ly<nowY?` · ${+ly+1}${+ly+1<nowY?'–'+nowY:''} not published yet`:''}`;
   $('#evpatKey').innerHTML=L.map(x=>`<span><i class="gsw" style="--c:${x.c}"></i><b>${esc(x.nm)}</b></span>`).join('');
+  const why=sc==='us'?`OECD has not yet released US grants after ${ly}`:`a PCT filing becomes public 18 months after it is made, and OECD adds a year once it is complete`;
   evLines('evpatC',L,{log:!ix,out:'evpatRead',yfmt:v=>ix?'×'+r1(v):kfmt(v),
+    sel0:li,notes:ys.length>yd.length?[{i:li,t:`data through ${ly}`}]:[],band:ys.length>yd.length?{i0:li,i1:ys.length-1,t:'not published yet'}:null,
     tick:(i,iw)=>iw/ys.length<36&&(ys.length-1-i)%2?'':(i===0||i===ys.length-1?ys[i]:"'"+ys[i].slice(2)),
-    read:i=>{const y=ys[i],pv=Object.entries(parts).map(([n,o])=>`${esc(n)} ${fx(Math.round(+o[y]||0))}`).join(' + ');
+    read:i=>{const y=ys[i];if(i>li)return`<b>${y}</b> · not published yet: ${why}. The lines stop at ${ly}; nothing is projected.`;const pv=Object.entries(parts).map(([n,o])=>`${esc(n)} ${fx(Math.round(+o[y]||0))}`).join(' + ');
       return`<b>${y}</b> · `+L.map(x=>{const v=val(x.k,y);if(!isFinite(v))return'';const t=`${esc(x.nm)} <b>${fx(v)}</b>${y!==base?` (×${f1(v/b(x.k))})`:''}`;
         return x.k==='medicine'?`<span style="color:${PCOL.medicine}">${t}</span>, ${f1(sh(y))} % of all${pv?`: ${pv}`:''}`:t}).filter(Boolean).join(' · ')}});
-  $('#evpatNote').textContent=`One point a year, and ${sc==='us'?`the US line ends at ${ly}, the last full grant year OECD publishes`:`the world line ends at ${ly}: a PCT filing becomes public 18 months later, so OECD publishes a year once it is complete`}; never projected. ${P.why_yearly?`No months or weeks: ${P.why_yearly}. `:''}A patent filed in two fields counts half in each, so the fields add up to all patents. AI-related overlaps them: those patents are also counted in their field.`;
+  $('#evpatNote').textContent=`Data through ${ly}. ${ys.length>yd.length?`${+ly+1}${+ly+1<nowY?'–'+nowY:''} ${+ly+1<nowY?'are':'is'} not published yet: ${why}${nowY>+ly?`, and ${nowY} is still running`:''}. `:''}The lines stop there; nothing is projected or filled in. ${P.why_yearly?`No months or weeks: ${P.why_yearly}. `:''}A patent filed in two fields counts half in each, so the fields add up to all patents. AI-related overlaps them: those patents are also counted in their field.`;
   $('#evpatProv').innerHTML=`every point traces · <code>evolution.json</code> → patents · ${esc(P.source||'')} · ${sc==='us'?'US50 · grants · grant date':'9P50_1 (PCT) · applications · application date'} · medicine = ${esc(P.medicine||'')}${P.fetched?` · fetched ${esc(P.fetched)}`:''}`;
 }
 
