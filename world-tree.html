@@ -916,7 +916,7 @@ details.more{margin-top:6px}details.more summary{cursor:pointer;padding:10px 4px
   </section>
 <div class="claims"><p class="vk">the thesis, claim by claim · tested<span class="rdd"></span></p><ol class="cl"><li data-cid="claim.1"><a href="#" data-go="ch1"><i class="sp p"></i><b>China is up front.</b><span><em>partly</em> · <span class="sx">In volume, yes: more patent filings since 2020, more AI papers since 2021. At the frontier, no: its best model is 8 months behind.</span></span></a></li><li data-cid="claim.2"><a href="#" data-go="ch2"><i class="sp p"></i><b>The 2022 leap was Codex and the tools, not GPT.</b><span><em>partly</em> · <span class="sx">The order is right: the model came first. The date is early: nothing public bends before 2023.</span></span></a></li><li data-cid="claim.3"><a href="#" data-go="ch3"><i class="sp p"></i><b>AI now produces all code.</b><span><em>partly</em> · <span class="sx">A fast-rising part, not all: 1 in 6 public commits is signed by an agent. A year before: 1 in 165.</span></span></a></li><li data-cid="claim.4"><a href="#" data-go="ch4"><i class="sp a"></i><b>It has started on research papers.</b><span><em>data agrees</em> · <span class="sx">Yes, since 2023. And its fingerprint is already fading from view.</span></span></a></li><li data-cid="claim.5"><a href="#" data-go="ch5"><i class="sp p"></i><b>Math by humans is gone. Next: physics, chemistry, biology.</b><span><em>partly</em> · <span class="sx">The tests are gone: 0 → 100% in 20 months. The papers are not: still signed by people, and twice as many.</span></span></a></li><li data-cid="claim.6"><a href="#" data-go="ch6"><i class="sp q">?</i><b>Patents show AI taking knowledge that should be shared.</b><span><em>can’t tell yet</em> · <span class="sx">No patent says what the AI did. What can be measured: the fence around medicine keeps growing.</span></span></a></li><li data-cid="claim.7"><a href="#" data-go="ch7"><i class="sp m"></i><b>What is taken next? What stays free?</b><span><em>model, not data</em> · <span class="sx">A model. So far AI has taken what the law keeps free: code, math. The fence starts at the lab. Of six tripwires, four lean “enclosed”.</span></span></a></li></ol><p class="tnote">The stamps are a reading, written on 20 Dec 2026 from the numbers of that day. The lines move every night; the words under them do not.</p></div><div class="lgd"><p class="vk">how to read every line below</p><svg viewBox="0 0 332 112" role="img" aria-label="The six ways a value is drawn, from measured to scenario">
 <g class="ln-leg"><path d="M0 10H52" class="ln" style="stroke:var(--text)"/><text x="62" y="13" class="el">measured</text><text x="140" y="13">a count anyone can redo</text>
-<path d="M0 28H52" class="ln pv" style="stroke:var(--text)"/><text x="62" y="31" class="el">still running</text><text x="150" y="31">the period is not over</text>
+<path d="M0 28H40" class="ln" style="stroke:var(--text)"/><circle cx="48" cy="28" r="2.8" class="hol run" style="stroke:var(--text)"/><text x="62" y="31" class="el">still running</text><text x="150" y="31">the period is not over</text>
 <rect x="0" y="39" width="52" height="14" class="np"/><text x="62" y="49" class="el">not published yet</text><text x="176" y="49">never drawn as zero</text>
 <path d="M4 64H48" class="ln" style="stroke:var(--text);opacity:.45"/><circle cx="4" cy="64" r="2.8" class="hol"/><circle cx="26" cy="64" r="2.8" class="hol"/><circle cx="48" cy="64" r="2.8" class="hol"/><text x="62" y="67" class="el">reported</text><text x="120" y="67">someone else’s number</text>
 <path d="M0 82H52" class="ln pj" style="stroke:var(--act)"/><text x="62" y="85" class="el">PROJECTION</text><text x="140" y="85">the measured trend, continued</text>
@@ -1607,8 +1607,8 @@ function evoChart(id,P,o){
   P.forEach((p,i)=>{const t=o.tick(i,iw);if(t)s+=`<text x="${X(i).toFixed(1)}" y="${h-6}" text-anchor="middle">${esc(t)}</text>`});
   if(col)P.forEach((p,i)=>{const x=X(i)-bw/2,y=V(p.v),r=Math.min(4,bw/2,b0-y),f=v=>v.toFixed(1);if(b0-y<.5)return; // 4px round cap, square on the baseline
     s+=`<path class="bar" data-i="${i}" d="M${f(x)} ${b0}V${f(y+r)}Q${f(x)} ${f(y)} ${f(x+r)} ${f(y)}H${f(x+bw-r)}Q${f(x+bw)} ${f(y)} ${f(x+bw)} ${f(y+r)}V${b0}Z"/>`});
-  else{const pt=(p,i)=>X(i).toFixed(1)+','+V(p.v).toFixed(1),k=o.pv?n-1:n; // o.pv: the last point is a period still running → dashed
-    s+=`<polyline class="ln ev" points="${P.slice(0,k).map(pt).join(' ')}"/>`+(o.pv?`<polyline class="ln ev pv" points="${pt(P[n-2],n-2)} ${pt(P[n-1],n-1)}"/>`:'')}
+  else{const pt=(p,i)=>X(i).toFixed(1)+','+V(p.v).toFixed(1),k=o.pv?n-1:n; // o.pv: the last point is a period still running → one hollow dot, no joining line
+    s+=`<polyline class="ln ev" points="${P.slice(0,k).map(pt).join(' ')}"/>`+(o.pv?`<circle class="hol run" cx="${X(n-1).toFixed(1)}" cy="${V(P[n-1].v).toFixed(1)}" r="2.8"/>`:'')}
   P.forEach((p,i)=>{const t=o.lab(i);if(t)s+=`<text class="dl" x="${(X(i)-(col?0:6)).toFixed(1)}" y="${(V(p.v)-7).toFixed(1)}" text-anchor="${col?'middle':'end'}">${esc(t)}</text>`});
   svg.innerHTML=s+`<g class="ecur"></g>`;
   att(svg,'viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';att(svg,'aria-valuemin','0');att(svg,'aria-valuemax',String(n-1));
@@ -1762,7 +1762,7 @@ function evLines(id,S,o){
     const op=sr.op?`;opacity:${sr.op}`:'',cl=sr.cls?' '+sr.cls:'';
     if(sr.step){const q=idx.filter(i=>i<=k);s+=`<path class="ln stp${cl}" style="stroke:${sr.c}${op}" stroke-width="${sr.w||1.75}" d="${q.map((i,j)=>(j?`H${f(X(i))}V${f(V(sr.v[i]))}`:`M${pt(i).replace(',',' ')}`)).join('')}${q.length&&k<n-1&&sr.hold?`H${f(X(n-1))}`:''}"/>`}
     else s+=`<polyline class="ln${cl}" style="stroke:${sr.c}${op}" stroke-width="${sr.w||1.75}" points="${idx.filter(i=>i<=k).map(pt).join(' ')}"/>`;
-    if(k<z){if(sr.share)s+=`<polyline class="ln pv" style="stroke:${sr.c}" stroke-width="${sr.w||1.75}" points="${idx.filter(i=>i>=k).map(pt).join(' ')}"/>`;else s+=`<circle class="hol run" cx="${f(X(z))}" cy="${f(V(sr.v[z]))}" r="2.8" style="stroke:${sr.c}"/>`}
+    if(k<z&&!sr.miss){s+=`<circle class="hol run" cx="${f(X(z))}" cy="${f(V(sr.v[z]))}" r="2.8" style="stroke:${sr.c}"/>`}
     lc=Math.max(lc,k);
     if(sr.dots)idx.forEach(i=>{s+=`<circle cx="${f(X(i))}" cy="${f(V(sr.v[i]))}" r="${sr.hol?3:1.9}" ${sr.hol?`class="hol" style="stroke:${sr.c}"`:`style="fill:${sr.c}"`}/>`});
     if(sr.end){if(sr.dl){const tx=X(z),right=tx+8+String(sr.end).length*6.2<L+iw+R-2;s+=`<text class="dl" x="${f(right?tx+7:tx-7)}" y="${f(V(sr.v[z])-7)}" text-anchor="${right?'start':'end'}" style="fill:${sr.c}">${esc(sr.end)}</text>`}else ends.push({y:V(sr.v[k]),t:sr.end,c:sr.c,op:sr.op})}});
@@ -1781,7 +1781,7 @@ function evLines(id,S,o){
 }
 function evLSel(id,i){
   const C=EL[id],svg=$('#'+id);i=clamp(i,0,C.n-1);C.sel=i;const x=C.X(i).toFixed(1);
-  svg.querySelector('.ecur').innerHTML=`<line class="cur" x1="${x}" x2="${x}" y1="${C.b0}" y2="${C.T}"/>`+C.S.map(s=>isFinite(s.v[i])&&(!C.o.log||s.v[i]>0)?`<circle class="pt" cx="${x}" cy="${C.V(s.v[i]).toFixed(1)}" r="3.5" style="fill:${s.hol?'var(--bg)':s.c};stroke:${s.hol?s.c:'var(--bg)'}"/>`:'').join('');
+  svg.querySelector('.ecur').innerHTML=`<line class="cur" x1="${x}" x2="${x}" y1="${C.b0}" y2="${C.T}"/>`+C.S.map(s=>isFinite(s.v[i])&&!(s.miss&&s.pv!=null&&i>s.pv)&&(!C.o.log||s.v[i]>0)?`<circle class="pt" cx="${x}" cy="${C.V(s.v[i]).toFixed(1)}" r="3.5" style="fill:${s.hol?'var(--bg)':s.c};stroke:${s.hol?s.c:'var(--bg)'}"/>`:'').join('');
   att(svg,'aria-valuenow',String(i));att(svg,'aria-valuetext',C.o.read(i).replace(/<[^>]+>/g,''));
   $('#'+C.o.out).innerHTML=C.o.read(i);
 }
@@ -1825,10 +1825,10 @@ function renderEvl(){
   $('#evmodKey').innerHTML=`<span><i class="gsw" style="--c:${GH_COL.ai}"></i><b>notable</b> · 12 months to each month</span><span><i class="gsw" style="--c:${GH_COL['ai-agents']}"></i><b>frontier</b> · Epoch's flag</span>`;
   if(BM.length>13){const s0=BM.findIndex((x,i)=>i>=11);
     const cut=a=>a.slice(s0),B2=BM.slice(s0);
-    evLines('evmodC',[{v:cut(A12),c:GH_COL.ai,w:1.75,end:`${A12[A12.length-1]} notable`},{v:cut(F12),c:GH_COL['ai-agents'],w:2.75,pv:fi>=s0?fi-s0:null,end:`${F12[F12.length-1]} frontier`}],
+    evLines('evmodC',[{v:cut(A12),c:GH_COL.ai,w:1.75,end:`${A12[A12.length-1]} notable`},{v:cut(F12),c:GH_COL['ai-agents'],w:2.75,miss:1,pv:fi>=s0?fi-s0:null,end:`${F12[fi>=s0?fi:F12.length-1]} frontier`}],
       {log:lg,lo:1,out:'evmodRead',yfmt:v=>kfmt(v),tick:(i,iw)=>{const p=B2[i].p,y=+p.slice(0,4);return p.endsWith('-01')&&(iw*12/B2.length>=40||y%2===0)?(iw*12/B2.length>=40?String(y):"'"+String(y).slice(2)):''},
        read:i=>`<b>${B2[i].p}</b> · <b>${fx(cut(A12)[i])}</b> notable models in the 12 months to here · <b>${fx(cut(F12)[i])}</b> frontier${fu&&B2[i].p>fu?' (flag not yet given: missing data)':''} · ${fx(B2[i].all)} released this month`})}
-  $('#evmodNote').textContent=fu?`dashed after ${fu}: Epoch gives the frontier flag once it has a compute estimate, and it has flagged almost none since, so the drop is missing data, not a fall.`:'';
+  $('#evmodNote').textContent=fu?`the line stops after ${fu}: Epoch gives the frontier flag once it has a compute estimate, and it has flagged almost none since, so the drop is missing data, not a fall.`:'';
   $('#evmodProv').innerHTML=`every point traces · <code>evolution.json</code> → models.by_month → ${src('models','Publication date · Frontier model')} · counted by release month, summed over the 12 months to each month`;
   // C · everything, one chart: each series' last 12 months as a multiple of its 12 months to 2019-12, log scale
   const mser=a=>Object.fromEntries(evSer(a).filter(x=>/^\d{4}-\d{2}$/.test(x.p)).map(x=>[x.p,x.v]));
@@ -1947,7 +1947,7 @@ function renderPat(){
 /* ================= the story's new charts (evolution.json v2 blocks: c1_… c7_…) =================
    Each figure reads one block. A block that is missing draws a hollow "not wired yet" card; a block carrying a stale stamp draws its last good
    data under a "stale since <date>" tag; a block that cannot be drawn is hollow too, never a broken chart. Line styles: measured = solid ·
-   still running = dashed tail · not published yet = shaded band · reported = hollow dots · projection = long dash, amber · scenario = dotted. */
+   still running = one hollow dot, no line · not published yet = shaded band · reported = hollow dots · projection = long dash, amber · scenario = dotted. */
 const V2M={"c1pct":["Patent filings a year · international (PCT) · by country","Filings by country are not wired yet: the nightly job has not produced this block.",{"sw":[[["total","all"],["medicine","medicine"],["ai","AI-related"]],0]}],"c1aip":["AI papers a year · by the authors’ country","AI papers by country are not wired yet.",{}],"c1bm":["The best model each country has · Epoch’s index","The best model by country is not wired yet.",{}],"c1oc":["Best open-weights model against best closed","The open-against-closed gap is not wired yet.",{}],"c1nm":["Notable models a year · by country","Notable models by country are not wired yet.",{}],"c1dev":["Git pushes a quarter · by country","Pushes by country are not wired yet.",{"sw":[[["pushes","pushes"],["developers","developers"]],0]}],"c2tool":["New AI-tool repos a month · agent papers a month · log","The tool and agent-paper lines are not wired yet.",{"sw":[[["years","years"],["months","months"]],1]}],"c2metr":["How long a task the best model carries · METR","The task-length record is not wired yet.",{}],"c3share":["How much code AI writes · four rulers, one axis","The share of agent-signed commits is not wired yet.",{"sw":[[["years","years"],["months","months"]],1]}],"c3so":["Where developers used to ask · Stack Overflow questions a month · log","Stack Overflow questions are not wired yet.",{"sw":[[["years","years"],["months","months"]],1]}],"c4w":["Words language models overuse · share of PubMed abstracts","The marker words are not wired yet.",{}],"c4m":["Papers that name an AI method · share of each field","AI methods by field are not wired yet.",{}],"c4r":["Retractions · notices a year","Retractions are not wired yet.",{}],"c5t":["What AI can do · best score on research-level tests","The research-level test records are not wired yet.",{}],"c5e":["Erdős problems marked solved · by month recorded","The open-problems count is not wired yet.",{}],"c5y":["Papers a month against the same month a year before","Not enough monthly points yet.",{}],"c5d":["AI-designed drugs in trials","The trial list is not wired yet.",{"s":0,"k":0,"h":0}],"c6orange":["Patents on each approved US drug","The Orange Book count is not wired yet.",{"s":0,"k":0,"h":0}],"c6late":["Late patents on old drugs · pairs added a year","The late-patent count is not wired yet.",{}],"c6rules":["Rules on AI and ownership · dated marks","The rules list is not wired yet.",{"s":0,"k":0,"h":0}],"c6media":["Reported · AI share of what is new · music and games","The reported shares are not wired yet.",{}],"c7own":["What may be owned · field by field","The law table is not wired yet.",{"s":0,"k":0,"h":0}],"c7proj":["Patents on US medicines · added a year against falling due","The projection is not wired yet.",{}],"c7oa":["Open-access share of new papers · tripwire 6","The open-access share is not wired yet.",{}],"c7wiki":["Human visits to Wikipedia · a month · tripwire 5","Wikipedia visits are not wired yet.",{"sw":[[["years","years"],["months","months"]],1]}]};
 (function v2mount(){document.querySelectorAll('[data-v2]').forEach(ph=>{const id=ph.dataset.v2,[t,m,o]=V2M[id],h=o.h===0?'':' half',
   sw=o.sw?`<div class="gseg" id="${id}Seg" role="group" aria-label="Scale">${o.sw[0].map(([v,l],i)=>`<button type="button" data-s="${v}" aria-pressed="${i===o.sw[1]}">${l}</button>`).join('')}</div>`:'';
@@ -1989,7 +1989,7 @@ function v2head(id,b,extra){
   const clean=t=>{const seen=new Set();return t.replace(/\.{2,}/g,'.').split(/(?<=[.!?])\s+/).filter(s=>{const k=s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,48);if(!k||seen.has(k))return false;seen.add(k);return true}).join(' ')};
   const n=$('#'+id+'Note');if(n)n.textContent=clean(`${st?`Last good numbers, since ${st.since}${st.why?`: ${st.why}`:''}. `:''}${b.caveat||''}${extra&&extra.note?' '+extra.note:''}`);
 }
-// the year/month switch for the monthly blocks: years = sum (or the pooled share), the running year dashed, never projected
+// the year/month switch for the monthly blocks: years = sum (or the pooled share), the running year a hollow dot, never projected
 function aggYears(M,how){const Y={};Object.values(M).forEach(x=>{const y=x.p.slice(0,4);(Y[y]=Y[y]||{p:y,n:0,s:0,t:0,partial:false});const o=Y[y];o.n++;o.s+=+x.v;if(how==='share'){o.sg=(o.sg||0)+(+x.signed||0);o.t+=+x.total||0}if(x.partial)o.partial=true});
   Object.values(Y).forEach(o=>{o.v=how==='share'?(o.t?100*o.sg/o.t:NaN):o.s;if(o.n<12)o.partial=true});return Y}
 function swState(id,def){return V2S[id]||(V2S[id]=def)}
@@ -2137,7 +2137,7 @@ function drawWords(id,b){
   const L=ks.map((k,j)=>{const o=byP(W[k]);return{k,nm:k,o,v:vals(P,o),pv:pvAt(P,o),share:1,c:k==='delve'?'#199e70':gr[j%gr.length],w:k==='delve'?2.75:1.6}});
   L.forEach(x=>{const z=x.v.filter(isFinite);x.end=`${r1(lastv(x))}% ${x.nm}`});
   const run=P.find(p=>L.some(x=>x.o[p]&&x.o[p].partial));
-  $('#'+id+'Span').textContent=`one point a year · percent of PubMed abstracts that contain the word${run?` · ${run} still filling, dashed`:''}`;
+  $('#'+id+'Span').textContent=`one point a year · percent of PubMed abstracts that contain the word${run?` · ${run} still filling, a hollow dot`:''}`;
   trio(id,P,L,{log:false,yfmt:v=>v+'%',tick:tickY2(P),read:i=>`<b>${P[i]}</b> · `+L.filter(x=>isFinite(x.v[i])).map(x=>`${esc(x.nm)} <b>${r1(x.v[i])}%</b> (${fx(x.o[P[i]].n||0)})`).join(' · ')+(L.some(x=>x.o[P[i]]&&x.o[P[i]].partial)?' · still filling':'')});
   v2head(id,b,{note:'A marker stops marking once it is known.'});
 }
@@ -2147,7 +2147,7 @@ function drawMethod(id,b){
   const L=ks.map(k=>{const o=byP(BF[k]);return{k,nm:k==='biology'?'biology':k,o,v:vals(P,o),pv:pvAt(P,o),share:1,c:FC4[k]||'#8b8ba1',w:k==='physics'?2.75:1.6}});
   L.forEach(x=>{const z=x.v.filter(isFinite);x.end=`${r1(lastv(x))}% ${x.nm}`});
   const sp=L.flatMap(x=>Object.values(x.o).filter(y=>y.spike).map(y=>`${x.nm} ${y.p}`));
-  $('#'+id+'Span').textContent='one point a year · percent of the field’s papers whose title or abstract names an AI method · the newest year keeps filling (dashed)';
+  $('#'+id+'Span').textContent='one point a year · percent of the field’s papers whose title or abstract names an AI method · the newest year keeps filling (hollow dot)';
   trio(id,P,L,{log:false,yfmt:v=>v+'%',tick:tickY2(P),read:i=>`<b>${P[i]}</b> · `+L.filter(x=>isFinite(x.v[i])).map(x=>`${esc(x.nm)} <b>${r1(x.v[i])}%</b>${x.o[P[i]].spike?' (catalogue spike)':''}`).join(' · ')});
   v2head(id,b,{note:sp.length?`Drawn as recorded: ${sp.join(', ')} is a one-year jump that the catalogue may explain.`:''});
 }
@@ -2322,7 +2322,7 @@ function drawProj(id,b,J){
 function drawOa(id,b){
   const o=byP(b.years),ks=Object.keys(o).sort(),P=yrange(ks[0],ks[ks.length-1]);
   const L=[{nm:'free to read',v:vals(P,o),pv:pvAt(P,o),share:1,c:'#199e70',w:2.75}];const z=L[0].v.filter(isFinite);L[0].end=`${pct(lastv(L[0]))} open`;
-  $('#'+id+'Span').textContent='one point a year · percent of articles that are free to read · the running year dashed';
+  $('#'+id+'Span').textContent='one point a year · percent of articles that are free to read · the running year a hollow dot';
   trio(id,P,L,{log:false,yfmt:v=>v+'%',tick:tickY2(P),read:i=>`<b>${P[i]}</b> · <b>${r1(L[0].v[i])}%</b> free to read${o[P[i]]&&o[P[i]].oa?` (${fx(o[P[i]].oa)} of ${fx(o[P[i]].all)})`:''}${o[P[i]]&&o[P[i]].partial?' · still filling':''}`});
   v2head(id,b,{});
 }
