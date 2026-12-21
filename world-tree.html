@@ -1718,7 +1718,7 @@ function evLines(id,S,o){
     if(sr.end)ends.push({y:V(sr.v[z]),t:sr.end,c:sr.c,op:sr.op})});
   ends.sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<12)ends[k].y=ends[k-1].y+12;
   if(ends.length&&ends[ends.length-1].y>b0+2){ends[ends.length-1].y=b0+2;for(let k=ends.length-2;k>=0;k--)if(ends[k+1].y-ends[k].y<12)ends[k].y=ends[k+1].y-12}
-  ends.forEach(e=>{s+=`<text class="dl" x="${L+iw+6}" y="${f(e.y+3.5)}" style="fill:${e.c}${e.op?`;opacity:${Math.min(1,e.op+.25)}`:''}">${esc(e.t)}</text>`});
+  const mc=Math.max(4,Math.floor((R-9)/6.7));ends.forEach(e=>{e.t=String(e.t).length>mc?String(e.t).slice(0,mc-1)+'…':e.t;s+=`<text class="dl" x="${L+iw+6}" y="${f(e.y+3.5)}" style="fill:${e.c}${e.op?`;opacity:${Math.min(1,e.op+.25)}`:''}">${esc(e.t)}</text>`});
   svg.innerHTML=s+`<g class="ecur"></g>`;
   att(svg,'viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';att(svg,'aria-valuemin','0');att(svg,'aria-valuemax',String(n-1));
   const C=EL[id]=Object.assign(EL[id]||{},{S,o,X,V,T,b0,w,L,iw,n});
@@ -1914,6 +1914,8 @@ const pvAt=(P,o)=>{const i=P.findIndex(p=>o[p]&&o[p].partial);return i>0?i-1:nul
 const tickY2=P=>(i,iw)=>iw/P.length<36&&(P.length-1-i)%2?'':(i===0||i===P.length-1?P[i]:"'"+P[i].slice(2));
 const tickM2=P=>(i,iw)=>{const p=P[i],y=+p.slice(0,4);return p.endsWith('-01')&&(iw*12/Math.max(1,P.length-1)>=40||y%2===0)?String(y):''};
 const tickQ2=P=>(i,iw)=>{const p=P[i],y=+p.slice(0,4);return p.endsWith('Q1')&&(iw*4/Math.max(1,P.length-1)>=40||y%2===0)?String(y):''};
+function modeEmpty(id,msg){const s=$('#'+id);s.innerHTML='';s.style.height='0';$('#'+id+'Key').innerHTML='';$('#'+id+'Read').textContent=msg;if(EL[id])EL[id].sel=null}
+const bfmt=v=>v>=1e9?`${r1(v/1e9)}B`:kfmt(v);
 const pct=v=>(v>=10?String(Math.round(v)):String(r1(v)))+'%';
 const dayMs=s=>Date.parse(s+'T00:00:00Z');
 const C2={us:'#e9ebf5',cn:'#199e70',in:'#7ab4e6',gb:'#bbbbca',de:'#8b8ba1',jp:'#5e5e74',kr:'#5e5e74',fr:'#5e5e74',ch:'#5e5e74',br:'#8b8ba1',eu:'#6f7389'};
@@ -1940,7 +1942,8 @@ const trio=(id,P,L,o)=>{ // one chart, the common bits: series, key, readout
   evLines(id,L.map(x=>({v:x.v,c:x.c,w:x.w,pv:x.pv,cls:x.cls,hol:x.hol,dots:x.dots,step:x.step,hold:x.hold,op:x.op,end:x.end})),Object.assign({out:id+'Read',noend:!L.some(x=>x.end)},o))};
 // ---- chapter 1
 function drawPct(id,b){
-  const BC=b.by_country||{},mode=swState(id,'total'),ks=Object.keys(BC).filter(k=>BC[k]&&Array.isArray(BC[k][mode]));
+  const BC=b.by_country||{},mode=swState(id,'total'),ks=Object.keys(BC).filter(k=>BC[k]&&Array.isArray(BC[k][mode])&&BC[k][mode].length);swSync(id);
+  if(!ks.length){v2head(id,b,{blk:'c1_pct_country'});$('#'+id+'Span').textContent='one point a year';return modeEmpty(id,'This cut of the filings is not wired yet. Nothing is filled in.')}
   const ny=b.not_yet&&b.not_yet.from?+b.not_yet.from:null,ly=+(b.through||0)||Math.max(...ks.flatMap(k=>BC[k][mode].map(x=>+x.p)));
   const P=yrange(Math.min(...ks.flatMap(k=>BC[k][mode].map(x=>+x.p))),Math.max(nowY2(),ly)),ll=P.indexOf(String(ly));
   const L=ks.map(k=>({k,nm:CN2[k]||k,o:byP(BC[k][mode]),c:C2[k]||'#5e5e74',w:k==='cn'?2.75:k==='us'?1.9:1.1,op:k==='cn'||k==='us'?0:.45})).map(x=>({...x,v:vals(P,x.o),end:x.k==='cn'||x.k==='us'?'':'',d:''}));
@@ -1986,7 +1989,7 @@ function drawBm(id,b){
   v2head(id,b,{blk:'c1_best_model_country',note:isFinite(lg)?`The US reached China's best score ${r1(lg)} months ago.`:''});
 }
 function drawOc(id,b){
-  const S=b.series||{},L=[['closed','closed',S.closed,'#e9ebf5',1.9],['open','open weights',S.open,'#199e70',2.75]].filter(x=>x[2]).map(([k,nm,ser,c,w])=>({k,nm,ser,c,w}));
+  const S=b.series||{},L=[['closed','closed',S.closed,'#e9ebf5',1.9],['open','open',S.open,'#199e70',2.75]].filter(x=>x[2]).map(([k,nm,ser,c,w])=>({k,nm,ser,c,w}));
   drawRecords(id,b,'c1_open_closed',L,{y0:60,f:v=>r1(v)});
   $('#'+id+'Span').textContent=`a record line: the best score so far, held until beaten · ${esc2(b.unit||'')}`;
   const lm=b.lag_months||{},st=b.open_cn_streak;
@@ -2001,7 +2004,8 @@ function drawNm(id,b){
   v2head(id,b,{blk:'c1_notable_country'});
 }
 function drawDev(id,b){
-  const sc=swState(id,'pushes'),BC=b[sc]||{},ks=Object.keys(BC).filter(k=>Array.isArray(BC[k])&&BC[k].length);
+  const sc=swState(id,'pushes'),BC=b[sc]||{},ks=Object.keys(BC).filter(k=>Array.isArray(BC[k])&&BC[k].length);swSync(id);
+  if(!ks.length){v2head(id,b,{blk:'c1_dev_country'});$('#'+id+'Span').textContent=sc==='pushes'?'git pushes':'active developers';return modeEmpty(id,`${sc==='pushes'?'Pushes':'Developers'} by country are not wired yet. Nothing is filled in.`)}
   const all=ks.flatMap(k=>BC[k].map(x=>x.p)).sort(),ny=b.not_yet&&b.not_yet.from,z=String(b.through||all[all.length-1]),P=qrange(all[0],z),ll=P.length-1;
   const L=ks.map(k=>({k,nm:CN2[k]||k,o:byP(BC[k]),c:C2[k]||'#8b8ba1',w:k==='cn'?2.75:k==='us'?1.9:1.1,op:k==='cn'||k==='us'?0:.5}));
   L.forEach(x=>{x.v=vals(P,x.o);const e=x.v.filter(isFinite);x.end=x.k==='cn'||x.k==='us'||x.k==='in'?`${kfmt(e[e.length-1])} ${x.nm}`:''});
@@ -2034,9 +2038,9 @@ function drawTool(id,b0,J){
   const pr=$('#'+id+'Prov');pr.innerHTML=pr.innerHTML+` · AI-tool repos: <code>evolution.json</code> → tools (flood-guarded since 19 Dec; one bounty site's entries are left out)`;
 }
 function drawMetr(id,b){
-  const S=[{k:'h',nm:'task length',ser:b.series,c:'#199e70',w:2.75}];
-  drawRecords(id,b,'c2_metr_horizon',S,{log:true,lo:1,yf:v=>v>=60?`${r1(v/60)}h`:`${v}m`,f:v=>v>=60?`${r1(v/60)} h`:`${r1(v)} min`});
-  $('#'+id+'Span').textContent='a record line: the longest task the best model finishes half the time, held until beaten · log scale';
+  const S=[{k:'h',nm:'task',ser:b.series,c:'#199e70',w:2.75}];
+  drawRecords(id,b,'c2_metr_horizon',S,{log:true,lo:1,yf:v=>kfmt(v),f:v=>v>=60?`${r1(v/60)} h`:`${r1(v)} min`});
+  $('#'+id+'Span').textContent='a record line: the longest task, in minutes, the best model finishes half the time · held until beaten · log scale';
   v2head(id,b,{blk:'c2_metr_horizon',note:isFinite(b.doubling_months)?`It doubles about every ${r1(b.doubling_months)} months.`:''});
 }
 // ---- chapter 3
@@ -2221,10 +2225,10 @@ function drawOa(id,b){
 }
 function drawWiki(id,b){
   const sc=swState(id,'months');swSync(id);const A=monthSeries(b.months,'sum',id),P=A.P,ch=b.change;
-  const L=[{nm:'visits',v:vals(P,A.src),pv:pvAt(P,A.src),c:'#bbbbca',w:2.1}];const z=L[0].v.filter(isFinite);L[0].end=`${kfmt(z[z.length-1])}`;
+  const L=[{nm:'visits',v:vals(P,A.src),pv:pvAt(P,A.src),c:'#bbbbca',w:2.1}];const z=L[0].v.filter(isFinite);L[0].end=`${bfmt(z[z.length-1])}`;
   const ci=ch?P.indexOf(sc==='years'?ch.from.slice(0,4):ch.from):-1;
   $('#'+id+'Span').textContent=`${sc==='years'?'one point a year · totals':'one point a month'} · human page views, English Wikipedia`;
-  trio(id,P,L,{log:false,yfmt:v=>kfmt(v),tick:sc==='years'?tickY2(P):tickM2(P),notes:ci>=0?[{i:ci,t:'ChatGPT',s:1}]:[],read:i=>`<b>${P[i]}</b> · <b>${kfmt(L[0].v[i])}</b> visits${ch&&P[i]===(sc==='years'?ch.to.slice(0,4):ch.to)?` · ${r1(ch.pct)}% since ${ch.from}`:''}`});
+  trio(id,P,L,{log:false,yfmt:v=>bfmt(v),tick:sc==='years'?tickY2(P):tickM2(P),notes:ci>=0?[{i:ci,t:'ChatGPT',s:1}]:[],read:i=>`<b>${P[i]}</b> · <b>${bfmt(L[0].v[i])}</b> visits${ch&&P[i]===(sc==='years'?ch.to.slice(0,4):ch.to)?` · ${r1(ch.pct)}% since ${ch.from}`:''}`});
   v2head(id,b,{blk:'c7_wiki_visits',note:ch?`${r1(ch.pct)}% since ${ch.from}.`:''});
 }
 const V2L=[['c1pct','c1_pct_country',drawPct],['c1aip','c1_ai_papers_country',drawAip],['c1bm','c1_best_model_country',drawBm],['c1oc','c1_open_closed',drawOc],['c1nm','c1_notable_country',drawNm],['c1dev','c1_dev_country',drawDev],
