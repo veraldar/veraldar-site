@@ -538,6 +538,10 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .tiles div{background:var(--bg);padding:12px 12px 10px}.tiles b{display:block;font-weight:400;font-size:26px;line-height:1.1;letter-spacing:-.02em}
 .tiles span{font-size:10.5px;color:var(--dim);line-height:1.4;display:block;margin-top:2px}
 .stale-s{color:var(--danger)}
+.cl{list-style:none}
+.chap .sect:not(#gh) .rhead .kicker{display:none}
+.chap .sect:not(#gh) .rhead{padding-bottom:12px}
+.ls{list-style:none}
 /* the toolbox (github.json): one card per topic, then the year-by-year curve, log ↔ linear. Topic hues: greys + one accent
    (ai-agents), checked against the aether ground — every pair ΔE ≥ 15, all ≥ 3:1 — and every line is direct-labelled */
 #gh{--sb:color-mix(in srgb,var(--bg) 85%,#000)}
@@ -1687,7 +1691,7 @@ const evSer=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.p==='string'&&isFin
 function evLines(id,S,o){
   const svg=$('#'+id),n=Math.max(...S.map(s=>s.v.length));if(n<2){svg.innerHTML='';return}
   const w=Math.max(280,Math.round(svg.parentNode.clientWidth)||600),h=o.h?o.h(w):w<520?230:280,L=o.log?40:34,R=Math.min(Math.round(w*.42),Math.max(o.noend?12:48,Math.ceil(Math.max(...S.map(x=>String(x.end||'').length))*6.7+12))),T=18,B=24,iw=w-L-R,ih=h-T-B,b0=T+ih;
-  const ok=v=>isFinite(v)&&(!o.log||v>0),all=S.flatMap(s=>s.v).filter(ok),mx=Math.max(...all,1);
+  const ok=v=>isFinite(v)&&(!o.log||v>0),all=S.flatMap(s=>s.v).concat((o.ybands||[]).flatMap(b=>[b.v0,b.v1])).filter(ok),mx=Math.max(...all,1);
   let V,ticks;
   if(o.log){const lo=o.lo||10**Math.floor(Math.log10(Math.min(...all))),hi=10**Math.ceil(Math.log10(mx)),a=Math.log10(lo),b=Math.log10(hi);
     V=v=>T+ih-(Math.log10(Math.max(v,lo))-a)/(b-a)*ih;ticks=[];for(let k=Math.round(a);k<=Math.round(b);k++)ticks.push(10**k)}
@@ -1790,16 +1794,16 @@ function renderEvl(){
     const v=M.map(p=>p.endsWith('-12')&&Y[p.slice(0,4)]?+Y[p.slice(0,4)].v/b:NaN),z=v.filter(isFinite);if(z.length<2)return;
     L4.push({nm:x.short,v,c:x.c,w:1.1,dots:1,yr:Y,end:`×${f1(z[z.length-1])} ${x.short}`})});
   const lastY=L4.length?Math.max(...L4.map(x=>+Object.keys(x.yr).sort().pop())):null;
-  $('#evallLede').innerHTML=`Commits, papers, models, AI tools and Lean projects on one chart: each line is its last 12 months as a multiple of the same 12 months to 2019-12. Log scale, so ×1 and ×1,000 fit together. The marks are dated: the 2022 one is where the story turns, the year agents grew smarter than the tools they use.${L4.length?` The thin blue lines are the fields of science from the chart below, one point a calendar year: AI's tools run away while science as a whole stays near ×1.`:''}`;
+  $('#evallLede').innerHTML=`Commits, papers, models, AI tools and Lean projects on one chart: each line is its last 12 months as a multiple of the same 12 months to 2019-12. Log scale, so ×1 and ×1,000 fit together. The marks are dated: the 2022 one is where the story turns, the year agents grew smarter than the tools they use.${L4.length?` The thin blue lines are the fields of science from chapter 5, one point a calendar year: AI's tools run away while science as a whole stays near ×1.`:''}`;
   $('#evallKey').innerHTML=L3.map(x=>`<span><i class="gsw" style="--c:${x.c}"></i><b>${esc(x.nm)}</b></span>`).join('')+(L4.length?`<span><i class="gsw" style="--c:${FCOL.cs}"></i><b>fields</b> · ${L4.map(x=>esc(x.nm)).join(' · ')}</span>`:'');
   if(M.length>2&&L3.length){const at=p=>M.indexOf(p);
     const fread=i=>{if(!L4.length)return'';let y=+M[i].slice(0,4)-(M[i].endsWith('-12')?0:1);y=Math.min(y,lastY);if(y<2019)return'';
       return` · fields, ${y} vs 2019: ${L4.filter(x=>x.yr[y]).map(x=>`${esc(x.nm)} <b>×${f1(+x.yr[y].v/+x.yr['2019'].v)}</b>${x.yr[y].spike?' (catalogue spike)':''}`).join(' · ')}`};
     evLines('evallC',L3.map(x=>({v:x.v,c:x.c,w:x.w,end:x.end})).concat(L4.map(x=>({v:x.v,c:x.c,w:x.w,dots:1,end:x.end}))),{log:true,lo:.1,out:'evallRead',h:w=>L4.length?(w<520?300:330):(w<520?230:280),yfmt:v=>'×'+(v>=1000?kfmt(v):String(r1(v))),
-      notes:[{i:at('2020-05'),t:'GPT-3'},{i:at('2022-11'),t:'ChatGPT',s:1},{i:at('2024-11'),t:'MCP'}],
+      notes:[{i:at('2020-05'),t:'GPT-3'},{i:at('2021-08'),t:'Codex',r:1},{i:at('2022-11'),t:'ChatGPT',s:1},{i:at('2024-11'),t:'MCP'},{i:at('2025-02'),t:'agents',r:1}],
       tick:(i,iw)=>{const p=M[i],y=+p.slice(0,4);return p.endsWith('-01')&&(iw*12/M.length>=40||y%2===0)?String(y):''},
       read:i=>`<b>${M[i]}</b> · 12 months to here vs 2019: ${L3.map(x=>`${esc(x.nm)} <b>×${x.v[i]>=100?fx(Math.round(x.v[i])):f1(x.v[i])}</b>`).join(' · ')}${fread(i)}`})}
-  $('#evallNote').textContent=`2020-05 GPT-3 · 2022-11 ChatGPT, then agents that pick their own tools · 2024-11 MCP, one plug for every tool.${L4.length?` The field lines end at ${lastY}-12: ${Object.keys(FL.held).sort().join(', ')} held back (see below), never projected.`:''}`;
+  $('#evallNote').textContent=`2020-05 GPT-3 · 2022-11 ChatGPT, then agents that pick their own tools · 2024-11 MCP, one plug for every tool.${L4.length?` The field lines end at ${lastY}-12: ${Object.keys(FL.held).sort().join(', ')} held back (see chapter 5), never projected.`:''}`;
   $('#evallProv').innerHTML=`every line is a series this tab already shows, read from <code>evolution.json</code> (tools, lean, papers, commits: the nightly series in <a href="/data/">/data/</a>; models: Epoch${L4.length?'; fields: OpenAlex papers a calendar year, the chart below':''}) · base = the 12 months to 2019-12 = ×1 · a month where any input is missing is left out, never filled`;
   renderFld();renderPat();renderV2();
 }
@@ -1930,7 +1934,8 @@ function aggYears(M,how){const Y={};Object.values(M).forEach(x=>{const y=x.p.sli
   Object.values(Y).forEach(o=>{o.v=how==='share'?(o.t?100*o.sg/o.t:NaN):o.s;if(o.n<12)o.partial=true});return Y}
 function swState(id,def){return V2S[id]||(V2S[id]=def)}
 function swSync(id){document.querySelectorAll(`#${id}Seg button`).forEach(b=>att(b,'aria-pressed',String(b.dataset.s===V2S[id])))}
-const trio=(id,P,L,o)=>{ // one chart, the common bits: series, key, readout; o.rd(i) builds the readout
+const trio=(id,P,L,o)=>{ // one chart, the common bits: series, key, readout
+  if(!L.some(x=>x.v.filter(isFinite).length>1))throw new Error('few');
   $('#'+id+'Key').innerHTML=key2(L);
   evLines(id,L.map(x=>({v:x.v,c:x.c,w:x.w,pv:x.pv,cls:x.cls,hol:x.hol,dots:x.dots,step:x.step,hold:x.hold,op:x.op,end:x.end})),Object.assign({out:id+'Read',noend:!L.some(x=>x.end)},o))};
 // ---- chapter 1
@@ -2006,12 +2011,12 @@ function drawDev(id,b){
 }
 // ---- chapter 2
 function monthSeries(arr,how,id){ // {P,M} for the months/years switch
-  const sc=swState(id,'months'),M=byP(arr);swSync(id);
+  const sc=swState(id,'months'),M=byP((arr||[]).filter(x=>x&&/^\d{4}-\d{2}$/.test(String(x.p))));swSync(id);
   const src=sc==='years'?aggYears(M,how):M,ks=Object.keys(src).sort();
   return {sc,src,P:sc==='years'?yrange(ks[0],ks[ks.length-1]):mrange(ks[0],ks[ks.length-1])};
 }
 function drawTool(id,b0,J){
-  const ag=J.c2_agent_papers,b=ag||{kind:'measured',caveat:'The agent-paper line is not wired yet: only the tool repos are drawn.',source:{name:'GitHub repo search',url:'https://docs.github.com/en/rest/search/search'},fetched:J.as_of,through:J.as_of},ar=(ag&&ag.months)||[],tm=(J.tools&&J.tools.months)||[];if(tm.length<2)throw 0;
+  const ag=J.c2_agent_papers,b=ag||{kind:'measured',caveat:'The agent-paper line is not wired yet: only the tool repos are drawn.',source:{name:'GitHub repo search',url:'https://docs.github.com/en/rest/search/search'},fetched:J.as_of,through:J.as_of},ar=((ag&&ag.months)||[]).filter(x=>x&&/^\d{4}-\d{2}$/.test(String(x.p))),tm=(J.tools&&J.tools.months)||[];if(tm.length<2)throw 0;
   const mk=(V2D.marks&&V2D.marks.marks)||[],S=swState(id,'months');swSync(id);
   const A=monthSeries(tm,'sum',id),B=ar.length>1?monthSeries(ar,'sum',id):null;
   const lastA=A.P[A.P.length-1],lastB=B?B.P[B.P.length-1]:lastA,lastP=S==='years'?String(Math.max(+lastA,+lastB)):(lastA>lastB?lastA:lastB);
@@ -2094,7 +2099,7 @@ function drawRetr(id,b){
 // ---- chapter 5
 function drawTests(id,b){
   const T=b.tests||{},cs={math_t13:'#a8cdee',math_t4:'#199e70',erdos:'#8b8ba1',physics:'#5f95c9',code:'#bbbbca',gpqa:'#6f7389'};
-  const S=Object.keys(T).filter(k=>T[k]&&Array.isArray(T[k].series)).map(k=>({k,nm:String(T[k].label||k).replace('FrontierMath tiers 1–3','math t1–3').replace('FrontierMath tier 4','math t4'),ser:T[k].series,c:cs[k]||'#8b8ba1',w:k==='math_t4'?2.75:1.6}));
+  const S=Object.keys(T).filter(k=>T[k]&&Array.isArray(T[k].series)).map(k=>({k,nm:{math_t13:'math t1–3',math_t4:'math t4',erdos:'open math',physics:'physics',code:'code',gpqa:'GPQA'}[k]||k,ser:T[k].series,c:cs[k]||'#8b8ba1',w:k==='math_t4'?2.75:1.6}));
   const r=drawRecords(id,b,'c5_research_tests',S,{y0:0,yf:v=>v+'%',f:v=>r1(v)+'%'});
   $('#'+id+'Span').textContent='a record line each: the best score so far on a research-level test, held until beaten · percent';
   v2head(id,b,{blk:'c5_research_tests',note:b.zero_to_100_months?`Research math went from 0 to ${r1(b.now&&b.now.math_t4||100)}% in ${b.zero_to_100_months} months.`:''});
@@ -2174,7 +2179,7 @@ function drawOrder(id,b,J){
   F.forEach((x,j)=>{if(!law&&['chemistry','biology','medicine'].includes(x.key)){law=true;h+='<li class="fz">from here down, the result can be patented</li>'}
     h+=`<li><em>${esc(x.status||'')}</em><b>${j+1} ${esc(x.key)}</b><span>checked by ${esc(x.check||'')} · ${esc(x.cost||'')}</span>${today(x)?`<span>${esc(today(x))}</span>`:''}<span class="lw">the law: ${esc(x.law||'')}</span></li>`});
   $('#'+id).innerHTML=h+'</ol>';
-  v2head(id,b,{blk:'c7_model_order',note:'Nothing here is a forecast. The order is a model: it can be proven wrong, and physics has to bend before biology does.'});
+  v2head(id,b,{blk:'c7_model_order',note:'Nothing here is a forecast: the order is a model.'});
 }
 function drawTrip(id,b,J){
   const T=b.tripwires;if(!Array.isArray(T))throw 0;
@@ -2232,7 +2237,7 @@ function renderV2(){
   const J=EVJ;if(!J)return;V2D.marks=J.c2_marks;V2D.reported=J.c3_reported;V2D.orange_late=J.c6_orange_late;
   V2L.forEach(([id,blk,fn])=>{const b=blk?J[blk]:true;
     if(!b||typeof b!=='object'&&blk){v2show(id,false);return}
-    try{v2show(id,true);fn(id,blk?b:{},J)}catch(e){V2E[id]=String(e&&e.stack||e).slice(0,300);v2show(id,false,'This block is in the file but could not be drawn, so it stays out rather than show something wrong.')}});
+    try{v2show(id,true);fn(id,blk?b:{},J)}catch(e){V2E[id]=String(e&&e.stack||e).slice(0,300);v2show(id,false,e&&e.message==='few'?'Not enough points yet: the chart waits for a second one, and nothing is filled in.':'This block is in the file but could not be drawn, so it stays out rather than show something wrong.')}});
   // the fork shares the tripwire block
   if(!J.c7_model_branches){v2show('c7fork',false);const t=$('#c7two');if(t)t.hidden=true}
 }
