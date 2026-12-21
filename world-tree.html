@@ -585,6 +585,10 @@ details.more{margin-top:6px}details.more summary{cursor:pointer;padding:10px 4px
  .chn{padding-top:6px;padding-bottom:6px}.chn button{min-height:38px}
 }
 @media (min-width:561px){table.rules{display:table;table-layout:fixed;width:100%}table.rules thead{display:table-header-group}table.rules tbody{display:table-row-group}table.rules td:nth-child(1),table.rules th:nth-child(1){width:7.5em}table.rules td:nth-child(3),table.rules th:nth-child(3){width:28%}}
+.rdf{margin:8px 0 0;font-size:10px;letter-spacing:.12em;color:var(--dim)}
+.dupn{display:block;margin-top:2px;font-size:10px;letter-spacing:.04em;color:var(--dim)}
+.chn button[aria-current]{color:var(--text);background:var(--surface-hover);box-shadow:inset 0 -2px 0 var(--act,#199e70)}
+.chn button[aria-current] b{color:var(--act,#199e70)}
 /* the toolbox (github.json): one card per topic, then the year-by-year curve, log ↔ linear. Topic hues: greys + one accent
    (ai-agents), checked against the aether ground — every pair ΔE ≥ 15, all ≥ 3:1 — and every line is direct-labelled */
 #gh{--sb:color-mix(in srgb,var(--bg) 85%,#000)}
@@ -914,12 +918,12 @@ details.more{margin-top:6px}details.more summary{cursor:pointer;padding:10px 4px
         <p class="tnote" id="evallNote"></p><p class="prov" id="evallProv"></p></figure>
     </div>
   </section>
-<div class="claims"><p class="vk">the thesis, claim by claim · tested<span class="rdd"></span></p><ol class="cl"><li data-cid="claim.1"><a href="#" data-go="ch1"><i class="sp p"></i><b>China is up front.</b><span><em>partly</em> · <span class="sx">In volume, yes: more patent filings since 2020, more AI papers since 2021. At the frontier, no: its best model is 8 months behind.</span></span></a></li><li data-cid="claim.2"><a href="#" data-go="ch2"><i class="sp p"></i><b>The 2022 leap was Codex and the tools, not GPT.</b><span><em>partly</em> · <span class="sx">The order is right: the model came first. The date is early: nothing public bends before 2023.</span></span></a></li><li data-cid="claim.3"><a href="#" data-go="ch3"><i class="sp p"></i><b>AI now produces all code.</b><span><em>partly</em> · <span class="sx">A fast-rising part, not all: 1 in 6 public commits is signed by an agent. A year before: 1 in 165.</span></span></a></li><li data-cid="claim.4"><a href="#" data-go="ch4"><i class="sp a"></i><b>It has started on research papers.</b><span><em>data agrees</em> · <span class="sx">Yes, since 2023. And its fingerprint is already fading from view.</span></span></a></li><li data-cid="claim.5"><a href="#" data-go="ch5"><i class="sp p"></i><b>Math by humans is gone. Next: physics, chemistry, biology.</b><span><em>partly</em> · <span class="sx">The tests are gone: 0 → 100% in 20 months. The papers are not: still signed by people, and twice as many.</span></span></a></li><li data-cid="claim.6"><a href="#" data-go="ch6"><i class="sp q">?</i><b>Patents show AI taking knowledge that should be shared.</b><span><em>can’t tell yet</em> · <span class="sx">No patent says what the AI did. What can be measured: the fence around medicine keeps growing.</span></span></a></li><li data-cid="claim.7"><a href="#" data-go="ch7"><i class="sp m"></i><b>What is taken next? What stays free?</b><span><em>model, not data</em> · <span class="sx">A model. So far AI has taken what the law keeps free: code, math. The fence starts at the lab. Of six tripwires, four lean “enclosed”.</span></span></a></li></ol><p class="tnote">The stamps are a reading, written on 20 Dec 2026 from the numbers of that day. The lines move every night; the words under them do not.</p></div><div class="lgd"><p class="vk">how to read every line below</p><svg viewBox="0 0 332 112" role="img" aria-label="The six ways a value is drawn, from measured to scenario">
+<div class="claims"><p class="vk">the thesis, claim by claim · tested<span class="rdd"></span></p><ol class="cl"><li data-cid="claim.1"><a href="#" data-go="ch1"><i class="sp p"></i><b>China is up front.</b><span><em>partly</em> · <span class="sx">In volume, yes: more patent filings since 2020, more AI papers since 2021. At the frontier, no: its best model is 8 months behind.</span></span></a></li><li data-cid="claim.2"><a href="#" data-go="ch2"><i class="sp p"></i><b>The 2022 leap was Codex and the tools, not GPT.</b><span><em>partly</em> · <span class="sx">The order is right: the model came first. The date is early: nothing public bends before 2023.</span></span></a></li><li data-cid="claim.3"><a href="#" data-go="ch3"><i class="sp p"></i><b>AI now produces all code.</b><span><em>partly</em> · <span class="sx">A fast-rising part, not all: 1 in 6 public commits is signed by an agent. A year before: 1 in 165.</span></span></a></li><li data-cid="claim.4"><a href="#" data-go="ch4"><i class="sp a"></i><b>It has started on research papers.</b><span><em>data agrees</em> · <span class="sx">Yes, since 2023. And its fingerprint is already fading from view.</span></span></a></li><li data-cid="claim.5"><a href="#" data-go="ch5"><i class="sp p"></i><b>Math by humans is gone. Next: physics, chemistry, biology.</b><span><em>partly</em> · <span class="sx">The tests are gone: 0 → 100% in 20 months. The papers are not: still signed by people, and twice as many.</span></span></a></li><li data-cid="claim.6"><a href="#" data-go="ch6"><i class="sp q">?</i><b>Patents show AI taking knowledge that should be shared.</b><span><em>can’t tell yet</em> · <span class="sx">No patent says what the AI did. What can be measured: the fence around medicine keeps growing.</span></span></a></li><li data-cid="claim.7"><a href="#" data-go="ch7"><i class="sp m"></i><b>What is taken next? What stays free?</b><span><em>model, not data</em> · <span class="sx">A model. So far AI has taken what the law keeps free: code, math. The fence starts at the lab. Of six tripwires, four lean “enclosed”.</span></span></a></li></ol><p class="tnote">The verdicts and their words were written on 20 Dec 2026. The numbers inside them are read from the data every night; the date under each stamp is that reading.</p></div><div class="lgd"><p class="vk">how to read every line below</p><svg viewBox="0 0 332 112" role="img" aria-label="The six ways a value is drawn, from measured to scenario">
 <g class="ln-leg"><path d="M0 10H52" class="ln" style="stroke:var(--text)"/><text x="62" y="13" class="el">measured</text><text x="140" y="13">a count anyone can redo</text>
-<path d="M0 28H40" class="ln" style="stroke:var(--text)"/><circle cx="48" cy="28" r="2.8" class="hol run" style="stroke:var(--text)"/><text x="62" y="31" class="el">still running</text><text x="150" y="31">the period is not over</text>
+<path d="M0 28H26" class="ln" style="stroke:var(--text)"/><circle cx="46" cy="28" r="2.8" class="hol run" style="stroke:var(--text)"/><text x="62" y="31" class="el">still running</text><text x="150" y="31">the period is not over</text>
 <rect x="0" y="39" width="52" height="14" class="np"/><text x="62" y="49" class="el">not published yet</text><text x="176" y="49">never drawn as zero</text>
 <path d="M4 64H48" class="ln" style="stroke:var(--text);opacity:.45"/><circle cx="4" cy="64" r="2.8" class="hol"/><circle cx="26" cy="64" r="2.8" class="hol"/><circle cx="48" cy="64" r="2.8" class="hol"/><text x="62" y="67" class="el">reported</text><text x="120" y="67">someone else’s number</text>
-<path d="M0 82H52" class="ln pj" style="stroke:var(--act)"/><text x="62" y="85" class="el">PROJECTION</text><text x="140" y="85">the measured trend, continued</text>
+<path d="M0 82H52" class="ln pj" style="stroke:var(--act);stroke-dasharray:7 4"/><text x="62" y="85" class="el">PROJECTION</text><text x="140" y="85">the measured trend, continued</text>
 <rect x="0" y="93" width="52" height="14" fill="url(#hx)"/><path d="M0 100H52" class="ln sc" style="stroke:var(--text)"/><text x="62" y="103" class="el">SCENARIO</text><text x="128" y="103">a model’s “if”, never a date</text></g></svg></div><button type="button" class="nx" data-go="ch1">next · who is ahead →</button></article><article class="chap" id="ch1" aria-labelledby="ch1H"><header class="chh"><div class="kicker"><span>1 · who is ahead</span></div><h2 id="ch1H">Who is ahead?</h2><p class="claim"><span>the thesis</span>“China is up front.”</p></header><div data-v2="c1pct"></div><div data-v2="c1aip"></div><div data-v2="c1bm"></div><div data-v2="c1oc"></div><div data-v2="c1nm"></div><div data-v2="c1dev"></div><div class="vds" aria-label="verdicts"><p class="vk">verdicts · the thesis, tested<span class="rdd"></span></p><p class="vd a" data-sid="ch1.1"><b><i class="sp a"></i>data agrees</b><span class="sx">In volume. More international patent filings than the US since 2020, more AI papers since 2021.</span></p><p class="vd n" data-sid="ch1.2"><b><i class="sp n"></i>not as worded</b><span class="sx">At the frontier. China’s best model trails the best US one by 8 months. For open models the gap was 3.4 months in March 2025.</span></p><p class="vd a" data-sid="ch1.3"><b><i class="sp a"></i>data agrees</b><span class="sx">In what is given away. The free frontier is Chinese. That is tripwire 1 of chapter 7.</span></p></div><details class="pap"><summary>published papers · chapter 1 · 5 + 1 report</summary><p class="pd">On volume the papers agree: China leads. On quality they split: one doubts the patent surge, one has China ahead in top-cited papers.</p><ul class="pa"><li class="g">patent filings<li class="v"><a href="https://doi.org/10.1016/j.jdeveco.2016.09.004">China as number one? Evidence from China’s most recent patenting surge</a><i>peer-reviewed · Hu, Zhang &amp; Zhao · J. Development Economics 2017</i>Part of China’s patent surge was filed for reasons other than invention.<li class="g">AI papers by country<li class="v"><a href="https://doi.org/10.1007/s11192-022-04291-z">A discussion of measuring the top-1% most-highly cited publications: quality and impact of Chinese papers</a><i>peer-reviewed · Wagner, Zhang &amp; Leydesdorff · Scientometrics 2022</i>All fields: China passed the US in the top 1% most-cited papers in 2019.<li class="v"><a href="https://doi.org/10.1038/s41598-024-79863-5">China and the U.S. produce more impactful AI research when collaborating together</a><i>peer-reviewed · AlShebli et al. · Scientific Reports 2024</i>5 million AI papers: the two countries lead the field, and do best together.<li class="p"><a href="https://arxiv.org/abs/2205.01833">OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts</a><i>preprint · Priem, Piwowar &amp; Orr · arXiv 2022</i>The open index these paper counts come from.<li class="g">best model · open against closed<li class="p"><a href="https://arxiv.org/abs/2512.00193">A Rosetta Stone for AI Benchmarks</a><i>preprint · Ho et al. · arXiv 2025</i>The method behind Epoch’s index: many tests on one scale.<li class="g">notable models<li class="r"><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">The 2026 AI Index Report</a><i>report · Stanford HAI · 2026</i>China leads in papers, citations and patents. The gap between the best models: 2.7%.<li class="g">no published paper found<li class="n">Notable models a year by country (a report only) · Developers and pushes by country · Patents granted, by office and class</ul></details><div class="xtra"><p class="vk">also in this chapter · more charts, kept</p>  <section id="evmod" class="sect" aria-labelledby="evmodH" hidden>
     <div class="swrap">
       <div class="rhead">
@@ -1805,7 +1809,7 @@ function renderEvl(){
     return i%7===0?`${+p.slice(8)} ${mon(p)}`:''};
   const draw=(id,key,what,out)=>{const A=evSer(J[key]&&J[key][sc]);if(A.length<2){$('#'+id).innerHTML='';$('#'+out).textContent='not enough points yet at this scale';return}
     const last=A[A.length-1],pv=!!last.partial,cov=key==='models'&&J.models.covered_to;
-    evoChart(id,A,{kind:'line',out,pv,tick:tickF(A),lab:i=>i===A.length-1?`${kfmt(A[i].v)} · ${sc==='weeks'?'wk '+A[i].p.slice(5):sc==='days'?A[i].p.slice(5):A[i].p}`:'',
+    evoChart(id,A,{kind:'line',out,pv,tick:tickF(A),lab:i=>i===(pv?A.length-2:A.length-1)?`${kfmt(A[i].v)} · ${sc==='weeks'?'wk '+A[i].p.slice(5):sc==='days'?A[i].p.slice(5):A[i].p}`:'',
       read:i=>{const x=A[i],pr=i>0&&A[i-1].v?` · ×${f1(x.v/A[i-1].v)} vs the ${sc.slice(0,-1)} before`:'';
         const names=key==='models'&&sc==='days'&&Array.isArray(nm[x.p])&&nm[x.p].length?` · ${nm[x.p].slice(0,4).map(m=>esc(m.model)).join(', ')}${nm[x.p].length>4?` +${nm[x.p].length-4}`:''}`:'';
         return`<b>${esc(lab[sc](x.p))}</b> · <b>${fx(x.v)}</b> ${esc(what)}${x.partial?(x.months?` (${x.months} months so far, not projected)`:x.why?` (still filling: ${esc(x.why)})`:` (still filling: Epoch's record ends ${esc(cov||'')})`):''}${pr}${names}${cov&&!x.partial&&(sc==='weeks'||sc==='days')&&i===A.length-1?` · Epoch's record ends ${esc(cov)}, so this scale ends there too`:''}`}})};
@@ -1986,7 +1990,7 @@ function v2head(id,b,extra){
   const t=$('#'+id+'T');if(t){t.textContent=st?`stale since ${st.since}`:(KT[b.kind]||'');t.className='tg '+(st?'stale':b.kind||'')}
   const so=b.source&&typeof b.source==='object'?b.source:{};
   const pv=$('#'+id+'Prov');if(pv)pv.innerHTML=`every point traces · <code>evolution.json</code> → ${esc(V2CUR)} · ${lnk(so.url,so.name||'source')}${so.licence?` · ${esc(so.licence)}`:''}${b.fetched?` · fetched ${esc(b.fetched)}`:''}${extra&&extra.through?` · ${esc(extra.through)}`:b.through?` · data through ${esc(b.through)}`:''}`;
-  const clean=t=>{const seen=new Set();return t.replace(/\.{2,}/g,'.').split(/(?<=[.!?])\s+/).filter(s=>{const k=s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,48);if(!k||seen.has(k))return false;seen.add(k);return true}).join(' ')};
+  const clean=t=>{const seen=new Set();return t.replace(/\s*The raw search is raw_hits\./g,'').replace(/;\s*the rest is in beyond\./g,'; later years are not drawn.').replace(/\.{2,}/g,'.').split(/(?<=[.!?])\s+/).filter(s=>{const k=s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,48);if(!k||seen.has(k))return false;seen.add(k);return true}).join(' ')};
   const n=$('#'+id+'Note');if(n)n.textContent=clean(`${st?`Last good numbers, since ${st.since}${st.why?`: ${st.why}`:''}. `:''}${b.caveat||''}${extra&&extra.note?' '+extra.note:''}`);
 }
 // the year/month switch for the monthly blocks: years = sum (or the pooled share), the running year a hollow dot, never projected
@@ -2151,11 +2155,13 @@ function drawMethod(id,b){
   trio(id,P,L,{log:false,yfmt:v=>v+'%',tick:tickY2(P),read:i=>`<b>${P[i]}</b> · `+L.filter(x=>isFinite(x.v[i])).map(x=>`${esc(x.nm)} <b>${r1(x.v[i])}%</b>${x.o[P[i]].spike?' (catalogue spike)':''}`).join(' · ')});
   v2head(id,b,{note:sp.length?`Drawn as recorded: ${sp.join(', ')} is a one-year jump that the catalogue may explain.`:''});
 }
+// an end label that sits on the last complete period names it when a running dot follows
+const runYr=(x,P)=>{const z=x.v.map(isFinite).lastIndexOf(true);return x.pv!=null&&x.pv<z?` ’${String(P[x.pv]).slice(2)}`:''};
 function drawRetr(id,b){
   const S=[['total','all notices','#bbbbca',1.6,'all'],['machine','machine-made text','#199e70',2.75,'machine'],['mill','paper mills','#8b8ba1',1.6,'mills']].filter(x=>Array.isArray(b[x[0]])&&b[x[0]].length);
   const ys=S.flatMap(x=>b[x[0]].map(y=>+y.p)),P=yrange(Math.min(...ys),Math.max(...ys));
-  const L=S.map(([k,nm,c,w,sn])=>{const o=byP(b[k]);const x={k,nm,o,v:vals(P,o),pv:pvAt(P,o),c,w};const z=x.v.filter(isFinite);x.end=`${fx(lastv(x))} ${sn}`;return x});
-  $('#'+id+'Span').textContent='one point a year · retraction notices · log scale';
+  const L=S.map(([k,nm,c,w,sn])=>{const o=byP(b[k]);const x={k,nm,o,v:vals(P,o),pv:pvAt(P,o),c,w};x.end=`${fx(lastv(x))} ${sn}${runYr(x,P)}`;return x});
+  $('#'+id+'Span').textContent=`one point a year · retraction notices · log scale${L.some(x=>x.pv!=null)?' · the running year a hollow dot, not joined':''}`;
   trio(id,P,L,{log:true,lo:1,yfmt:v=>kfmt(v),tick:tickY2(P),read:i=>`<b>${P[i]}</b> · `+L.filter(x=>isFinite(x.v[i])).map(x=>`${esc(x.nm)} <b>${fx(x.v[i])}</b>`).join(' · ')+(L.some(x=>x.o[P[i]]&&x.o[P[i]].partial)?' · still filling':'')});
   v2head(id,b,{});
 }
@@ -2206,8 +2212,8 @@ function drawDrugs(id,b){
   const MO=Array.isArray(b.molecules)?b.molecules:[];
   const mh=MO.length?`<ul class="ml">${MO.map(m=>`<li><b>${esc(m.molecule)}</b> · ${esc(m.company||'')} · ${m.claim_url?lnk(m.claim_url,m.claim||'claim'):esc(m.claim||'')}${m.claim_date?` · ${esc(m.claim_date)}`:''}</li>`).join('')}</ul>`:'';
   if(!T.length){el.innerHTML='';$('#'+id+'Read').innerHTML=`No molecule on the list yet.${b.search_total?` The registry search for “artificial intelligence” returns ${fx(b.search_total)} studies, mostly AI as a device.`:''}`}
-  else{el.innerHTML=mh+h;$('#'+id+'Read').innerHTML=`<b>${esc(drugsSum(b).txt)}</b> (the hand-kept list)${b.search_total?`; the plain search for “artificial intelligence” returns ${fx(b.search_total)} studies`:''}.`}
-  v2head(id,b,{});{const t=$('#'+id+'T');t.textContent='hand-kept list · registry records';t.className='tg reported'}
+  else{el.innerHTML=mh+h;$('#'+id+'Read').innerHTML=`<b>${esc(drugsSum(b).txt)}</b> (the hand-kept list)${b.search_total?`; the registry search for “artificial intelligence” returns ${fx(b.search_total)} studies, mostly AI as a device`:''}.`}
+  v2head(id,{...b,caveat:String(b.caveat||'').replace(/A search for “artificial intelligence” returns mostly AI as a device\.\s*/,'')},{});{const t=$('#'+id+'T');t.textContent='hand-kept list · registry records';t.className='tg reported'}
 }
 // ---- chapter 6
 function drawOrange(id,b){
@@ -2223,17 +2229,19 @@ function drawLate(id,b){
   const Y=b.years||[],o={n:{},late:{}};Y.forEach(x=>{o.n[x.p]={p:x.p,v:+x.n,partial:x.partial};o.late[x.p]={p:x.p,v:+x.late5,partial:x.partial}});
   const ys=Y.map(x=>+x.p),P=yrange(Math.min(...ys),Math.max(...ys));
   const L=[{nm:'all added',v:vals(P,o.n),pv:pvAt(P,o.n),c:'#e6b35a',w:2.75},{nm:'late (5+ years after approval)',v:vals(P,o.late),pv:pvAt(P,o.late),c:'#bbbbca',w:1.6}];
-  L.forEach(x=>{const z=x.v.filter(isFinite);x.end=`${fx(lastv(x))} ${x.nm.split(' ')[0]}`});
+  L.forEach(x=>{x.end=`${fx(lastv(x))} ${x.nm.split(' ')[0]}${runYr(x,P)}`});
   $('#'+id+'Span').textContent='one point a year · distinct drug × patent listings, by the year they were listed · the running year a hollow dot, not joined';
   trio(id,P,L,{log:false,yfmt:v=>kfmt(v),tick:tickY2(P),read:i=>`<b>${P[i]}</b> · `+L.filter(x=>isFinite(x.v[i])).map(x=>`${esc(x.nm)} <b>${fx(x.v[i])}</b>`).join(' · ')+(o.n[P[i]]&&o.n[P[i]].partial?' · still running':'')});
   v2head(id,b,{note:isFinite(b.late_share_since_2020)?`${Math.round(b.late_share_since_2020)}% of listings since 2020 land five or more years after approval.`:''});
 }
 function drawRules(id,b){
   const D=(b.documents||[]).concat(b.dockets||[]).map(x=>({date:x.date,url:x.url,title:x.title||x.text,by:x.type==='Court'||x.text?'court · reported':(x.agency||x.type||'')})).sort((p,q)=>p.date<q.date?1:-1);
-  const tr=x=>`<tr><td>${esc(x.date)}</td><td>${lnk(x.url,x.title)}</td><td>${esc(x.by)}</td></tr>`,rows=D.slice(0,6).map(tr).join(''),more=D.slice(6,12).map(tr).join('');
+  const dup={};D.forEach(x=>{(dup[x.title]=dup[x.title]||[]).push(x)});Object.values(dup).forEach(g=>{if(g.length>1)g.slice().sort((p,q)=>p.date<q.date?-1:1).forEach((x,i,a)=>{const m=/\/(\d{4}-\d+)\//.exec(x.url||'');x.tag=`${['first','second','third','fourth'][i]||i+1+'th'} of ${a.length} notices with this title${m?` · Federal Register ${m[1]}`:''}`})});
+  const tr=x=>`<tr><td>${esc(x.date)}</td><td>${lnk(x.url,x.title)}${x.tag?`<small class="dupn">${esc(x.tag)}</small>`:''}</td><td>${esc(x.by)}</td></tr>`,rows=D.slice(0,6).map(tr).join(''),more=D.slice(6,12).map(tr).join('');
   if(!rows)throw 0;
   noSvg(id);$('#'+id+'Read').innerHTML=`<div class="tab2"><table class="rules"><thead><tr><th>date</th><th>what</th><th>by</th></tr></thead><tbody>${rows}</tbody></table>${more?`<details class="more"><summary>${D.slice(6,12).length} older rows</summary><table class="rules"><tbody>${more}</tbody></table></details>`:''}</div>`;
   v2head(id,b,{note:`${D.length>12?`The 12 newest of ${D.length} rows. `:''}${isFinite(b.raw_hits)?`${b.raw_hits} raw search hits; ${b.federal_register_kept!=null?b.federal_register_kept:'the relevant ones'} kept${b.relevance_rule?` (${b.relevance_rule})`:''}.`:''}`});
+  {const t=$('#'+id+'T');if(t){t.textContent='measured and reported';t.className='tg reported'}}
 }
 function drawMedia(id,b){
   const mo=a=>(a||[]).filter(x=>x&&x.date&&isFinite(+x.v)).map(x=>({...x,m:String(x.date).slice(0,7)}));
@@ -2288,8 +2296,8 @@ function drawTrip(id,b,J){
     fbE=['what AI finds and a person signs','the best models',ch&&isFinite(ch.pct)?`the questions people asked in public (${Math.round(ch.pct)}% since ${ch.from.slice(0,4)==='2022'?'Nov 2022':ch.from})`:'the questions people asked in public',net!=null?`${net>=0?'+':'−'}${Math.abs(net)} drug-patent listings a year, net`:'net new drug-patent listings a year'];
   const td=k=>Array.isArray(SD[k]&&SD[k].today)&&SD[k].today.length?SD[k].today.map(x=>x.text):null,shL=td('shared')||fbS,enL=td('enclosed')||fbE,shT=(SD.shared&&SD.shared.today_title)||'free today',enT=(SD.enclosed&&SD.enclosed.today_title)||'taken today';
   const wrap=(t,m)=>{const o=[];let c='';String(t).split(' ').forEach(w=>{if(c&&(c+' '+w).length>m){o.push(c);c=w}else c=c?c+' '+w:w});if(c)o.push(c);return o};
-  const cl=r=>r.slice(0,3).flatMap(x=>wrap(x,24).slice(0,3)),sl=cl(sh),el2=cl(en),nl=Math.max(sl.length,el2.length),yb=44+nl*11+16,yt=yb+90,H=yt+72;
-  const col=(x,a,name,L)=>`<g text-anchor="${a}"><text class="el" x="${x}" y="12" style="letter-spacing:.2em">${name}</text><text class="tg2" x="${x}" y="24">SCENARIO · IF, NOT WHEN</text>${L.map((r,i)=>`<text x="${x}" y="${38+i*11}">${esc(r)}</text>`).join('')}</g>`;
+  const cl=r=>r.slice(0,3).map(x=>wrap(x,24).slice(0,3)),hh=B=>B.reduce((a,b)=>a+b.length*11+8,0),sl=cl(sh),el2=cl(en),nl=Math.max(hh(sl),hh(el2)),yb=44+nl+10,yt=yb+90,H=yt+72;
+  const col=(x,a,name,L)=>`<g text-anchor="${a}"><text class="el" x="${x}" y="12" style="letter-spacing:.2em">${name}</text><text class="tg2" x="${x}" y="24">SCENARIO · IF, NOT WHEN</text>${(()=>{let y=38;return L.map(B=>B.map(r=>{const s=`<text x="${x}" y="${y}">${esc(r)}</text>`;y+=11;return s}).join('')+(y+=8,'')).join('')})()}</g>`;
   $('#c7fork').setAttribute('viewBox',`0 0 332 ${H}`);
   $('#c7fork').innerHTML=col(4,'start','SHARED',sl)+col(328,'end','ENCLOSED',el2)+`<path class="nt" d="M10 ${yt}H322" style="stroke:var(--border);stroke-dasharray:1 3"/><text x="322" y="${yt-4}" text-anchor="end">today</text>`+
     `<path class="ln sc" d="M166 ${yt}C166 ${yt-46} 70 ${yt-32} 58 ${yb}" stroke="var(--ok)"/><path class="ln sc" d="M166 ${yt}C166 ${yt-46} 262 ${yt-32} 274 ${yb}" stroke="var(--danger)"/><path class="ln" d="M166 ${H-4}V${yt}" stroke="var(--text)" stroke-width="2.75"/><circle cx="166" cy="${yt}" r="4" fill="var(--bg)" stroke="var(--text)"/>`+
@@ -2308,13 +2316,13 @@ function drawProj(id,b,J){
   const ah=Object.keys(pr).map(p=>+p-+last),mx=ah.length?Math.max(...ah):0,rt=`${bs.from||2020}–${String(bs.to||2025).slice(2)}`;
   const pv=P.map(p=>{const o=pr[p];return o?+o.v:(p===last&&ob[p]?+ob[p].v:NaN)});
   const L=[{nm:'added a year',d:'counted',v:vals(P,ob),c:'#e6b35a',w:2.75,end:`${fx(ob[last]?ob[last].v:0)} added`},
-    {nm:'projection',d:`+${mx} years at the ${rt} rate`,v:pv,c:'#e6b35a',w:1.6,cls:'pj',end:mx?`+${mx} yrs`:''}];
+    {nm:'projection',d:`+${mx} year${mx===1?'':'s'} at the ${rt} rate`,v:pv,c:'#e6b35a',w:1.6,cls:'pj',end:mx?`+${mx} yr${mx===1?'':'s'}`:''}];
   const dueV=Object.values(ex).map(x=>+x.v),dueAvg=dueV.length?Math.round(dueV.reduce((p,q)=>p+q,0)/dueV.length):0;
   const exv=P.map(p=>ex[p]&&+p>=today?+ex[p].v:NaN);if(exv.some(isFinite)){L.push({nm:'falling due',d:'expiry dates on file, a schedule',v:exv,c:'#72d19a',w:1.4,hol:1,dots:1,cls:'hl',end:dueAvg?`≈${fx(dueAvg)} a year due`:'falling due'})}
   const ti=P.indexOf(String(today));
   $('#'+id+'Span').textContent=`one point a year · US drug × patent pairs · solid: counted · long dash: PROJECTION · hollow: a schedule on file`;
   trio(id,P,L,{log:false,yfmt:v=>kfmt(v),tick:tickY2(P),sel0:P.indexOf(last),notes:ti>=0&&!pr[String(today)]?[{i:ti,t:'today'}]:[],
-    read:i=>{const p=P[i],a=+p-+last;return `<b>${pr[p]?`+${a} years`:p}</b> · `+(ob[p]?`added <b>${fx(ob[p].v)}</b> (counted)`:pr[p]?`PROJECTION · +${a} years at the ${rt} rate · <b>${fx(Math.round(pr[p].v))}</b> a year · the measured rate continued, not a forecast`:'')+(ex[p]&&+p>=today?`${ob[p]||pr[p]?' · ':''}<b>${fx(ex[p].v)}</b> pairs fall due${ex[p].partial?' (rest of the year)':''}${drg[p]?` · ${fx(drg[p].v)} medicines lose their last patent`:''} (schedule on file)`:'')}});
+    read:i=>{const p=P[i],a=+p-+last,yr=n=>`${n} year${n===1?'':'s'}`;return `<b>${pr[p]?`+${yr(a)}`:p}</b> · `+(ob[p]?`added <b>${fx(ob[p].v)}</b> (counted)`:pr[p]?`PROJECTION · +${yr(a)} at the ${rt} rate · <b>${fx(Math.round(pr[p].v))}</b> a year · the measured rate continued, not a forecast`:'')+(ex[p]&&+p>=today?`${ob[p]||pr[p]?' · ':''}${pr[p]?`${esc(p)}: `:''}<b>${fx(ex[p].v)}</b> pairs fall due${ex[p].partial?' (rest of the year)':''}${drg[p]?` · ${fx(drg[p].v)} medicines lose their last patent`:''} (schedule on file)`:'')}});
   const exy=Object.keys(ex).map(Number).filter(y=>y>=today).sort((p,q)=>p-q);
   v2head(id,b,{through:`counted through ${last}${exy.length?` · the expiry schedule runs ${exy[0]}–${exy[exy.length-1]}`:''} · the projection is undated`,note:`${bs.rate_pct_a_year!=null?`PROJECTION: the ${bs.from}–${bs.to} rate, ${r1(bs.rate_pct_a_year)}% a year, continued. `:''}No year is promised: the dashed line only says what a few more years at that rate would be. ${EX&&EX.caveat||''}${(()=>{const q=['2027','2029','2031'].filter(p=>drg[p]);return q.length?` Medicines losing their last patent: ${q.map(p=>`${fx(drg[p].v)} in ${p}`).join(' · ')}.`:''})()}`});
   const t=$('#'+id+'T');t.textContent='projection';t.className='tg projection';
@@ -2341,48 +2349,29 @@ const V2L=[['c1pct','c1_pct_country',drawPct],['c1aip','c1_ai_papers_country',dr
   ['c6orange','c6_orange_patents',drawOrange],['c6late','c6_orange_late',drawLate],['c6rules','c6_ai_rules',drawRules],['c6media','c6_reported_media',drawMedia],
   ['c7ord','c7_model_order',drawOrder],['c7own','c7_may_be_owned',drawOwn],['c7tw','c7_model_branches',drawTrip],['c7proj','c7_drug_projection',drawProj],['c7oa','c7_oa_share',drawOa],['c7wiki','c7_wiki_visits',drawWiki]];
 
-// ---- stamp and claim numbers: read from c0_claims (the blocks' own sentences, with their reading date); until that block exists, from the blocks directly;
+// ---- stamp and claim numbers: read from c0_claims (the blocks' own sentences, with their reading date);
 // a numbered line whose numbers cannot be read says "waiting for the data", never an old number
 const NUMD=new Set(['claim.1','claim.3','claim.5','claim.7','ch1.1','ch1.2','ch2.1','ch2.2','ch3.1','ch3.2','ch4.1','ch5.1','ch5.2','ch6.3']);
-function stampFallback(J){
-  const W=['no','one','two','three','four','five','six','seven','eight','nine','ten'],g=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o);
-  const bm=J.c1_best_model_country,oc=J.c1_open_closed,cm=J.c3_agent_commits,rt=J.c4_retractions,rs=J.c5_research_tests,dp=J.c7_drug_projection,br=J.c7_model_branches,Y=V2D.yoy||{};
-  const R=[];const add=(re,fn)=>{try{const t=fn();if(t!=null&&t!==''&&!/NaN|undefined/.test(t))R.push([re,t])}catch(e){}};
-  add(/best model is 8 months behind/g,()=>isFinite(g(bm,'lag_months.cn_behind_us'))&&`best model is ${r1(bm.lag_months.cn_behind_us)} months behind`);
-  add(/the best US one by 8 months/g,()=>isFinite(g(bm,'lag_months.cn_behind_us'))&&`the best US one by ${r1(bm.lag_months.cn_behind_us)} months`);
-  add(/was 3\.4 months in March 2025/g,()=>isFinite(g(oc,'lag_months.open_behind_closed_2025_03'))&&`was ${r1(oc.lag_months.open_behind_closed_2025_03)} months in March 2025`);
-  const cmv=(cm&&cm.months||[]).filter(x=>x&&!x.partial&&isFinite(+x.v)),la=cmv[cmv.length-1],ya=la&&cmv.find(x=>x.p===mp2(mi2(la.p)-12)),l4=cmv.slice(-4).map(x=>+x.v);
-  if(la&&ya&&+ya.v>0&&l4.length){const lo=Math.round(Math.min(...l4)),hi=Math.round(Math.max(...l4));
-    add(/1 in 6 public commits is signed by an agent\. A year before: 1 in 165/g,()=>`${lo}–${hi}% of public commits are signed by an agent. A year before: ${r1(+ya.v)}%`);
-    add(/from 1 in 165 to 1 in 6 in twelve months/g,()=>`from ${r1(+ya.v)}% to ${lo}–${hi}% in twelve months`);
-    add(/measured floor is 16% of public commits/g,()=>`measured floor is ${lo}–${hi}% of public commits`)}
-  const m24=rt&&byP(rt.machine)['2024'];if(m24)add(/1,454 in 2024/g,()=>`${fx(m24.v)} in 2024`);
-  const t4=g(rs,'tests.math_t4.series'),ph=g(rs,'tests.physics.series');
-  if(Array.isArray(t4)&&t4.length){const hit=t4.find(x=>+x.v>=99.5),f0=t4[0];if(hit){const mo=(+hit.p.slice(0,4)-+f0.p.slice(0,4))*12+(+hit.p.slice(5,7)-+f0.p.slice(5,7));add(/0 → 100% in 20 months/g,()=>`0 → 100% in ${mo} months`);add(/0 to 100% in 20 months/g,()=>`0 to 100% in ${mo} months`)}}
-  if(Array.isArray(ph)&&ph.length)add(/physics is at 86%/g,()=>`physics is at ${Math.round(ph[ph.length-1].v)}%`);
-  if(isFinite(Y.math)&&isFinite(Y.physics)&&isFinite(Y.biomed))add(/math ×2\.3, physics ×1\.5, biomedicine ×1\.0/g,()=>`math ×${f1(Y.math)}, physics ×${f1(Y.physics)}, biomedicine ×${f1(Y.biomed)}`);
-  const rp=J.c3_reported,dn=rp&&rp.daniotti,oct=rp&&(rp.octoverse||[]).filter(x=>isFinite(+x.v)).sort((p,q)=>String(p.date).localeCompare(String(q.date))).pop();
-  if(dn&&isFinite(+dn.v))add(/29% \(US, end 2024\)/g,()=>`${dn.v}% (US, ${String(dn.date).slice(5,7)==='12'?'end '+String(dn.date).slice(0,4):dn.date})`);
-  if(oct)add(/GitHub counts 40%\+ of pull requests/g,()=>`GitHub counts ${oct.v}%+ of pull requests`);
-  const lb=(rp&&rp.labs||[]).flatMap(x=>[x.v,x.lo,x.hi]).filter(isFinite);if(lb.length)add(/75–90%/g,()=>`${Math.min(...lb)}–${Math.max(...lb)}%`);
-  const ob=dp&&dp.observed&&dp.observed[dp.observed.length-1],tw=br&&(br.tripwires||[]).find(x=>x.n===2),fd=tw&&/about\s+([\d,]+)/.exec(tw.text||'');
-  if(ob&&fd)add(/891 drug × patent pairs added in 2025, about 554 fall due a year/g,()=>`${fx(ob.v)} drug × patent pairs added in ${ob.p}, about ${fd[1]} fall due a year`);
-  const lc=br&&br.lean_count;if(lc&&isFinite(lc.enclosed)&&isFinite(lc.shared))add(/Of six tripwires, four lean/g,()=>`Of ${W[lc.enclosed+lc.shared]||lc.enclosed+lc.shared} tripwires, ${W[lc.enclosed]||lc.enclosed} lean`);
-  return R}
 function renderStamps(J){
   const C=J.c0_claims,I={};if(C&&Array.isArray(C.items))C.items.forEach(x=>{if(x&&x.id)I[x.id]=x});
-  const hasV2=!!(J.c1_pct_country||J.c3_agent_commits||J.c7_drug_projection||J.c5_research_tests),R=C?null:(hasV2?stampFallback(J):null),dflt=String(J.as_of||'').slice(0,10);
   const WAIT='<span class="wait">waiting for the data</span>';
+  // a numbered line is read from c0_claims or it waits; there is no fallback to words written on another day
   document.querySelectorAll('#tp-evolution [data-sid],#tp-evolution [data-cid]').forEach(el=>{
     const id=el.dataset.sid||el.dataset.cid,t=el.querySelector('.sx');if(!t)return;
     if(el.dataset.o==null)el.dataset.o=t.innerHTML;
     let h=el.dataset.o,date='',it=I[id];
-    if(C){ if(it){ if(it.read){h=esc(it.read);date=it.date||C.fetched||''} else h=WAIT } else if(NUMD.has(id))h=WAIT }
-    else if(R){let hit=false;R.forEach(([re,s])=>{const n=h.replace(re,s);if(n!==h){hit=true;h=n}});if(hit)date=dflt;else if(NUMD.has(id))h=WAIT}
+    if(C&&it){if(it.read!=null&&it.read!==''){h=esc(it.read);date=it.date||C.fetched||''}else h=WAIT}
     else if(NUMD.has(id))h=WAIT;
     t.innerHTML=h;
-    let d=el.querySelector('.rd');if(date){if(!d){d=document.createElement('small');d.className='rd';t.after(d)}d.textContent=`read ${date}`}else if(d)d.remove()});
-  document.querySelectorAll('#tp-evolution .vds').forEach(v=>{const ds=[...v.querySelectorAll('.rd')].map(x=>x.textContent.slice(5)).sort();const k=v.querySelector('.vk .rdd');if(k)k.textContent=ds.length?` · read ${ds[ds.length-1]}`:''})}
+    if(date)el.dataset.rd=date;else delete el.dataset.rd;
+    const d=el.querySelector('.rd');if(d)d.remove()});
+  // the reading date once per block, under its stamps
+  document.querySelectorAll('#tp-evolution .vds,#tp-evolution .claims').forEach(v=>{
+    const ds=[...new Set([...v.querySelectorAll('[data-rd]')].map(x=>x.dataset.rd))].sort(),h=v.querySelector('.vk .rdd');if(h)h.textContent='';
+    let f=v.querySelector(':scope > .rdf');
+    if(!ds.length){if(f)f.remove();return}
+    if(!f){f=document.createElement('p');f.className='rdf';const tn=v.querySelector(':scope > .tnote');tn?v.insertBefore(f,tn):v.appendChild(f)}
+    f.textContent=ds.length>1?`numbers read ${ds[0]} → ${ds[ds.length-1]}`:`numbers read ${ds[0]}`})}
 function renderV2(){
   const J=EVJ;if(!J)return;V2D.marks=J.c2_marks;V2D.reported=J.c3_reported;V2D.orange_late=J.c6_orange_late;
   V2L.forEach(([id,blk,fn])=>{const b=blk?J[blk]:true;
@@ -2393,6 +2382,12 @@ function renderV2(){
   {const tw=(J.c7_model_branches&&J.c7_model_branches.tripwires)||[];[['c6lawA',3],['c6lawB',4]].forEach(([id,n])=>{const t=tw.find(x=>x.n===n),e=$('#'+id);if(t&&e&&t.text)e.textContent=t.text})}
   if(!J.c7_model_branches){v2show('c7fork',false);const t=$('#c7two');if(t)t.hidden=true}
 }
+// the sticky chapter nav marks the chapter on screen
+let CHN=0;function chMark(){CHN=0;const nav=document.getElementById('chNav');if(!nav||nav.offsetParent===null)return;
+  const lim=nav.getBoundingClientRect().bottom+8;let cur=null;document.querySelectorAll('#tp-evolution article.chap').forEach(a=>{if(a.getBoundingClientRect().top<=lim)cur=a.id});
+  nav.querySelectorAll('button[data-go]').forEach(b=>{const on=b.dataset.go===cur;if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  const cb=nav.querySelector('[aria-current]');if(cb&&nav.scrollWidth>nav.clientWidth){const l=cb.offsetLeft-12;if(Math.abs(nav.scrollLeft-l)>nav.clientWidth*.6)nav.scrollLeft=l}}
+addEventListener('scroll',()=>{if(!CHN)CHN=requestAnimationFrame(chMark)},{passive:true});addEventListener('resize',chMark);
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){e.preventDefault();const t=document.getElementById(g.dataset.go);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return}
   const b=e.target.closest('.v2f .gseg button[data-s]');if(!b)return;const id=b.parentNode.id.replace(/Seg$/,'');if(V2S[id]!==b.dataset.s){V2S[id]=b.dataset.s;if(EL[id])EL[id].sel=null;renderV2()}});
