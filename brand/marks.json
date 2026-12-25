@@ -1,0 +1,43 @@
+{
+ "fork": {
+  "n": 1,
+  "title": "Fork",
+  "accent": [
+   "#9BE15D",
+   "#2E7D32"
+  ],
+  "dx16": 0.5
+ },
+ "world": {
+  "n": 2,
+  "title": "World",
+  "accent": [
+   "#9BE15D",
+   "#2E7D32"
+  ]
+ },
+ "crown": {
+  "n": 3,
+  "title": "Crown",
+  "accent": [
+   "#9BE15D",
+   "#2E7D32"
+  ]
+ },
+ "ur": {
+  "n": 4,
+  "title": "Úr",
+  "accent": [
+   "#FF6A45",
+   "#C23A1B"
+  ]
+ },
+ "ship": {
+  "n": 5,
+  "title": "Longship",
+  "accent": [
+   "#FF6A45",
+   "#C23A1B"
+  ]
+ }
+}

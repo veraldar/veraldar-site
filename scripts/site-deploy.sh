@@ -50,7 +50,8 @@ fi
 
 # ── build, from committed sources only ─────────────────────────────────────
 cd "$ROOT"
-[ -z "$(git status --porcelain -- src scripts films site.css site.js sw.js RELEASE "icon*" apple-touch-icon.png favicon.ico manifest.webmanifest)" ] || die "uncommitted changes in the sources: commit first"
+python3 -I brand/icons.py --check >/dev/null || die "the icons are not the mark in brand/MARK: run python3 -I brand/icons.py, build, commit"
+[ -z "$(git status --porcelain -- src scripts brand films site.css site.js sw.js RELEASE "icon*" apple-touch-icon.png favicon.ico manifest.webmanifest)" ] || die "uncommitted changes in the sources: commit first"
 python3 -I scripts/build.py >/dev/null
 [ -z "$(git status --porcelain -- '*.html')" ] || die "the built pages differ from the committed ones: build, commit, then deploy"
 V=$(cat RELEASE); REV=$(git rev-parse --short HEAD)

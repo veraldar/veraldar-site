@@ -1,0 +1,6 @@
+# files with a tagged mark (data-mark="…" … <!--/mark-->) or an icon link with ?v=, from the repo root
+scripts/build.py
+src/start.html
+manifest.webmanifest
+sw.js
+world-tree.html
