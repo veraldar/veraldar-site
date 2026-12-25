@@ -13,12 +13,16 @@ import base64, html, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 VERSION = (ROOT / "RELEASE").read_text().strip()          # v0.9.1 — every install line uses it
-CSS_V = "15"                                                # bump when site.css changes (the service worker caches it)
+CSS_V = "16"                                                # bump when site.css changes (the service worker caches it)
 
 WORLDS = [("aether", "#080810", "#fbbf24", "#38bdf8"), ("terminus", "#100c14", "#ffb24a", "#a82840"),
           ("drift", "#ece8f8", "#b9862e", "#4aa8a0"), ("divergence", "#071a33", "#ecc05a", "#62c2f2"),
           ("transcendence", "#170c2a", "#f2b48e", "#c4a0f4"), ("control", "#1a1709", "#e8b04a", "#a0b0c4"),
           ("utopia", "#e9efd8", "#8a5e10", "#2c6a86"), ("stagnation", "#1d2126", "#cfa968", "#93a9c0")]
+
+# the Fork mark, small shape (yggdrasil docs/brand/icons.py SMALL): the trunk in the text colour, the new branch in the theme's green
+FORK = ('<svg class="fork" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true" focusable="false">'
+        '<path d="M24 64V40L44 20V0h12v24L36 44v20z"/><path class="b" d="M4 8h12v11l11 11-8.5 8.5L4 24z"/></svg>')
 
 def header():
     items = "".join(
@@ -26,7 +30,7 @@ def header():
         f'<span class="sw" aria-hidden="true"><i style="background:{a}"></i><i style="background:{b}"></i><i style="background:{c}"></i></span>{n}</button>'
         for n, a, b, c in WORLDS)
     return (
-        '<header>\n  <a class="mark" href="index.html" style="text-decoration:none">veraldar<span class="cur" style="width:.5em" aria-hidden="true"></span></a>\n'
+        '<header>\n  <a class="mark" href="index.html" style="text-decoration:none">' + FORK + 'veraldar<span class="cur" style="width:.5em" aria-hidden="true"></span></a>\n'
         '  <div class="hdr">\n    <a class="hb" href="start.html">start</a>\n'
         '    <details class="thm"><summary class="hb" aria-label="theme">theme<span class="sw" aria-hidden="true">'
         '<i style="background:var(--oz-bg)"></i><i style="background:var(--oz-active)"></i><i style="background:var(--oz-info)"></i></span></summary>\n'
@@ -69,9 +73,9 @@ def page(name, title, desc, body):
 <meta name="theme-color" content="#080810">
 <title>{html.escape(full)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=6">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=7">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=7">
 <link rel="preload" href="fonts/commit-mono-400-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="site.css?v={CSS_V}">
