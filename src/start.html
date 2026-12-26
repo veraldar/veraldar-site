@@ -35,7 +35,7 @@
 <h2>you need</h2>
 <ul class="k-need">
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/></svg>a small rented server, with a name</li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8"/></svg>a computer: Linux, Mac or Windows (WSL2)</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8"/></svg><span>a computer: Linux (<a href="#omarchy">Omarchy</a>), Mac or Windows (WSL2)</span></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>a phone with an authenticator app</li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v3"/></svg>a model key, or a model of your own</li>
 </ul>
@@ -43,8 +43,9 @@
 
 <section class="k-step">
 <p class="k-n"><i>1</i>server</p>
-<div class="cmd"><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/download/{{V}}/trunk.sh
+<div class="cmd"><pre>curl -fsSLO https://github.com/veraldar/yggdrasil/releases/latest/download/trunk.sh
 sudo bash trunk.sh --name trunk.example.org</pre></div>
+<p class="k-ver">newest release: <a href="https://github.com/veraldar/yggdrasil/releases/tag/{{V}}">{{V}}</a></p>
 <svg class="k-shot" viewBox="0 0 320 92" aria-hidden="true">
   <rect class="k-win" x="1" y="1" width="318" height="90" rx="4"/><circle class="k-dot" cx="12" cy="11" r="3"/><circle class="k-dot" cx="22" cy="11" r="3"/><circle class="k-dot" cx="32" cy="11" r="3"/>
   <text class="k-ok" x="12" y="34">✓ signed release</text><text class="k-ok" x="12" y="50">✓ certificate</text>
@@ -78,6 +79,18 @@ sudo bash trunk.sh --name trunk.example.org</pre></div>
   <rect class="k-bub" x="142" y="40" width="42" height="12" rx="6"/><rect class="k-bub2" x="150" y="58" width="40" height="12" rx="6"/>
 </svg>
 <p class="k-then">Scan the QR. <b>Talk.</b></p>
+</section>
+
+<section class="k-sec k-oma" id="omarchy">
+<h2>on Omarchy</h2>
+<ol>
+<li>Do step 1. Open the link it prints in your Omarchy browser and make your account.</li>
+<li>Press <kbd>Super</kbd> <kbd>Return</kbd>. A terminal opens.</li>
+<li>Copy the line your server's page shows. Paste it with <kbd>Super</kbd> <kbd>V</kbd>, then <kbd>Return</kbd>. It looks like this, with your server's name:
+<pre>curl -fsSL https://trunk.example.org/install/root.sh | bash</pre></li>
+<li>Pick your model. Your browser opens: press <b>Connect</b>.</li>
+</ol>
+<p>Nothing to install first. Now add your phone: step 3.</p>
 </section>
 
 <section class="k-sec k-more">

@@ -38,7 +38,27 @@ sleep 1; snap > "$T/before"
 check "refuses --no-release-check against the real server" "! scripts/site-deploy.sh --no-release-check --dry-run >$T/o1 2>&1 && grep -q 'test hosts only' $T/o1"
 check "refuses SITE_RELEASES against the real server" "! SITE_RELEASES=http://127.0.0.1:9/x scripts/site-deploy.sh --dry-run >$T/o1b 2>&1 && grep -q 'test hosts only' $T/o1b"
 # a release that is not out: the check is pointed at an address that has none of its files
-check "refuses while the release is not out (nothing touched)" "! SITE_RELEASES=http://127.0.0.1:$HP/no-release ${D[*]} >$T/o2 2>&1 && grep -q 'not complete' $T/o2 && snap | diff -q - $T/before >/dev/null"
+check "refuses while the release is not out (nothing touched)" "! SITE_RELEASES=http://127.0.0.1:$HP/no-release ${D[*]} >$T/o2 2>&1 && grep -q 'did not name the newest' $T/o2 && snap | diff -q - $T/before >/dev/null"
+# a stand-in for GitHub: /latest redirects to a tag, every file answers 200. One names another release, one names ours
+V=$(cat RELEASE)
+cat > "$T/gh.py" <<'PY'
+import http.server, sys
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/latest":
+            self.send_response(302); self.send_header("Location", "/releases/tag/" + sys.argv[2])
+        else: self.send_response(200)
+        self.send_header("Content-Length", "0"); self.end_headers()
+    do_HEAD = do_GET
+    def log_message(self, *a): pass
+http.server.HTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
+PY
+P1=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])'); P2=$((P1 + 1))
+python3 -I "$T/gh.py" $P1 v99.0.0 & G1=$!; python3 -I "$T/gh.py" $P2 "$V" & G2=$!
+sleep 1
+check "refuses when a newer release is out (nothing touched)" "! SITE_RELEASES=http://127.0.0.1:$P1 ${D[*]} --dry-run >$T/o8 2>&1 && grep -q 'the newest release is v99.0.0' $T/o8 && snap | diff -q - $T/before >/dev/null"
+check "goes on when the pages show the newest release" "SITE_RELEASES=http://127.0.0.1:$P2 ${D[*]} --dry-run >$T/o9 2>&1 && grep -q '$V is the newest' $T/o9"
+kill $G1 $G2
 check "dry run lists the change and touches nothing" "${D[*]} --no-release-check --dry-run >$T/o3 2>&1 && grep -q 'dry run' $T/o3 && snap | diff -q - $T/before >/dev/null"
 check "deploy: copied, every file matches live, start.html links the release" "${D[*]} --no-release-check >$T/o4 2>&1 && grep -q '^live ' $T/o4"
 check "deploy left the pipeline's data/ alone" "docker exec $C cat /var/www/veraldar/data/keep.csv | grep -qx pipeline"

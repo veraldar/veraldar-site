@@ -95,7 +95,7 @@ def main():
         # 0 · the files the pages link are in the release, and are the ones its signed list names
         print(f"== 0 · the files the pages link, against the release's SHA256SUMS ({DIST})")
         sums = {l.split()[1].lstrip("*"): l.split()[0] for l in (DIST / "SHA256SUMS").read_text().splitlines() if l.strip()}
-        linked = sorted({m for f in sorted(ROOT.glob("*.html")) for m in re.findall(GITHUB + r"veraldar/yggdrasil/releases/download/" + re.escape(PAGES_V) + r"/([A-Za-z0-9._-]+)", f.read_text())})
+        linked = sorted({m for f in sorted(ROOT.glob("*.html")) for m in re.findall(GITHUB + r"veraldar/yggdrasil/releases/(?:latest/download|download/" + re.escape(PAGES_V) + r")/([A-Za-z0-9._-]+)", f.read_text())})
         for name in linked:
             f = DIST / name
             got = hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else ""
@@ -166,6 +166,8 @@ def run_job(job):
     lines = ["d=$(mktemp -d) && cd $d"]
     for i, (_, _, text) in enumerate(cmds):
         t = text.replace(f"/download/{PAGES_V}/", f"/download/{RUN_V}/")
+        if MIRROR or RUN_V != PAGES_V:   # the pages link releases/latest; a draft or another release is named
+            t = t.replace("/releases/latest/download/", f"/releases/download/{RUN_V}/")
         if MIRROR:
             t = t.replace(GITHUB, MIRROR)
         lines.append(f"if yes | timeout 600 bash -euo pipefail -c {sh_quote(t)} >$d/out.{i} 2>&1; then echo 'PASS {i}'; "

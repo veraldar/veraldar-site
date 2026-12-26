@@ -6,7 +6,7 @@
 #   scripts/site-deploy.sh --undo        put back the files of the last deploy, remove the pages it added
 #   scripts/site-deploy.sh --list        the backups on the server
 #
-# Publish only when the release the pages link to is out and the integrator says so (lead-review.md, package 5).
+# The version on the pages is the newest release tag: refused otherwise. After a release, scripts/site-release.sh stamps it.
 # It copies only the files this repo builds (FILES below). It never deletes anything else on the server:
 # data/, world-tree.html, aitrend.html and the rest stay as they are.
 # Backups go to ~/site-backups/<stamp>/ on the server, outside the web root (never served).
@@ -61,17 +61,24 @@ for v in $(grep -oh 'films/[a-z]*\.\(mp4\|webm\|jpg\)' index.html | sort -u); do
 done
 FILES=("${PAGES[@]}" site.css site.js sw.js "${FILMS[@]}")
 
-# ── the release the pages link to must exist ───────────────────────────────
-mapfile -t ASSETS < <(grep -oh "https://github.com/veraldar/yggdrasil/releases/download/$V/[A-Za-z0-9._-]*" "${PAGES[@]}" | sort -u)
-[ ${#ASSETS[@]} -gt 0 ] || die "no page links the $V release: is RELEASE right?"
+# ── the pages show the newest release, and its files exist ─────────────────
+# The download line is releases/latest/…, so it cannot lag; the version shown is RELEASE, so it must be the newest tag.
+mapfile -t ASSETS < <(grep -oh "https://github.com/veraldar/yggdrasil/releases/latest/download/[A-Za-z0-9._-]*" "${PAGES[@]}" | sort -u)
+[ ${#ASSETS[@]} -gt 0 ] || die "no page links a file of the newest release"
+grep -q "releases/tag/$V\"" start.html || die "start.html does not show $V: is RELEASE right?"
+pinned=$(grep -oh 'releases/download/[A-Za-z0-9._/-]*' "${PAGES[@]}" | head -1 || true)
+[ -z "$pinned" ] || die "a page names a fixed release ($pinned): link releases/latest/download/ instead"
 if [ $RELCHECK = 1 ]; then
+  NEWEST=$(curl -s -o /dev/null -w '%{redirect_url}' --max-time 20 "${SITE_RELEASES:-$REL_BASE}/latest" | sed -n 's#.*/releases/tag/##p' || true)
+  [ -n "$NEWEST" ] || die "GitHub did not name the newest release: is one out? (nothing was changed)"
+  [ "$V" = "$NEWEST" ] || die "the pages show $V, the newest release is $NEWEST: run scripts/site-release.sh (nothing was changed)"
   miss=0
   for a in "${ASSETS[@]}"; do
     c=$(curl -s -o /dev/null -w '%{http_code}' -IL --max-time 20 "${SITE_RELEASES:-$REL_BASE}${a#"$REL_BASE"}" || true)
     [ "$c" = 200 ] || { say "  missing  $a → $c"; miss=1; }
   done
   [ $miss = 0 ] || die "the $V release is not complete on GitHub: publish it first (nothing was changed)"
-  say "release  $V: ${#ASSETS[@]} linked files, all there"
+  say "release  $V is the newest: ${#ASSETS[@]} linked files, all there"
 else
   say "release  check skipped (test host)"
 fi
@@ -103,8 +110,8 @@ for f in "${FILES[@]}"; do
   got=$(curl -fsS --max-time 20 "$URL/$f?deploy=$STAMP" | sha256sum | cut -d' ' -f1 || true)
   [ "$got" = "$(sha256sum "$f" | cut -d' ' -f1)" ] || { say "  differs  $URL/$f"; bad=1; }
 done
-n=$(curl -fsS --max-time 20 "$URL/start.html?deploy=$STAMP" | grep -c "releases/download/$V/trunk.sh" || true)
-[ "${n:-0}" -ge 1 ] || { say "  start.html does not link releases/download/$V/trunk.sh"; bad=1; }
+n=$(curl -fsS --max-time 20 "$URL/start.html?deploy=$STAMP" | grep -c "releases/tag/$V\"" || true)
+[ "${n:-0}" -ge 1 ] || { say "  start.html does not show $V"; bad=1; }
 for f in "${PAGES[@]}"; do
   curl -fsS --max-time 20 "$URL/$f?deploy=$STAMP" | grep -qiE 'git clone|lab/yggdrasil|docker compose' \
     && { say "  $f still shows an old install line"; bad=1; }
@@ -112,4 +119,4 @@ done
 if [ $bad = 1 ]; then
   say "check failed: putting the old files back"; "$0" --undo --host "$HOST" --webroot "$WEBROOT" --url "$URL"; exit 1
 fi
-say "live     $URL — ${#FILES[@]} files match, start.html links $V. Undo: scripts/site-deploy.sh --undo"
+say "live     $URL — ${#FILES[@]} files match, start.html shows $V. Undo: scripts/site-deploy.sh --undo"
