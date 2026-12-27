@@ -8,7 +8,7 @@
 #
 # The version on the pages is the newest release tag: refused otherwise. After a release, scripts/site-release.sh stamps it.
 # It copies only the files this repo builds (FILES below). It never deletes anything else on the server:
-# data/, world-tree.html, aitrend.html and the rest stay as they are.
+# data/, aitrend.html and the rest stay as they are.
 # Backups go to ~/site-backups/<stamp>/ on the server, outside the web root (never served).
 #
 #   --host H       ssh host (default veraldar)         --webroot DIR   (default /var/www/veraldar)
@@ -50,7 +50,8 @@ fi
 
 # ── build, from committed sources only ─────────────────────────────────────
 cd "$ROOT"
-[ -z "$(git status --porcelain -- src scripts films site.css site.js sw.js RELEASE)" ] || die "uncommitted changes in the sources: commit first"
+python3 -I brand/icons.py --check >/dev/null || die "the icons are not the mark in brand/MARK: run python3 -I brand/icons.py, build, commit"
+[ -z "$(git status --porcelain -- src scripts brand films site.css site.js sw.js world-tree.html RELEASE "icon*" apple-touch-icon.png favicon.ico manifest.webmanifest)" ] || die "uncommitted changes in the sources: commit first"
 python3 -I scripts/build.py >/dev/null
 [ -z "$(git status --porcelain -- '*.html')" ] || die "the built pages differ from the committed ones: build, commit, then deploy"
 V=$(cat RELEASE); REV=$(git rev-parse --short HEAD)
@@ -59,7 +60,8 @@ mapfile -t FILMS < <(ls -1 films/*.mp4 films/*.webm films/*.jpg 2>/dev/null)
 for v in $(grep -oh 'films/[a-z]*\.\(mp4\|webm\|jpg\)' index.html | sort -u); do
   [ -f "$v" ] || die "index.html shows $v, which is not in the repo: record the films first (tree-next sim/films/record.sh, then scripts/films-in.sh)"
 done
-FILES=("${PAGES[@]}" site.css site.js sw.js "${FILMS[@]}")
+ICONS=(icon.svg icon-maskable.svg icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png favicon.ico manifest.webmanifest)
+FILES=("${PAGES[@]}" world-tree.html site.css site.js sw.js "${ICONS[@]}" "${FILMS[@]}")
 
 # ── the pages show the newest release, and its files exist ─────────────────
 # The download line is releases/latest/…, so it cannot lag; the version shown is RELEASE, so it must be the newest tag.
