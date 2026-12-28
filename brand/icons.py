@@ -37,6 +37,8 @@ def shape(size="64", accent=None):
 
 
 VERSION = f"{NAME}-{hashlib.sha256((shape() + shape('16') + f"{ON_DARK}{BG}{INK}").encode()).hexdigest()[:6]}"
+if (ROOT / "branch/public/manifest.json").exists():
+    VERSION += "d"                  # the app's maskable icon is a disc (see outputs); the letter gives it a new URL
 TAG = re.compile(r'(<(?:svg|g)\b[^>]*\bdata-mark="(64|16)"[^>]*>)(?:(?!<!--/mark-->).)*?<!--/mark-->', re.S)
 
 
@@ -86,7 +88,10 @@ def outputs():
         i = ROOT / "branch/public/icons"
         o[i / "icon-192.png"] = lambda f: png(tile(192, 0.62), f)
         o[i / "icon-512.png"] = lambda f: png(tile(512, 0.62), f)
-        o[i / "icon-maskable-512.png"] = lambda f: png(tile(512, 0.54), f)    # inside Android's round safe zone
+        # inside Android's round safe zone. A disc, not a square: Chrome swaps the icon of an app already on a phone by
+        # itself only when the two pictures differ by less than 11 %, and phones from before 11-26 wear a disc (the old
+        # favicon). From there a square is 14 % away, this disc 9 %. Android's own mask cuts those corners off anyway.
+        o[i / "icon-maskable-512.png"] = lambda f: png(tile(512, 0.54, rx=0.5), f, alpha=True)
         o[i / "badge-96.png"] = lambda f: png(badge(96), f, alpha=True)         # Android's status bar: only its alpha counts
         o[ROOT / "branch/app/apple-icon.png"] = lambda f: png(tile(180, 0.62), f)
         o[ROOT / "branch/app/favicon.ico"] = ico
