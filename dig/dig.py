@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """dig.py — the digger behind veraldar.org/world-tree.html#hidden. Runs alone in its container on the VPS, stdlib only.
 
-  dig.py run       one round: public sources → keep copies → look again at what is kept → the agent's inbox → dig.json
+  dig.py run [STEP…]   (a step named here runs even when it is not due)
+                   one round: public sources → keep copies → look again at what is kept → the agent's inbox → dig.json
   dig.py brief     print what the nightly agent should read (JSON)
 
 What it does, in this order (each step has its own pace, a failed one never stops the others):
@@ -173,7 +174,7 @@ class Dig:
     def step(self, name, hours, fn, force=False):
         """run a step when it is due, and write down how it went"""
         st = self.s["steps"].setdefault(name, {})
-        if not force and st.get("ok_at") and (now() - dt.datetime.fromisoformat(st["ok_at"].replace("Z", "+00:00"))).total_seconds() < hours * 3600 - 900:
+        if not force and name not in sys.argv[2:] and st.get("ok_at") and (now() - dt.datetime.fromisoformat(st["ok_at"].replace("Z", "+00:00"))).total_seconds() < hours * 3600 - 900:
             return
         try:
             st["n"], st["ok_at"], st["err"] = fn(), iso(), ""

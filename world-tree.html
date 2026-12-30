@@ -2977,7 +2977,7 @@ function renderHidden(){
   const J=HD;$('#hdNullW').hidden=!!J;
   if(!J){if(hdState!=='sync')$('#hdNull').innerHTML=`The finds come from <code>hidden/dig.json</code>, which could not be fetched (${esc(hdErr)}). Nothing below is made up in its place.`;return}
   const c=J.counts,old=Date.now()-Date.parse(J.updated)>12*36e5;
-  $('#hdCounts').innerHTML=[[c.kept,`copies kept · ${hKB(c.bytes)}`],[c.withdrawn,'papers taken back'],[c.unreported,'read, and no news article found'],[c.changed,'changed its title or vanished']].map(([n,t])=>`<div><b>${fx(n)}</b><span>${t}</span></div>`).join('');
+  $('#hdCounts').innerHTML=[[c.kept,`copies kept · ${hKB(c.bytes)}`],[c.withdrawn,'papers taken back'],[c.unreported,'searched, and no news article found'],[c.changed,'changed its title or vanished']].map(([n,t])=>`<div><b>${fx(n)}</b><span>${t}</span></div>`).join('');
   $('#hdWhen').innerHTML=`${old?'<span style="color:var(--act)">stale · </span>':''}last look ${esc(ago(J.updated))} · digging since ${hD(J.since)} · ${fx(c.watched)} things watched${c.full?' · <span style="color:var(--act)">storage full: nothing new is kept</span>':''}`;
   // 1
   const core=J.core,m=core.find(i=>i.id==='arxiv:2603.21852'),N=m&&m.news,wd=core.filter(i=>i.withdrawn).length;
