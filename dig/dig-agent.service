@@ -1,0 +1,9 @@
+[Unit]
+Description=veraldar.org hidden news: the nightly digging agent (search and read only)
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
+ExecStart=/usr/bin/python3 -B %h/.local/share/veraldar-dig/agent.py
+TimeoutStartSec=3600
+Nice=10

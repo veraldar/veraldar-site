@@ -105,8 +105,8 @@ code{font:inherit;color:var(--info)}
 .status.offline{color:var(--danger);border-color:var(--danger);background:color-mix(in srgb,var(--surface) 92%,transparent)}
 @keyframes beat { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 70%, transparent); } 70%,100% { box-shadow: 0 0 0 8px transparent; } }
 
-/* tabs: the page's one navigation — three views over one data spine. #outcomes / #evolution / #sources.
-   Equal columns, one height (44px), never ellipsized: on a phone too narrow for all three the row scrolls sideways.
+/* tabs: the page's one navigation — four views. #outcomes / #evolution / #hidden / #sources.
+   Equal columns, one height (44px), never ellipsized: on a phone too narrow for all four the row scrolls sideways.
    The selected tab wears the realm colour rail: the seven realms sized by strength, or the realm that has taken the page over. */
 .tabs{flex:1 0 100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:6px;
   overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
@@ -431,6 +431,44 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 #estar td,#etstar td{vertical-align:top}
 .swrap.tnull{padding-top:0;padding-bottom:0}
 #evoNullW{padding-bottom:60px}
+/* hidden news (hidden/dig.json, 12-30): the same chapters, rows and thin lines; one timeline with four lanes */
+.hdn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--border);margin-top:28px;max-width:96ch}
+.hdn div{padding:12px 14px;margin:-1px 0 0 -1px;border-top:1px solid var(--border);border-left:1px solid var(--border)}
+.hdn b{display:block;font-weight:400;font-size:26px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hdn span{font-size:10.5px;line-height:1.45;color:var(--dim)}
+.hdp{margin-top:14px;font-size:13px;line-height:1.62;color:var(--dim);max-width:62ch}
+.hdp b{font-weight:400;color:var(--text)}
+.hdp a,.hd a,.hdl a{color:var(--info);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--info) 40%,transparent)}
+.hdp a:hover,.hd a:hover,.hdl a:hover{border-bottom-color:var(--info)}
+.hdf{font-size:clamp(20px,5.4vw,34px);letter-spacing:-.01em;margin:22px 0 4px;white-space:nowrap}
+.hdf i{font-style:normal;color:var(--dim)}
+#tp-hidden .chap h3{font-size:10.5px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin:38px 0 12px}
+#hdT{display:block;width:100%;max-width:96ch;overflow:visible;margin-top:20px}
+#hdT text{font-size:10px;fill:var(--dim)}
+#hdT .gl{stroke:var(--border);stroke-width:1;stroke-dasharray:1 3}
+#hdT .pa{fill:var(--text)}#hdT .wi{stroke:var(--danger);stroke-width:1.6;fill:none}#hdT .ne{fill:var(--act)}#hdT .ti{stroke:var(--info);stroke-width:1.6;fill:var(--bg)}
+#hdT .qu{stroke:var(--act);stroke-width:1;stroke-dasharray:2 4;opacity:.7}
+.hd{list-style:none;max-width:96ch;border-top:1px solid var(--border)}
+.hd>li{border-bottom:1px solid var(--border);font-size:12.5px;line-height:1.5}
+.hd summary,.hd .pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:baseline;padding:10px 0;min-height:44px;box-sizing:border-box}
+.hd summary{cursor:pointer;list-style:none}.hd summary::-webkit-details-marker{display:none}
+.hd summary:hover .t{color:var(--info)}.hd summary:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.hd .t{min-width:0;overflow-wrap:anywhere}
+.hd .m{grid-column:1/-1;font-size:10.5px;color:var(--dim);overflow-wrap:anywhere}
+.hd .q{grid-column:1/-1;font-size:12px;color:var(--text);opacity:.86;overflow-wrap:anywhere;border-left:2px solid var(--danger);padding-left:10px;margin:3px 0;max-width:80ch}
+.hdg{display:inline-block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:2px 5px;border:1px solid currentColor;color:var(--dim)}
+.hdg.no{color:var(--act)}.hdg.wd{color:var(--danger)}.hdg.ok{color:var(--ok)}
+.hdd{padding:0 0 14px;max-width:80ch}
+.hdd dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;font-size:12.5px;line-height:1.55}
+.hdd dt{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.hdd p{margin-top:10px;font-size:10.5px;line-height:1.6;color:var(--dim);overflow-wrap:anywhere}
+.hdc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.hdc button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--border);font-size:11px;color:var(--dim)}
+.hdc button:hover,.hdc button[aria-pressed=true]{color:var(--text);background:var(--surface-hover)}.hdc button:focus-visible{outline:1px solid var(--text);outline-offset:-4px}
+.hdm{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-size:11px;color:var(--info)}.hdm:focus-visible{outline:1px solid var(--text)}
+.hdl{list-style:none;max-width:80ch;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.hdl li{padding:9px 0;border-top:1px solid var(--border)}.hdl b{font-weight:400;color:var(--text)}
+@media (max-width:560px){.hdd dl{grid-template-columns:1fr;gap:1px}.hdd dd{margin-bottom:8px}}
 /* the story, seven chapters (evolution.json v2): the same chart grammar, five more line styles (still running · not published · reported · projection · scenario) */
 .chn{display:flex;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin:0 auto;padding:18px 14px 0}
 .chn::-webkit-scrollbar{display:none}
@@ -794,6 +832,7 @@ details.more{margin-top:6px}details.more summary{cursor:pointer;padding:10px 4px
   <div class="tabs" id="tabs" role="tablist" aria-label="Views over the same data">
     <button type="button" class="tab" role="tab" id="tab-outcomes" data-tab="outcomes" aria-controls="tp-outcomes" aria-selected="true" tabindex="0">OUTCOMES</button>
     <button type="button" class="tab" role="tab" id="tab-evolution" data-tab="evolution" aria-controls="tp-evolution" aria-selected="false" tabindex="-1">AI EVOLUTION</button>
+    <button type="button" class="tab" role="tab" id="tab-hidden" data-tab="hidden" aria-controls="tp-hidden" aria-selected="false" tabindex="-1">HIDDEN NEWS</button>
     <button type="button" class="tab" role="tab" id="tab-sources" data-tab="sources" aria-controls="tp-sources" aria-selected="false" tabindex="-1">SOURCES MAP</button>
   </div>
   <nav class="rail" id="rail" aria-label="Chapters, sized by current strength"></nav>
@@ -1049,6 +1088,84 @@ details.more{margin-top:6px}details.more summary{cursor:pointer;padding:10px 4px
 </div><button type="button" class="nx" data-go="ch7">next · what is next →</button></article><article class="chap" id="ch7" aria-labelledby="ch7H"><header class="chh"><div class="kicker"><span>7 · what is next</span></div><h2 id="ch7H">What is next, and what becomes free</h2><p class="claim"><span>the thesis</span>“What will be taken next, and what will be free? If the old system stays and companies patent everything, medicine above all, where are we heading?”</p></header><figure class="full v2f" id="c7ordF" hidden><h3 id="c7ordH"><span>The order · what falls next</span><i class="tg" id="c7ordT"></i></h3><div id="c7ord"></div><p class="tnote" id="c7ordNote"></p></figure><div class="nyet" id="c7ordN" hidden><h3>The order · what falls next</h3><p>The order of the fields is not wired yet.</p></div><div data-v2="c7own"></div><figure class="full v2f" id="c7twF" hidden><h3 id="c7twH"><span>Six tripwires · read today</span><i class="tg" id="c7twT"></i></h3><div id="c7tw"></div><p class="tnote" id="c7twNote"></p></figure><div class="nyet" id="c7twN" hidden><h3>Six tripwires · read today</h3><p>The tripwires are not wired yet.</p></div><div data-v2="c7proj"></div><figure class="full v2f half" id="c7forkF" hidden><h3 id="c7forkH"><span>Where it forks</span><i class="tg" id="c7forkT"></i></h3><svg id="c7fork" class="fork" viewBox="0 0 332 250" role="img" aria-label="A measured trunk forking into two scenario branches: shared, enclosed"></svg><p class="tnote" id="c7forkNote"></p></figure><div class="nyet half" id="c7forkN" hidden><h3>Where it forks</h3><p>The branches are not wired yet.</p></div><div class="two" id="c7two" hidden></div><div class="vds" aria-label="verdicts"><p class="vk">verdicts · the thesis, tested<span class="rdd"></span></p><p class="vd m" data-sid="ch7.1"><b><i class="sp m"></i>model, not data</b><span class="sx">Nothing in this chapter is a forecast. The order is a model. The branches are “if”, never “when”. Only the tripwires and the expiry calendar are counted.</span></p></div><details class="pap"><summary>published papers · chapter 7 · 4</summary><p class="pd">No published paper tests the order of the fields. That model is this page’s own.</p><ul class="pa"><li class="g">open access<li class="v"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5815332/">The state of OA: a large-scale analysis of the prevalence and impact of Open Access articles</a><i>peer-reviewed · Piwowar et al. · PeerJ 2018 · open copy</i>45% of the articles published in 2015 were free to read.<li class="g">Wikipedia visits<li class="v"><a href="https://arxiv.org/abs/2405.10205">Exploring the impact of ChatGPT on Wikipedia engagement</a><i>peer-reviewed · Reeves, Yin &amp; Simperl · Collective Intelligence 2025 · open copy</i>No fall in Wikipedia visits in ChatGPT’s first year. Our count runs to 2026.<li class="g">the claim · what is taken next<li class="p"><a href="https://arxiv.org/abs/2303.10130">GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models</a><i>preprint · Eloundou et al. · arXiv 2023 · a short version ran in Science 2024</i>About 80% of US workers have at least a tenth of their tasks exposed.<li class="v"><a href="https://doi.org/10.1038/s41586-024-07146-0">Artificial intelligence and illusions of understanding in scientific research</a><i>peer-reviewed · Messeri &amp; Crockett · Nature 2024</i>Warns of a science that produces more and understands less.<li class="g">no published paper found<li class="n">Medicines losing their last patent, by year · Drug patents added a year, continued · Open-weights models published · Which patents block generics, by country · What may be owned, field by field · The order of the fields · The two branches</ul></details><div class="xtra"><p class="vk">also in this chapter · more charts, kept</p><div data-v2="c7oa"></div><div data-v2="c7wiki"></div></div></article>
  </div>
 
+<div class="tabp pad" id="tp-hidden" role="tabpanel" aria-labelledby="tab-hidden" hidden>
+  <nav class="chn" id="hdNav" aria-label="chapters"><button type="button" data-go="hd0"><b>0</b> the dig</button><button type="button" data-go="hd1"><b>1</b> one core</button><button type="button" data-go="hd2"><b>2</b> taken back</button><button type="button" data-go="hd3"><b>3</b> dug up</button><button type="button" data-go="hd4"><b>4</b> in public</button><button type="button" data-go="hd5"><b>5</b> how it digs</button></nav>
+  <div class="swrap tnull" id="hdNullW"><p class="hid" id="hdNull">Reading <code>hidden/dig.json</code>…</p></div>
+  <article class="chap" id="hd0" aria-labelledby="hd0H">
+    <header class="chh"><div class="kicker"><span>0 · the dig</span></div><h2 id="hd0H">Found, and hardly told.</h2></header>
+    <div>
+      <p class="hdp">Papers no news site wrote about. Work its own authors took back. Files released without a word. A program searches public sources several times a day, an agent digs further every night, and <b>a copy is kept before anything can disappear</b>.</p>
+      <div class="hdn" id="hdCounts"></div>
+      <p class="tnote" id="hdWhen"></p>
+    </div>
+  </article>
+  <article class="chap" id="hd1" aria-labelledby="hd1H">
+    <header class="chh"><div class="kicker"><span>1 · one core</span></div><h2 id="hd1H">One formula under the whole calculator.</h2></header>
+    <div>
+      <p class="hdf" aria-label="EML of x and y equals e to the x, minus the natural logarithm of y"><i>eml(x, y) =</i> eˣ − ln y</p>
+      <p class="hdp">In March 2026 a physicist showed that this one formula, fed only with itself and the number 1, builds every key of a scientific calculator: plus, times, roots, sine, logarithms, π. <span id="hdStory"></span></p>
+      <svg id="hdT" role="img" aria-labelledby="hdTt"><title id="hdTt">Papers, withdrawals and news articles about the formula, month by month</title></svg>
+      <p class="tnote" id="hdTn"></p>
+      <h3>What stands, and what does not</h3>
+      <ul class="hdl">
+        <li><b>Shown.</b> The whole calculator comes out of one formula. The author published the steps, the code and computer-checked proofs. <a href="https://arxiv.org/abs/2603.21852" target="_blank" rel="noopener">The paper</a></li>
+        <li><b>Narrowed.</b> In March the title said “All elementary functions”. Since 19 December it says “The Exp-Log Functions”. <a href="https://arxiv.org/abs/2603.21852v1" target="_blank" rel="noopener">The first version</a></li>
+        <li><b>Taken back.</b> Two papers that put the formula to work, in batteries and in neural networks, were withdrawn with the same sentence: “a fundamental limitation in EML method”. It does not say which one.</li>
+        <li><b>Not all of math.</b> A follow-up proves there are numbers the formula can never write. <a href="https://arxiv.org/abs/2605.01636" target="_blank" rel="noopener">Inexpressibility</a>. Another built it as a chip: one gate is very cheap, a whole machine of them is not. <a href="https://arxiv.org/abs/2609.17903" target="_blank" rel="noopener">The hardware test</a></li>
+        <li><b>Said in public.</b> The author explains it in <a href="https://www.youtube.com/watch?v=8942GJdrCYI" target="_blank" rel="noopener">a talk with 362 views</a>. <a href="https://www.youtube.com/watch?v=hwtqJaS42xk" target="_blank" rel="noopener">A popular video about it</a> has 341,264. Both counted on 30 December 2026.</li>
+        <li><b>The other bridge.</b> The Langlands program links distant fields of math. Part of it was proved in 2024, and that was reported widely. <a href="https://www.quantamagazine.org/monumental-proof-settles-geometric-langlands-conjecture-20240719/" target="_blank" rel="noopener">Quanta</a></li>
+      </ul>
+      <h3 id="hdCoreH">Every paper on it</h3>
+      <ul class="hd" id="hdCore"></ul>
+    </div>
+  </article>
+  <article class="chap" id="hd2" aria-labelledby="hd2H">
+    <header class="chh"><div class="kicker"><span>2 · taken back</span></div><h2 id="hd2H">Withdrawn by its authors.</h2></header>
+    <div>
+      <p class="hdp">A withdrawn paper stays listed, but its newest version is empty. Here is what the authors wrote when they took it back, in their own words, and whether a copy is kept. <span id="hdWy"></span></p>
+      <div class="hdc" id="hdWf" role="group" aria-label="Reason" style="margin-top:18px"></div>
+      <ul class="hd" id="hdWd"></ul>
+      <button type="button" class="hdm" id="hdWm" hidden></button>
+      <h3>Changed or gone after it was kept</h3>
+      <ul class="hd" id="hdCh"></ul><p class="tnote" id="hdChN"></p>
+    </div>
+  </article>
+  <article class="chap" id="hd3" aria-labelledby="hd3H">
+    <header class="chh"><div class="kicker"><span>3 · dug up</span></div><h2 id="hd3H">What the agent brought back.</h2></header>
+    <div>
+      <p class="hdp">Read and put in plain words by an AI agent, not by a person. Open a line for what is new, what is proven and what is only claimed. The search for news articles is shown, so you can repeat it.</p>
+      <div class="hdc" id="hdFf" role="group" aria-label="Topic" style="margin-top:18px"></div>
+      <ul class="hd" id="hdFo"></ul><p class="tnote" id="hdFoN"></p>
+      <h3>Seen, not read yet</h3>
+      <ul class="hd" id="hdRe"></ul>
+      <button type="button" class="hdm" id="hdRm" hidden></button>
+    </div>
+  </article>
+  <article class="chap" id="hd4" aria-labelledby="hd4H">
+    <header class="chh"><div class="kicker"><span>4 · in public</span></div><h2 id="hd4H">Look here before you dig.</h2></header>
+    <div>
+      <p class="hdp">Much of it is said out loud: in talks, in videos, on official lists few people read.</p>
+      <h3>Videos and talks</h3><ul class="hd" id="hdVi"></ul>
+      <h3>Flaws attackers use right now · CISA</h3><ul class="hd" id="hdFl"></ul>
+      <h3>New AI models people look at most</h3><ul class="hd" id="hdMo"></ul><p class="tnote">Hugging Face's own ranking. What a model can do is its maker's word.</p>
+    </div>
+  </article>
+  <article class="chap" id="hd5" aria-labelledby="hd5H">
+    <header class="chh"><div class="kicker"><span>5 · how it digs</span></div><h2 id="hd5H">Public first, then deeper.</h2></header>
+    <div>
+      <ul class="hdl" style="margin-top:14px">
+        <li><b>Look.</b> Every three hours: videos, official lists, new models. Twice a day: the paper archive, for the topics and for withdrawals.</li>
+        <li><b>Dig.</b> Once a night an agent searches further. Its line is shown only if the sentence it quotes really stands at the address it names. <span id="hdRef"></span></li>
+        <li><b>Keep.</b> The file is stored with its fingerprint (sha256) and date. A copy is shared here only when its licence allows it, and never when it was taken back for confidentiality. Of videos only the title, text and date are kept.</li>
+        <li><b>Look again.</b> Every day everything kept is asked for again. A new title, a withdrawal or a missing page is written down. “Gone” needs two missing days in a row.</li>
+        <li><b>What it cannot know.</b> “No news found” means one search in one news index found nothing. It does not mean nobody knew, and it says nothing about why. The page never guesses a motive.</li>
+      </ul>
+      <h3>Sources, and when they last answered</h3>
+      <ul class="rows" id="hdSt"></ul>
+      <p class="prov" id="hdPr"></p>
+    </div>
+  </article>
+</div>
  <div class="tabp pad" id="tp-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
   <section id="ledger" class="sect" aria-labelledby="ledgerH">
     <div class="swrap">
@@ -2383,8 +2500,9 @@ function renderV2(){
   if(!J.c7_model_branches){v2show('c7fork',false);const t=$('#c7two');if(t)t.hidden=true}
 }
 // the sticky chapter nav marks the chapter on screen
-let CHN=0;function chMark(){CHN=0;const nav=document.getElementById('chNav');if(!nav||nav.offsetParent===null)return;
-  const lim=nav.getBoundingClientRect().bottom+8;let cur=null;document.querySelectorAll('#tp-evolution article.chap').forEach(a=>{if(a.getBoundingClientRect().top<=lim)cur=a.id});
+let CHN=0;function chMark(){CHN=0;['chNav','hdNav'].forEach(chMark1)}
+function chMark1(nid){const nav=document.getElementById(nid);if(!nav||nav.offsetParent===null)return;
+  const lim=nav.getBoundingClientRect().bottom+60; /* a jump lands a chapter about 50 px under the row */let cur=null;nav.closest('.tabp').querySelectorAll('article.chap').forEach(a=>{if(a.getBoundingClientRect().top<=lim)cur=a.id});
   nav.querySelectorAll('button[data-go]').forEach(b=>{const on=b.dataset.go===cur;if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
   const cb=nav.querySelector('[aria-current]');if(cb&&nav.scrollWidth>nav.clientWidth){const l=cb.offsetLeft-12;if(Math.abs(nav.scrollLeft-l)>nav.clientWidth*.6)nav.scrollLeft=l}}
 addEventListener('scroll',()=>{if(!CHN)CHN=requestAnimationFrame(chMark)},{passive:true});addEventListener('resize',chMark);
@@ -2821,6 +2939,95 @@ lensEl.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowUp:-1,ArrowRigh
 document.addEventListener('click',e=>{const b=e.target.closest('.hid button[data-lv]');if(b)applyLevel(b.dataset.lv,true)});
 if(firstVisit)lensEl.classList.add('hello');
 
+/* ================= hidden news (hidden/dig.json, 12-30): what the digger on the VPS found, kept and saw change =================
+   Every string in the file comes from outside: it goes through esc(), every address through hUrl(). No embedded copy: a failed
+   fetch is said, and the written parts of the tab stay. */
+let HD=null,hdState='sync',hdErr='',hdF='all',hdW='all',hdWall=false,hdRall=false;
+const hUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))||/^hidden\/kept\/[\w.-]+$/.test(String(u||''))?esc(u):'#';
+const hD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(s||''));return m?`${+m[3]} ${GMON[m[2]-1]}${+m[1]===new Date().getUTCFullYear()?'':' '+m[1]}`:'no date'};
+const hA=(u,t)=>`<a href="${hUrl(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+const hKB=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':b>=1e6?(b/1e6).toFixed(b>=1e8?0:1)+' MB':Math.max(1,Math.round(b/1e3))+' kB';
+const hSrc=i=>i.kind==='paper'?'arXiv '+esc(i.id.slice(6)):i.kind==='video'?'video':esc((/^https:\/\/([^\/]+)/.exec(i.url)||[,'web'])[1].replace(/^www\./,''));
+const hNews=i=>!i.news?'':i.news.n?`<span class="hdg">${i.news.n>=20?'20+':i.news.n} news</span>`:i.news.loose?'<span class="hdg">no clear match</span>':'<span class="hdg no">no news found</span>';
+const hKept=i=>!i.kept?'no copy yet':`${i.kept.file?hA(i.kept.file,'open the kept copy'):'copy kept, not shared'} · ${hD(i.kept.at)} · ${hKB(i.kept.bytes)} · <span title="sha256 ${esc(i.kept.sha256)}">sha256 ${esc(i.kept.sha256.slice(0,10))}…</span>`;
+const hTopic=id=>{const t=HD.topics.find(x=>x.id===id);return t?t.name:''};
+const hLine=(i,stamp,meta,q)=>`<li><div class="pl"><span class="t">${hA(i.url,esc(i.title))}</span><span>${stamp}</span>${q?`<span class="q">${esc(q)}</span>`:''}<span class="m">${meta}</span></div></li>`;
+const hEv=e=>e.what==='title'?`title changed: “${esc(e.was)}” → “${esc(e.is)}”`:e.what==='gone'?`gone from its address since ${hD(e.at)}`:e.what==='back'?`back again, ${hD(e.at)}`:'';
+function hOpen(i){ // one finding, folded: the three plain sentences, then the evidence
+  const p=i.plain||{},n=i.news;
+  return `<li><details><summary><span class="t">${esc(i.title)}</span><span>${hNews(i)}</span><span class="m">${esc(hTopic(i.topic)||(i.sort||''))} · ${hSrc(i)} · ${hD(i.published)}${i.gone?` · <span class="hdg wd">gone ${hD(i.gone)}</span>`:''}</span></summary>
+   <div class="hdd"><dl><dt>new</dt><dd>${esc(p.new||'')}</dd><dt>proven</dt><dd>${esc(p.proven||'Nothing yet.')}</dd>${p.claimed?`<dt>only claimed</dt><dd>${esc(p.claimed)}</dd>`:''}${i.quote?`<dt>it says</dt><dd>“${esc(i.quote)}”</dd>`:''}</dl>
+   <p>${hA(i.url,'the source')} · ${hKept(i)}</p>${n?`<p>news search ${hA('https://news.google.com/search?q='+encodeURIComponent(n.q).replace(/'/g,'%27'),esc(n.q))}, ${hD(n.at)}: ${n.n?n.list.map(x=>`${x.url?hA(x.url,esc(x.src)):esc(x.src)} ${hD(x.date)}`).join(', '):n.loose?`${n.loose} hits, none clearly about this`:'no article'}</p>`:''}${(i.events||[]).map(e=>`<p>${hEv(e)}</p>`).join('')}</div></details></li>`;
+}
+function hTime(){ // four lanes over the months: papers, taken back, news, silence
+  const s=$('#hdT'),C=HD.core;if(!C.length)return;
+  const W=Math.max(300,s.parentNode.clientWidth?Math.min(s.parentNode.clientWidth,s.getBoundingClientRect().width||900):700),L=74,R=12,H=176;
+  const a=Date.UTC(2026,2,1),b=Math.max(Date.parse(HD.updated),a+5e9),x=d=>L+(Date.parse(d)-a)/(b-a)*(W-L-R),Y={papers:34,back:72,news:110};
+  let o='';for(let d=new Date(a);+d<=b;d=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1))){const X=x(d.toISOString());o+=`<path class="gl" d="M${X.toFixed(1)} 14V136"/>`;if(X<W-26&&(W>560||d.getUTCMonth()%2===0))o+=`<text x="${(X+3).toFixed(1)}" y="152">${GMON[d.getUTCMonth()]}</text>`}
+  for(const [k,t] of [['papers','papers'],['back','taken back'],['news','news']])o+=`<text x="0" y="${Y[k]+4}">${t}</text><path class="gl" d="M${L} ${Y[k]}H${W-R}"/>`;
+  const seen={};for(const i of C){const X=x(i.published),k=Math.round(X/7);seen[k]=(seen[k]||0)+1;o+=`<circle class="pa" cx="${X.toFixed(1)}" cy="${Y.papers-(seen[k]-1)*8}" r="3.4"><title>${esc(i.title)} · ${hD(i.published)}</title></circle>`;
+    if(i.withdrawn){const w=x(i.withdrawn)+(seen['w'+i.withdrawn]=(seen['w'+i.withdrawn]||0)+1)*9-9;o+=`<path class="wi" d="M${(w-4).toFixed(1)} ${Y.back-4}l8 8m0 -8l-8 8"><title>${esc(i.title)} · withdrawn ${hD(i.withdrawn)}</title></path>`}
+    for(const e of i.events||[])if(e.what==='title'){const X2=x(e.at);o+=`<rect class="ti" x="${(X2-4).toFixed(1)}" y="${Y.papers-4}" width="8" height="8"><title>${hEv(e)}</title></rect>`}}
+  const N=(C.find(i=>i.id==='arxiv:2603.21852')||{}).news;
+  if(N){const st={};for(const n of N.list){const X=x(n.date);st[n.date]=(st[n.date]||0)+1;o+=`<circle class="ne" cx="${X.toFixed(1)}" cy="${Y.news-(st[n.date]-1)*8}" r="3.4"><title>${esc(n.src)} · ${hD(n.date)} · ${esc(n.title)}</title></circle>`}
+    if(N.last){const X=x(N.last)+9;if(W-R-X>60)o+=`<path class="qu" d="M${X.toFixed(1)} ${Y.news}H${W-R}"/><text x="${(X+(W-R-X)/2).toFixed(1)}" y="${Y.news-8}" text-anchor="middle" style="fill:var(--act)">silence</text>`}}
+  s.setAttribute('viewBox',`0 0 ${W} ${H-16}`);s.innerHTML=s.querySelector('title').outerHTML+o;
+}
+function renderHidden(){
+  const J=HD;$('#hdNullW').hidden=!!J;
+  if(!J){if(hdState!=='sync')$('#hdNull').innerHTML=`The finds come from <code>hidden/dig.json</code>, which could not be fetched (${esc(hdErr)}). Nothing below is made up in its place.`;return}
+  const c=J.counts,old=Date.now()-Date.parse(J.updated)>12*36e5;
+  $('#hdCounts').innerHTML=[[c.kept,`copies kept · ${hKB(c.bytes)}`],[c.withdrawn,'papers taken back'],[c.unreported,'read, and no news article found'],[c.changed,'changed its title or vanished']].map(([n,t])=>`<div><b>${fx(n)}</b><span>${t}</span></div>`).join('');
+  $('#hdWhen').innerHTML=`${old?'<span style="color:var(--act)">stale · </span>':''}last look ${esc(ago(J.updated))} · digging since ${hD(J.since)} · ${fx(c.watched)} things watched${c.full?' · <span style="color:var(--act)">storage full: nothing new is kept</span>':''}`;
+  // 1
+  const core=J.core,m=core.find(i=>i.id==='arxiv:2603.21852'),N=m&&m.news,wd=core.filter(i=>i.withdrawn).length;
+  $('#hdStory').innerHTML=`Since then ${core.length-1} more papers were written about it.${N?(N.n?` A news search finds <b>${N.n===1?'one article':N.n+' articles'}, the last on ${hD(N.last)}</b>.`:' A news search finds <b>no article</b>.'):''}`;
+  $('#hdTn').innerHTML=`<span style="color:var(--text)">●</span> paper · <span style="color:var(--info)">□</span> title changed · <span style="color:var(--danger)">×</span> withdrawn (${wd}) · <span style="color:var(--act)">●</span> news article${N?` · searched ${hD(N.at)}: ${hA('https://news.google.com/search?q='+encodeURIComponent(N.q),esc(N.q))}`:''}`;
+  $('#hdCoreH').textContent=`Every paper on it · ${core.length}`;
+  $('#hdCore').innerHTML=core.slice().reverse().map(i=>i.plain?hOpen(i):hLine(i,i.withdrawn?'<span class="hdg wd">withdrawn</span>':'',`${hSrc(i)} · ${hD(i.published)}${(i.events||[]).map(e=>' · '+hEv(e)).join('')} · ${hKept(i)}`,i.withdrawn?i.reason:'')).join('');
+  // 2
+  const WN={'not cleared':'not cleared for the public','an error':'an error','authors disagree':'the authors had not agreed','another reason':'another reason','no reason given':'no reason given'},wc=k=>J.withdrawn.filter(i=>i.why===k).length,F=Object.keys(WN).filter(wc);if(hdW!=='all'&&!F.includes(hdW))hdW='all';
+  $('#hdWy').innerHTML=`Of the last ${J.withdrawn.length}, <b>${wc('an error')} name an error and ${wc('not cleared')} say they were not cleared for the public</b>.`;
+  $('#hdWf').innerHTML=['all',...F].map(f=>`<button type="button" data-w="${esc(f)}" aria-pressed="${f===hdW}">${f==='all'?'all':`${WN[f]} · ${wc(f)}`}</button>`).join('');
+  const W=J.withdrawn.filter(i=>hdW==='all'||i.why===hdW);
+  $('#hdWd').innerHTML=(hdWall?W:W.slice(0,8)).map(i=>hLine(i,`<span class="hdg ${i.why==='not cleared'?'no':'wd'}">${hD(i.withdrawn)}</span>`,`${WN[i.why]||''} · ${hSrc(i)} · published ${hD(i.published)} · ${hKept(i)}`,i.reason||'No reason given.')).join('')||'<li class="pl">None found yet.</li>';
+  $('#hdWm').hidden=hdWall||W.length<=8;$('#hdWm').textContent=`show all ${W.length}`;
+  $('#hdCh').innerHTML=J.changed.map(i=>hLine(i,i.gone?'<span class="hdg wd">gone</span>':'<span class="hdg">changed</span>',`${(i.events||[]).map(hEv).filter(Boolean).join(' · ')} · ${hKept(i)}`)).join('');$('#hdCh').hidden=!J.changed.length;
+  $('#hdChN').textContent=J.changed.length?'':`Nothing else that is kept has changed its title or vanished since ${hD(J.since)}.`;
+  // 3
+  const T=J.topics.filter(t=>t.id!=='core'&&J.found.some(i=>i.topic===t.id)),web=J.found.some(i=>!i.topic);if(hdF!=='all'&&hdF!=='web'&&!T.some(t=>t.id===hdF))hdF='all';
+  $('#hdFf').innerHTML=[['all','all'],...T.map(t=>[t.id,t.name]),...(web?[['web','from the web']]:[])].map(([k,t])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${k===hdF}">${esc(t)}</button>`).join('');$('#hdFf').hidden=!J.found.length;
+  $('#hdFo').innerHTML=J.found.filter(i=>hdF==='all'||(hdF==='web'?!i.topic:i.topic===hdF)).map(hOpen).join('');$('#hdFo').hidden=!J.found.length;
+  $('#hdFoN').textContent=J.found.length?'':'The agent has not been out yet. Its first finds appear here after tonight.';
+  $('#hdRe').innerHTML=(hdRall?J.rest:J.rest.slice(0,8)).map(i=>hLine(i,'',`${esc(hTopic(i.topic))} · arXiv ${esc(i.id.slice(6))} · ${hD(i.published)}`)).join('');$('#hdRm').hidden=hdRall||J.rest.length<=8;$('#hdRm').textContent=`show all ${J.rest.length}`;
+  // 4
+  $('#hdVi').innerHTML=J.videos.slice(0,8).map(v=>hLine(v,v.gone?'<span class="hdg wd">gone</span>':'',`${esc(v.by)} · ${hD(v.published)}${v.views?` · ${gShort(v.views)} views`:''}`)).join('');
+  const fl=J.now.flaws||[],mo=J.now.models||[];
+  $('#hdFl').innerHTML=fl.map(f=>hLine({url:'https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(f.id),title:f.title},'',`${esc(f.id)} · listed ${hD(f.date)} · US agencies must fix it by ${hD(f.due)}`)).join('');
+  $('#hdMo').innerHTML=mo.map(f=>hLine({url:'https://huggingface.co/'+f.id,title:f.id},'',`${esc(f.does||'no type given')} · uploaded ${hD(f.date)} · ${fx(f.likes)} likes`)).join('');
+  // 5
+  $('#hdRef').textContent=c.refused?`${fx(c.refused)} ${c.refused===1?'line was':'lines were'} thrown away so far.`:'';
+  const ST={topics:'arXiv · the topics',withdrawn:'arXiv · withdrawals',videos:`YouTube · ${J.channels.length} channels`,now:'CISA and Hugging Face',coverage:'Google News · one search per find',watch:'everything kept, asked for again',keep:'copies stored'};
+  $('#hdSt').innerHTML=Object.entries(ST).filter(([k])=>J.steps[k]).map(([k,t])=>{const s=J.steps[k];return `<li><span class="a">${t}</span><span class="b">${s.err?'<span style="color:var(--act)">last try failed</span>':'<span style="color:var(--ok)">ok</span>'}</span><span class="c">${s.ok_at?`answered ${esc(ago(s.ok_at))}`:'has not answered yet'}${s.err?` · ${esc(s.err)}`:''}</span></li>`}).join('')+(J.agent?`<li><span class="a">the agent</span><span class="b"><span style="color:var(--ok)">ok</span></span><span class="c">came back ${esc(ago(J.agent.at))} with ${fx(J.agent.picks+J.agent.dug)} lines · ${esc(J.agent.model||'')}</span></li>`:'');
+  $('#hdPr').innerHTML=`every line traces · <a href="hidden/dig.json">hidden/dig.json</a> · paper titles and summaries: arXiv · channels: ${J.channels.map(esc).join(', ')}`;
+  if(TAB==='hidden')hTime();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('#tp-hidden button');if(!t)return;
+  if(t.dataset.f){hdF=t.dataset.f;renderHidden();$(`#hdFf [data-f="${hdF}"]`).focus()}else if(t.dataset.w){hdW=t.dataset.w;hdWall=false;renderHidden();[...document.querySelectorAll('#hdWf button')].find(b=>b.dataset.w===hdW).focus()}
+  else if(t.id==='hdWm'){hdWall=true;renderHidden()}else if(t.id==='hdRm'){hdRall=true;renderHidden()}});
+addEventListener('resize',()=>{if(HD&&TAB==='hidden')hTime()});
+(async()=>{
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+    const res=await fetch('hidden/dig.json',{cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const j=await res.json();
+    if(!j||j.schema!=='veraldar.dig/1'||!Array.isArray(j.core)||!Array.isArray(j.withdrawn)||!Array.isArray(j.found)||!j.counts)throw new Error('unexpected shape');
+    HD=j;hdState='live';
+  }catch(err){HD=null;hdState='offline';hdErr=String(err&&err.name==='AbortError'?'timed out':(err&&err.message)||err)}
+  renderHidden();renderReport();
+})();
+
 /* ================= the inventory (SOURCES MAP): every request this page makes and what came back, then the whole collection.
    A data report, so the pertinence lens doesn't filter it: all of it, whatever the lens ================= */
 function renderReport(){
@@ -2838,6 +3045,8 @@ function renderReport(){
       G?String(G.as_of||'—'):'—',G?`${nr} repos · method ${G.method_version||'—'}`:gErr],
     ['evolution.json','the any-scale lines, models as lines, one global view, science field by field, patents · AI EVOLUTION',evState==='sync'?syn:EVJ?ok('live'):bad('not drawn · no embedded copy'),
       EVJ?String(EVJ.as_of||'—'):'—',EVJ?`weeks ${(EVJ.windows&&EVJ.windows.weeks||[]).join('→')} · days ${(EVJ.windows&&EVJ.windows.days||[]).join('→')} · ${fx(EVJ.models.n_models||0)} models${evFields(EVJ)?` · ${evFields(EVJ).list.length} fields`:' · no fields yet'}${EVJ.patents&&EVJ.patents.scopes?` · patents to ${Object.values(EVJ.patents.scopes).map(x=>x.last).join('/')}`:' · no patents yet'}`:evErr],
+    ['hidden/dig.json','everything in the tab · HIDDEN NEWS',hdState==='sync'?syn:HD?ok('live'):bad('not drawn · no embedded copy'),
+      HD?utc(HD.updated):'—',HD?`${fx(HD.counts.kept)} copies kept · ${fx(HD.counts.withdrawn)} withdrawn · ${HD.found.length} read by the agent`:hdErr],
     ['countries.json + data/countries-paths.json','the atlas · SOURCES MAP',aState==='sync'?syn:ATC?ok('live'):bad('not drawn · no embedded copy'),
       ATC?String(ATC.as_of||'—'):'—',ATC?`${Object.keys(ATC.names||{}).length} countries · method ${ATC.method_version||'—'}`:aErr]];
   $('#ledFiles').innerHTML=F.map(([f,d,s,a,x])=>`<li><span class="a"><code>${esc(f)}</code></span><span class="b">${s}</span><span class="c">draws <b>${esc(d)}</b> · as of ${esc(a)}${x?` · ${esc(x)}`:''}</span></li>`).join('');
@@ -2998,10 +3207,10 @@ function frame(now){
   att(world,'transform',`translate(0 ${cur.lift.toFixed(2)}) translate(${CX} ${CY}) scale(${cur.scale.toFixed(4)}) translate(${-CX} ${-CY})`);
 }
 
-/* ================= tabs: OUTCOMES (the tree) / AI EVOLUTION / SOURCES MAP — three views over one data spine =================
-   The hash names the tab (#outcomes, #evolution, #sources), so a link opens the view it was copied from. No element carries
+/* ================= tabs: OUTCOMES (the tree) / AI EVOLUTION / HIDDEN NEWS / SOURCES MAP — four views =================
+   The hash names the tab (#outcomes, #evolution, #hidden, #sources), so a link opens the view it was copied from. No element carries
    those ids, so the browser never jumps. Leaving OUTCOMES hands the page back to aether; each tab keeps its own scroll. */
-const TABS=['outcomes','evolution','sources'],tabsEl=$('#tabs'),SCR={};let TAB='outcomes',outSeen=false;
+const TABS=['outcomes','evolution','hidden','sources'],tabsEl=$('#tabs'),SCR={};let TAB='outcomes',outSeen=false;
 const tabOf=h=>{const t=String(h||'').replace(/^#/,'');return TABS.includes(t)?t:'outcomes'};
 function showTab(t,first){
   if(!first&&t===TAB)return;
@@ -3013,6 +3222,7 @@ function showTab(t,first){
   const out=t==='outcomes';rail.hidden=!out;lensEl.hidden=!out;measureTop(); // the header loses or regains its rail + lens rows
   if(out){layout();curMode=null;curRail=-9;lastG=-1;if(!outSeen){outSeen=true;born=performance.now()}} // first sight of the tree: it grows in
   else{applyTheme('aether');curMode=null}
+  if(t==='hidden')renderHidden();
   if(t==='evolution'){renderEvo();ghDraw();renderEvl()} // charts size to the width they now have
   if(!first)scrollTo(0,SCR[t]||0);
 }

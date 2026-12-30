@@ -1,0 +1,33 @@
+{
+  "topics": [
+    {"id": "core", "name": "the core of math", "max": 40, "keep": true, "since": "2026-03-01",
+     "q": "abs:\"EML\" AND (abs:\"elementary functions\" OR abs:\"binary operator\" OR abs:\"exp-minus-log\")"},
+    {"id": "foundations", "name": "new foundations", "max": 12,
+     "q": "(cat:math.LO OR cat:math.CT) AND (abs:\"new axiom\" OR abs:\"foundations of mathematics\" OR abs:\"univalent foundations\")"},
+    {"id": "rotate", "name": "same model, turned inside", "max": 12,
+     "q": "(cat:cs.LG OR cat:cs.CL) AND (abs:\"parameter symmetries\" OR abs:\"weight space symmetries\" OR abs:\"weight-space symmetries\" OR abs:\"permutation symmetry\" OR abs:\"neuron alignment\")"},
+    {"id": "selfedit", "name": "models that change themselves", "max": 12,
+     "q": "(cat:cs.LG OR cat:cs.CL OR cat:cs.AI) AND (abs:\"self-editing\" OR abs:\"self-modifying\" OR abs:\"own weights\" OR abs:\"weight-space programming\")"},
+    {"id": "refusal", "name": "how refusal is removed", "max": 12,
+     "q": "abs:\"abliteration\" OR abs:\"refusal direction\" OR abs:\"refusal directions\""},
+    {"id": "security", "name": "attack and defence", "max": 12,
+     "q": "cat:cs.CR AND (abs:\"zero-day\" OR abs:\"backdoored models\" OR abs:\"prompt injection\")"}
+  ],
+  "withdrawn": [
+    {"name": "AI and security", "q": "co:withdrawn AND (cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.CR)", "max": 50},
+    {"name": "math", "q": "co:withdrawn AND (cat:math.NT OR cat:math.LO OR cat:math.AG OR cat:math.CO OR cat:math.GM OR cat:math.CA)", "max": 40}
+  ],
+  "channels": [
+    ["Quanta Magazine", "UCTpmmkp1E4nmZqWPS-dl5bg"], ["Sabine Hossenfelder", "UC1yNl2E66ZzKApQdRuTQ4tw"],
+    ["Yannic Kilcher", "UCZHmQk67mSJgfCCTn7xBfew"], ["Machine Learning Street Talk", "UCMLtBahI5DMrt0NPvDSoIRQ"],
+    ["AI Explained", "UCNJ1Ymd5yFuUPtn21xtRbbw"], ["Two Minute Papers", "UCbfYPyITQ-7l4upoX8nvctg"],
+    ["DEF CON", "UC6Om9kAkl32dWlDSNlDS9Iw"], ["Black Hat", "UCJ6q9Ie29ajGqKApbLqfBOg"],
+    ["media.ccc.de", "UC2TXq_t06Hjdr2g_KdKpHQg"], ["LiveOverflow", "UClcE-kVhqyiHCcjYwcpfj9w"]
+  ],
+  "video_words": "\\b(AI|LLMs?|models?|neural|agents?|GPT|weights|proof|theorem|math\\w*|axiom|formula|exploit\\w*|hack\\w*|vulnerabilit\\w*|zero.?day|jailbreak\\w*|backdoor\\w*|malware|Langlands|quantum)\\b",
+  "seed_papers": ["2502.00264", "2506.13018", "2506.10943", "2611.28833", "2406.11717", "2512.13655", "2612.39070", "2604.13871", "2604.13873"],
+  "seed_topic": {"2502.00264": "rotate", "2506.13018": "rotate", "2506.10943": "selfedit", "2611.28833": "selfedit",
+                 "2406.11717": "refusal", "2512.13655": "refusal", "2612.39070": "refusal", "2604.13871": "core", "2604.13873": "core"},
+  "news_query": {"2603.21852": "Odrzywolek EML operator"},
+  "not_news": ["arxiv", "alphaxiv", "researchgate", "semantic scholar", "scirate", "hugging face", "github", "openreview", "youtube", "reddit", "paperswithcode", "emergent mind", "moonlight", "nature.com", "let's data science"]
+}

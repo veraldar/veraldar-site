@@ -1,4 +1,4 @@
-const CACHE = 'veraldar-v21-fork-fe30a4'; // v21: the fork mark in black and white replaces the triangle everywhere (brand/MARK, brand/icons.py write the icons, their ?v= and the end of this name); css v17, main film ?v=4; v20: start.html: on Omarchy, the newest release (site.css v16); v19: world-tree #evolution rebuilt as one story in 7 chapters (verdict stamps read from evolution.json every night); v18: evolution.json (world-tree AI EVOLUTION lines) fetched network-first like the other data files; v17: hovering a theme with a mouse previews it (site.js v15); v16: the theme picker as a grid of cards (css v14); v15: the three close-ups re-recorded on today's app (?v=2); v14: the short start page + the 40 s main film (films/yggdrasil.* ?v=2); v13: the triangle icon replaces the Y-tree mark (icon.svg etc., all pages v=6); the voice door's files left the first page
+const CACHE = 'veraldar-v22-fork-fe30a4'; // v22: world-tree #hidden (hidden/dig.json, network first); v21: the fork mark in black and white replaces the triangle everywhere (brand/MARK, brand/icons.py write the icons, their ?v= and the end of this name); css v17, main film ?v=4; v20: start.html: on Omarchy, the newest release (site.css v16); v19: world-tree #evolution rebuilt as one story in 7 chapters (verdict stamps read from evolution.json every night); v18: evolution.json (world-tree AI EVOLUTION lines) fetched network-first like the other data files; v17: hovering a theme with a mouse previews it (site.js v15); v16: the theme picker as a grid of cards (css v14); v15: the three close-ups re-recorded on today's app (?v=2); v14: the short start page + the 40 s main film (films/yggdrasil.* ?v=2); v13: the triangle icon replaces the Y-tree mark (icon.svg etc., all pages v=6); the voice door's files left the first page
 const CORE = ['/', '/start.html', '/site.css?v=17', '/site.js?v=17', '/tokens.css', '/icon.svg', '/fonts/commit-mono-400-regular.woff'];
 self.addEventListener('install', e => {
   // a new door replaces the old one on the next visit, not after every tab closes
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(fresh(e.request));
     return;
   }
-  if (/realms\.json|realms\.provenance\.json|feed\.xml|history\.json|trends\.json|countries\.json|github\.json|github-trends\.json|evolution\.json/.test(url.pathname)) {
+  if (/realms\.json|realms\.provenance\.json|feed\.xml|history\.json|trends\.json|countries\.json|github\.json|github-trends\.json|evolution\.json|hidden\/dig\.json/.test(url.pathname)) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;
   }

@@ -1,0 +1,9 @@
+[Unit]
+Description=veraldar.org hidden news: the agent digs at 04:40, the digger shows it at the next round
+
+[Timer]
+OnCalendar=*-*-* 04:40:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

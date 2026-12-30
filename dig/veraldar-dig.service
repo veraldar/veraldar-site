@@ -1,0 +1,15 @@
+[Unit]
+Description=veraldar.org hidden news: one round of the digger, in a container of its own
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+# It sees two folders and the internet: no host files, no other container, no privileges, a read-only system.
+# 256 MB and 0.4 of the one CPU: the trunk runs on this machine too.
+ExecStart=/usr/bin/docker run --rm --name veraldar-dig --network veraldar-dig --read-only --tmpfs /tmp:size=32m \
+  --memory 256m --memory-swap 256m --cpus 0.4 --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges \
+  --log-driver none -v /srv/veraldar-dig/store:/store -v /var/www/veraldar/hidden:/pub veraldar-dig:latest run
+ExecStop=-/usr/bin/docker stop -t 10 veraldar-dig
+TimeoutStartSec=3000
+Nice=10
