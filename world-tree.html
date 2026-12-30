@@ -2980,7 +2980,7 @@ function hOpen(i){ // one finding, folded: the three plain sentences, then the e
   const p=i.plain||{},n=i.news;
   return `<li><details><summary><span class="t">${esc(i.title)}</span><span>${hNews(i)}</span><span class="m">${esc(hTopic(i.topic)||(i.sort||''))} · ${hSrc(i)} · ${hD(i.published)}${i.gone?` · <span class="hdg wd">gone ${hD(i.gone)}</span>`:''}</span></summary>
    <div class="hdd"><dl><dt>new</dt><dd>${esc(p.new||'')}</dd><dt>proven</dt><dd>${esc(p.proven||'Nothing yet.')}</dd>${p.claimed?`<dt>only claimed</dt><dd>${esc(p.claimed)}</dd>`:''}${i.quote?`<dt>it says</dt><dd>“${esc(i.quote)}”</dd>`:''}</dl>
-   <p>${hA(i.url,'the source')} · ${hKept(i)}</p>${n?`<p>news search ${hA('https://news.google.com/search?q='+encodeURIComponent(n.q).replace(/'/g,'%27'),esc(n.q))}, ${hD(n.at)}: ${n.n?n.list.map(x=>`${x.url?hA(x.url,esc(x.src)):esc(x.src)} ${hD(x.date)}`).join(', '):n.loose?`${n.loose} hits, none clearly about this`:'no article'}</p>`:''}${(i.events||[]).map(e=>`<p>${hEv(e)}</p>`).join('')}</div></details></li>`;
+   <p>${hA(i.url,'the source')} · ${hKept(i)}</p>${n?`<p>news search ${hA('https://news.google.com/search?q='+encodeURIComponent(n.q).replace(/'/g,'%27'),esc(n.q))}, ${hD(n.at)}: ${n.n?n.list.map(x=>`${x.url?hA(x.url,esc(x.src)):esc(x.src)} ${hD(x.date)}`).join(', '):n.loose?`${n.loose} hit${n.loose===1?'':'s'}, none clearly about this`:'no article'}</p>`:''}${(i.events||[]).map(e=>`<p>${hEv(e)}</p>`).join('')}</div></details></li>`;
 }
 const hWn={'not cleared':'not cleared for the public','an error':'an error','authors disagree':'the authors had not agreed','another reason':'another reason','no reason given':'no reason given'};
 const hSearch=n=>hA('https://news.google.com/search?q='+encodeURIComponent(n.q).replace(/'/g,'%27'),esc(n.q));
@@ -3013,7 +3013,7 @@ function hStory(id){
    ${i.withdrawn?H('Why it was taken back',`<blockquote class="wd">${esc(i.reason||'No reason given.')}</blockquote>`)+P(`${esc(hWn[i.why]||'')} · published ${hD(i.published)}, taken back ${hD(i.withdrawn)}`,'s'):''}
    ${i.plain?H('What is proven',P(esc(p.proven||'Nothing yet.')))+H('What is only claimed, or limits it',P(esc(p.claimed||''))):''}
    ${i.quote?H('In its own words',`<blockquote>${esc(i.quote)}</blockquote>`):''}
-   ${n?H('Who reported it',P((n.n?n.list.map(x=>`${x.url?hA(x.url,esc(x.src)):esc(x.src)} ${hD(x.date)}`).join('<br>'):n.loose?`${n.loose} hits, none clearly about this.`:'No article found.'))+P(`one search, ${hD(n.at)}: ${hSearch(n)}`,'s')):''}
+   ${n?H('Who reported it',P((n.n?n.list.map(x=>`${x.url?hA(x.url,esc(x.src)):esc(x.src)} ${hD(x.date)}`).join('<br>'):n.loose?`${n.loose} hit${n.loose===1?'':'s'}, none clearly about this.`:'No article found.'))+P(`one search, ${hD(n.at)}: ${hSearch(n)}`,'s')):''}
    ${H('The source',P(hA(i.url,esc(i.title)))+P(`${hSrc(i)} · ${hKept(i)}${(i.events||[]).map(e=>'<br>'+hEv(e)).join('')}`,'s'))}
    ${P('Put in plain words by an AI agent, not by a person.','s')}
    ${nx&&nx.id!==id?`<a class="hsn" href="${esc(hGo(nx.id))}"><span>next</span>${esc(hTitle(nx))} →</a>`:''}</div>`;
