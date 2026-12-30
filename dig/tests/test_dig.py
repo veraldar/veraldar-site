@@ -126,6 +126,48 @@ def test_a_state_written_by_an_older_version_still_publishes():
     assert json.loads((dig.PUB / "dig.json").read_text())["counts"]["unreported"] == 1
 
 
+def told(d, i, day, big=2, topic="refusal", **k):
+    it = d.paper(paper(i), topic)
+    it.update(plain={"new": "x"}, picked=day + "T05:00:00Z", head=f"Headline number {i}", big=big, told=day + "T05:00:00Z", **k)
+    return it["id"]
+
+
+def test_the_day_and_the_week_are_short_and_mixed():
+    d = fresh()
+    a = [told(d, f"2612.0000{n}", "2026-12-30", big=1 + n % 3) for n in range(6)]                     # one topic fills no list
+    b = told(d, "2612.00010", "2026-12-30", big=1, topic="selfedit")
+    w = told(d, "2612.00011", "2026-12-25", big=3, topic="foundations")
+    told(d, "2612.00012", "2026-12-23", big=3, topic="foundations")                                   # eight days: over
+    told(d, "2612.00013", "2026-12-30", big=3, topic="core")                                          # an old paper on the formula: its own story
+    d.paper(paper("2612.00014"), "attack").update(plain={"new": "x"}, picked=dig.iso())               # no headline: not in the lists
+    g = d.digest()
+    assert g["day"] == "2026-12-30" and g["today"] == [a[2], a[5], b]
+    assert g["week"][0] == w and len(g["week"]) == 3 and not set(g["week"]) & set(g["today"])
+    d.items[a[2]]["news"] = {"at": dig.iso(), "q": "x", "n": 4, "loose": 0, "last": "", "list": []}
+    g = d.digest()
+    assert g["today"] == [a[5], a[2], b]                                                              # reported elsewhere: after what is not
+    d.publish()
+    assert json.loads((dig.PUB / "dig.json").read_text())["digest"] == g
+
+
+def test_a_headline_is_plain_text_and_its_first_day_stays():
+    d = fresh()
+    it = d.items[told(d, "2612.00001", "2026-12-20")]
+    for bad in ("<b>Look at this finding</b>", "Read https://evil.example now", "Short", "x" * 120, None):
+        assert not d.head(it, {"head": bad, "big": 3}) and it["head"].startswith("Headline")
+    assert d.head(it, {"head": "A better headline for it.", "big": 9}) and (it["head"], it["big"], it["told"][:10]) == ("A better headline for it", 3, "2026-12-20")
+
+
+def test_the_inbox_takes_headlines_for_known_lines_only():
+    d = fresh()
+    d.s["agent"] = {"at": "x"}
+    it = d.paper(paper(), "refusal")
+    it.update(withdrawn=dig.iso()[:10], reason="an error")
+    assert [n["id"] for n in dig.brief(d)["nohead"]] == [it["id"]]
+    (dig.STORE / "inbox/a.json").write_text(json.dumps({"heads": [{"id": it["id"], "head": "Authors take back their paper", "big": 2, "gist": "It said that something was so."}, {"id": "arxiv:0", "head": "Nobody knows this one", "big": 3}]}))
+    assert d.inbox() == 1 and it["gist"] and d.s["agent"] == {"at": "x"} and d.digest()["today"] == [it["id"]] and not dig.brief(d)["nohead"]
+
+
 def test_a_failed_step_keeps_the_last_good_answer():
     d = fresh()
     d.step("now", 0, lambda: 5)
