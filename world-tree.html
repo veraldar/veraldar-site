@@ -449,7 +449,7 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 #hdT .pa{fill:var(--text)}#hdT .wi{stroke:var(--danger);stroke-width:1.6;fill:none}#hdT .ne{fill:var(--act)}#hdT .ti{stroke:var(--info);stroke-width:1.6;fill:var(--bg)}
 #hdT .qu{stroke:var(--act);stroke-width:1;stroke-dasharray:2 4;opacity:.7}
 /* the front: headlines only; a tap opens the story, the long parts sit behind their own key */
-#hdNav button{min-height:44px}#tp-hidden .chap[hidden]{display:none}#tp-hidden .chap{border-top:0;padding-top:30px}
+#tp-hidden .chap[hidden]{display:none}#tp-hidden .chap{border-top:0;padding-top:30px}
 .hh.lead{margin-top:14px}.hh{list-style:none;max-width:80ch;border-top:1px solid var(--border)}
 .hh a{display:block;padding:12px 0;min-height:44px;box-sizing:border-box;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none}
 .hh b{display:block;font-weight:400;font-size:15px;line-height:1.4;text-wrap:pretty;overflow-wrap:anywhere}
@@ -475,17 +475,12 @@ html[data-theme="drift"] .prov{border-top-style:dotted}
 .hd .q{grid-column:1/-1;font-size:12px;color:var(--text);opacity:.86;overflow-wrap:anywhere;border-left:2px solid var(--danger);padding-left:10px;margin:3px 0;max-width:80ch}
 .hdg{display:inline-block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:2px 5px;border:1px solid currentColor;color:var(--dim)}
 .hdg.no{color:var(--act)}.hdg.wd{color:var(--danger)}.hdg.ok{color:var(--ok)}
-.hdd{padding:0 0 14px;max-width:80ch}
-.hdd dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;font-size:12.5px;line-height:1.55}
-.hdd dt{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding-top:3px}
-.hdd p{margin-top:10px;font-size:10.5px;line-height:1.6;color:var(--dim);overflow-wrap:anywhere}
 .hdc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .hdc button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--border);font-size:11px;color:var(--dim)}
 .hdc button:hover,.hdc button[aria-pressed=true]{color:var(--text);background:var(--surface-hover)}.hdc button:focus-visible{outline:1px solid var(--text);outline-offset:-4px}
 .hdm{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-size:11px;color:var(--info)}.hdm:focus-visible{outline:1px solid var(--text)}
 .hdl{list-style:none;max-width:80ch;font-size:12.5px;line-height:1.6;color:var(--dim)}
 .hdl li{padding:9px 0;border-top:1px solid var(--border)}.hdl b{font-weight:400;color:var(--text)}
-@media (max-width:560px){.hdd dl{grid-template-columns:1fr;gap:1px}.hdd dd{margin-bottom:8px}}
 /* the story, seven chapters (evolution.json v2): the same chart grammar, five more line styles (still running · not published · reported · projection · scenario) */
 .chn{display:flex;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin:0 auto;padding:18px 14px 0}
 .chn::-webkit-scrollbar{display:none}
@@ -1106,22 +1101,20 @@ details.more{margin-top:6px}details.more summary{cursor:pointer;padding:10px 4px
  </div>
 
 <div class="tabp pad" id="tp-hidden" role="tabpanel" aria-labelledby="tab-hidden" hidden>
-  <nav class="chn" id="hdNav" aria-label="parts"><button type="button" data-hv="">headlines</button><button type="button" data-hv="core">one core</button><button type="button" data-hv="taken">taken back</button><button type="button" data-hv="dug">dug up</button><button type="button" data-hv="public">in public</button><button type="button" data-hv="how">how it digs</button></nav>
   <div class="swrap tnull" id="hdNullW"><p class="hid" id="hdNull">Reading <code>hidden/dig.json</code>…</p></div>
   <article class="chap" id="hd0" aria-labelledby="hd0H">
-    <header class="chh"><h2 id="hd0H">Found today</h2></header>
+    <header class="chh"><h2 id="hd0H">Today</h2></header>
     <div>
       <ol class="hh lead" id="hdTo"></ol>
-      <h3 id="hdWeH">Found in the last 7 days</h3>
+      <h3 id="hdWeH">This week</h3>
       <ol class="hh" id="hdWe"></ol>
-      <h3>Still open</h3>
-      <ol class="hh" id="hdSo"></ol>
       <p class="tnote" id="hdWhen"></p>
+      <button type="button" class="hsb" data-hv="how" style="margin-top:2px">how this page is made →</button>
     </div>
   </article>
   <article class="chap" id="hdS" aria-labelledby="hdSH" hidden></article>
   <article class="chap" id="hd1" aria-labelledby="hd1H" hidden>
-    <header class="chh"><div class="kicker"><span>one core</span></div><h2 id="hd1H">One formula under the whole calculator.</h2></header>
+    <header class="chh"><button type="button" class="hsb" data-hv="how">← how this page is made</button><h2 id="hd1H">One formula under the whole calculator.</h2></header>
     <div>
       <p class="hdf" aria-label="EML of x and y equals e to the x, minus the natural logarithm of y"><i>eml(x, y) =</i> eˣ − ln y</p>
       <p class="hdp">In March 2026 a physicist showed that this one formula, fed only with itself and the number 1, builds every key of a scientific calculator: plus, times, roots, sine, logarithms, π. <span id="hdStory"></span></p>
@@ -1141,7 +1134,7 @@ details.more{margin-top:6px}details.more summary{cursor:pointer;padding:10px 4px
     </div>
   </article>
   <article class="chap" id="hd2" aria-labelledby="hd2H" hidden>
-    <header class="chh"><div class="kicker"><span>taken back</span></div><h2 id="hd2H">Withdrawn by its authors.</h2></header>
+    <header class="chh"><button type="button" class="hsb" data-hv="how">← how this page is made</button><h2 id="hd2H">Withdrawn by its authors.</h2></header>
     <div>
       <p class="hdp">A withdrawn paper stays listed, but its newest version is empty. Here is what the authors wrote when they took it back, in their own words, and whether a copy is kept. <span id="hdWy"></span></p>
       <div class="hdc" id="hdWf" role="group" aria-label="Reason" style="margin-top:18px"></div>
@@ -1151,38 +1144,21 @@ details.more{margin-top:6px}details.more summary{cursor:pointer;padding:10px 4px
       <ul class="hd" id="hdCh"></ul><p class="tnote" id="hdChN"></p>
     </div>
   </article>
-  <article class="chap" id="hd3" aria-labelledby="hd3H" hidden>
-    <header class="chh"><div class="kicker"><span>dug up</span></div><h2 id="hd3H">What the agent brought back.</h2></header>
-    <div>
-      <p class="hdp">Read and put in plain words by an AI agent, not by a person. Open a line for what is new, what is proven and what is only claimed. The search for news articles is shown, so you can repeat it.</p>
-      <div class="hdc" id="hdFf" role="group" aria-label="Topic" style="margin-top:18px"></div>
-      <ul class="hd" id="hdFo"></ul><p class="tnote" id="hdFoN"></p>
-      <h3>Seen, not read yet</h3>
-      <ul class="hd" id="hdRe"></ul>
-      <button type="button" class="hdm" id="hdRm" hidden></button>
-    </div>
-  </article>
-  <article class="chap" id="hd4" aria-labelledby="hd4H" hidden>
-    <header class="chh"><div class="kicker"><span>in public</span></div><h2 id="hd4H">Look here before you dig.</h2></header>
-    <div>
-      <p class="hdp">Much of it is said out loud: in talks, in videos, on official lists few people read.</p>
-      <h3>Videos and talks</h3><ul class="hd" id="hdVi"></ul>
-      <h3>Flaws attackers use right now · CISA</h3><ul class="hd" id="hdFl"></ul>
-      <h3>New AI models people look at most</h3><ul class="hd" id="hdMo"></ul><p class="tnote">Hugging Face's own ranking. What a model can do is its maker's word.</p>
-    </div>
-  </article>
   <article class="chap" id="hd5" aria-labelledby="hd5H" hidden>
-    <header class="chh"><div class="kicker"><span>how it digs</span></div><h2 id="hd5H">Public first, then deeper.</h2></header>
+    <header class="chh"><button type="button" class="hsb" data-hv="">← news</button><h2 id="hd5H">How this page is made.</h2></header>
     <div>
-      <p class="hdp">A program searches public sources several times a day, an agent digs further every night, and <b>a copy is kept before anything can disappear</b>.</p>
+      <p class="hdp">News only: what people were not told, and how it came out. <b>A copy of every source is kept before it can disappear</b>.</p>
       <div class="hdn" id="hdCounts" style="margin-bottom:28px"></div>
       <ul class="hdl">
-        <li><b>Look.</b> Every three hours: videos, official lists, new models. Twice a day: the paper archive, for the topics and for withdrawals.</li>
-        <li><b>Dig.</b> Once a night an agent searches further. It also writes the headlines and says which matter most. Its line is shown only if the sentence it quotes really stands at the address it names. <span id="hdRef"></span></li>
+        <li><b>Look.</b> Several times a day a program collects the week’s headlines on things hidden, removed, leaked or admitted, and counts how many outlets carry each story.</li>
+        <li><b>Dig.</b> Once a night an AI agent follows them to the source, and searches for what the headlines miss. It writes the news and says what matters most. A line is shown only if a sentence it quotes really stands at the address it names. <span id="hdRef"></span></li>
+        <li><b>Older than ten days is not news.</b> Studies, products, videos and opinions are left out. A paper its authors took back is news only when it was not cleared for the public.</li>
         <li><b>Keep.</b> The file is stored with its fingerprint (sha256) and date. A copy is shared here only when its licence allows it, and never when it was taken back for confidentiality. Of videos only the title, text and date are kept.</li>
         <li><b>Look again.</b> Every day everything kept is asked for again. A new title, a withdrawal or a missing page is written down. “Gone” needs two missing days in a row.</li>
-        <li><b>What it cannot know.</b> “No news found” means one search in one news index found nothing. It does not mean nobody knew, and it says nothing about why. The page never guesses a motive.</li>
+        <li><b>What it cannot know.</b> “No news article found” means one search in one news index found nothing. It does not mean nobody knew. The page never guesses a motive.</li>
       </ul>
+      <h3>The record behind it</h3>
+      <ol class="hh" id="hdSo"></ol>
       <h3>Sources, and when they last answered</h3>
       <ul class="rows" id="hdSt"></ul>
       <p class="prov" id="hdPr"></p>
@@ -2965,39 +2941,33 @@ if(firstVisit)lensEl.classList.add('hello');
 /* ================= hidden news (hidden/dig.json, 12-30): what the digger on the VPS found, kept and saw change =================
    Every string in the file comes from outside: it goes through esc(), every address through hUrl(). No embedded copy: a failed
    fetch is said, and the written parts of the tab stay. */
-let HD=null,hdState='sync',hdErr='',hdF='all',hdW='all',hdWall=false,hdRall=false;
+let HD=null,hdState='sync',hdErr='',hdW='all',hdWall=false;
 const hUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))||/^hidden\/kept\/[\w.-]+$/.test(String(u||''))?esc(u):'#';
 const hD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(s||''));return m?`${+m[3]} ${GMON[m[2]-1]}${+m[1]===new Date().getUTCFullYear()?'':' '+m[1]}`:'no date'};
 const hA=(u,t)=>`<a href="${hUrl(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 const hKB=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':b>=1e6?(b/1e6).toFixed(b>=1e8?0:1)+' MB':Math.max(1,Math.round(b/1e3))+' kB';
-const hSrc=i=>i.kind==='paper'?'arXiv '+esc(i.id.slice(6)):i.kind==='video'?'video':esc((/^https:\/\/([^\/]+)/.exec(i.url)||[,'web'])[1].replace(/^www\./,''));
-const hNews=i=>!i.news?'':i.news.n?`<span class="hdg">${i.news.n>=20?'20+':i.news.n} news</span>`:i.news.loose?'<span class="hdg">no clear match</span>':'<span class="hdg no">no news found</span>';
+const hHost=u=>esc((/^https:\/\/([^\/]+)/.exec(u)||[,'web'])[1].replace(/^www\./,''));
+const hSrc=i=>i.kind==='paper'?'arXiv '+esc(i.id.slice(6)):hHost(i.url);
 const hKept=i=>!i.kept?'no copy yet':`${i.kept.file?hA(i.kept.file,'open the kept copy'):'copy kept, not shared'} · ${hD(i.kept.at)} · ${hKB(i.kept.bytes)} · <span title="sha256 ${esc(i.kept.sha256)}">sha256 ${esc(i.kept.sha256.slice(0,10))}…</span>`;
-const hTopic=id=>{const t=HD.topics.find(x=>x.id===id);return t?t.name:''};
 const hLine=(i,stamp,meta,q)=>`<li><div class="pl"><span class="t">${hA(i.url,esc(i.title))}</span><span>${stamp}</span>${q?`<span class="q">${esc(q)}</span>`:''}<span class="m">${meta}</span></div></li>`;
 const hEv=e=>e.what==='title'?`title changed: “${esc(e.was)}” → “${esc(e.is)}”`:e.what==='gone'?`gone from its address since ${hD(e.at)}`:e.what==='back'?`back again, ${hD(e.at)}`:'';
-function hOpen(i){ // one finding, folded: the three plain sentences, then the evidence
-  const p=i.plain||{},n=i.news;
-  return `<li><details><summary><span class="t">${esc(i.title)}</span><span>${hNews(i)}</span><span class="m">${esc(hTopic(i.topic)||(i.sort||''))} · ${hSrc(i)} · ${hD(i.published)}${i.gone?` · <span class="hdg wd">gone ${hD(i.gone)}</span>`:''}</span></summary>
-   <div class="hdd"><dl><dt>new</dt><dd>${esc(p.new||'')}</dd><dt>proven</dt><dd>${esc(p.proven||'Nothing yet.')}</dd>${p.claimed?`<dt>only claimed</dt><dd>${esc(p.claimed)}</dd>`:''}${i.quote?`<dt>it says</dt><dd>“${esc(i.quote)}”</dd>`:''}</dl>
-   <p>${hA(i.url,'the source')} · ${hKept(i)}</p>${n?`<p>news search ${hA('https://news.google.com/search?q='+encodeURIComponent(n.q).replace(/'/g,'%27'),esc(n.q))}, ${hD(n.at)}: ${n.n?n.list.map(x=>`${x.url?hA(x.url,esc(x.src)):esc(x.src)} ${hD(x.date)}`).join(', '):n.loose?`${n.loose} hit${n.loose===1?'':'s'}, none clearly about this`:'no article'}</p>`:''}${(i.events||[]).map(e=>`<p>${hEv(e)}</p>`).join('')}</div></details></li>`;
-}
 const hWn={'not cleared':'not cleared for the public','an error':'an error','authors disagree':'the authors had not agreed','another reason':'another reason','no reason given':'no reason given'};
 const hSearch=n=>hA('https://news.google.com/search?q='+encodeURIComponent(n.q).replace(/'/g,'%27'),esc(n.q));
-/* the views of this tab: '' the headlines · a part (core, taken, dug, public, how) · s/<id> one story. The address names the view. */
-const HVW={'':'hd0',core:'hd1',taken:'hd2',dug:'hd3',public:'hd4',how:'hd5'},hAt={};let hV='';
+/* the views of this tab: '' the news · a part (how, and the record behind it: core, taken) · s/<id> one story. The address names the view. */
+const HVW={'':'hd0',core:'hd1',taken:'hd2',how:'hd5'},hAt={};let hV='';
 const hAll=()=>[...HD.found,...HD.core,...HD.withdrawn,...HD.changed];
 const hGo=(id)=>'#hidden/s/'+encodeURIComponent(id);
 const hTitle=i=>i.head||i.title;
 function hDigest(){const g=HD.digest||{},by=new Map(hAll().map(i=>[i.id,i])),of=a=>(Array.isArray(a)?a:[]).map(id=>by.get(id)).filter(Boolean);
-  let t=of(g.today),w=of(g.week);if(!t.length){t=HD.found.slice(0,5);w=HD.found.slice(5,10)} // no headlines written yet: the newest lines, by their own titles
+  let t=of(g.today),w=of(g.week);
   return {day:g.day||String(HD.updated).slice(0,10),t,w}}
-const hTold=i=>i.withdrawn?`<em>taken back</em> · ${hD(i.withdrawn)}`:`${esc(hTopic(i.topic)||'from the web')} · ${hD(i.published)}${!i.news?'':i.news.n?` · ${i.news.n>=20?'20+':i.news.n} news article${i.news.n===1?'':'s'}`:i.news.loose?'':' · <em>no news found</em>'}`;
-const hHead=(i,lead)=>`<li><a href="${esc(hGo(i.id))}"><b>${esc(hTitle(i))}</b>${lead&&i.plain?`<i>${esc(i.plain.new)}</i>`:''}<span>${hTold(i)}</span></a></li>`;
+const hKn={hid:'kept from people',removed:'taken down',released:'released',withdrawn:'taken back',leaked:'leaked',unreported:'hardly reported'};
+const hTold=i=>`<em>${esc(i.withdrawn?'taken back':hKn[i.sort]||'news')}</em> · ${hD(i.withdrawn||i.published)}${!i.news?'':i.news.n?` · ${i.news.n>=20?'20+':i.news.n} news article${i.news.n===1?'':'s'}`:i.news.loose?'':' · no news article found'}`;
+const hHead=(i,lead)=>`<li><a href="${esc(hGo(i.id))}"><b>${esc(hTitle(i))}</b>${lead&&i.plain?`<i>${esc(String(i.plain.new||'').split(/(?<=[.!]) (?=[A-Z])/)[0])}</i>`:''}<span>${hTold(i)}</span></a></li>`;
 function hFront(){
   const g=hDigest(),d0=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,now=iso(d0)===g.day;
-  $('#hd0H').innerHTML=now?`Found today <small>${hD(g.day)}</small>`:`Found ${hD(g.day)} <small>the newest finds</small>`;
-  $('#hdTo').innerHTML=g.t.map((i,n)=>hHead(i,!n)).join('')||'<li><a href="#hidden/how"><b>The agent has not been out yet</b><span>its first finds appear here after tonight</span></a></li>';
+  $('#hd0H').innerHTML=now?`Today <small>${hD(g.day)}</small>`:`${hD(g.day)} <small>the newest news</small>`;
+  $('#hdTo').innerHTML=g.t.map((i,n)=>hHead(i,!n)).join('')||'<li><a href="#hidden/how"><b>No news yet</b><span>the agent goes out every night at 04:40</span></a></li>';
   $('#hdWe').innerHTML=g.w.map(i=>hHead(i)).join('');$('#hdWe').hidden=$('#hdWeH').hidden=!g.w.length;
   const from=new Date(Date.parse(HD.updated)-6*864e5).toISOString().slice(0,10),W=[...HD.withdrawn,...HD.core.filter(i=>i.withdrawn)].filter(i=>i.withdrawn>=from),nc=W.filter(i=>i.why==='not cleared').length,gone=HD.counts.gone;
   const N=(HD.core.find(i=>i.id==='arxiv:2603.21852')||{}).news,M=N&&N.last&&Date.parse(HD.updated)-Date.parse(N.last)>60*864e5;
@@ -3005,17 +2975,17 @@ function hFront(){
    +(W.length||gone?`<li><a href="#hidden/taken"><b>${W.length===1?'One paper was':W.length+' papers were'} taken back by ${W.length===1?'its':'their'} authors in 7 days</b><span>${nc?`<em>${nc} not cleared for the public</em> · `:''}${gone?`<em>${gone} gone from ${gone===1?'its':'their'} address</em> · `:''}in their own words</span></a></li>`:'');
 }
 function hStory(id){
-  const i=hAll().find(x=>x.id===id),el=$('#hdS'),back='<button type="button" class="hsb" data-hv="">← headlines</button>';
+  const i=hAll().find(x=>x.id===id),el=$('#hdS'),back='<button type="button" class="hsb" data-hv="">← news</button>';
   if(!i){el.innerHTML=`<div class="hst">${back}<h2 id="hdSH" style="font-weight:400;font-size:22px">This story is not in the list any more.</h2></div>`;return}
   const p=i.plain||{},n=i.news,g=hDigest(),L=[...g.t,...g.w],nx=L[(L.findIndex(x=>x.id===id)+1)%L.length],H=(t,b)=>b?`<h3>${t}</h3>${b}`:'',P=(t,c)=>t?`<p${c?` class="${c}"`:''}>${t}</p>`:'';
   el.innerHTML=`<header class="chh">${back}<div class="kicker"><span>${hTold(i)}</span></div><h2 id="hdSH" tabindex="-1">${esc(hTitle(i))}</h2></header><div class="hst">
    ${P(esc(p.new||i.gist||''),'ld')}
    ${i.withdrawn?H('Why it was taken back',`<blockquote class="wd">${esc(i.reason||'No reason given.')}</blockquote>`)+P(`${esc(hWn[i.why]||'')} · published ${hD(i.published)}, taken back ${hD(i.withdrawn)}`,'s'):''}
-   ${i.plain?H('What is proven',P(esc(p.proven||'Nothing yet.')))+H('What is only claimed, or limits it',P(esc(p.claimed||''))):''}
-   ${i.quote?H('In its own words',`<blockquote>${esc(i.quote)}</blockquote>`):''}
+   ${i.plain?H('What is confirmed',P(esc(p.proven||'Nothing yet.')))+H('Disputed, claimed or unknown',P(esc(p.claimed||'')))+H('Before that',P(esc(p.before||''))):''}
+   ${i.quote?H('From the source',`<blockquote>${esc(i.quote)}</blockquote>`+P(hHost(i.url),'s')):''}
    ${n?H('Who reported it',P((n.n?n.list.map(x=>`${x.url?hA(x.url,esc(x.src)):esc(x.src)} ${hD(x.date)}`).join('<br>'):n.loose?`${n.loose} hit${n.loose===1?'':'s'}, none clearly about this.`:'No article found.'))+P(`one search, ${hD(n.at)}: ${hSearch(n)}`,'s')):''}
-   ${H('The source',P(hA(i.url,esc(i.title)))+P(`${hSrc(i)} · ${hKept(i)}${(i.events||[]).map(e=>'<br>'+hEv(e)).join('')}`,'s'))}
-   ${P('Put in plain words by an AI agent, not by a person.','s')}
+   ${H(i.also&&i.also.length?'The sources':'The source',P(i.kind==='paper'?hA(i.url,esc(i.title)):[i.url,...(i.also||[])].map(u=>hA(u,hHost(u))).join('<br>'))+P(`${i.kind==='paper'?hSrc(i)+' · ':''}${hKept(i)}${(i.events||[]).map(e=>'<br>'+hEv(e)).join('')}`,'s'))}
+   ${P('Written by an AI agent, not by a person.'+(/anthropic|\bclaude\b/i.test([i.title,i.head,p.new].join(' '))?' The agent is Claude, made by Anthropic, the company in this story.':''),'s')}
    ${nx&&nx.id!==id?`<a class="hsn" href="${esc(hGo(nx.id))}"><span>next</span>${esc(hTitle(nx))} →</a>`:''}</div>`;
 }
 function hView(){ // draw the view the address names
@@ -3024,7 +2994,6 @@ function hView(){ // draw the view the address names
   hV=v==='s'?'s/'+id:v;
   Object.entries(HVW).forEach(([k,a])=>{$('#'+a).hidden=k!==v||(!HD&&k==='')});$('#hdS').hidden=v!=='s'||!HD;
   if(v==='s'&&HD)hStory(id);if(v==='core'&&HD)hTime();
-  document.querySelectorAll('#hdNav button').forEach(b=>{const on=b.dataset.hv===(v==='s'?'':v);if(on){b.setAttribute('aria-current','true');const N=b.parentNode;if(N.scrollWidth>N.clientWidth)N.scrollLeft=b.offsetLeft-N.offsetLeft-(N.clientWidth-b.offsetWidth)/2}else b.removeAttribute('aria-current')});
 }
 function hMove(){const was=hV;hView();if(was===hV)return; // the headlines keep their place, everything else opens at its top
   scrollTo(0,hV===''?hAt['']||0:0);const f=hV.startsWith('s/')?$('#hdSH'):null;if(f&&HD)f.focus({preventScroll:true})}
@@ -3046,14 +3015,14 @@ function renderHidden(){
   const J=HD;$('#hdNullW').hidden=!!J;
   if(!J){if(hdState!=='sync')$('#hdNull').innerHTML=`The finds come from <code>hidden/dig.json</code>, which could not be fetched (${esc(hdErr)}). Nothing below is made up in its place.`;return}
   hFront();const c=J.counts,old=Date.now()-Date.parse(J.updated)>12*36e5;
-  $('#hdCounts').innerHTML=[[c.kept,`copies kept · ${hKB(c.bytes)}`],[c.withdrawn,'papers taken back'],[c.unreported,'searched, and no news article found'],[c.changed,'changed its title or vanished']].map(([n,t])=>`<div><b>${fx(n)}</b><span>${t}</span></div>`).join('');
+  $('#hdCounts').innerHTML=[[c.kept,`copies kept · ${hKB(c.bytes)}`],[c.withdrawn,'papers taken back'],[c.changed,'changed its title or vanished']].map(([n,t])=>`<div><b>${fx(n)}</b><span>${t}</span></div>`).join('');
   $('#hdWhen').innerHTML=`${old?'<span style="color:var(--act)">stale · </span>':''}last look ${esc(ago(J.updated))} · headlines written by an AI agent, not by a person${c.full?' · <span style="color:var(--act)">storage full: nothing new is kept</span>':''}`;
   // 1
   const core=J.core,m=core.find(i=>i.id==='arxiv:2603.21852'),N=m&&m.news,wd=core.filter(i=>i.withdrawn).length;
   $('#hdStory').innerHTML=`Since then ${core.length-1} more papers were written about it.${N?(N.n?` A news search finds <b>${N.n===1?'one article':N.n+' articles'}, the last on ${hD(N.last)}</b>.`:' A news search finds <b>no article</b>.'):''}`;
   $('#hdTn').innerHTML=`<span style="color:var(--text)">●</span> paper · <span style="color:var(--info)">□</span> title changed · <span style="color:var(--danger)">×</span> withdrawn (${wd}) · <span style="color:var(--act)">●</span> news article${N?` · searched ${hD(N.at)}: ${hA('https://news.google.com/search?q='+encodeURIComponent(N.q),esc(N.q))}`:''}`;
   $('#hdCoreH').textContent=`Every paper on it · ${core.length}`;
-  $('#hdCore').innerHTML=core.slice().reverse().map(i=>i.plain?hOpen(i):hLine(i,i.withdrawn?'<span class="hdg wd">withdrawn</span>':'',`${hSrc(i)} · ${hD(i.published)}${(i.events||[]).map(e=>' · '+hEv(e)).join('')} · ${hKept(i)}`,i.withdrawn?i.reason:'')).join('');
+  $('#hdCore').innerHTML=core.slice().reverse().map(i=>hLine(i,i.withdrawn?'<span class="hdg wd">withdrawn</span>':'',`${hSrc(i)} · ${hD(i.published)}${(i.events||[]).map(e=>' · '+hEv(e)).join('')} · ${hKept(i)}`,i.withdrawn?i.reason:'')).join('');
   // 2
   const WN=hWn,wc=k=>J.withdrawn.filter(i=>i.why===k).length,F=Object.keys(WN).filter(wc);if(hdW!=='all'&&!F.includes(hdW))hdW='all';
   $('#hdWy').innerHTML=`Of the last ${J.withdrawn.length}, <b>${wc('an error')} name an error and ${wc('not cleared')} say they were not cleared for the public</b>.`;
@@ -3063,29 +3032,18 @@ function renderHidden(){
   $('#hdWm').hidden=hdWall||W.length<=8;$('#hdWm').textContent=`show all ${W.length}`;
   $('#hdCh').innerHTML=J.changed.map(i=>hLine(i,i.gone?'<span class="hdg wd">gone</span>':'<span class="hdg">changed</span>',`${(i.events||[]).map(hEv).filter(Boolean).join(' · ')} · ${hKept(i)}`)).join('');$('#hdCh').hidden=!J.changed.length;
   $('#hdChN').textContent=J.changed.length?'':`Nothing else that is kept has changed its title or vanished since ${hD(J.since)}.`;
-  // 3
-  const T=J.topics.filter(t=>t.id!=='core'&&J.found.some(i=>i.topic===t.id)),web=J.found.some(i=>!i.topic);if(hdF!=='all'&&hdF!=='web'&&!T.some(t=>t.id===hdF))hdF='all';
-  $('#hdFf').innerHTML=[['all','all'],...T.map(t=>[t.id,t.name]),...(web?[['web','from the web']]:[])].map(([k,t])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${k===hdF}">${esc(t)}</button>`).join('');$('#hdFf').hidden=!J.found.length;
-  $('#hdFo').innerHTML=J.found.filter(i=>hdF==='all'||(hdF==='web'?!i.topic:i.topic===hdF)).map(hOpen).join('');$('#hdFo').hidden=!J.found.length;
-  $('#hdFoN').textContent=J.found.length?'':'The agent has not been out yet. Its first finds appear here after tonight.';
-  $('#hdRe').innerHTML=(hdRall?J.rest:J.rest.slice(0,8)).map(i=>hLine(i,'',`${esc(hTopic(i.topic))} · arXiv ${esc(i.id.slice(6))} · ${hD(i.published)}`)).join('');$('#hdRm').hidden=hdRall||J.rest.length<=8;$('#hdRm').textContent=`show all ${J.rest.length}`;
-  // 4
-  $('#hdVi').innerHTML=J.videos.slice(0,8).map(v=>hLine(v,v.gone?'<span class="hdg wd">gone</span>':'',`${esc(v.by)} · ${hD(v.published)}${v.views?` · ${gShort(v.views)} views`:''}`)).join('');
-  const fl=J.now.flaws||[],mo=J.now.models||[];
-  $('#hdFl').innerHTML=fl.map(f=>hLine({url:'https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(f.id),title:f.title},'',`${esc(f.id)} · listed ${hD(f.date)} · US agencies must fix it by ${hD(f.due)}`)).join('');
-  $('#hdMo').innerHTML=mo.map(f=>hLine({url:'https://huggingface.co/'+f.id,title:f.id},'',`${esc(f.does||'no type given')} · uploaded ${hD(f.date)} · ${fx(f.likes)} likes`)).join('');
   // 5
   $('#hdRef').textContent=c.refused?`${fx(c.refused)} ${c.refused===1?'line was':'lines were'} thrown away so far.`:'';
-  const ST={topics:'arXiv · the topics',withdrawn:'arXiv · withdrawals',videos:`YouTube · ${J.channels.length} channels`,now:'CISA and Hugging Face',coverage:'Google News · one search per find',watch:'everything kept, asked for again',keep:'copies stored'};
-  $('#hdSt').innerHTML=Object.entries(ST).filter(([k])=>J.steps[k]).map(([k,t])=>{const s=J.steps[k];return `<li><span class="a">${t}</span><span class="b">${s.err?'<span style="color:var(--act)">last try failed</span>':'<span style="color:var(--ok)">ok</span>'}</span><span class="c">${s.ok_at?`answered ${esc(ago(s.ok_at))}`:'has not answered yet'}${s.err?` · ${esc(s.err)}`:''}</span></li>`}).join('')+(J.agent?`<li><span class="a">the agent</span><span class="b"><span style="color:var(--ok)">ok</span></span><span class="c">came back ${esc(ago(J.agent.at))} with ${fx(J.agent.picks+J.agent.dug)} lines · ${esc(J.agent.model||'')}</span></li>`:'');
-  $('#hdPr').innerHTML=`every line traces · <a href="hidden/dig.json">hidden/dig.json</a> · paper titles and summaries: arXiv · channels: ${J.channels.map(esc).join(', ')}`;
+  const ST={leads:'Google News · the week’s headlines',coverage:'Google News · one search per story',withdrawn:'arXiv · papers taken back',topics:'arXiv · papers watched',videos:'YouTube · talks the agent may use',watch:'everything kept, asked for again',keep:'copies stored'};
+  $('#hdSt').innerHTML=Object.entries(ST).filter(([k])=>J.steps[k]).map(([k,t])=>{const s=J.steps[k];return `<li><span class="a">${t}</span><span class="b">${s.err?'<span style="color:var(--act)">last try failed</span>':'<span style="color:var(--ok)">ok</span>'}</span><span class="c">${s.ok_at?`answered ${esc(ago(s.ok_at))}`:'has not answered yet'}${s.err?` · ${esc(s.err)}`:''}</span></li>`}).join('')+(J.agent?`<li><span class="a">the agent</span><span class="b"><span style="color:var(--ok)">ok</span></span><span class="c">came back ${esc(ago(J.agent.at))} with ${fx(J.agent.dug)} lines · ${esc(J.agent.model||'')}</span></li>`:'');
+  $('#hdPr').innerHTML=`every line traces · <a href="hidden/dig.json">hidden/dig.json</a> · paper titles and summaries: arXiv`;
   hView();
 }
 document.addEventListener('click',e=>{const l=e.target.closest('#tp-hidden a[href^="#hidden"],#tp-hidden [data-hv]');if(l&&hV==='')hAt['']=scrollY;
   const t=e.target.closest('#tp-hidden button');if(!t)return;
   if(t.dataset.hv!==undefined){const h='#hidden'+(t.dataset.hv?'/'+t.dataset.hv:'');if(location.hash!==h)location.hash=h;return}
-  if(t.dataset.f){hdF=t.dataset.f;renderHidden();$(`#hdFf [data-f="${hdF}"]`).focus()}else if(t.dataset.w){hdW=t.dataset.w;hdWall=false;renderHidden();[...document.querySelectorAll('#hdWf button')].find(b=>b.dataset.w===hdW).focus()}
-  else if(t.id==='hdWm'){hdWall=true;renderHidden()}else if(t.id==='hdRm'){hdRall=true;renderHidden()}});
+  if(t.dataset.w){hdW=t.dataset.w;hdWall=false;renderHidden();[...document.querySelectorAll('#hdWf button')].find(b=>b.dataset.w===hdW).focus()}
+  else if(t.id==='hdWm'){hdWall=true;renderHidden()}});
 addEventListener('resize',()=>{if(HD&&TAB==='hidden'&&hV==='core')hTime()});
 (async()=>{
   try{
@@ -3117,7 +3075,7 @@ function renderReport(){
     ['evolution.json','the any-scale lines, models as lines, one global view, science field by field, patents · AI EVOLUTION',evState==='sync'?syn:EVJ?ok('live'):bad('not drawn · no embedded copy'),
       EVJ?String(EVJ.as_of||'—'):'—',EVJ?`weeks ${(EVJ.windows&&EVJ.windows.weeks||[]).join('→')} · days ${(EVJ.windows&&EVJ.windows.days||[]).join('→')} · ${fx(EVJ.models.n_models||0)} models${evFields(EVJ)?` · ${evFields(EVJ).list.length} fields`:' · no fields yet'}${EVJ.patents&&EVJ.patents.scopes?` · patents to ${Object.values(EVJ.patents.scopes).map(x=>x.last).join('/')}`:' · no patents yet'}`:evErr],
     ['hidden/dig.json','everything in the tab · HIDDEN NEWS',hdState==='sync'?syn:HD?ok('live'):bad('not drawn · no embedded copy'),
-      HD?utc(HD.updated):'—',HD?`${fx(HD.counts.kept)} copies kept · ${fx(HD.counts.withdrawn)} withdrawn · ${HD.found.length} read by the agent`:hdErr],
+      HD?utc(HD.updated):'—',HD?`${fx(HD.counts.kept)} copies kept · ${fx(HD.counts.withdrawn)} withdrawn · ${HD.found.length} pieces of news`:hdErr],
     ['countries.json + data/countries-paths.json','the atlas · SOURCES MAP',aState==='sync'?syn:ATC?ok('live'):bad('not drawn · no embedded copy'),
       ATC?String(ATC.as_of||'—'):'—',ATC?`${Object.keys(ATC.names||{}).length} countries · method ${ATC.method_version||'—'}`:aErr]];
   $('#ledFiles').innerHTML=F.map(([f,d,s,a,x])=>`<li><span class="a"><code>${esc(f)}</code></span><span class="b">${s}</span><span class="c">draws <b>${esc(d)}</b> · as of ${esc(a)}${x?` · ${esc(x)}`:''}</span></li>`).join('');

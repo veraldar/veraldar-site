@@ -29,5 +29,11 @@
   "seed_topic": {"2502.00264": "rotate", "2506.13018": "rotate", "2506.10943": "selfedit", "2611.28833": "selfedit",
                  "2406.11717": "refusal", "2512.13655": "refusal", "2612.39070": "refusal", "2604.13871": "core", "2604.13873": "core"},
   "news_query": {"2603.21852": "Odrzywolek EML operator"},
+  "leads": [
+    "(secretly OR hidden OR undisclosed) (AI OR app OR software) users data", "(spyware OR backdoor OR \"hidden module\" OR tracker) discovered app OR software",
+    "(admits OR apologizes OR confirms) hidden OR secret AI company", "whistleblower (AI OR tech OR science OR health)", "(leaked OR leak) internal documents OR memo OR code",
+    "(\"quietly removed\" OR \"quietly deleted\" OR \"taken down\" OR scrubbed) website OR report OR data", "(censored OR suppressed OR blocked) study OR research OR report OR scientists",
+    "(unsealed OR declassified OR \"newly released\") documents OR files", "(retracted OR withdrawn) study OR paper pressure OR company OR government", "(cover-up OR concealed OR \"failed to disclose\") company OR agency"
+  ],
   "not_news": ["arxiv", "alphaxiv", "researchgate", "semantic scholar", "scirate", "hugging face", "github", "openreview", "youtube", "reddit", "paperswithcode", "emergent mind", "moonlight", "nature.com", "let's data science"]
 }

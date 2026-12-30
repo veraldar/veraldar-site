@@ -9,7 +9,7 @@ What it does, in this order (each step has its own pace, a failed one never stop
   topics      arXiv papers on the topics in topics.json
   withdrawn   arXiv papers whose newest version is a withdrawal (arXiv's own record says so: size 0, source type I)
   videos      new videos of the listed channels, by their public feed
-  now         CISA's list of flaws in use; the models people download now
+  leads       this week's news headlines for the searches in topics.json: what the nightly agent must not miss
   inbox       what the agent found: shown only when the sentence it quotes stands at the address it names;
               and its headlines, from which the day's and the week's short lists are made (digest)
   keep        the file itself goes to STORE/kept with its sha256, before anyone can take it away
@@ -34,7 +34,8 @@ KEEP_A_DAY = 24
 OPEN = re.compile(r"creativecommons\.org/(licenses/by(-sa)?/|publicdomain/zero/)")
 A, AX = "{http://www.w3.org/2005/Atom}", "{http://arxiv.org/schemas/atom}"
 MARKUP = re.compile(r"[<>]|https?:|www\.")
-KINDS = ("unreported", "removed", "released", "withdrawn", "video")
+KINDS = ("hid", "removed", "released", "withdrawn", "leaked", "unreported")
+FRESH = 10                                             # days: older than that is not news
 
 
 def now():
@@ -161,7 +162,7 @@ class Dig:
         (PUB / "kept").mkdir(parents=True, exist_ok=True)
         f = STORE / "state.json"
         self.s = json.loads(f.read_text()) if f.exists() else {}
-        for k, v in (("items", {}), ("steps", {}), ("now", {}), ("kept_on", {}), ("refused", 0), ("runs", 0), ("first", iso())):
+        for k, v in (("items", {}), ("steps", {}), ("leads", []), ("kept_on", {}), ("refused", 0), ("runs", 0), ("first", iso())):
             self.s.setdefault(k, v)
 
     @property
@@ -285,15 +286,23 @@ class Dig:
             raise RuntimeError("no channel answered")
         return n
 
-    def news(self):
-        k = json.loads(get("https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"))
-        v = sorted(k["vulnerabilities"], key=lambda r: r["dateAdded"], reverse=True)[:6]
-        self.s["now"]["flaws"] = [{"id": clean(r["cveID"], 24), "title": clean(r["vulnerabilityName"], 140), "date": day(r["dateAdded"]), "due": day(r["dueDate"])} for r in v]
-        self.s["now"]["flaws_total"] = len(k["vulnerabilities"])
-        m = json.loads(get("https://huggingface.co/api/models?sort=trendingScore&limit=40&expand[]=createdAt&expand[]=downloads&expand[]=likes&expand[]=pipeline_tag"))
-        new = [r for r in m if day(r.get("createdAt")) >= iso(now() - dt.timedelta(days=45))[:10] and re.fullmatch(r"[\w.-]+/[\w.-]+", r["id"])]
-        self.s["now"]["models"] = [{"id": r["id"], "date": day(r["createdAt"]), "likes": int(r.get("likes") or 0), "does": clean(r.get("pipeline_tag"), 40)} for r in new[:6]]
-        return len(v) + len(new[:6])
+    def leads(self):
+        """the week's headlines for our searches, one line per story, the most reported first"""
+        seen, bad = {}, 0
+        for q in CFG["leads"]:
+            try:
+                x = ET.fromstring(get("https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:7d", "hl": "en-US", "gl": "US", "ceid": "US:en"})))
+            except urllib.error.HTTPError:
+                bad += 1
+                continue
+            for i in list(x.iter("item"))[:40]:
+                t, src = clean(re.sub(r"\s+-\s+[^-]+$", "", i.findtext("title") or ""), 160), clean(i.findtext("source"), 60)
+                if t and src:
+                    seen.setdefault((t, src), stems(t))
+        if bad == len(CFG["leads"]):
+            raise RuntimeError("no search answered")
+        self.s["leads"] = same_story(seen)[:70]
+        return len(self.s["leads"])
 
     # ── the agent's inbox ──
     def inbox(self):
@@ -303,10 +312,8 @@ class Dig:
                 j = json.loads(f.read_text())
             except ValueError:
                 j = {}
-            for p in (j.get("picks") or [])[:20]:
-                n += self.pick(p)
-            for d in (j.get("dug") or [])[:12]:
-                n += self.dug(d)
+            for k, d in enumerate((j.get("news") or [])[:16]):
+                n += self.dug(d, k)
             for h in (j.get("heads") or [])[:60]:
                 it = self.items.get(str(h.get("id", "")))
                 if it is not None:
@@ -314,8 +321,8 @@ class Dig:
                     g = clean(h.get("gist"), 300)
                     if it.get("withdrawn") and len(g) >= 20 and not MARKUP.search(g):
                         it["gist"] = g
-            if j.get("picks") or j.get("dug"):
-                self.s["agent"] = {"at": iso(), "model": clean(j.get("model"), 40), "picks": len(j.get("picks") or []), "dug": len(j.get("dug") or [])}
+            if j.get("news"):
+                self.s["agent"] = {"at": iso(), "model": clean(j.get("model"), 40), "dug": len(j["news"])}
             f.replace(STORE / "inbox/done" / f.name)
         return n
 
@@ -334,21 +341,20 @@ class Dig:
         return 1
 
     def digest(self):
-        """the short lists: the newest day's headlines, then the best of the seven days before it is over"""
-        c = [i for i in self.items.values() if i.get("head") and (i.get("plain") or i.get("withdrawn"))
-             and (i.get("topic") != "core" or (i.get("withdrawn") or i["published"]) >= iso(now() - dt.timedelta(days=14))[:10])]   # the formula has its own long story
+        """the short lists, news only: the newest day's headlines, then the best of the seven days before it is over.
+        News is what the agent found as news, and a paper its authors took back because it was not cleared for the public"""
+        c = [i for i in self.items.values() if i.get("head") and (i.get("news_item") or i.get("withdrawn") and why(i.get("reason")) == "not cleared")]
         if not c:
             return {"day": "", "today": [], "week": []}
-        c.sort(key=lambda i: (i["big"], not (i.get("news") or {}).get("n"), i.get("withdrawn") or i["published"]), reverse=True)     # what nobody reported goes first
+        c.sort(key=lambda i: (i["big"], day(i["told"]), -i.get("rank", 99), i.get("withdrawn") or i["published"]), reverse=True)
         last = max(day(i["told"]) for i in c)
         since = (dt.date.fromisoformat(last) - dt.timedelta(days=6)).isoformat()
 
         def best(rows, n):
-            out, per = [], {}
+            out, papers = [], 0
             for i in rows:
-                k = "withdrawn" if i.get("withdrawn") else i.get("topic") or i["id"]
-                per[k] = per.get(k, 0) + 1
-                if per[k] <= 2 and len(out) < n:          # two of a kind, so one topic does not fill the list
+                papers += not i.get("news_item")
+                if len(out) < n and (i.get("news_item") or papers <= 1):      # one paper at most in a list
                     out.append(i["id"])
             return out
         today = best([i for i in c if day(i["told"]) == last], 5)
@@ -363,53 +369,54 @@ class Dig:
             if MARKUP.search(s) or (k == "new" and len(s) < 20):
                 return None
             o[k] = s
+        s = clean(p.get("before"), 300)
+        if len(s) >= 20 and not MARKUP.search(s):
+            o["before"] = s                               # what came before, when there is something
         return o
 
-    def pick(self, p):
-        aid, w = str(p.get("id", "")).removeprefix("arxiv:"), self.words(p)
-        if not w or not re.fullmatch(r"\d{4}\.\d{4,5}|[a-z-]+(\.[A-Z]{2})?/\d{7}", aid):
-            self.s["refused"] += 1
-            return 0
-        it = self.items.get("arxiv:" + aid)
-        if it is None:
-            r = arxiv({"id_list": aid})
-            if not r:
-                self.s["refused"] += 1
-                return 0
-            it = self.paper(r[0])
-        t = str(p.get("topic", ""))
-        if not it.get("topic") and t in {x["id"] for x in CFG["topics"]}:
-            it["topic"] = t
-        it.update(plain=w, picked=iso(), want=True)
-        self.head(it, p)
-        q = clean(p.get("news_query"), 80)
-        if q and not re.search(r"[<>]", q):
-            it["q"] = q
-        return 1
-
-    def dug(self, d):
-        """a finding of the agent's: kept only when its quote stands at its address"""
-        w, url, quote = self.words(d), str(d.get("url", ""))[:500], clean(d.get("quote"), 400)
-        title, kind = clean(d.get("title"), 160), d.get("kind")
+    def dug(self, d, rank=99):
+        """a piece of news from the agent: kept only when it is fresh and a sentence it quotes stands at its address"""
+        w, title, kind, when = self.words(d), clean(d.get("title"), 160), d.get("kind"), str(d.get("date"))
+        good, no = [], "no source"
         try:
-            if not w or kind not in KINDS or len(quote) < 25 or len(title) < 8 or re.search(r"[<>]", title + quote):
+            if not w or kind not in KINDS or len(title) < 8 or MARKUP.search(title):
                 raise Refused("incomplete")
-            if re.match(r"https://(www\.)?arxiv\.org/(abs|pdf)/", url):
-                raise Refused("a paper belongs in picks")
-            body = get(url, limit=5_000_000)
-            if not stands(quote, body):
-                raise Refused("the quote is not on the page")
-        except Exception as e:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", when) or not iso(now() - dt.timedelta(days=FRESH))[:10] <= when <= iso(now() + dt.timedelta(days=1))[:10]:
+                raise Refused(f"not news any more: {when[:10]}")
+            for x in (d.get("sources") or [])[:4]:
+                url, quote = str(x.get("url", ""))[:500], clean(x.get("quote"), 400)
+                if any(g[0] == url for g in good):
+                    continue
+                try:
+                    if len(quote) < 25 or re.search(r"[<>]", quote):
+                        raise Refused("no usable quote")
+                    body = get(url, limit=5_000_000)
+                    if not stands(quote, body):
+                        raise Refused("the quote is not on the page")
+                    good.append((url, quote, body))
+                except Exception as e:
+                    no = f"{url[:90]}: {e}"
+                    print(f"  source left out {no}", flush=True)
+            if not good:
+                raise Refused(no)
+        except Refused as e:
             self.s["refused"] += 1
-            print(f"  refused {url[:90]}: {e}", flush=True)
+            print(f"  refused {title[:60]}: {e}", flush=True)
             return 0
+        url, quote, body = good[0]
         k = "web:" + hashlib.sha256(url.encode()).hexdigest()[:12]
         it = self.items.setdefault(k, {"id": k, "kind": "web", "url": url, "found": iso()})
-        it.update(title=title, plain=w, quote=quote, sort=kind, topic=d.get("topic") if d.get("topic") in {x["id"] for x in CFG["topics"]} else None,
-                  published=day(d["date"]) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d.get("date"))) else "", picked=iso(), q=clean(d.get("news_query"), 80))
+        if it.get("published") and it["published"] < when:
+            it.pop("told", None)                          # the same address with a newer turn is news again
+        it.update(title=title, plain=w, quote=quote, sort=kind, published=when, picked=iso(), q=clean(d.get("news_query"), 80), news_item=True, rank=rank, also=[g[0] for g in good[1:]])
         self.head(it, d)
-        if not it.get("kept") and self.room():
-            self.put(it, k.replace(":", "-") + ".html.gz", gzip.compress(body, mtime=0), None)
+        for n, (u, _, b) in enumerate(good):
+            if self.room() and (n or not it.get("kept")):
+                name = "web-" + hashlib.sha256(u.encode()).hexdigest()[:12] + ".html.gz"
+                if not (STORE / "kept" / name).exists():
+                    keep = it.get("kept")
+                    self.put(it, name, gzip.compress(b, mtime=0), None)
+                    it["kept"] = keep or it["kept"]       # the first source stays the one shown
         return 1
 
     # ── keeping ──
@@ -503,7 +510,7 @@ class Dig:
     # ── who reported it ──
     def coverage(self):
         week = iso(now() - dt.timedelta(days=6))
-        todo = [i for i in self.items.values() if i["kind"] in ("paper", "web") and (i.get("plain") or i.get("topic") == "core") and ((i.get("news") or {}).get("at", "") < week or "loose" not in i["news"])]
+        todo = [i for i in self.items.values() if (i.get("news_item") or i.get("topic") == "core") and ((i.get("news") or {}).get("at", "") < week or "loose" not in i["news"])]
         todo.sort(key=lambda i: ((i.get("news") or {}).get("at", ""), i.get("topic") != "core"))
         n = 0
         for it in todo[:12]:
@@ -535,7 +542,7 @@ class Dig:
                 f.unlink()
 
         def row(i):
-            o = {k: i[k] for k in ("id", "kind", "url", "title", "topic", "published", "updated", "comment", "withdrawn", "reason", "field", "plain", "quote", "sort", "gone", "by", "views", "v", "picked", "head", "big", "told", "gist") if i.get(k)}
+            o = {k: i[k] for k in ("id", "kind", "url", "title", "topic", "published", "updated", "comment", "withdrawn", "reason", "field", "plain", "quote", "sort", "gone", "by", "views", "v", "picked", "head", "big", "told", "gist", "also") if i.get(k)}
             if i["kind"] == "paper":
                 o["summary"] = clean(i.get("summary"), 420)
             if i.get("withdrawn"):
@@ -552,23 +559,16 @@ class Dig:
 
         core = sorted([i for i in live if i.get("topic") == "core"], key=lambda i: i["published"])
         wd = sorted([i for i in live if i.get("withdrawn")], key=lambda i: i["withdrawn"], reverse=True)
-        found = [i for i in live if i.get("plain") and i.get("topic") != "core" and not i.get("withdrawn")]
-        found.sort(key=lambda i: (i["picked"], i["published"]), reverse=True)
-        rest = [i for i in live if i["kind"] == "paper" and i.get("topic") not in (None, "core") and not i.get("plain") and not i.get("withdrawn")]
-        rest.sort(key=lambda i: i["published"], reverse=True)
-        vids, per = sorted([i for i in live if i["kind"] == "video"], key=lambda i: i["published"], reverse=True), {}
-        few = [v for v in vids if v.get("gone") or per.setdefault(v["by"], []).append(1) or len(per[v["by"]]) <= 2]      # two of a channel, so one does not fill the list
+        found = [i for i in live if i.get("news_item") and i.get("head")]
+        found.sort(key=lambda i: (i["told"], -i.get("rank", 99)), reverse=True)
         changed = [i for i in live if any(e["what"] in ("title", "gone") for e in i.get("events", [])) or i.get("gone")]
         kept = [i for i in live if i.get("kept")]
         out = {"schema": "veraldar.dig/1", "updated": iso(), "since": day(self.s["first"]), "runs": self.s["runs"],
                "counts": {"kept": sum(len(i["copies"]) for i in kept), "bytes": self.size(), "limit": MAX_STORE, "full": bool(self.s.get("full")), "withdrawn": len(wd), "changed": len(changed),
-                          "gone": sum(bool(i.get("gone")) for i in live), "watched": len(kept) + len(vids), "refused": self.s["refused"],
+                          "gone": sum(bool(i.get("gone")) for i in live), "watched": len(kept), "refused": self.s["refused"],
                           "unreported": sum(1 for i in found + core if i.get("news") and not i["news"]["n"] and not i["news"].get("loose"))},
-               "topics": [{"id": t["id"], "name": t["name"]} for t in CFG["topics"]], "agent": self.s.get("agent"),
-               "core": [row(i) for i in core], "withdrawn": [row(i) for i in wd if i.get("topic") != "core"][:90], "found": [row(i) for i in found[:120]], "digest": self.digest(),
-               "rest": [{k: i[k] for k in ("id", "url", "title", "topic", "published")} for i in rest[:60]],
-               "changed": [row(i) for i in changed if i.get("topic") != "core"][:20], "videos": [{k: i.get(k) for k in ("id", "url", "title", "by", "published", "views", "gone")} for i in few[:12]],
-               "now": self.s["now"], "channels": [c[0] for c in CFG["channels"]],
+               "agent": self.s.get("agent"), "core": [row(i) for i in core], "withdrawn": [row(i) for i in wd if i.get("topic") != "core"][:90],
+               "found": [row(i) for i in found[:120]], "digest": self.digest(), "changed": [row(i) for i in changed if i.get("topic") != "core"][:20],
                "steps": {k: {"ok_at": v.get("ok_at"), "n": v.get("n"), "err": v.get("err", "")} for k, v in self.s["steps"].items()}}
         t = PUB / "dig.json.new"
         t.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
@@ -593,6 +593,19 @@ def flat(s):
 def stands(quote, body):
     q = flat(quote)
     return len(q) >= 20 and q in flat(plain_text(body))
+
+
+def same_story(seen):
+    """titles that share three words are one story: its first title, and how many titles there are"""
+    groups = []
+    for (t, src), st in seen.items():
+        g = next((g for g in groups if len(g["st"] & st) >= 3), None)
+        if g:
+            g["src"].add(src)
+        else:
+            groups.append({"title": t, "st": st, "src": {src}})
+    groups.sort(key=lambda g: len(g["src"]), reverse=True)
+    return [{"title": g["title"], "outlets": len(g["src"]), "src": sorted(g["src"])[:3]} for g in groups]
 
 
 def guess(it):
@@ -627,18 +640,13 @@ def count_news(x, since, about):
 
 
 def brief(d):
-    ps = [i for i in d.items.values() if i["kind"] == "paper" and i.get("topic") and not i.get("plain") and not i.get("withdrawn")]
-    ps.sort(key=lambda i: i["published"], reverse=True)
-    core = [i for i in ps if i["topic"] == "core"]
     new = iso(now() - dt.timedelta(days=7))[:10]
-    bare = [i for i in d.items.values() if not i.get("head") and (i.get("plain") or (i.get("withdrawn") or "") >= new)]
-    rest = [i for i in ps if i["topic"] != "core"][:45]
-    return {"topics": [{k: t[k] for k in ("id", "name")} for t in CFG["topics"]],
-            "papers": [{"id": i["id"][6:], "topic": i["topic"], "published": i["published"], "title": i["title"], "summary": i["summary"]} for i in core + rest],
-            "nohead": [{"id": i["id"], "title": i["title"], "published": i["published"], **(i.get("plain") or {})} if i.get("plain") else
-                       {"id": i["id"], "title": i["title"], "withdrawn": i["withdrawn"], "reason": i.get("reason", ""), "summary": i.get("summary", "")} for i in bare][:60],
-            "known": [i["url"] for i in d.items.values() if i["kind"] == "web"][-60:],
-            "videos": [{"title": i["title"], "by": i["by"], "url": i["url"]} for i in sorted((i for i in d.items.values() if i["kind"] == "video"), key=lambda i: i["published"], reverse=True)[:20]]}
+    told = sorted((i for i in d.items.values() if i.get("news_item")), key=lambda i: i["picked"])[-60:]
+    vids = sorted((i for i in d.items.values() if i["kind"] == "video"), key=lambda i: i["published"], reverse=True)[:20]
+    return {"leads": d.s["leads"], "known": [{"url": i["url"], "head": i.get("head") or i["title"], "date": i["published"]} for i in told],
+            "nohead": [{"id": i["id"], "title": i["title"], "withdrawn": i["withdrawn"], "reason": i.get("reason", ""), "summary": i.get("summary", "")} for i in d.items.values()
+                       if not i.get("head") and (i.get("withdrawn") or "") >= new and why(i.get("reason")) == "not cleared"][:20],
+            "videos": [{"title": i["title"], "by": i["by"], "url": i["url"]} for i in vids]}
 
 
 def main():
@@ -651,10 +659,10 @@ def main():
     d.step("topics", 12, d.topics)
     d.step("withdrawn", 12, d.withdrawn)
     d.step("videos", 3, d.videos)
-    d.step("now", 3, d.news)
     d.step("inbox", 0, d.inbox, force=True)
     d.publish()
     d.step("coverage", 3, d.coverage)
+    d.step("leads", 6, d.leads)
     d.step("watch", 20, d.watch)
     d.publish()                                       # copying takes minutes: show the rest first
     d.step("keep", 0, d.keep, force=True)

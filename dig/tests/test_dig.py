@@ -81,18 +81,33 @@ def test_gone_needs_two_looks_and_an_outage_is_not_gone():
     dig.get = lambda url, **k: b"ok"; d.watch(); assert it["gone"] is None and it["events"][-1]["what"] == "back"
 
 
-OK = dict(new="They released a thousand old files.", proven="The files are there.", claimed="", kind="released", title="Files released today",
-          url="https://example.org/files", quote="A total of 1,204 files were released on Monday.")
+TODAY = dig.iso()[:10]
+Q = "A total of 1,204 files were released on Monday."
+OK = dict(new="They released a thousand old files.", proven="The files are there.", claimed="", kind="released", title="Files released today", date=TODAY, head="They release a thousand old files", big=3,
+          sources=[dict(url="https://example.org/files", quote=Q)])
 
 
-def test_the_agents_finding_needs_its_quote_at_its_address():
+def test_news_needs_its_quote_at_its_address():
     d = fresh()
     dig.get = lambda url, **k: b"<p>A total of <b>1,204</b> files were released on&nbsp;Monday.</p><script>x</script>"
     assert d.dug(OK) == 1 and list((dig.STORE / "kept").iterdir())
-    for bad in (dict(quote="A total of 9,999 files were released on Monday."), dict(new="Look at https://evil.example now please"), dict(title="<img src=x onerror=1>"),
-                dict(kind="rumour"), dict(quote="released"), dict(url="https://arxiv.org/abs/2601.00001")):
+    for bad in (dict(sources=[dict(url="https://example.org/a", quote="A total of 9,999 files were released on Monday.")]), dict(new="Look at https://evil.example now please"), dict(title="<img src=x onerror=1>"),
+                dict(kind="rumour"), dict(sources=[dict(url="https://example.org/a", quote="released")]), dict(sources=[]), dict(date="2026-01-01"), dict(date="2999-01-01"), dict(date="soon")):
         n = d.s["refused"]
         assert d.dug({**OK, **bad}) == 0 and d.s["refused"] == n + 1, bad
+
+
+def test_one_source_that_stands_is_enough_and_the_first_one_leads():
+    d = fresh()
+
+    def g(url, **k):
+        if "closed" in url:
+            raise urllib.error.HTTPError(url, 403, "", {}, None)
+        return Q.encode()
+    dig.get = g
+    assert d.dug({**OK, "before": "Last year they did the same thing.", "sources": [dict(url=f"https://{h}.example/x", quote=Q) for h in ("closed", "own", "own", "paper")]}) == 1
+    it = next(iter(d.items.values()))
+    assert it["url"] == "https://own.example/x" and it["also"] == ["https://paper.example/x"] and it["plain"]["before"] and it["kept"]["file"] in {f.name for f in (dig.STORE / "kept").iterdir()} and len(it["copies"]) == 2
 
 
 def test_addresses_inside_are_refused():
@@ -121,38 +136,43 @@ def test_a_loose_hit_is_neither_news_nor_silence():
 
 def test_a_state_written_by_an_older_version_still_publishes():
     d = fresh()
-    d.paper(paper(), "refusal").update(plain={"new": "x"}, picked=dig.iso(), news={"at": dig.iso(), "q": "a b", "n": 0, "last": "", "list": []})
+    d.paper(paper(), "core").update(plain={"new": "x"}, picked=dig.iso(), news={"at": dig.iso(), "q": "a b", "n": 0, "last": "", "list": []})
     d.publish()
     assert json.loads((dig.PUB / "dig.json").read_text())["counts"]["unreported"] == 1
 
 
-def told(d, i, day, big=2, topic="refusal", **k):
-    it = d.paper(paper(i), topic)
-    it.update(plain={"new": "x"}, picked=day + "T05:00:00Z", head=f"Headline number {i}", big=big, told=day + "T05:00:00Z", **k)
+def told(d, n, day, big=2, rank=0, **k):
+    it = d.items[f"web:{n}"] = dict(id=f"web:{n}", kind="web", url=f"https://example.org/{n}", found=dig.iso(), title=f"T {n}", published=day, plain={"new": "x"}, news_item=True, rank=rank,
+                                    picked=day + "T05:00:00Z", head=f"Headline number {n}", big=big, told=day + "T05:00:00Z", **k)
     return it["id"]
 
 
-def test_the_day_and_the_week_are_short_and_mixed():
+def test_the_day_and_the_week_are_short_and_news_only():
     d = fresh()
-    a = [told(d, f"2612.0000{n}", "2026-12-30", big=1 + n % 3) for n in range(6)]                     # one topic fills no list
-    b = told(d, "2612.00010", "2026-12-30", big=1, topic="selfedit")
-    w = told(d, "2612.00011", "2026-12-25", big=3, topic="foundations")
-    told(d, "2612.00012", "2026-12-23", big=3, topic="foundations")                                   # eight days: over
-    told(d, "2612.00013", "2026-12-30", big=3, topic="core")                                          # an old paper on the formula: its own story
-    d.paper(paper("2612.00014"), "attack").update(plain={"new": "x"}, picked=dig.iso())               # no headline: not in the lists
+    a = [told(d, n, "2026-12-30", big=2, rank=n) for n in range(6)]
+    top, old = told(d, 10, "2026-12-30", big=3, rank=9), told(d, 11, "2026-12-25", big=3)
+    told(d, 12, "2026-12-23", big=3)                                                                  # eight days: over
+    d.paper(paper("2612.00014"), "refusal").update(plain={"new": "x"}, head="A study found something", big=3, told="2026-12-30T05:00:00Z")      # a study is not news
+    for n, why in ((1, "an error in the proof"), (2, "institutional confidentiality"), (3, "not authorized for the public")):                       # taken back: only when not cleared, one a list
+        d.paper(paper(f"2612.0002{n}")).update(withdrawn="2026-12-29", reason=why, head=f"Paper {n} is taken back", big=3, told="2026-12-30T05:00:00Z")
     g = d.digest()
-    assert g["day"] == "2026-12-30" and g["today"] == [a[2], a[5], b]
-    assert g["week"][0] == w and len(g["week"]) == 3 and not set(g["week"]) & set(g["today"])
-    d.items[a[2]]["news"] = {"at": dig.iso(), "q": "x", "n": 4, "loose": 0, "last": "", "list": []}
-    g = d.digest()
-    assert g["today"] == [a[5], a[2], b]                                                              # reported elsewhere: after what is not
+    assert g["day"] == "2026-12-30" and set(g["today"][:2]) == {top, "arxiv:2612.00022"} and g["today"][2:] == a[:3], g
+    assert set(g["week"]) == {old, "arxiv:2612.00023", *a[3:]}, g
     d.publish()
-    assert json.loads((dig.PUB / "dig.json").read_text())["digest"] == g
+    out = json.loads((dig.PUB / "dig.json").read_text())
+    assert out["digest"] == g and all(i["id"].startswith("web:") for i in out["found"]) and not {"rest", "videos", "now"} & set(out)
+
+
+def test_the_weeks_leads_are_one_line_a_story():
+    d = fresh()
+    dig.get = lambda url, **k: ("<r>" + "".join(f"<item><title>{t} - {s}</title><source>{s}</source></item>" for t, s in (("Firm admits hidden module scanned devices", "A"), ("Hidden module in devices: firm says sorry", "B"),
+                                ("Weather agency deletes climate report", "C"))) + "</r>").encode()
+    assert d.leads() == 2 and d.s["leads"][0]["outlets"] == 2 and dig.brief(d)["leads"][1]["src"] == ["C"]
 
 
 def test_a_headline_is_plain_text_and_its_first_day_stays():
     d = fresh()
-    it = d.items[told(d, "2612.00001", "2026-12-20")]
+    it = d.items[told(d, 1, "2026-12-20")]
     for bad in ("<b>Look at this finding</b>", "Read https://evil.example now", "Short", "x" * 120, None):
         assert not d.head(it, {"head": bad, "big": 3}) and it["head"].startswith("Headline")
     assert d.head(it, {"head": "A better headline for it.", "big": 9}) and (it["head"], it["big"], it["told"][:10]) == ("A better headline for it", 3, "2026-12-20")
@@ -162,7 +182,8 @@ def test_the_inbox_takes_headlines_for_known_lines_only():
     d = fresh()
     d.s["agent"] = {"at": "x"}
     it = d.paper(paper(), "refusal")
-    it.update(withdrawn=dig.iso()[:10], reason="an error")
+    it.update(withdrawn=dig.iso()[:10], reason="proprietary data")
+    d.paper(paper("2601.00009"), "refusal").update(withdrawn=dig.iso()[:10], reason="an error")
     assert [n["id"] for n in dig.brief(d)["nohead"]] == [it["id"]]
     (dig.STORE / "inbox/a.json").write_text(json.dumps({"heads": [{"id": it["id"], "head": "Authors take back their paper", "big": 2, "gist": "It said that something was so."}, {"id": "arxiv:0", "head": "Nobody knows this one", "big": 3}]}))
     assert d.inbox() == 1 and it["gist"] and d.s["agent"] == {"at": "x"} and d.digest()["today"] == [it["id"]] and not dig.brief(d)["nohead"]
