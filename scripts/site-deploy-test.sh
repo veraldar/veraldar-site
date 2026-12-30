@@ -16,7 +16,7 @@ docker exec "$C" sh -c 'apt-get -qq update >/dev/null && DEBIAN_FRONTEND=noninte
   useradd -m -s /bin/bash debian && mkdir -p /home/debian/.ssh /var/www/veraldar /run/sshd && chown -R debian /var/www/veraldar'
 docker exec -i "$C" sh -c 'cat > /home/debian/.ssh/authorized_keys; chown -R debian /home/debian/.ssh; chmod 600 /home/debian/.ssh/authorized_keys; /usr/sbin/sshd' < "$T/key.pub"
 # the stand-in's web root = the live site as committed on main, plus a pipeline file deploy must leave alone
-git archive main | docker exec -i -u debian "$C" tar -x -C /var/www/veraldar
+git archive "${SITE_TEST_BASE:-main}" | docker exec -i -u debian "$C" tar -x -C /var/www/veraldar
 docker exec -u debian "$C" sh -c 'mkdir -p /var/www/veraldar/data && echo pipeline > /var/www/veraldar/data/keep.csv
   cd /var/www/veraldar && nohup python3 -m http.server 8080 >/tmp/http.log 2>&1 &'
 SP=$(docker port "$C" 22 | head -1 | sed 's/.*://'); HP=$(docker port "$C" 8080 | head -1 | sed 's/.*://')
