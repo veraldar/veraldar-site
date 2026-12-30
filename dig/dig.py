@@ -604,6 +604,7 @@ def main():
     d.publish()
     d.step("coverage", 3, d.coverage)
     d.step("watch", 20, d.watch)
+    d.publish()                                       # copying takes minutes: show the rest first
     d.step("keep", 0, d.keep, force=True)
     d.s["runs"] += 1
     d.save()
